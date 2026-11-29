@@ -53,7 +53,7 @@ files.
    **git-worktree-sibling** § Plan sets in a worktree. Every set gets a fresh worktree off
    `develop` before its planning run, so planners research the code the implementers will edit.
    The directory is `metaboost_<branch_slug>`. Block 2 is `git submodule update --init
-   --recursive`, then `make local_env_setup`, then `./scripts/nix/with-env npm install`. There
+--recursive`, then `make local_env_setup`, then `./scripts/nix/with-env npm install`. There
    is no `make local_env_worktree_setup` and no `npm run deps:init`.
 
 Large request, last line of block 2:
