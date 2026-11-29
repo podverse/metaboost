@@ -61,7 +61,8 @@ See [docs/development/tooling/DOCS-DEVELOPMENT-TOOLING-IMPORT-SPECIFIERS.md](/do
 
 - Present tense commits
 - Include issue refs when applicable
-- Branches: `feature/`, `fix/`, `chore/`, `docs/`, `hotfix/`, `release/`, `llm/` (see [DOCS-DEVELOPMENT-LLM.md](/docs/development/llm/DOCS-DEVELOPMENT-LLM.md) for `llm/` scope)
+- Branches: `<type>/<kebab-slug>` from `develop`, pull request into `develop`. Types and the
+  `llm/` scope: [Branch naming](/docs/development/llm/DOCS-DEVELOPMENT-LLM.md#branch-naming)
 
 ## GitHub Issues
 

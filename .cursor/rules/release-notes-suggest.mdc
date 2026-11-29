@@ -1,0 +1,70 @@
+---
+description: Release steps given to the operator always come with suggested release notes
+alwaysApply: true
+---
+
+# Suggest release notes with every release step
+
+Whenever you give the operator steps that ship a version, include **suggested release notes**
+they can paste. Shipping steps include a Git tag, a GitHub release, an npm publish of
+`metaboost-signing`, and the staging → main promotion.
+
+Agents never run those steps. Write or point to the script, then list the commands for the
+operator in the order they run (**operator-only-git-operations**). The notes travel with that list.
+
+## Where the notes come from
+
+Agents log each shipped change to `release-notes/scratchpad.md` during normal work
+(**release-notes-scratchpad**). **abcreleasenotes** turns those entries into
+`release-notes/X.Y.Z.md` and clears the entries. The staging sync refuses while the scratchpad
+has entries, so when entries are present the first ship step is abcreleasenotes and its commit.
+
+One formal version (`X.Y.Z` from root `package.json`, suffix removed). It is not a per-staging
+file. Update it in place until that version ships. The next version starts a new file. Do not
+copy the previous version forward, and do not concatenate earlier prerelease bodies.
+
+**GitHub** — `release-notes/X.Y.Z.md`. At most six bullets. User-facing changes for web and
+management-web come first, in plain words. Notes for api, management-api, and `metaboost-signing`
+are technical: breaking changes, then added, changed, fixed, and short operator steps (env vars,
+migrations). Each staging cut publishes this committed file as the `X.Y.Z-staging.N` prerelease
+body. The production release uses the same file from the `staging` commit.
+`sync-develop-to-staging.sh`, Publish (staging) validate, Publish (main), and
+`sync-staging-to-main.sh` refuse when it is missing, empty, or uncommitted.
+
+There are no store notes. This repo has no mobile app.
+
+When you give ship steps, quote that file. If it is missing, run **abcreleasenotes**, or tell the
+operator to write it and commit it on `develop` before the command.
+
+For an npm publish of `metaboost-signing`, quote the signing bullets from that file when this
+monorepo version is what is shipping. When the package publishes on its own tag, draft those
+bullets from scratchpad entries whose surface is `metaboost-signing`. Same technical tone. Do not
+add a second notes file.
+
+1. `release-notes/X.Y.Z.md`, when it exists. Quote it.
+2. Otherwise run **abcreleasenotes**. With no entries it drafts from the commits since the last
+   staging tag of this version, or since the last formal tag when there is none:
+
+```bash
+LAST_TAG="$(git tag --list --sort=-v:refname | rg '^[0-9]+\.[0-9]+\.[0-9]+(-staging\.[0-9]+)?$' | head -1)"
+git log --no-merges --format='%s' "$LAST_TAG"..HEAD
+```
+
+Formal tags have no suffix (`0.1.15`). Prerelease tags (`0.1.16-staging.2`) mark intermediate
+builds. Compare against the last formal tag so a release's notes cover everything since the
+previous release. Read the diff when a subject line is too vague to describe.
+
+Never describe a change the commits do not show. Leave out refactors, tests, tooling, CI, docs,
+dependency bumps without a visible effect, and anything a user would not notice.
+
+## Tone
+
+- **web and management-web:** plain words, benefit first, no internals, no ticket numbers. Lead
+  with the change a person using the app would care about.
+- **api, management-api, and metaboost-signing:** technical and precise. Breaking changes first,
+  then added, changed, fixed, and operator notes.
+
+## Format
+
+The GitHub file is short Markdown. Put a draft the operator has not saved yet in a fenced `text`
+block, and say it is a suggestion to edit before they commit it.

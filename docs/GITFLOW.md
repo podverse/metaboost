@@ -2,8 +2,11 @@
 
 ## Branch model
 
-- **Default branch:** `develop`. All PRs merge into `develop`; release or hotfix branches may target `main` when used.
-- **Feature branches:** Create from `develop` with `npm run start-feature` (or `./scripts/start-feature.sh`). The script creates branches named e.g. `feature/name`, `fix/name`, `chore/name`, `docs/name`, `hotfix/name`, `release/name`, or `llm/name` (LLM-only paths; see [docs/development/llm/DOCS-DEVELOPMENT-LLM.md](development/llm/DOCS-DEVELOPMENT-LLM.md)).
+- **Default branch:** `develop`. Pull requests merge into `develop`.
+- **Feature branches:** Create from `develop` with `npm run start-feature` (or
+  `./scripts/start-feature.sh`). The name is `<type>/<slug>`. The slug is kebab-case and starts
+  with a letter (`feature/add-podcast-chapters`). See
+  [Branch naming](development/llm/DOCS-DEVELOPMENT-LLM.md#branch-naming).
 - **Staging and main (mirrors, no direct feature commits on those branches):** `staging` is the preprod line—fast-forward it from `develop`, then run **Publish (staging)**. When you are ready for production, fast-forward `main` from `staging` (not from `develop` in one hop); **Publish (main)** promotes existing staging images in GHCR to `X.Y.Z` / `:latest` without rebuilding. See [PUBLISH.md](PUBLISH.md).
 
 ## When CI runs
@@ -19,23 +22,24 @@ The `validate` job in [`.github/workflows/ci.yml`](/.github/workflows/ci.yml) ru
 1. Linear migration file validation and linear baseline 0003 verification
 2. DB init sync check (`make check_k8s_postgres_init_sync`) and bootstrap contract verification
 3. Runtime `CREATE EXTENSION` guard
-4. `npm ci` (with retry), `npm run build:packages`, `npm run lint`, `npm run build:apps`
-5. `npm run i18n:validate` and `npm run type-check`
-6. Test database setup (Postgres/Valkey service containers on ports **5632** / **6579**)
+4. `npm ci` (with retry), `npm run build:packages`, `npm run lint` (includes type-check),
+   `npm run build:apps`
+5. `npm run i18n:validate`
 
-Unit and E2E tests are **skipped in CI**; run locally before merge (see [AGENTS.md](/AGENTS.md)).
+Unit tests, API integration, and Playwright are **skipped in CI**. Before merge, run
+`make test_deps`, then `npm run test:unit`, `npm run test:e2e:api`, and `make e2e_test_report`
+(see [AGENTS.md](/AGENTS.md)).
 
 ## Other GitHub Actions workflows
 
-| Workflow                                                                                      | Trigger                        | Purpose                                                                                  |
-| --------------------------------------------------------------------------------------------- | ------------------------------ | ---------------------------------------------------------------------------------------- |
-| [complete-feature.yml](/.github/workflows/complete-feature.yml)                               | PR merged to `develop`         | Moves `.llm/history/active/<feature>/` to `.llm/history/completed/YYYY-MM/` when present |
-| [vulnerability-scanner.yml](/.github/workflows/vulnerability-scanner.yml)                     | Schedule (2× daily) + manual   | `npm audit --omit=dev`; may open security issues                                         |
-| [i18n.yml](/.github/workflows/i18n.yml)                                                       | Push to `develop` (i18n paths) | Sync and compile translations                                                            |
-| [publish-staging.yml](/.github/workflows/publish-staging.yml)                                 | Push to `staging`              | Build and push staging images                                                            |
-| [publish-main.yml](/.github/workflows/publish-main.yml)                                       | Push to `main`                 | Promote staging images to RTM tags                                                       |
-| [publish-metaboost-signing.yml](/.github/workflows/publish-metaboost-signing.yml)             | Tag / manual                   | Publish `metaboost-signing` to npm                                                       |
-| [metaboost-infra-alpha-contracts.yml](/.github/workflows/metaboost-infra-alpha-contracts.yml) | Manual / schedule              | GitOps pin contract checks                                                               |
+| Workflow                                                                                      | Trigger                      | Purpose                                          |
+| --------------------------------------------------------------------------------------------- | ---------------------------- | ------------------------------------------------ |
+| [vulnerability-scanner.yml](/.github/workflows/vulnerability-scanner.yml)                     | Schedule (2× daily) + manual | `npm audit --omit=dev`; may open security issues |
+| [i18n.yml](/.github/workflows/i18n.yml)                                                       | Pull request (i18n paths)    | Validate locale catalogs                         |
+| [publish-staging.yml](/.github/workflows/publish-staging.yml)                                 | Push to `staging`            | Build and push staging images                    |
+| [publish-main.yml](/.github/workflows/publish-main.yml)                                       | Push to `main`               | Promote staging images to RTM tags               |
+| [publish-metaboost-signing.yml](/.github/workflows/publish-metaboost-signing.yml)             | Tag / manual                 | Publish `metaboost-signing` to npm               |
+| [metaboost-infra-alpha-contracts.yml](/.github/workflows/metaboost-infra-alpha-contracts.yml) | Manual / schedule            | GitOps pin contract checks                       |
 
 Workflow authoring: [.cursor/rules/github-actions-yaml.mdc](/.cursor/rules/github-actions-yaml.mdc).
 

@@ -50,14 +50,98 @@ git checkout develop
 git worktree add ../metaboost_feature_my_feature feature/my-feature
 ```
 
+A new worktree does not populate the llm-guidance submodule. The symlinks under `.cursor/` are
+already committed. From the new worktree root, before agent work in that window:
+
+```bash
+git submodule update --init --recursive
+```
+
+`llm-guidance/MARKER` should be readable after that. Run the same command again after a later
+pull in that worktree changes the recorded commit.
+`./llm-guidance/link-into-consumer.sh` is for a shared file that was added or removed.
+
 Create a new branch at the same time:
 
 ```bash
 git worktree add -b feature/my-feature ../metaboost_feature_my_feature develop
 cd ../metaboost_feature_my_feature
+git submodule update --init --recursive
 make local_env_setup
 ./scripts/nix/with-env npm install
 ```
+
+Interactive alternative from the primary checkout: `make start_feature_worktree`
+(`scripts/start-feature-worktree.sh`). It asks for the type and slug, creates
+`metaboost_<branch_slug>`, runs `git submodule update --init --recursive`, `make local_env_link`,
+`make local_env_setup`, and `./scripts/nix/with-env npm install`. The two-block paste in § Plan
+sets in a worktree is the non-interactive path. There is no `make local_env_worktree_setup`.
+
+## Plan sets in a worktree
+
+Every plan set runs in its own worktree on its own branch, one set per worktree and one PR per
+set. **abctestall** and **abctestdeferred** are the exception: they run in the current checkout
+on the current branch, and their steps leave fixes unstaged. The worktree is opened in its own
+Cursor window, so the chat that answers a stopped run (**abcresume**), and any fix made by hand,
+works in that worktree.
+
+The plan-runner run itself does not depend on the window: `run.sh` changes to its own checkout,
+and every agent starts there.
+
+### How an agent gives the commands
+
+Lead the commands with a bold **Fresh worktree required** line that names the set and says why.
+Then give two blocks, in this order.
+
+**Block 1 — Root tab of the current window.** Create the worktree, allow its `.envrc`, and open
+it in a new window. When the set is not committed on the base (a `00-REQUEST.md` or plan set this
+chat just wrote), move that one folder into the worktree. Nothing else crosses over.
+
+```bash
+git worktree add -b feature/<slug> ../metaboost_feature_<slug_underscored> develop
+mkdir -p ../metaboost_feature_<slug_underscored>/.llm/plans/active
+mv .llm/plans/active/<slug> ../metaboost_feature_<slug_underscored>/.llm/plans/active/
+direnv allow ../metaboost_feature_<slug_underscored>
+cursor --new-window ../metaboost_feature_<slug_underscored>
+```
+
+Leave out the `mkdir` and `mv` lines when the set is already committed on the base.
+
+**Block 2 — Root tab of the worktree's window.** A new worktree does not populate
+`llm-guidance`. Start with the submodule checkout. A set that edits product code also sets up
+env and installs dependencies. A guidance-only set can stop after the submodule line.
+
+```bash
+git submodule update --init --recursive
+make local_env_link
+make local_env_setup
+./scripts/nix/with-env npm install
+./scripts/abcplan/run.sh plan <slug>
+```
+
+Use `run <slug>` instead of `plan <slug>` when the set is already planned. A plain plan set uses
+`node ../agent-tools/plan-runner/run-plan-set.mjs <slug>`. There is no `npm run deps:init`.
+
+`llm-guidance/MARKER` should be readable after the submodule command. Run that command again
+after a later pull in that worktree changes the recorded commit.
+`./llm-guidance/link-into-consumer.sh` is for a shared file that was added or removed. Repo-local
+skills that replaced a shared symlink stay in place; the linker reports them as conflicts.
+
+### Base and scope
+
+- The base is `develop` unless the work needs committed but unmerged commits; then name that
+  branch. Work that needs uncommitted changes from another checkout waits until they are
+  committed, and the reply says so.
+- When a request splits into sets that could ship separately and share no files, recommend one
+  worktree per set and give all of block 1 before any block 2.
+
+## Across parallel worktrees
+
+- Every set that adds a linear migration sees the same last number. The set that merges second
+  rebases and renumbers its migration. Do not hand-merge generated baseline artifacts.
+- Unit tests and lint run in any worktree at any time. API integration and Playwright share
+  fixed ports, containers, and test databases, so they run in one worktree at a time.
+- This repo has no mobile app, so there is no device or Maestro lane to share.
 
 ## Move WIP from primary checkout into a worktree
 
@@ -67,6 +151,7 @@ git stash push -u -m "feature-name wip"
 git checkout develop
 git worktree add ../metaboost_feature_my_feature feature/my-feature
 cd ../metaboost_feature_my_feature
+git submodule update --init --recursive
 make local_env_setup
 git stash pop
 ```
@@ -103,5 +188,7 @@ git worktree prune
 
 ## Related
 
+- **abcplan** and **abcresume** — plan sets and stopped runs, both from the worktree's window
+- `make start_feature_worktree` — interactive sibling worktree from the primary checkout
 - [DOCS-DEVELOPMENT-LLM.md](/docs/development/llm/DOCS-DEVELOPMENT-LLM.md)
 - **nix-terminal-wrapper** rule — `./scripts/nix/with-env` from worktree root

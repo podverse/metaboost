@@ -9,7 +9,7 @@ export class GlobalBlockedAppService {
 
   static async listAppIds(): Promise<string[]> {
     const repo = appDataSourceRead.getRepository(GlobalBlockedApp);
-    const rows = await repo.find({ select: ['appId'] });
+    const rows = await repo.find({ select: { appId: true } });
     return rows.map((r) => r.appId);
   }
 

@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+# Runs the abctestall sweep, the narrow smoke run, or the abctestdeferred queue under
+# plan-runner (sibling agent-tools checkout), one fresh Cursor agent per step, one step at a time.
+#
+# Each run is a plan set at .llm/plans/active/abctest-<mode>-<timestamp>/ built from
+# .cursor/prompts/abctest/<mode>-COPY-PASTA.md. While a run has an unticked step it is continued
+# instead of replaced, so runner flags (--resume 'msg', --clear, --dry-run, --stop-after NN) apply
+# to it. Finished runs are removed on the next start; their final messages stay in
+# .artifacts/plan-runner/<set>/.
+#
+# This repo has no mobile app. The script does not check Metro or Maestro.
+#
+# Usage: ./scripts/abctest/run.sh {all|smoke|deferred} [runner flags]
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+cd "$REPO_ROOT"
+
+usage() {
+  echo "Usage: ./scripts/abctest/run.sh {all|smoke|deferred} [--resume 'msg'] [--clear] [--dry-run] [--stop-after NN]" >&2
+}
+
+mode="${1:-}"
+case "$mode" in
+  all | smoke | deferred) shift ;;
+  *)
+    usage
+    exit 1
+    ;;
+esac
+
+RUNNER_DIR="$(cd "$REPO_ROOT/.." && pwd)/agent-tools/plan-runner"
+RUNNER="$RUNNER_DIR/run-plan-set.mjs"
+TEMPLATE=".cursor/prompts/abctest/$mode-COPY-PASTA.md"
+ACTIVE_DIR=".llm/plans/active"
+DEFERRED_FILE="$ACTIVE_DIR/abctestall-deferred.md"
+
+if [ ! -f "$RUNNER" ]; then
+  echo "plan-runner not found at $RUNNER. Clone agent-tools next to this repo." >&2
+  exit 1
+fi
+if [ ! -d "$RUNNER_DIR/node_modules" ]; then
+  echo "Install plan-runner first: npm --prefix ../agent-tools/plan-runner install" >&2
+  exit 1
+fi
+if ! command -v node >/dev/null 2>&1; then
+  echo "node is not on PATH. Run from the repo root with direnv loaded." >&2
+  exit 1
+fi
+
+set_is_open() {
+  grep -q '^- \[ \] \*\*' "$ACTIVE_DIR/$1/COPY-PASTA.md" 2>/dev/null
+}
+
+# Removes finished runs of this mode and prints the newest open one, if any.
+find_open_set() {
+  local prefix="$1" found="" dir name
+  for dir in "$ACTIVE_DIR/$prefix"*/; do
+    [ -d "$dir" ] || continue
+    name="$(basename "$dir")"
+    if set_is_open "$name"; then
+      found="$name"
+    else
+      rm -rf "$dir"
+    fi
+  done
+  echo "$found"
+}
+
+for other_mode in all smoke deferred; do
+  [ "$other_mode" = "$mode" ] && continue
+  other_open="$(find_open_set "abctest-$other_mode-")"
+  if [ -n "$other_open" ]; then
+    echo "Warning: abctest $other_mode run $other_open is still open. Do not let two runs use the" >&2
+    echo "test databases at once. Discard it with: rm -rf $ACTIVE_DIR/$other_open" >&2
+  fi
+done
+
+open_set="$(find_open_set "abctest-$mode-")"
+
+if [ -n "$open_set" ]; then
+  echo "Continuing abctest $mode run $open_set"
+else
+  case " $* " in
+    *" --resume "* | *" --clear "*)
+      echo "No open abctest $mode run to continue. Start one with: ./scripts/abctest/run.sh $mode" >&2
+      exit 1
+      ;;
+  esac
+  if [ "$mode" = "deferred" ] && [ ! -f "$DEFERRED_FILE" ]; then
+    echo "Nothing deferred: $DEFERRED_FILE does not exist."
+    exit 0
+  fi
+fi
+
+if [ -z "$open_set" ]; then
+  open_set="abctest-$mode-$(date +%Y%m%d-%H%M%S)"
+  mkdir -p "$ACTIVE_DIR/$open_set"
+  sed "s/{{SET}}/$open_set/g" "$TEMPLATE" >"$ACTIVE_DIR/$open_set/COPY-PASTA.md"
+  echo "Started abctest $mode run $open_set"
+fi
+
+exec node "$RUNNER" "$open_set" "$@"

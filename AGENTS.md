@@ -140,6 +140,7 @@ Imports must follow a consistent hierarchy and be alphabetized within groups: (1
 
 - **.cursor/skills/** – Project skills (one SKILL.md per directory). Use when the task matches the skill’s “when to use” so the agent follows the right patterns.
 - **.cursor/rules/** – Glob-triggered or always-applied rules (e.g. eqeqeq, avoid-type-assertions, path-casing). Rules apply automatically when editing matching files.
+- Org practice rules in that directory govern later edits to comments, copy, accessibility, and layout. They do not require a sweep of existing files.
 
 All configuration is project-scoped (no home-directory skills or rules).
 
