@@ -19,6 +19,7 @@ Lower tiers cannot depend on higher (see `.cursor/rules/architecture-tier-depend
 - **Avoid type assertions (`as`)**: Prefer proper types, optional chaining, type guards, or narrowing so the type system enforces correctness. Use `as` only when there is no better way (e.g. necessary escape hatch); keep such use minimal and documented.
 - **Named exports**: Prefer named `export` in TypeScript modules; avoid `export default` when a named export works. Framework-required defaults (e.g. Next.js `page.tsx`) are the exception. See `.cursor/skills/prefer-named-exports/SKILL.md`.
 - **CSS `var()`:** Do not use fallback arguments in SCSS/CSS (`var(--token, …)`); see `.cursor/rules/css-custom-properties-no-var-fallbacks.mdc`.
+- **Title case:** English UI chrome (labels, titles, buttons, headers) uses title case; sentences stay sentence case. See `.cursor/rules/ui-copy-casing.mdc`.
 
 ## Commands / Terminal
 

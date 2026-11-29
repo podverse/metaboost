@@ -1,0 +1,21 @@
+---
+description: An API endpoint or ORM change reaches every client of that shape, plus the OpenAPI spec
+globs:
+  - "apps/api/**"
+  - "apps/management-api/**"
+  - "packages/orm/**"
+  - "packages/management-orm/**"
+  - "packages/helpers-requests/**"
+alwaysApply: false
+---
+
+# API and ORM changes reach their clients
+
+A change to an API endpoint or an ORM entity is not confined to that file. An endpoint change
+reaches every client of that endpoint and the OpenAPI spec (**openapi-sync**). An entity or
+column change reaches API serialization and every consumer of that shape, including DTOs in
+`@metaboost/helpers-requests`. A shared package change reaches its dependents
+(**architecture-tier-dependencies**). Renaming a shipped field is a breaking change. Before
+implementing, say which surfaces read the value, write it, or both.
+
+Tests for those surfaces are a separate requirement (**feature-implementation-testing**).
