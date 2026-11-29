@@ -280,6 +280,15 @@ need drop/rebootstrap when that init path completes successfully.
 - Use one tracked branch in GitOps (commonly `main`) and separate environment paths
   (`metaboost-alpha`, `metaboost-beta`, `metaboost-prod`) instead of branch-per-env.
 
+## Shared-cluster operator alerts (ntfy)
+
+If the cluster uses Podverse
+[optional-alerting](https://github.com/podverse/podverse/blob/develop/infra/k8s/alpha/examples/optional-alerting/README.md)
+(Alertmanager + Argo CD notifications to hosted ntfy), each Metaboost Argo CD `Application` needs
+label `podverse.fm/notify-env=metaboost-alpha` (or the matching env name) in **this GitOps repo**.
+In-cluster-only labels do not survive Application recreate. That path is **operator** phone/Mac
+alerts; it is not product Web Push / FCM and needs no Metaboost app code change.
+
 ## Verification checklist
 
 - Argo applications are **Synced** and **Healthy**.

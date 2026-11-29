@@ -62,6 +62,18 @@ This document lists all labels in the Metaboost repository for consistent issue 
 | `priority:medium`   | #d4c5f9 | Medium priority                        |
 | `priority:low`      | #1f8b84 | Low priority                           |
 
+## Category: Alert triage
+
+Environment labels share one indigo hue. A darker shade is closer to users. `triage-bot` is a
+separate warm gray so it stays distinct beside the environment label.
+
+| Label        | Color   | Description                          |
+| ------------ | ------- | ------------------------------------ |
+| `triage-bot` | #57534E | Opened or updated by the alert triage app. |
+| `env:alpha`  | #818CF8 | Affects the alpha environment.             |
+| `env:beta`   | #4338CA | Affects the beta environment.              |
+| `env:prod`   | #1E1B4B | Affects the production environment.        |
+
 ## Label Usage by Workflow
 
 ### Vulnerability Scanner (`.github/workflows/vulnerability-scanner.yml`)
