@@ -50,6 +50,16 @@ git checkout develop
 git worktree add ../metaboost_feature_my_feature feature/my-feature
 ```
 
+A new worktree does not populate the llm-guidance submodule. The symlinks under `.cursor/` are
+already committed. From the new worktree root, before agent work in that window:
+
+```bash
+git submodule update --init --recursive
+```
+
+`llm-guidance/MARKER` should be readable after that. `./llm-guidance/link-into-consumer.sh` is
+for a shared file that was added or removed.
+
 Create a new branch at the same time:
 
 ```bash

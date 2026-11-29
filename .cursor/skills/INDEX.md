@@ -13,6 +13,7 @@ Skills are invoked when the task matches their "when to use" scope. **For task â
 | linear-db-migrations            | `infra/k8s/base/db/source/`, ops migration jobs, `scripts/database/`, admin env keys                       |
 | llm-cursor-source               | What to commit under `.cursor/`, `.cursorrules`, and `.cursorignore`                                       |
 | plan-files-convention           | Creating, saving, or completing multi-step plans (COPY-PASTA)                                              |
+| abcagentoptimize                | Operator says abcagentoptimize; recommend speed-ups for plan work at the same quality                      |
 | single-readme                   | Adding index/overview docs â€“ repo has only one README.md at root                                           |
 | web                             | Next.js app patterns                                                                                       |
 | e2e-page-tests                  | Layout or behavior changes in web/management-web                                                           |

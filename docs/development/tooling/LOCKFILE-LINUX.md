@@ -17,10 +17,18 @@ From the repo root (requires Docker):
 ./scripts/development/update-lockfile-linux.sh
 ```
 
-This runs `npm install --include=optional` inside a Node 24 Linux x64 container and writes
-the resulting `package-lock.json` into the repo. Forcing Linux x64 keeps optional native
+This runs `npm install --include=optional` inside a Node 24 Linux x64 container. The script
+copies the working tree to a temporary directory, installs there, and copies back only
+`package-lock.json`. Host `node_modules` is not changed. Forcing Linux x64 keeps optional native
 dependency resolution aligned with GitHub Actions runners. Commit the updated lockfile so CI
 and Docker builds use it.
+
+On Apple Silicon, emulated `linux/amd64` can fail during optional native postinstalls. Enable
+Rosetta for x86/amd64 in Docker Desktop, or run:
+
+```bash
+LOCKFILE_DOCKER_PLATFORM=linux/arm64 ./scripts/development/update-lockfile-linux.sh
+```
 
 ## See also
 

@@ -1,0 +1,10 @@
+---
+description: MetaBoost publish workflows stay operator-only
+alwaysApply: true
+---
+
+# MetaBoost operator-only git
+
+Also follow **operator-only-git-operations**.
+
+Do not run a command that triggers **Publish (main)** or Metaboost signing publish. Publish tags for this repo come from `staging`.

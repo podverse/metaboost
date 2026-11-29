@@ -1,16 +1,16 @@
 ---
 name: native-deps-platform-mismatch
 description: Detect and surface missing-native-binary errors (e.g. @rollup/rollup-darwin-arm64) without mutating node_modules or the lockfile.
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Native deps platform mismatch
 
 The Metaboost lockfile is Linux-canonical but lists optional deps for every platform (see
-[LOCKFILE-LINUX.md](/docs/development/tooling/LOCKFILE-LINUX.md)). The repo also has a Docker-based
-script ([scripts/development/update-lockfile-linux.sh](/scripts/development/update-lockfile-linux.sh))
-that regenerates the lockfile; after it runs on macOS, the host's `node_modules` no longer has
-darwin native binaries until the host runs `npm install` again.
+[LOCKFILE-LINUX.md](/docs/development/tooling/LOCKFILE-LINUX.md)).
+[update-lockfile-linux.sh](/scripts/development/update-lockfile-linux.sh) regenerates that lockfile
+in a temporary directory and does not change host `node_modules`. A missing darwin binary comes
+from some other install that left Linux binaries or an incomplete tree.
 
 ## When to use
 
@@ -24,10 +24,9 @@ Errors like:
 ## Do
 
 - Surface the error to the user with the missing package name and host platform.
-- Recommend the user run `npm install` on the host — this materializes the platform-specific optional
-  deps already listed in the lockfile and does not modify `package-lock.json`.
-- If the user recently ran `update-lockfile-linux.sh`, point them at the "After running on macOS"
-  section of [LOCKFILE-LINUX.md](/docs/development/tooling/LOCKFILE-LINUX.md).
+- Recommend the user run `npm install` on the host. This materializes the platform-specific optional
+  deps already listed in the lockfile and does not modify `package-lock.json`. Do not add that step
+  after `update-lockfile-linux.sh`.
 
 ## Do not
 
