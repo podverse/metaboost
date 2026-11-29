@@ -5,8 +5,7 @@ import { buildAppRegistryRecordUrl } from '../../config/standardEndpointRegistry
 export type LoadAppRecordFailureReason = 'not_found' | 'unavailable';
 
 export type LoadAppRecordResult =
-  | { ok: true; record: RegistryAppRecord }
-  | { ok: false; reason: LoadAppRecordFailureReason };
+  { ok: true; record: RegistryAppRecord } | { ok: false; reason: LoadAppRecordFailureReason };
 
 type CacheEntry = {
   record: RegistryAppRecord;
@@ -15,8 +14,7 @@ type CacheEntry = {
 };
 
 export type ListRegistryAppIdsResult =
-  | { ok: true; appIds: string[] }
-  | { ok: false; reason: 'unavailable' };
+  { ok: true; appIds: string[] } | { ok: false; reason: 'unavailable' };
 
 /**
  * Fetches `<base>/<app_id>.app.json` with per-app ETag and in-memory last-known-good cache.

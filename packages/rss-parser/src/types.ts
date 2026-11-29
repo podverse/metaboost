@@ -1,8 +1,5 @@
 export type MinimalRssParserErrorCode =
-  | 'invalid_xml'
-  | 'missing_channel'
-  | 'unsupported_structure'
-  | 'invalid_input';
+  'invalid_xml' | 'missing_channel' | 'unsupported_structure' | 'invalid_input';
 
 export type ParsedMinimalRssItem = {
   title?: string;

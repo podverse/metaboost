@@ -41,12 +41,7 @@ export function loginRoute(returnUrl?: string): string {
 
 /** Account settings tab; URL param ?tab= for profile, password, email, currency, delete. */
 export type AccountSettingsTab =
-  | 'general'
-  | 'profile'
-  | 'password'
-  | 'email'
-  | 'currency'
-  | 'delete';
+  'general' | 'profile' | 'password' | 'email' | 'currency' | 'delete';
 
 export function accountSettingsRoute(tab?: AccountSettingsTab): string {
   const base = ROUTES.SETTINGS;

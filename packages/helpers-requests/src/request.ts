@@ -12,8 +12,7 @@ export type ApiError = {
 };
 
 export type ApiResponse<T = unknown> =
-  | { ok: true; status: number; data?: T }
-  | { ok: false; status: number; error: ApiError };
+  { ok: true; status: number; data?: T } | { ok: false; status: number; error: ApiError };
 
 export type RequestOptions = RequestInit & {
   token?: BearerToken;

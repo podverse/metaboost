@@ -32,8 +32,7 @@ export type CustomManagementAdminRoleItem = {
 };
 
 export type ManagementAdminRoleItem =
-  | PredefinedManagementAdminRoleItem
-  | CustomManagementAdminRoleItem;
+  PredefinedManagementAdminRoleItem | CustomManagementAdminRoleItem;
 
 export type CreateManagementAdminRoleBody = {
   name: string;
