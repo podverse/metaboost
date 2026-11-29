@@ -1,5 +1,6 @@
 # On push to `main`: promote the latest per-image `X.Y.Z-staging.N` to immutable `X.Y.Z` and `:latest`
 # (X.Y from root package.json on the push commit; no separate *-prod.N line like staging).
+# Promote copies images. The GitHub release is a later job and does not push to GHCR.
 
 name: Publish (main)
 
@@ -18,13 +19,19 @@ permissions:
   packages: read
 
 jobs:
-  promote-and-release:
+  promote:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
       packages: write
+    outputs:
+      base_version: ${{ steps.version.outputs.base_version }}
+      staging_n: ${{ steps.promote.outputs.staging_n }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Require release notes
+        run: bash scripts/publish/require-release-notes.sh HEAD
 
       - name: Install crane
         run: |
@@ -121,19 +128,98 @@ jobs:
           done
           echo "staging_n=$M" >> "$GITHUB_OUTPUT"
 
+  verify-published-tags:
+    needs: promote
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Verify expected RTM tags in GHCR
+        env:
+          BASE: ${{ needs.promote.outputs.base_version }}
+          GHCR_TOKEN_PRIMARY: ${{ secrets.GHCR_REGISTRY_TOKEN }}
+          GHCR_TOKEN_FALLBACK: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          GHCR_TOKEN="$GHCR_TOKEN_PRIMARY"
+          if [ -z "$GHCR_TOKEN" ]; then
+            GHCR_TOKEN="$GHCR_TOKEN_FALLBACK"
+            echo "GHCR_REGISTRY_TOKEN not set; falling back to GITHUB_TOKEN for verification."
+          fi
+
+          # GHCR returns at most 100 tags per page and the newest tags sit on the last page.
+          fetch_all_tags() {
+            local image_path="$1"
+            local url="https://ghcr.io/v2/${image_path}/tags/list?n=1000"
+            local headers body status next
+
+            while [ -n "$url" ]; do
+              headers=$(mktemp)
+              body=$(mktemp)
+              status=$(curl -s -D "$headers" -o "$body" -w '%{http_code}' \
+                -H "Authorization: Bearer $GHCR_TOKEN" "$url")
+              if [ "$status" != "200" ]; then
+                rm -f "$headers" "$body"
+                echo "Tag verification failed for ${image_path} (HTTP ${status})."
+                return 1
+              fi
+              jq -r '.tags[]? // empty' "$body"
+              next=$(awk 'BEGIN{IGNORECASE=1} tolower($1)=="link:" && /rel="next"/{
+                if (match($0, /<[^>]+>/)) print substr($0, RSTART+1, RLENGTH-2)
+              }' "$headers")
+              rm -f "$headers" "$body"
+              url="$next"
+            done
+          }
+
+          APPS="api management-api web web-sidecar management-web management-web-sidecar"
+          for APP in $APPS; do
+            IMAGE_PATH="${{ github.repository }}/${APP}"
+            echo "Checking tags for ${IMAGE_PATH}"
+
+            TAGS=$(fetch_all_tags "$IMAGE_PATH") || exit 1
+
+            for TAG in "$BASE" latest; do
+              if ! printf '%s\n' "$TAGS" | grep -Fxq -- "$TAG"; then
+                echo "Missing tag ${TAG} for ${IMAGE_PATH}."
+                exit 1
+              fi
+            done
+          done
+
+  create-release:
+    needs: [promote, verify-published-tags]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
       - name: Create Git tag and production release
-        if: success()
         uses: actions/github-script@v9
         with:
           script: |
-            const base = "${{ steps.version.outputs.base_version }}";
+            const fs = require("fs");
+            const base = "${{ needs.promote.outputs.base_version }}";
             const sha = context.sha;
             const owner = context.repo.owner;
             const repo = context.repo.repo;
-            const body =
-              "Production release " +
-              base +
-              ". Add or edit release notes on GitHub if needed.";
+            const notesPath = "release-notes/" + base + ".md";
+            let body;
+            try {
+              body = fs.readFileSync(notesPath, "utf8").trim();
+            } catch (e) {
+              core.setFailed(
+                "Missing " + notesPath + ". Commit release notes before cutting a release."
+              );
+              return;
+            }
+            if (!body) {
+              core.setFailed(notesPath + " is empty.");
+              return;
+            }
             try {
               await github.rest.git.createRef({
                 owner, repo, ref: "refs/tags/" + base, sha
@@ -157,10 +243,9 @@ jobs:
             core.info("Branch-only promotion refs enabled: skipping moving refs/tags/latest.");
 
       - name: Main promotion summary
-        if: success()
         env:
-          BASE: ${{ steps.version.outputs.base_version }}
-          STAGING_N: ${{ steps.promote.outputs.staging_n }}
+          BASE: ${{ needs.promote.outputs.base_version }}
+          STAGING_N: ${{ needs.promote.outputs.staging_n }}
           REPO: ${{ github.repository }}
         run: |
           {
