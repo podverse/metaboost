@@ -67,8 +67,8 @@ This document lists all labels in the Metaboost repository for consistent issue 
 Environment labels share one indigo hue. A darker shade is closer to users. `triage-bot` is a
 separate warm gray so it stays distinct beside the environment label.
 
-| Label        | Color   | Description                          |
-| ------------ | ------- | ------------------------------------ |
+| Label        | Color   | Description                                |
+| ------------ | ------- | ------------------------------------------ |
 | `triage-bot` | #57534E | Opened or updated by the alert triage app. |
 | `env:alpha`  | #818CF8 | Affects the alpha environment.             |
 | `env:beta`   | #4338CA | Affects the beta environment.              |
