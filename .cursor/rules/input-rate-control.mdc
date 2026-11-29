@@ -1,0 +1,48 @@
+---
+description: Choose debounce, throttle, quantize, or an in-flight guard for continuous and repeated input
+globs:
+  - "apps/web/src/**"
+  - "apps/management-web/src/**"
+  - "packages/ui/src/**"
+alwaysApply: false
+---
+
+# Input rate control
+
+Choose the mechanism by intent. Do not sprinkle `setTimeout` as a default.
+
+| Intent | Mechanism |
+| --- | --- |
+| Wait until they stop typing, then fetch | Trailing debounce |
+| Act on the first action, then coalesce a burst | Leading-plus-trailing throttle |
+| A pointer is dragging a value the UI can only show coarsely | Quantize to the smallest visible unit and skip unchanged paints |
+| A write must not double-fire | In-flight guard in the handler |
+| Local list filter already in memory | Nothing — stay responsive |
+
+## Continuous drag
+
+Never debounce a value a pointer is dragging. The visual must track the pointer. Quantize to the
+smallest unit the label can show, and skip a paint when the quantized value has not changed.
+
+## Writes
+
+Every control that writes to the network or to durable storage needs an in-flight guard inside
+the handler. A `disabled` prop alone is not enough, because programmatic calls and accessibility
+actions can still fire. Key the guard by action and resource id when many call sites share one
+mutation.
+
+## Concurrent reads
+
+Fetches that apply to the same UI need a request-generation id so a slow response cannot
+overwrite a newer one.
+
+## Reuse before inventing
+
+Prefer an existing window before adding a timer. Search fields that wait to fetch use
+`SEARCH_DEBOUNCE_MS` from `@metaboost/helpers`, already wired in `useTableFilterState` and
+`TableWithFilter`.
+
+## Do not
+
+- Debounce a local in-memory list filter. The list is already loaded; stay responsive.
+- Add a second debounce on a field that already uses `SEARCH_DEBOUNCE_MS`.
