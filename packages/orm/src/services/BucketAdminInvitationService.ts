@@ -8,7 +8,7 @@ export class BucketAdminInvitationService {
     const repo = appDataSourceRead.getRepository(BucketAdminInvitation);
     return repo.findOne({
       where: { token },
-      relations: ['bucket'],
+      relations: { bucket: true },
     });
   }
 

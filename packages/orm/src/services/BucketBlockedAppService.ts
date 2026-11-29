@@ -8,7 +8,7 @@ export class BucketBlockedAppService {
     const repo = appDataSourceRead.getRepository(BucketBlockedApp);
     const rows = await repo.find({
       where: { rootBucketId },
-      select: ['appId'],
+      select: { appId: true },
     });
     return rows.map((r) => r.appId);
   }

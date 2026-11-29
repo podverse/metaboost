@@ -13,7 +13,7 @@ export class UserTermsAcceptanceService {
     const repo = appDataSourceRead.getRepository(UserTermsAcceptance);
     return repo.findOne({
       where: { userId },
-      relations: ['termsVersion', 'termsVersion.content'],
+      relations: { termsVersion: { content: true } },
       order: { acceptedAt: 'DESC' },
     });
   }
@@ -25,7 +25,7 @@ export class UserTermsAcceptanceService {
     const repo = appDataSourceRead.getRepository(UserTermsAcceptance);
     return repo.findOne({
       where: { userId, termsVersionId },
-      relations: ['termsVersion', 'termsVersion.content'],
+      relations: { termsVersion: { content: true } },
     });
   }
 

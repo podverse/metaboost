@@ -28,10 +28,10 @@
     "bcrypt": "^6.0.0",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
-    "express": "^5.1.0",
-    "joi": "^18.2.9",
+    "express": "^5.3.0",
+    "joi": "^18.3.2",
     "jsonwebtoken": "^9.0.2",
-    "rate-limit-redis": "^4.3.1",
+    "rate-limit-redis": "^5.0.0",
     "swagger-ui-express": "^5.0.1"
   },
   "devDependencies": {
@@ -44,12 +44,12 @@
     "@types/supertest": "^7.2.0",
     "@types/swagger-ui-express": "^4.1.6",
     "concurrently": "^9.2.1",
-    "dotenv": "^16.4.5",
+    "dotenv": "^18.0.10",
     "nodemon": "^3.1.10",
     "pg": "^8.23.0",
     "supertest": "^7.0.0",
     "typescript": "^5.9.2",
     "uuid": "^14.0.2",
-    "vitest": "^4.0.18"
+    "vitest": "^5.1.1"
   }
 }

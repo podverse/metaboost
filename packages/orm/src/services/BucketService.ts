@@ -80,12 +80,12 @@ export class BucketService {
 
   static async findById(id: string): Promise<Bucket | null> {
     const repo = appDataSourceRead.getRepository(Bucket);
-    return repo.findOne({ where: { id }, relations: ['settings'] });
+    return repo.findOne({ where: { id }, relations: { settings: true } });
   }
 
   static async findByIdText(idText: string): Promise<Bucket | null> {
     const repo = appDataSourceRead.getRepository(Bucket);
-    return repo.findOne({ where: { idText }, relations: ['settings'] });
+    return repo.findOne({ where: { idText }, relations: { settings: true } });
   }
 
   static async findByIds(ids: string[]): Promise<Bucket[]> {
@@ -95,7 +95,7 @@ export class BucketService {
     const repo = appDataSourceRead.getRepository(Bucket);
     return repo.find({
       where: { id: In(ids) },
-      relations: ['settings'],
+      relations: { settings: true },
     });
   }
 
@@ -358,7 +358,7 @@ export class BucketService {
     if (parentBucketId !== null) {
       const parent = await repo.findOne({
         where: { id: parentBucketId },
-        relations: ['settings'],
+        relations: { settings: true },
       });
       if (parent !== null) {
         inheritedIsPublic = parent.isPublic;

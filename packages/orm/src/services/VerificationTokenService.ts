@@ -42,7 +42,7 @@ export class VerificationTokenService {
     const repo = appDataSourceReadWrite.getRepository(VerificationToken);
     const token = await repo.findOne({
       where: { tokenHash, kind },
-      relations: ['user'],
+      relations: { user: true },
     });
     if (token === null) return null;
     if (token.expiresAt < new Date()) return null;
@@ -62,7 +62,7 @@ export class VerificationTokenService {
     const repo = appDataSourceReadWrite.getRepository(VerificationToken);
     const token = await repo.findOne({
       where: { tokenHash, kind },
-      relations: ['user'],
+      relations: { user: true },
     });
     if (token === null) return null;
     if (token.expiresAt < new Date()) return null;

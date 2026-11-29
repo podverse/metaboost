@@ -202,7 +202,7 @@ async function seedManagementEvents(
 async function ensureSuperAdmin(passwordHash: string): Promise<void> {
   const existing = await managementDataSource.getRepository(ManagementUser).findOne({
     where: { isSuperAdmin: true },
-    select: ['id'],
+    select: { id: true },
   });
   if (existing !== null) {
     return;
