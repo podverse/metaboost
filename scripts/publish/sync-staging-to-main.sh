@@ -55,6 +55,8 @@ if git show-ref --verify --quiet refs/heads/staging; then
   fi
 fi
 
+"$SCRIPT_DIR/require-release-notes.sh" "$SHA"
+
 echo -e "${YELLOW}Running security audit on ${SHA} (moderate and above; low permitted)...${NC}"
 
 trap temp_worktree_cleanup EXIT

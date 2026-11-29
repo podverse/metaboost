@@ -52,6 +52,9 @@ if git show-ref --verify --quiet refs/heads/develop; then
   fi
 fi
 
+"$SCRIPT_DIR/require-release-notes.sh" "$SHA"
+"$SCRIPT_DIR/require-empty-release-scratchpad.sh" "$SHA"
+
 echo -e "${YELLOW}Running security audit on ${SHA} (moderate and above; low permitted)...${NC}"
 echo -e "${YELLOW}Using Linux Docker so npm ci matches CI (linux-canonical lockfile / optional natives).${NC}"
 
