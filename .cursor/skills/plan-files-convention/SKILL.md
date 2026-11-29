@@ -37,7 +37,7 @@ Inside the plan-set directory, use:
 
 During **plan creation**, do not modify product code or test files. For plans that touch **api** or **management-api**, include explicit integration-test steps (see api-testing). For plans that touch **web** or **management-web**, include explicit E2E-test steps (see e2e-page-tests).
 
-Plans stay under ~300 lines each; split into part files (e.g. `22-part-1-dashboard.md`) if a topic grows.
+Past about 500 lines, check whether the file is two changes. That is a check, not a stop. Do not trim a plan to hit a length. `00-*` index files have no length limit. Split a topic that is two changes into part files (for example `22-part-1-dashboard.md`).
 
 ## How to use COPY-PASTA (execution order)
 

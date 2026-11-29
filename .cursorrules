@@ -42,11 +42,8 @@ Lower tiers cannot depend on higher (see `.cursor/rules/architecture-tier-depend
 For substantial requests, ask first:
 
 - "What's the goal?"
-- "GitHub issue?"
 
-### Issue Linking
-
-Ask once at start: "Related GitHub issue?"
+Do **not** ask for a GitHub issue as part of the LLM process.
 
 ### Scope Management
 
@@ -77,6 +74,11 @@ User vocabulary **abcmemory** / **abcremember**: see `.cursor/rules/abcmemory-vo
 
 ## PLAN MANAGEMENT
 
-**Plans must be under 300 lines.** Plans live in `.llm/plans/active/` (not `.cursor/plans/`).
+Plans live in `.llm/plans/active/` (not `.cursor/plans/`).
 
-If over 300: STOP, split into sub-plans, save in `.llm/plans/active/`, then work sequentially. For file layout, use **plan-files-convention** skill.
+**One change per plan.** A plan holds one coherent change one agent can finish. Split it when it
+holds changes that could ship separately, or when its files span unrelated areas. Never trim a
+plan to hit a length. Past about 500 lines, check whether it is really two changes; that is a
+check, not a stop. `00-*` index files have no length limit.
+
+File layout (`00-EXECUTION-ORDER.md`, `COPY-PASTA.md`) is **plan-files-convention**.

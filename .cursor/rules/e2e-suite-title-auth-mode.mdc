@@ -1,0 +1,13 @@
+---
+description: MetaBoost E2E suite titles name the non-default auth mode
+globs:
+  - "apps/web/e2e/**/*.spec.ts"
+  - "apps/management-web/e2e/**/*.spec.ts"
+alwaysApply: false
+---
+
+# E2E suite title auth mode
+
+Also follow **e2e-suite-title**.
+
+When the spec runs in a non-default auth mode, end the top-level suite title with `(admin_only_email)` or `(user_signup_email)`. Do not use the word "mode". Default `admin_only_username` has no suffix.
