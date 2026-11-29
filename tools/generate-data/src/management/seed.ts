@@ -50,11 +50,7 @@ const MANAGEMENT_EVENT_ACTIONS = [
 ] as const;
 
 type AdminPersona =
-  | 'full-crud'
-  | 'read-only'
-  | 'bucket-focused'
-  | 'bucket-admin-management-only'
-  | 'event-limited';
+  'full-crud' | 'read-only' | 'bucket-focused' | 'bucket-admin-management-only' | 'event-limited';
 
 type SeededAdminUser = {
   id: string;

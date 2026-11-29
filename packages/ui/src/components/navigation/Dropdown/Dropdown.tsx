@@ -38,11 +38,7 @@ export type DropdownProps = {
   wrapperClassName?: string;
   /** Use `iconGhost` for a compact outlined icon trigger (e.g. message overflow). `iconGhostInline` is borderless text-sized (e.g. toolbar caret). `iconGhostInlineCaret` is borderless with a symmetrically centered caret (CaretMenuDropdown). `textMenu` is borderless label + caret (SelectMenuDropdown). */
   triggerVariant?:
-    | 'default'
-    | 'iconGhost'
-    | 'iconGhostInline'
-    | 'iconGhostInlineCaret'
-    | 'textMenu';
+    'default' | 'iconGhost' | 'iconGhostInline' | 'iconGhostInlineCaret' | 'textMenu';
   'aria-label'?: string;
 };
 

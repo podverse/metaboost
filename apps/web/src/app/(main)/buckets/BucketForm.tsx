@@ -41,8 +41,7 @@ const MIN_MESSAGE_BODY_MAX_LENGTH = 140;
 const MAX_MESSAGE_BODY_MAX_LENGTH = 2500;
 
 type TopLevelBucketCreateType =
-  | Extract<RssBucketType, 'rss-network' | 'rss-channel'>
-  | Extract<MbBucketType, 'mb-root'>;
+  Extract<RssBucketType, 'rss-network' | 'rss-channel'> | Extract<MbBucketType, 'mb-root'>;
 
 export type BucketForForm = {
   id: string;

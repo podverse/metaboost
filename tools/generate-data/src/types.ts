@@ -3,12 +3,7 @@ export type SeedTarget = 'main' | 'management' | 'both';
 export type VolumeProfile = 'small' | 'medium' | 'large' | 'xl';
 
 export type ScenarioPack =
-  | 'main'
-  | 'management'
-  | 'full'
-  | 'rss-heavy'
-  | 'messages-heavy'
-  | 'authz-heavy';
+  'main' | 'management' | 'full' | 'rss-heavy' | 'messages-heavy' | 'authz-heavy';
 
 export type SeedMode = 'append' | 'truncate';
 
