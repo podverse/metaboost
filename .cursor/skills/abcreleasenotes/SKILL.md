@@ -25,10 +25,10 @@ How entries get into the scratchpad: **release-notes-scratchpad**.
 
 The formal version is the root `package.json` version with any `-suffix` removed (`0.1.16`).
 
-| File                          | Audience       | Limits                         | Required by                                              |
-| ----------------------------- | -------------- | ------------------------------ | -------------------------------------------------------- |
-| `release-notes/scratchpad.md` | Agents         | Description line, then entries | Staging sync refuses while entries remain                |
-| `release-notes/X.Y.Z.md`      | GitHub release | At most six bullets            | Staging validate, both sync scripts, and main promotion  |
+| File                          | Audience       | Limits                         | Required by                                             |
+| ----------------------------- | -------------- | ------------------------------ | ------------------------------------------------------- |
+| `release-notes/scratchpad.md` | Agents         | Description line, then entries | Staging sync refuses while entries remain               |
+| `release-notes/X.Y.Z.md`      | GitHub release | At most six bullets            | Staging validate, both sync scripts, and main promotion |
 
 Audiences inside the GitHub file:
 
