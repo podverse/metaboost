@@ -35,10 +35,13 @@ TEST_MGMT_READ_WRITE_PASSWORD ?= test
 TEST_PG_CONTAINER := metaboost_test_postgres
 TEST_VALKEY_CONTAINER := metaboost_test_valkey
 
-# Run the same steps as the CI validate job (linear migration validation, build, lint, i18n, type-check, security checks, test_deps, npm run test). Use after npm ci.
+# Local superset of the CI validate job. CI steps first (linear migration validation,
+# build:packages, lint, build:apps, i18n validate, type-check, security:check), then the
+# tests CI skips (test_deps and npm run test). Use after npm ci.
 validate_ci:
 	@echo "============================================"
-	@echo "  CI validate (local)"
+	@echo "  Local superset of CI validate"
+	@echo "  CI steps, then tests CI skips"
 	@echo "============================================"
 	@$(MAKE) check_k8s_postgres_init_sync
 	@npm run build:packages
@@ -50,7 +53,7 @@ validate_ci:
 	@$(MAKE) test_deps
 	@npm run test
 	@echo "============================================"
-	@echo "  All CI checks passed!"
+	@echo "  CI steps and local tests passed"
 	@echo "============================================"
 
 # Ensure Postgres, Valkey, and Mailpit are running and both main and management test DBs exist. Run this before npm run test or e2e_test_report.
