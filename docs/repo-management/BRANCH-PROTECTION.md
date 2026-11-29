@@ -57,10 +57,10 @@ The `validate` job in [`.github/workflows/ci.yml`](/.github/workflows/ci.yml) po
 1. Linear migration validation and linear baseline 0003 verification
 2. DB init sync (`make check_k8s_postgres_init_sync`) and bootstrap init contract check
 3. Runtime `CREATE EXTENSION` guard
-4. `npm ci` (with retry), build packages, lint, build apps, i18n validate, type-check
-5. Ephemeral Postgres/Valkey test DB setup (ports **5632** / **6579**)
+4. `npm ci` (with retry), build packages, lint (includes type-check), build apps, i18n validate
 
-Tests are intentionally skipped in this workflow; maintainers run the local test suite before merge.
+Tests are skipped in this workflow. Before merge, run `make test_deps`, then
+`npm run test:unit`, `npm run test:e2e:api`, and `make e2e_test_report`.
 
 ## Local Enforcement
 

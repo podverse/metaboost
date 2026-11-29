@@ -115,11 +115,8 @@ The local pre-push hook accepts these types. See
   Cursor does not treat it as agent instructions).
 - **Layout overview:** [.llm/LLM.md](/.llm/LLM.md).
 
-When a PR merges to `develop`, `.github/workflows/complete-feature.yml` may detect a matching
-folder under `.llm/history/active/<feature-name>/` (derived from the branch name), set completion
-metadata, move it under `.llm/history/completed/YYYY-MM/`, and push. Requires GitHub App secrets —
-see [GITHUB-SETUP.md](/docs/repo-management/GITHUB-SETUP.md). If no folder exists, the job no-ops.
-Plan-set moves under `.llm/plans/` remain manual per **plan-execution-completion-tracking** rule.
+Merges to `develop` leave `.llm/history/` where it is. Plan-set moves under `.llm/plans/` remain
+manual per **plan-execution-completion-tracking** rule.
 
 ## What we removed
 
@@ -131,5 +128,4 @@ Do **not** add or recreate `.llm/exports/` or CI that published multi-editor mir
   [documentation-conventions](/.cursor/skills/documentation-conventions/SKILL.md).
 - [AGENTS.md](/AGENTS.md) — AI development guide for the monorepo
 - [.llm/LLM.md](/.llm/LLM.md) — `.llm/` directory layout
-- [complete-feature.yml](/.github/workflows/complete-feature.yml) — optional history archival on merge to `develop`
 - [LLM-HISTORY-WORKFLOW-ARCHIVE.md](LLM-HISTORY-WORKFLOW-ARCHIVE.md) — optional archived human workflow

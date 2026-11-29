@@ -72,11 +72,8 @@ A retired description of an older session-logging workflow (for humans only) liv
 `docs/development/llm/LLM-HISTORY-WORKFLOW-ARCHIVE.md`. That path is listed in `.cursorignore`
 so Cursor does not treat it as agent instructions.
 
-### Completing features (GitHub Actions)
+### History folders
 
-When a PR merges to `develop`, `.github/workflows/complete-feature.yml` may detect a matching
-folder under `.llm/history/active/<feature-name>/` (derived from the branch name), set completion
-metadata, move it under `.llm/history/completed/YYYY-MM/`, and push. Requires GitHub App secrets
-(`APP_ID`, `APP_PRIVATE_KEY`) — see [GITHUB-SETUP.md](/docs/repo-management/GITHUB-SETUP.md). If no
-folder exists, the job no-ops. Plan-set moves under `.llm/plans/` remain manual per
-**plan-execution-completion-tracking** rule.
+Merges to `develop` leave `.llm/history/` where it is. Move a folder by hand when a team wants it
+under `.llm/history/completed/`. Plan-set moves under `.llm/plans/` stay manual per
+**plan-execution-completion-tracking**.

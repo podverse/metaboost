@@ -40,22 +40,11 @@ Baseline target:
 Ensure there is no overlapping rule under Settings -> Branches for the same ref
 set; keep a single enforcement source to avoid double-gating drift.
 
-## 5. Optional: GitHub App
+## 5. GitHub App secrets
 
-If you use a GitHub App for automation that pushes to **`develop`** (bypassing default
-`GITHUB_TOKEN` restrictions), install it on this repository and add secrets:
-
-| Secret            | Used by                                                         |
-| ----------------- | --------------------------------------------------------------- |
-| `APP_ID`          | [complete-feature.yml](/.github/workflows/complete-feature.yml) |
-| `APP_PRIVATE_KEY` | [complete-feature.yml](/.github/workflows/complete-feature.yml) |
-
-[complete-feature.yml](/.github/workflows/complete-feature.yml) runs when a PR merges to **`develop`**
-and archives `.llm/history/active/<feature>/` to `.llm/history/completed/YYYY-MM/` when that folder
-exists. See [DOCS-DEVELOPMENT-LLM.md](/docs/development/llm/DOCS-DEVELOPMENT-LLM.md).
-
-This is optional for day-to-day development; the repository works without an App unless you rely on
-that history automation.
+No workflow in this repo needs a GitHub App token. Optional notes under `.llm/history/` stay
+where contributors leave them. A retired description of the older session-logging workflow is in
+[LLM-HISTORY-WORKFLOW-ARCHIVE.md](/docs/development/llm/LLM-HISTORY-WORKFLOW-ARCHIVE.md).
 
 ## 6. Dependency updates (Dependabot)
 

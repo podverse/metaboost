@@ -8,6 +8,7 @@ jobs:
   validate:
     # Run when a maintainer comments /test on a PR (manual trigger for external contributors).
     # Dependabot PRs: comment /test to run CI, or add a separate ci-dependabot workflow.
+    # Tests stay local. Bootstrap verification starts its own Postgres container.
     if: |
       github.event_name == 'issue_comment' &&
       github.event.issue.pull_request &&
@@ -22,53 +23,10 @@ jobs:
       contents: read
       pull-requests: write
       statuses: write
-    services:
-      postgres:
-        image: postgres:18.3
-        env:
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: postgres
-        # Host port 5632: Metaboost test stack (dev Docker uses 5532; default Postgres is often 5432).
-        ports:
-          - 5632:5432
-        options: >-
-          --health-cmd "pg_isready -U postgres" --health-interval 10s
-          --health-timeout 5s --health-retries 5
-      valkey:
-        image: valkey/valkey:7-alpine
-        # Host port 6579: Metaboost test Valkey (dev Docker uses 6479; default Redis/Valkey is often 6379).
-        ports:
-          - 6579:6379
-        options: >-
-          --health-cmd "valkey-cli ping" --health-interval 10s --health-timeout
-          5s --health-retries 5
-    env:
-      DB_HOST: localhost
-      DB_PORT: 5632
-      DB_APP_NAME: metaboost_app_test
-      DB_APP_MIGRATOR_USER: metaboost_app_migrator
-      DB_APP_MIGRATOR_PASSWORD: test
-      DB_APP_READ_USER: metaboost_app_read
-      DB_APP_READ_PASSWORD: test
-      DB_APP_READ_WRITE_USER: metaboost_app_read_write
-      DB_APP_READ_WRITE_PASSWORD: test
-      DB_MANAGEMENT_NAME: metaboost_management_test
-      DB_MANAGEMENT_MIGRATOR_USER: metaboost_management_migrator
-      DB_MANAGEMENT_MIGRATOR_PASSWORD: test
-      DB_MANAGEMENT_READ_USER: metaboost_management_read
-      DB_MANAGEMENT_READ_PASSWORD: test
-      DB_MANAGEMENT_READ_WRITE_USER: metaboost_management_read_write
-      DB_MANAGEMENT_READ_WRITE_PASSWORD: test
-      KEYVALDB_HOST: localhost
-      KEYVALDB_PORT: 6579
-      KEYVALDB_PASSWORD: "test"
-      API_PORT: "3999"
-      BRAND_NAME: metaboost-api-test
-      AUTH_JWT_SECRET: "ci-test-jwt-secret-min-32-chars-long-for-validation"
     steps:
       - name: Add reaction to comment
         if: github.event_name == 'issue_comment'
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
           script: |
             await github.rest.reactions.createForIssueComment({
@@ -80,7 +38,7 @@ jobs:
 
       - name: Get PR details
         id: pr-comment
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
           script: |
             const pr = await github.rest.pulls.get({
@@ -92,9 +50,25 @@ jobs:
             core.setOutput('head_sha', pr.data.head.sha);
             core.setOutput('pr_number', context.issue.number);
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ steps.pr-comment.outputs.head_sha }}
+
+      - name: Pull DB test images
+        run: |
+          set -euo pipefail
+          for image in postgres:18.3 node:24-slim; do
+            for attempt in 1 2 3 4 5; do
+              if docker pull "$image"; then
+                break
+              fi
+              echo "Pull failed for $image (attempt $attempt/5); retrying in 15s..." >&2
+              sleep 15
+              if [[ "$attempt" -eq 5 ]]; then
+                exit 1
+              fi
+            done
+          done
 
       - name: Validate linear migration files
         id: db-verify
@@ -117,7 +91,7 @@ jobs:
         run: bash scripts/database/check-no-runtime-create-extension.sh
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: "24"
           cache: "npm"
@@ -156,94 +130,16 @@ jobs:
         id: i18n-validate
         run: npm run i18n:validate
 
-      - name: Type-check
-        id: type-check
-        run: npm run type-check
-
-      - name: Create test database and run init
-        id: db-init
-        env:
-          PGPASSWORD: postgres
-          PGHOST: localhost
-          PGPORT: "5632"
-          PGUSER: postgres
-        run: |
-          psql -c "DROP DATABASE IF EXISTS metaboost_app_test;"
-          psql -c "CREATE DATABASE metaboost_app_test;"
-          psql -d postgres -c "
-          DO \$\$
-          BEGIN
-            IF NOT EXISTS (SELECT FROM pg_catalog.pg_roles WHERE rolname = 'metaboost_app_migrator') THEN
-              CREATE USER metaboost_app_migrator WITH PASSWORD 'test';
-            ELSE
-              ALTER USER metaboost_app_migrator WITH PASSWORD 'test';
-            END IF;
-            IF NOT EXISTS (SELECT FROM pg_catalog.pg_roles WHERE rolname = 'metaboost_management_migrator') THEN
-              CREATE USER metaboost_management_migrator WITH PASSWORD 'test';
-            ELSE
-              ALTER USER metaboost_management_migrator WITH PASSWORD 'test';
-            END IF;
-            IF NOT EXISTS (SELECT FROM pg_catalog.pg_roles WHERE rolname = 'metaboost_app_read') THEN
-              CREATE USER metaboost_app_read WITH PASSWORD 'test';
-            END IF;
-            IF NOT EXISTS (SELECT FROM pg_catalog.pg_roles WHERE rolname = 'metaboost_app_read_write') THEN
-              CREATE USER metaboost_app_read_write WITH PASSWORD 'test';
-            END IF;
-            IF NOT EXISTS (SELECT FROM pg_catalog.pg_roles WHERE rolname = 'metaboost_management_read') THEN
-              CREATE USER metaboost_management_read WITH PASSWORD 'test';
-            END IF;
-            IF NOT EXISTS (SELECT FROM pg_catalog.pg_roles WHERE rolname = 'metaboost_management_read_write') THEN
-              CREATE USER metaboost_management_read_write WITH PASSWORD 'test';
-            END IF;
-          END \$\$;
-          "
-          psql -d metaboost_app_test -c "ALTER DATABASE metaboost_app_test OWNER TO metaboost_app_migrator;"
-          psql -d metaboost_app_test -c "GRANT CONNECT ON DATABASE metaboost_app_test TO metaboost_app_migrator, metaboost_app_read, metaboost_app_read_write;"
-          psql -d metaboost_app_test -c "GRANT USAGE, CREATE ON SCHEMA public TO metaboost_app_migrator;"
-          DB_HOST=localhost DB_PORT=5632 DB_APP_NAME=metaboost_app_test DB_APP_MIGRATOR_USER=metaboost_app_migrator DB_APP_MIGRATOR_PASSWORD=test \
-            bash scripts/database/run-linear-migrations.sh --database app
-          psql -d metaboost_app_test -c "
-          GRANT CONNECT ON DATABASE metaboost_app_test TO metaboost_app_read, metaboost_app_read_write;
-          GRANT USAGE ON SCHEMA public TO metaboost_app_read, metaboost_app_read_write;
-          GRANT SELECT ON ALL TABLES IN SCHEMA public TO metaboost_app_read;
-          GRANT SELECT ON ALL SEQUENCES IN SCHEMA public TO metaboost_app_read;
-          GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO metaboost_app_read_write;
-          GRANT SELECT, USAGE, UPDATE ON ALL SEQUENCES IN SCHEMA public TO metaboost_app_read_write;
-          ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO metaboost_app_read;
-          ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON SEQUENCES TO metaboost_app_read;
-          ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO metaboost_app_read_write;
-          ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, USAGE, UPDATE ON SEQUENCES TO metaboost_app_read_write;
-          "
-          psql -c "DROP DATABASE IF EXISTS metaboost_management_test;"
-          psql -c "CREATE DATABASE metaboost_management_test;"
-          psql -d metaboost_management_test -c "ALTER DATABASE metaboost_management_test OWNER TO metaboost_management_migrator;"
-          psql -d metaboost_management_test -c "GRANT CONNECT ON DATABASE metaboost_management_test TO metaboost_management_migrator, metaboost_management_read, metaboost_management_read_write;"
-          psql -d metaboost_management_test -c "GRANT USAGE, CREATE ON SCHEMA public TO metaboost_management_migrator;"
-          DB_HOST=localhost DB_PORT=5632 DB_MANAGEMENT_NAME=metaboost_management_test DB_MANAGEMENT_MIGRATOR_USER=metaboost_management_migrator DB_MANAGEMENT_MIGRATOR_PASSWORD=test \
-            bash scripts/database/run-linear-migrations.sh --database management
-          psql -d metaboost_management_test -c "
-          GRANT CONNECT ON DATABASE metaboost_management_test TO metaboost_management_read, metaboost_management_read_write;
-          GRANT USAGE ON SCHEMA public TO metaboost_management_read, metaboost_management_read_write;
-          GRANT SELECT ON ALL TABLES IN SCHEMA public TO metaboost_management_read;
-          GRANT SELECT ON ALL SEQUENCES IN SCHEMA public TO metaboost_management_read;
-          GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE ON ALL TABLES IN SCHEMA public TO metaboost_management_read_write;
-          GRANT SELECT, USAGE, UPDATE ON ALL SEQUENCES IN SCHEMA public TO metaboost_management_read_write;
-          ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO metaboost_management_read;
-          ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON SEQUENCES TO metaboost_management_read;
-          ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE ON TABLES TO metaboost_management_read_write;
-          ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, USAGE, UPDATE ON SEQUENCES TO metaboost_management_read_write;
-          "
-
       - name: Test (skipped in CI; run locally)
         id: test
         if: always()
         run: |
           echo "::warning::Tests are intentionally skipped in GitHub Actions for this workflow."
-          echo "::warning::Run tests locally before merge: make E2E_API_GATE_MODE=on e2e_test (or make E2E_API_GATE_MODE=on e2e_test_report for reports)"
+          echo "::warning::Before merge, run locally: make test_deps; npm run test:unit; npm run test:e2e:api; make e2e_test_report."
 
       - name: Report success
         if: success()
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         env:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{
             github.run_id }}
@@ -264,13 +160,28 @@ jobs:
               '| Runtime CREATE EXTENSION guard | ✅ |',
               '| Dependencies installed | ✅ |',
               '| Build packages | ✅ |',
-              '| Lint | ✅ |',
+              '| Lint (type-check, ESLint, security:check, Prettier) | ✅ |',
               '| Build apps | ✅ |',
               '| i18n validate | ✅ |',
-              '| Type-check | ✅ |',
-              '| Test | ⏭️ Skipped in CI (run locally) |',
+              '| Test | ⏭️ Skipped in CI (run locally before merge) |',
               '',
-              '> Reminder: run `make E2E_API_GATE_MODE=on e2e_test` locally before merging (or `make E2E_API_GATE_MODE=on e2e_test_report` for reports).',
+              '### Local tests required before merge',
+              '',
+              'CI does **not** run unit, API, or Playwright tests. From the monorepo root:',
+              '',
+              '**1. Test infra (Postgres + Valkey on test ports)**',
+              '```bash',
+              'make test_deps',
+              '```',
+              '',
+              '**2. Unit, API integration, and Playwright reports**',
+              '```bash',
+              'npm run test:unit',
+              'npm run test:e2e:api',
+              'make e2e_test_report',
+              '```',
+              '`npm run test:e2e:api` needs `make test_deps` first. `make e2e_test_report` leaves the API gate off.',
+              'Or one-shot: `npm run test:reports` (unit, then API, then Playwright HTML reports).',
               '',
               `[View full run](${process.env.RUN_URL})`
             ].join('\n');
@@ -284,7 +195,7 @@ jobs:
 
       - name: Set success commit status
         if: success()
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         env:
           HEAD_SHA: ${{ steps.pr-comment.outputs.head_sha }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{
@@ -303,7 +214,7 @@ jobs:
 
       - name: Report failure
         if: failure()
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         env:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{
             github.run_id }}
@@ -318,7 +229,6 @@ jobs:
           LINT: ${{ steps.lint.outcome }}
           BUILD_APPS: ${{ steps.build-apps.outcome }}
           I18N_VALIDATE: ${{ steps.i18n-validate.outcome }}
-          TYPE_CHECK: ${{ steps.type-check.outcome }}
         with:
           script: |
             const status = (outcome) => {
@@ -355,17 +265,14 @@ jobs:
               `| Runtime CREATE EXTENSION guard | ${status(process.env.DB_RUNTIME_EXTENSION_GUARD)} |`,
               `| Dependencies installed | ${status(process.env.INSTALL)} |`,
               `| Build packages | ${status(process.env.BUILD_PACKAGES)} |`,
-              `| Lint | ${status(process.env.LINT)} |`,
+              `| Lint (type-check, ESLint, security:check, Prettier) | ${status(process.env.LINT)} |`,
               `| Build apps | ${status(process.env.BUILD_APPS)} |`,
               `| i18n validate | ${status(process.env.I18N_VALIDATE)} |`,
-              `| Type-check | ${status(process.env.TYPE_CHECK)} |`,
-              '| Test | ⏭️ Skipped in CI (run locally) |',
+              '| Test | ⏭️ Skipped in CI (run locally before merge) |',
               '',
               'Legend: ✅ Passed | ❌ Failed | ⏭️ Skipped',
               '',
               baselineFix,
-              '> Reminder: run `make E2E_API_GATE_MODE=on e2e_test` locally before merging (or `make E2E_API_GATE_MODE=on e2e_test_report` for reports).',
-              '',
               `[View full run for details](${process.env.RUN_URL})`
             ].join('\n');
 
@@ -378,7 +285,7 @@ jobs:
 
       - name: Set failure commit status
         if: failure()
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         env:
           HEAD_SHA: ${{ steps.pr-comment.outputs.head_sha }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{
