@@ -50,6 +50,13 @@ git checkout develop
 git worktree add ../metaboost_feature_my_feature feature/my-feature
 ```
 
+A new worktree does not populate the llm-guidance submodule. From the new worktree root, before
+agent work in that window:
+
+```bash
+git submodule update --init --recursive
+```
+
 Create a new branch at the same time:
 
 ```bash

@@ -1,0 +1,10 @@
+---
+description: MetaBoost abcdeploysteps applies only to this repo and only to alpha
+alwaysApply: true
+---
+
+# MetaBoost abc vocabulary
+
+Also follow **abcmemory-vocabulary**. These hold even before the skill is read.
+
+- **abcdeploysteps** applies in this repo only when the repo word is `metaboost`. Only alpha is in use. Alpha means `alpha.metaboost.cc`. This repo has no mobile app.

@@ -2,7 +2,7 @@
 
 ## Source of truth
 
-Authoritative AI guidance for this repository lives only in:
+Authoritative repo-only AI guidance for this repository lives only in:
 
 - `.cursor/skills/**` — one `SKILL.md` per directory
 - `.cursor/rules/**` — Cursor rules (`.mdc`)
@@ -15,12 +15,33 @@ Cursor reads these paths directly after `git pull`. There is no separate generat
 
 **`.llm/` is not abcmemory.** It is a planning workspace (plans, optional history, templates, context). **abcremember** writes to `.cursor/` by default, not `.llm/`, unless you explicitly say otherwise. See [.llm/LLM.md](/.llm/LLM.md).
 
+## Shared LLM guidance
+
+Shared LLM guidance is the `llm-guidance` submodule. Author those rules, skills, and prompts in
+that repo.
+
+This checkout loads them through symlinks in `.cursor/rules`, `.cursor/skills`, and
+`.cursor/prompts` that `llm-guidance/link-into-consumer.sh` creates.
+
+A clone or worktree needs `git submodule update --init --recursive` before
+`llm-guidance/MARKER` is present. There is no generated copy of the shared files.
+
+A body edit is a commit in llm-guidance and a submodule pointer update here. A new or removed
+shared file also needs `./llm-guidance/link-into-consumer.sh` from this repo root, and the
+symlink change committed here.
+
+`.cursor/rules/llm-guidance-load.mdc` stays a normal file in this repo.
+
 ## What to commit
 
-When you add or change skills, rules, prompts, hooks, or root Cursor config:
+When you add or change repo-only skills, rules, prompts, hooks, or root Cursor config:
 
 1. Edit files under `.cursor/`, `.cursorrules`, or `.cursorignore`.
 2. Commit and push **only** those source paths in your PR.
+
+A shared-guidance change includes the commit in the llm-guidance repo and this repo's submodule
+pointer. When the shared file list changed, also commit the new or removed symlinks. Do not
+commit only `.cursor/` for that kind of change.
 
 Do not duplicate guidance under `.github/` or other ad-hoc trees. See the **llm-cursor-source** skill
 (`.cursor/skills/llm-cursor-source/SKILL.md`) and rule (`.cursor/rules/llm-cursor-source.mdc`).
@@ -46,7 +67,9 @@ Local pre-push hooks enforce allowed prefixes; see [BRANCH-PROTECTION.md](/docs/
 ## Plans and optional history
 
 - **Plans:** active work under `.llm/plans/active/`; completed sets under `.llm/plans/completed/`.
-  Keep individual plan files under 300 lines. When you finish a plan set, move files per
+  Past about 500 lines, check whether a plan is two changes. That is a check, not a stop. Do not
+  trim a plan to hit a length. `00-*` index files have no length limit. When you finish a plan
+  set, move files per
   **plan-execution-completion-tracking** rule and `.cursor/skills/plan-files-convention/SKILL.md`
   (Podverse documents the same lifecycle in **plan-completion** skill).
 - **History (optional):** some teams keep notes under `.llm/history/active/<feature>/`. That is not
