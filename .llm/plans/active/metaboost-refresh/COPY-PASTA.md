@@ -173,9 +173,7 @@ Do not start plan 12.
 
 ## Phase 2 — after root scripts is on develop
 
-**Runner:** pause
-
-- [ ] **12 — Audit and scanner** (`chore/refresh-dependencies`, after rebase)
+- [x] **12 — Audit and scanner** (`chore/refresh-dependencies`, after rebase)
 
 **Worktree:** chore/refresh-dependencies
 **Cursor model:** Cursor Grok 4.7 · **Reasoning:** high
@@ -189,9 +187,7 @@ Do not re-bump the majors from plans 09, 10, and 11.
 
 ## Phase 3 — after the dependency branch is on develop
 
-**Runner:** pause
-
-- [ ] **15 — Import sort** (`chore/refresh-import-sort`)
+- [x] **15 — Import sort** (`chore/refresh-import-sort`)
 
 **Worktree:** chore/refresh-import-sort
 **Setup:** make local_env_setup
