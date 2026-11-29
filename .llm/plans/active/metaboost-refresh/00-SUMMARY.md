@@ -11,8 +11,12 @@ This is not a second pass over the finished sets
 landed env layout, linear migrations, k8s app-of-apps, shared process rules (now symlinks
 into `llm-guidance/`), and `scripts/ci/run-workspaces.mjs`. Do not copy those again.
 
-The active set `custom-css-remote-file-operator-themes/` is a deferred feature mirror. Leave
-it. It is not part of making the repo run.
+Remote custom themes are not part of this set. Podverse already ships that feature.
+The MetaBoost mirror under `custom-css-remote-file-operator-themes/` was removed. It
+pointed at a worktree that is gone, and its four files were stubs. A later MetaBoost
+port starts from Podverse's shipped code (`packages/ui/src/lib/customThemes/`,
+`NEXT_PUBLIC_CUSTOM_THEMES_URL`, and
+`docs/operations/branding/REMOTE-CUSTOM-THEMES.md`), after this refresh.
 
 ## What is already true
 
@@ -50,7 +54,7 @@ it. It is not part of making the repo run.
 
 ## Decisions already made
 
-- No product feature work, including the custom remote theme mirror.
+- No product feature work. Remote custom themes are a later port, not this set.
 - No retroactive rewrite of comments, UI strings, or spacing. New rules apply to later
   edits. An agent rewrites a stale comment only in a file it already has to touch.
 - Import order uses `eslint-plugin-simple-import-sort`, as Podverse does. Plan 15 applies

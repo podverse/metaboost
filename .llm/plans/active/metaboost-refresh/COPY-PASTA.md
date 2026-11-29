@@ -153,7 +153,7 @@ operator wants is on `develop`, archive from the primary checkout:
 ```text
 Move .llm/plans/active/metaboost-refresh to .llm/plans/completed/metaboost-refresh.
 Update .llm/plans/active/LLM-PLANS-ACTIVE.md so it no longer lists the active set.
-Leave custom-css-remote-file-operator-themes where it is.
+Do not recreate custom-css-remote-file-operator-themes. That mirror was removed.
 
 End with the cumulative commands in 00-WORKTREES.md under "After the set is on develop".
 ```
