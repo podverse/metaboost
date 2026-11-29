@@ -15,7 +15,8 @@ Shortest path from a fresh clone to a running local instance. Two options: **API
 **`.cursor/`** and **`.cursorrules`** are the source of truth for AI assistants. Shared rules
 and skills come from the `llm-guidance` submodule. The clone steps below check it out. The
 symlinks under `.cursor/` are already committed. After that, `llm-guidance/MARKER` should be
-readable. See
+readable. Run the same submodule command again after a later `git pull` that changes the
+`llm-guidance` commit. See
 [docs/development/llm/DOCS-DEVELOPMENT-LLM.md](development/llm/DOCS-DEVELOPMENT-LLM.md).
 
 ## Path A: API and web on host (Postgres and Valkey in Docker)
