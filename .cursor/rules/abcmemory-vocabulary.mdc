@@ -32,3 +32,17 @@ For placement and workflow details, see `.cursor/skills/abcmemory/SKILL.md`.
 
 When the operator types **next**, treat it as **what next**: what they should do next in the
 current task. Answer with that step.
+
+## abcdeploysteps
+
+When the operator says **abcdeploysteps**, the next two words are the repo and the environment:
+`abcdeploysteps metaboost alpha`, `abcdeploysteps podverse beta`. Do not guess either word. This
+repo's skill applies only when the repo word is `metaboost`. Follow
+`.cursor/skills/abcdeploysteps/SKILL.md`. Only alpha is in use. Alpha means `alpha.metaboost.cc`.
+This repo has no mobile app.
+
+## abcagentoptimize
+
+When the operator says **abcagentoptimize**, recommend speed-ups for agent plan work that keep
+quality. Follow `.cursor/skills/abcagentoptimize/SKILL.md`. During normal work, append speed-up
+ideas to that skill's log; ask mid-turn only when the answer changes the current turn.
