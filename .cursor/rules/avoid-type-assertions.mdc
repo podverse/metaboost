@@ -1,11 +1,1 @@
----
-description: Avoid type assertions (as) when a better approach exists; prefer types, narrowing, type guards.
-globs:
-  - "**/*.ts"
-  - "**/*.tsx"
-alwaysApply: true
----
-
-# Avoid Type Assertions
-
-Avoid `as` (type assertions) when there is a better way. Prefer: better types, optional chaining, type guards, or narrowing. Allowed: import aliases, `as const`, and rare documented escape hatches.
+../../llm-guidance/rules/avoid-type-assertions.mdc

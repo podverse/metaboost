@@ -20,7 +20,7 @@ version: 1.1.2
 ## Plan Management
 
 - Plans go in `.llm/plans/active/` (not `.cursor/plans/`).
-- **300 line limit** per plan. Split into sub-plans in the same directory if larger.
+- **One change per plan.** Split a plan that holds changes that could ship separately. Past about 500 lines, check whether it is two changes. That is a check, not a stop. Do not trim a plan to hit a length. `00-*` index files have no length limit.
 
 ## Documentation
 
