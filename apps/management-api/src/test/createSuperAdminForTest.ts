@@ -9,8 +9,8 @@ import { v4 as uuidv4 } from 'uuid';
 import {
   managementDataSource,
   ManagementUser,
-  ManagementUserCredentials,
   ManagementUserBio,
+  ManagementUserCredentials,
   ManagementUserService,
 } from '@metaboost/management-orm';
 

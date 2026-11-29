@@ -1,6 +1,5 @@
-import type { Bucket } from '@metaboost/orm';
-
 import { DEFAULT_MESSAGE_BODY_MAX_LENGTH } from '@metaboost/helpers';
+import type { Bucket } from '@metaboost/orm';
 
 import { config } from '../config/index.js';
 

@@ -1,9 +1,8 @@
 'use client';
 
-import type { BucketDetailNavTab, TabItem } from '@metaboost/ui';
-
 import { useRouter } from 'next/navigation';
 
+import type { BucketDetailNavTab, TabItem } from '@metaboost/ui';
 import { Link, Tabs, useBucketDetailTabNav } from '@metaboost/ui';
 
 function tabIdFromItemKey(itemKey: string | undefined): BucketDetailNavTab | undefined {

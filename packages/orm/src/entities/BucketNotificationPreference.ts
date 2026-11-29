@@ -1,15 +1,15 @@
-import type { Bucket } from './Bucket.js';
-import type { User } from './User.js';
-
 import {
-  Entity,
-  PrimaryGeneratedColumn,
   Column,
-  ManyToOne,
-  JoinColumn,
   CreateDateColumn,
+  Entity,
+  JoinColumn,
+  ManyToOne,
+  PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
+
+import type { Bucket } from './Bucket.js';
+import type { User } from './User.js';
 
 @Entity('bucket_notification_preference')
 export class BucketNotificationPreference {

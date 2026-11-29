@@ -1,13 +1,12 @@
+import { redirect } from 'next/navigation';
+import { getTranslations } from 'next-intl/server';
+
 import type {
   ManagementTermsVersion,
   TermsVersionLifecycleStatus,
 } from '@metaboost/helpers-requests';
-import type { BreadcrumbItem } from '@metaboost/ui';
-
-import { getTranslations } from 'next-intl/server';
-import { redirect } from 'next/navigation';
-
 import { request } from '@metaboost/helpers-requests';
+import type { BreadcrumbItem } from '@metaboost/ui';
 import { Breadcrumbs, FilterTablePageLayout, Stack } from '@metaboost/ui';
 
 import { ManagementBreadcrumbLink } from '../../../components/ManagementBreadcrumbLink';

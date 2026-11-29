@@ -122,7 +122,7 @@ One setup file ([apps/api/src/test/setup.ts](apps/api/src/test/setup.ts)) provid
 
 ## Dependencies
 
-- **Upgrade policy:** Apply **patch and minor** updates routinely (e.g. `npm outdated` then bump versions and `npm install`). **Major** upgrades (e.g. @faker-js/faker, dotenv, eslint-plugin-perfectionist, express-rate-limit, lint-staged, nanoid, @types/node) are done separately with migration and testing. After any dependency change, run `npm run build` and `npm run lint`; commit the updated `package-lock.json` so CI and Docker use the same versions.
+- **Upgrade policy:** Apply **patch and minor** updates routinely (e.g. `npm outdated` then bump versions and `npm install`). **Major** upgrades (e.g. @faker-js/faker, dotenv, eslint-plugin-simple-import-sort, express-rate-limit, lint-staged, nanoid, @types/node) are done separately with migration and testing. After any dependency change, run `npm run build` and `npm run lint`; commit the updated `package-lock.json` so CI and Docker use the same versions.
 - **Linux-canonical lockfile:** CI runs on Linux and needs Linux optional deps (e.g. `@parcel/watcher`, `@next/swc-linux-x64-gnu`, next-intl's `@swc/core`) in the lockfile. Generate or refresh the lockfile under Linux x64 so it stays correct for CI: run `./scripts/development/update-lockfile-linux.sh` (requires Docker). The bump-version script runs this automatically before committing. When you add or update dependencies from a Mac, run that script and commit the updated `package-lock.json`.
 
 ## Code Quality
@@ -134,7 +134,7 @@ One setup file ([apps/api/src/test/setup.ts](apps/api/src/test/setup.ts)) provid
 
 ### Import order
 
-Imports must follow a consistent hierarchy and be alphabetized within groups: (1) Node built-ins, (2) external packages, (3) workspace packages (`@metaboost/*`), (4) relative imports (parent, sibling, index), (5) style imports (SCSS/CSS) last. Type-only imports use a separate line (`import type { X } from '...'`) and are ordered with their group. Enforced by ESLint rule `perfectionist/sort-imports`; run `npm run lint:fix` to auto-fix.
+Imports must follow a consistent hierarchy and be alphabetized within groups: (1) Node built-ins, (2) external packages, (3) workspace packages (`@metaboost/*`), (4) relative imports (parent, sibling, index), (5) style imports (SCSS/CSS) last. Type-only imports use a separate line (`import type { X } from '...'`) and are ordered with their group. Enforced by ESLint rule `simple-import-sort/imports`; run `npm run lint:fix` to auto-fix.
 
 ## Skills and Rules
 

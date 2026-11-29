@@ -1,5 +1,4 @@
 import type { RequestHandler } from 'express';
-
 import { Router } from 'express';
 
 import * as adminRolesController from '../controllers/adminRolesController.js';
@@ -7,10 +6,10 @@ import * as adminsController from '../controllers/adminsController.js';
 import { requireCrud } from '../middleware/requireCrud.js';
 import { validateBody } from '../middleware/validateBody.js';
 import {
-  createAdminSchema,
-  updateAdminSchema,
   changePasswordSchema,
+  createAdminSchema,
   createManagementAdminRoleSchema,
+  updateAdminSchema,
   updateManagementAdminRoleSchema,
 } from '../schemas/admins.js';
 

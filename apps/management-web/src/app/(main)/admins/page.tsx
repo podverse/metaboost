@@ -1,12 +1,10 @@
-import type { ManagementUser } from '../../../types/management-api';
-import type { BreadcrumbItem } from '@metaboost/ui';
-
-import { getTranslations } from 'next-intl/server';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { getTranslations } from 'next-intl/server';
 
 import { DEFAULT_PAGE_LIMIT } from '@metaboost/helpers';
 import { request } from '@metaboost/helpers-requests';
+import type { BreadcrumbItem } from '@metaboost/ui';
 import {
   Breadcrumbs,
   FilterTablePageLayout,
@@ -25,6 +23,7 @@ import { parseFilterColumns } from '../../../lib/parseFilterColumns';
 import { ROUTES } from '../../../lib/routes';
 import { getServerUser } from '../../../lib/server-auth';
 import { getCookieHeader } from '../../../lib/server-request';
+import type { ManagementUser } from '../../../types/management-api';
 
 type AdminsResponse = {
   admins: ManagementUser[];

@@ -1,8 +1,7 @@
-import type { UserWithRelations } from '@metaboost/orm';
-
 import jwt, { type SignOptions } from 'jsonwebtoken';
 
 import { isValidNanoIdV2IdText } from '@metaboost/helpers';
+import type { UserWithRelations } from '@metaboost/orm';
 
 export interface JwtPayload {
   sub: string;

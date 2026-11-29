@@ -1,15 +1,14 @@
 'use client';
 
-import type { WebBucketDetailContentProps } from '../../../../components/WebBucketDetailContent';
-import type { Bucket } from '@metaboost/helpers-requests';
-import type { BucketDetailBucket, BucketDetailNavTab, TabItem } from '@metaboost/ui';
-import type { ReactNode } from 'react';
-
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import type { ReactNode } from 'react';
 import { useCallback, useMemo, useState } from 'react';
 
+import type { Bucket } from '@metaboost/helpers-requests';
+import type { BucketDetailBucket, BucketDetailNavTab, TabItem } from '@metaboost/ui';
 import { BucketDetailTabNavContext, Row } from '@metaboost/ui';
 
+import type { WebBucketDetailContentProps } from '../../../../components/WebBucketDetailContent';
 import { WebBucketDetailContent } from '../../../../components/WebBucketDetailContent';
 import { BucketDetailTabsClient } from './BucketDetailTabsClient';
 

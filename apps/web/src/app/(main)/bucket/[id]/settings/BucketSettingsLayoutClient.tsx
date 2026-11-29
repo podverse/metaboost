@@ -1,11 +1,10 @@
 'use client';
 
-import type { BreadcrumbItem } from '@metaboost/ui';
-
-import { useTranslations } from 'next-intl';
 import { usePathname } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
+import type { BreadcrumbItem } from '@metaboost/ui';
 import {
   BucketSettingsBreadcrumbs,
   BucketSettingsLayoutClient as UISettingsLayout,
@@ -14,9 +13,9 @@ import {
 import {
   bucketDetailRoute,
   bucketPathFromAncestry,
-  bucketSettingsRoute,
   bucketSettingsAdminsRoute,
   bucketSettingsRolesRoute,
+  bucketSettingsRoute,
 } from '../../../../../lib/routes';
 import { BucketSettingsFullWidthBelowSetterProvider } from './BucketSettingsFullWidthBelowContext';
 import { BucketSettingsTabsSlotSetterProvider } from './BucketSettingsTabsSlotContext';

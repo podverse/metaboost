@@ -1,8 +1,8 @@
-import type { User } from './User.js';
-
-import { Entity, Column, PrimaryColumn, OneToOne, JoinColumn } from 'typeorm';
+import { Column, Entity, JoinColumn, OneToOne, PrimaryColumn } from 'typeorm';
 
 import { SHORT_TEXT_MAX_LENGTH } from '@metaboost/helpers';
+
+import type { User } from './User.js';
 
 @Entity('user_bio')
 export class UserBio {

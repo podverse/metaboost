@@ -1,11 +1,3 @@
-import type {
-  ScenarioPack,
-  SeedMode,
-  SeedRuntimeOptions,
-  SeedTarget,
-  VolumeProfile,
-} from './types.js';
-
 import dotenv from 'dotenv';
 /**
  * CLI for generate-data: seeds main and/or management DB with faker-generated test data.
@@ -15,6 +7,14 @@ import dotenv from 'dotenv';
  */
 import path from 'path';
 import { fileURLToPath } from 'url';
+
+import type {
+  ScenarioPack,
+  SeedMode,
+  SeedRuntimeOptions,
+  SeedTarget,
+  VolumeProfile,
+} from './types.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // dist/cli.js -> tools/generate-data/dist; need three levels up to reach monorepo root

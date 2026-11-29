@@ -1,9 +1,3 @@
-import type {
-  BucketNotificationPreferencePatchResponse,
-  BucketNotificationPreferenceResponse,
-  UpdateBucketNotificationPreferenceBody,
-} from '@metaboost/helpers-requests';
-
 import Joi from 'joi';
 
 import {
@@ -13,6 +7,11 @@ import {
   UUID_LENGTH,
 } from '@metaboost/helpers';
 import { SUPPORTED_CURRENCIES_ORDERED } from '@metaboost/helpers-currency';
+import type {
+  BucketNotificationPreferencePatchResponse,
+  BucketNotificationPreferenceResponse,
+  UpdateBucketNotificationPreferenceBody,
+} from '@metaboost/helpers-requests';
 
 const MIN_MESSAGE_BODY_MAX_LENGTH = 140;
 const MAX_MESSAGE_BODY_MAX_LENGTH = 2500;

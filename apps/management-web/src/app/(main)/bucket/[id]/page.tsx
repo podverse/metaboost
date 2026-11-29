@@ -1,17 +1,16 @@
-import type { ListBucketMessagesResponse } from '@metaboost/helpers-requests';
-import type { ManagementBucket, ManagementBucketMessage } from '@metaboost/helpers-requests';
-import type { BreadcrumbItem, BucketDetailNavTab } from '@metaboost/ui';
-
-import { getLocale, getTranslations } from 'next-intl/server';
 import { cookies } from 'next/headers';
-import { redirect, notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
+import { getLocale, getTranslations } from 'next-intl/server';
 
 import { DEFAULT_PAGE_LIMIT } from '@metaboost/helpers';
 import { formatDateTimeReadable } from '@metaboost/helpers-i18n/client';
-import { request, managementWebBuckets } from '@metaboost/helpers-requests';
+import type { ListBucketMessagesResponse } from '@metaboost/helpers-requests';
+import type { ManagementBucket, ManagementBucketMessage } from '@metaboost/helpers-requests';
+import { managementWebBuckets, request } from '@metaboost/helpers-requests';
+import type { BreadcrumbItem, BucketDetailNavTab } from '@metaboost/ui';
 import {
-  BUCKET_DETAIL_BUCKETS_LIST_KEY,
   Breadcrumbs,
+  BUCKET_DETAIL_BUCKETS_LIST_KEY,
   BucketDetailPageLayout,
   getBucketDetailNavEntryFromCookieValue,
   getMessagesSortFromCookieValue,
@@ -29,9 +28,9 @@ import { withDashboardBreadcrumb } from '../../../../lib/management-breadcrumbs'
 import { ROUTES } from '../../../../lib/routes';
 import {
   bucketEditRoute,
-  bucketViewRoute,
-  bucketSettingsRoute,
   bucketNewRouteFromAncestry,
+  bucketSettingsRoute,
+  bucketViewRoute,
 } from '../../../../lib/routes';
 import { getServerUser } from '../../../../lib/server-auth';
 import { getCookieHeader } from '../../../../lib/server-request';

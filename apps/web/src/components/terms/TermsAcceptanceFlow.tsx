@@ -1,7 +1,7 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 
 import { logoutThenReplace } from '@metaboost/helpers';
@@ -18,7 +18,7 @@ import {
 
 import { mapAuthPayloadToUser, useAuth } from '../../context/AuthContext';
 import { getApiBaseUrl } from '../../lib/api-client';
-import { parseAuthEnvelope, type AuthTermsVersionPayload } from '../../lib/auth-user';
+import { type AuthTermsVersionPayload, parseAuthEnvelope } from '../../lib/auth-user';
 import { ROUTES } from '../../lib/routes';
 import { TermsVersionCard } from '../TermsVersionCard';
 

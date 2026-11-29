@@ -1,7 +1,7 @@
-import type { UserWithRelations } from '@metaboost/orm';
 import type { Request, Response } from 'express';
-
 import { describe, expect, it, vi } from 'vitest';
+
+import type { UserWithRelations } from '@metaboost/orm';
 
 import { requireUser } from '../middleware/auth.js';
 

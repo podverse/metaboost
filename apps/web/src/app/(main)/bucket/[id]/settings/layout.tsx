@@ -1,11 +1,11 @@
-import type { BreadcrumbItem } from '@metaboost/ui';
-
+import { notFound, redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { redirect, notFound } from 'next/navigation';
+
+import type { BreadcrumbItem } from '@metaboost/ui';
 
 import { canViewBucketSettings } from '../../../../../lib/bucket-authz';
 import { fetchBucket, fetchBucketAncestry } from '../../../../../lib/buckets';
-import { ROUTES, bucketDetailRoute } from '../../../../../lib/routes';
+import { bucketDetailRoute, ROUTES } from '../../../../../lib/routes';
 import { getServerUser } from '../../../../../lib/server-auth';
 import { BucketSettingsLayoutClient } from './BucketSettingsLayoutClient';
 

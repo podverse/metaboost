@@ -1,12 +1,11 @@
-import type { ListBucketsData } from '@metaboost/helpers-requests';
-import type { BreadcrumbItem } from '@metaboost/ui';
-
-import { getTranslations } from 'next-intl/server';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { getTranslations } from 'next-intl/server';
 
 import { coerceFirstQueryString } from '@metaboost/helpers';
+import type { ListBucketsData } from '@metaboost/helpers-requests';
 import { request } from '@metaboost/helpers-requests';
+import type { BreadcrumbItem } from '@metaboost/ui';
 import {
   Breadcrumbs,
   FilterTablePageLayout,

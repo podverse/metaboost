@@ -1,9 +1,8 @@
-import type { CreateMbV1BoostBody } from '../schemas/mbV1.js';
-import type { BucketMessage } from '@metaboost/orm';
 import type { Request, Response } from 'express';
 
 import { DEFAULT_MESSAGE_BODY_MAX_LENGTH } from '@metaboost/helpers';
 import { CurrencyDenominationError } from '@metaboost/helpers-currency';
+import type { BucketMessage } from '@metaboost/orm';
 import { BucketService } from '@metaboost/orm';
 
 import { config } from '../config/index.js';
@@ -26,6 +25,7 @@ import { withSourceBucketContext } from '../lib/sourceBucketContext.js';
 import { normalizeCurrencyAndAmountUnit } from '../lib/standardIngest/currency.js';
 import { persistStandardBoostMessage } from '../lib/standardIngest/persistBoostMessage.js';
 import { evaluateTermsPolicyForUser } from '../lib/terms-policy/index.js';
+import type { CreateMbV1BoostBody } from '../schemas/mbV1.js';
 
 const MB_V1_SCHEMA = 'mb-v1';
 const MB_V1_STANDARD_PREFIX = '/standard/mb-v1';

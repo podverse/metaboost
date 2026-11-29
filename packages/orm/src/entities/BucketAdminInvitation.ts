@@ -1,15 +1,15 @@
-import type { Bucket } from './Bucket.js';
-
 import {
-  Entity,
-  PrimaryGeneratedColumn,
   Column,
-  ManyToOne,
-  JoinColumn,
   CreateDateColumn,
+  Entity,
+  JoinColumn,
+  ManyToOne,
+  PrimaryGeneratedColumn,
 } from 'typeorm';
 
 import { INVITATION_STATUS_MAX_LENGTH, INVITATION_TOKEN_LENGTH } from '@metaboost/helpers';
+
+import type { Bucket } from './Bucket.js';
 
 export type BucketAdminInvitationStatus = 'pending' | 'accepted' | 'rejected';
 

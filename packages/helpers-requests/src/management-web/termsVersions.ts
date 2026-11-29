@@ -1,12 +1,11 @@
 import type { ApiResponse } from '../request.js';
+import { request } from '../request.js';
 import type {
   CreateTermsVersionBody,
   ListTermsVersionsData,
   ManagementTermsVersion,
   UpdateTermsVersionBody,
 } from '../types/management-terms-types.js';
-
-import { request } from '../request.js';
 
 export async function reqListTermsVersions(
   baseUrl: string,

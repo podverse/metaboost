@@ -1,5 +1,4 @@
 import type { Mock } from 'vitest';
-
 /**
  * API integration tests: bucket notification preferences, Web Push subscriptions, inheritance,
  * apply-to-descendants, dispatch gating (threshold), and web-push send attempts.
@@ -13,8 +12,8 @@ import {
   BucketNotificationPreferenceService,
   BucketRSSChannelInfoService,
   BucketService,
-  UserTermsAcceptanceService,
   UserService,
+  UserTermsAcceptanceService,
   UserWebPushSubscriptionService,
 } from '@metaboost/orm';
 

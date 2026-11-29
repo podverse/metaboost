@@ -1,6 +1,6 @@
 import eslint from '@eslint/js';
 import eslintConfigPrettier from 'eslint-config-prettier/flat';
-import perfectionist from 'eslint-plugin-perfectionist';
+import simpleImportSort from 'eslint-plugin-simple-import-sort';
 // For more info, see https://github.com/storybookjs/eslint-plugin-storybook#configuration-flat-config-format
 import storybook from 'eslint-plugin-storybook';
 import globals from 'globals';
@@ -29,7 +29,7 @@ export default tseslint.config(
       },
     },
     plugins: {
-      perfectionist,
+      'simple-import-sort': simpleImportSort,
     },
     rules: {
       'no-unused-vars': 'off',
@@ -52,22 +52,16 @@ export default tseslint.config(
           disallowTypeAnnotations: false,
         },
       ],
-      semi: ['error', 'always'],
-      'perfectionist/sort-imports': [
+      'simple-import-sort/imports': [
         'error',
         {
-          type: 'alphabetical',
-          order: 'asc',
           groups: [
-            'type',
-            ['builtin', 'external'],
-            'internal',
-            ['parent', 'sibling', 'index'],
-            'style',
-            'unknown',
+            ['^node:'],
+            ['^(?!@metaboost/)[@a-zA-Z0-9]'],
+            ['^@metaboost/'],
+            ['^\\.'],
+            ['^.+\\.(css|scss|sass)$'],
           ],
-          internalPattern: ['^@metaboost/'],
-          newlinesBetween: 'always',
         },
       ],
     },
@@ -149,5 +143,10 @@ export default tseslint.config(
     ],
   },
   eslintConfigPrettier,
+  {
+    rules: {
+      semi: ['error', 'always'],
+    },
+  },
   storybook.configs['flat/recommended']
 );

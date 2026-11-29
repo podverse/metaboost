@@ -1,9 +1,7 @@
-import type { ServerUser } from './server-auth';
-import type { ApiResponse } from '@metaboost/helpers-requests';
-
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { CRUD_BITS } from '@metaboost/helpers';
+import type { ApiResponse } from '@metaboost/helpers-requests';
 import { request } from '@metaboost/helpers-requests';
 
 import {
@@ -15,6 +13,7 @@ import {
   canEditBucketRoles,
   canViewBucketSettings,
 } from './bucket-authz';
+import type { ServerUser } from './server-auth';
 import { getCookieHeader, getServerApiBaseUrl } from './server-request';
 
 vi.mock('@metaboost/helpers-requests', () => ({

@@ -1,5 +1,4 @@
 import type { Options } from 'express-rate-limit';
-
 import { ipKeyGenerator, rateLimit } from 'express-rate-limit';
 
 /**

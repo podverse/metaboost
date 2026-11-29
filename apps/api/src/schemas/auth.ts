@@ -1,5 +1,3 @@
-import type { AccountSignupModeCapabilities } from '../config/index.js';
-
 import Joi from 'joi';
 
 import {
@@ -9,6 +7,8 @@ import {
   USERNAME_MAX_LENGTH,
 } from '@metaboost/helpers';
 import { SUPPORTED_CURRENCIES_ORDERED } from '@metaboost/helpers-currency';
+
+import type { AccountSignupModeCapabilities } from '../config/index.js';
 
 export type {
   AcceptLatestTermsBody,

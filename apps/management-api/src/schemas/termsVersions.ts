@@ -1,8 +1,7 @@
-import type { TermsVersionStatus } from '@metaboost/orm';
-
 import Joi from 'joi';
 
 import { SHORT_TEXT_MAX_LENGTH } from '@metaboost/helpers';
+import type { TermsVersionStatus } from '@metaboost/orm';
 
 export type CreateTermsVersionBody = {
   versionKey: string;

@@ -1,32 +1,29 @@
 'use client';
 
-import type { AccountSettingsTab } from '../../../lib/routes';
-import type { ServerUser } from '../../../lib/server-auth';
-import type { TabItem } from '@metaboost/ui';
-
-import { useLocale, useTranslations } from 'next-intl';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useRouter } from 'next/navigation';
-import { useState, useCallback, useMemo } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
+import { useCallback, useMemo, useState } from 'react';
 
-import { ALL_AVAILABLE_LOCALES, logoutThenReplace, type Locale } from '@metaboost/helpers';
+import { ALL_AVAILABLE_LOCALES, type Locale, logoutThenReplace } from '@metaboost/helpers';
 import { SUPPORTED_CURRENCIES_ORDERED } from '@metaboost/helpers-currency';
 import { webAuth } from '@metaboost/helpers-requests';
+import type { TabItem } from '@metaboost/ui';
 import {
+  Button,
+  ConfirmDeleteModal,
   ContentPageLayout,
   FormContainer,
-  SectionWithHeading,
-  Stack,
   Input,
-  Button,
-  PasswordStrengthMeter,
-  Text,
   Link,
-  Tabs,
+  PasswordStrengthMeter,
+  SectionWithHeading,
   Select,
-  ThemeSelector,
-  ConfirmDeleteModal,
   setSettingsCookie,
+  Stack,
+  Tabs,
+  Text,
+  ThemeSelector,
 } from '@metaboost/ui';
 
 import { getRuntimeConfig } from '../../../config/runtime-config-store';
@@ -34,7 +31,9 @@ import { mapAuthPayloadToUser, useAuth } from '../../../context/AuthContext';
 import { getApiBaseUrl } from '../../../lib/api-client';
 import { parseAuthEnvelope } from '../../../lib/auth-user';
 import { getWebAccountSignupModeCapabilities } from '../../../lib/authMode';
-import { ROUTES, accountSettingsRoute } from '../../../lib/routes';
+import type { AccountSettingsTab } from '../../../lib/routes';
+import { accountSettingsRoute, ROUTES } from '../../../lib/routes';
+import type { ServerUser } from '../../../lib/server-auth';
 
 function parseUserFromResponse(data: unknown) {
   const parsed = parseAuthEnvelope(data);

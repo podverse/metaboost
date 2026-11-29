@@ -1,5 +1,6 @@
-import type { TermsPolicyPhase } from './terms-policy/index.js';
 import type { UserWithRelations } from '@metaboost/orm';
+
+import type { TermsPolicyPhase } from './terms-policy/index.js';
 
 /**
  * Safe shape for user in API responses. Only these fields may be returned.

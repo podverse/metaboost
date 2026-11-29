@@ -1,15 +1,14 @@
-import type { Bucket } from '@metaboost/helpers-requests';
-import type { BreadcrumbItem } from '@metaboost/ui';
-
-import { getLocale, getTranslations } from 'next-intl/server';
 import { cookies } from 'next/headers';
-import { redirect, notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
+import { getLocale, getTranslations } from 'next-intl/server';
 
 import { DEFAULT_PAGE_LIMIT, isTruthyQueryFlag } from '@metaboost/helpers';
 import { formatDateTimeReadable } from '@metaboost/helpers-i18n/client';
+import type { Bucket } from '@metaboost/helpers-requests';
+import type { BreadcrumbItem } from '@metaboost/ui';
 import {
-  BUCKET_DETAIL_BUCKETS_LIST_KEY,
   Breadcrumbs,
+  BUCKET_DETAIL_BUCKETS_LIST_KEY,
   BucketDetailPageLayout,
   getBucketDetailNavEntryFromCookieValue,
   getMessagesSortFromCookieValue,
@@ -33,8 +32,8 @@ import { mapBucketMessagesToListItems } from '../../../../lib/bucketMessagesMapS
 import {
   fetchBucket,
   fetchBucketAncestry,
-  fetchBucketSummary,
   fetchBucketNotificationPreference,
+  fetchBucketSummary,
   fetchChildBuckets,
   fetchMessagesPaginated,
 } from '../../../../lib/buckets';
@@ -48,10 +47,10 @@ import {
   TABLE_SORT_PREFS_COOKIE_NAME,
 } from '../../../../lib/cookies';
 import {
-  ROUTES,
   bucketDetailRoute,
   bucketNewRouteFromAncestry,
   bucketSettingsRoute,
+  ROUTES,
 } from '../../../../lib/routes';
 import { getServerUser } from '../../../../lib/server-auth';
 import { AddToRssPanel } from './AddToRssPanel';

@@ -1,14 +1,13 @@
-import 'server-only';
-
-import type { ManagementUserPermissions } from '../types/management-api';
-
 import { headers } from 'next/headers';
 
 import { request } from '@metaboost/helpers-requests';
 
 import { getServerManagementApiBaseUrl } from '../config/env';
-import { parseManagementMeEnvelope, type ManagementSessionUser } from './management-me-envelope';
+import type { ManagementUserPermissions } from '../types/management-api';
+import { type ManagementSessionUser, parseManagementMeEnvelope } from './management-me-envelope';
 import { getCookieHeader } from './server-request';
+
+import 'server-only';
 
 export type ServerUser = ManagementSessionUser;
 

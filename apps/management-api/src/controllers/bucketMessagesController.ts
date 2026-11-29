@@ -1,4 +1,3 @@
-import type { BucketType } from '@metaboost/helpers-requests';
 import type { Request, Response } from 'express';
 
 import {
@@ -7,6 +6,7 @@ import {
   MAX_PAGE_SIZE,
   parseNonNegativeIntegerQueryParam,
 } from '@metaboost/helpers';
+import type { BucketType } from '@metaboost/helpers-requests';
 import { BucketBlockedSenderService, BucketMessageService, BucketService } from '@metaboost/orm';
 
 import { messageToJson } from '../lib/messageToJson.js';

@@ -4,9 +4,8 @@ import type {
   PublicProductMembershipReadModelData,
   ResolvedProductMembership,
 } from '@metaboost/helpers';
-import type { UserWithRelations } from '@metaboost/orm';
-
 import { BILLING_LIST_PRICE_CURRENCY_CODE } from '@metaboost/helpers';
+import type { UserWithRelations } from '@metaboost/orm';
 
 export function toIsoUtcOrNull(value: Date | null | undefined): string | null {
   if (value === null || value === undefined) {

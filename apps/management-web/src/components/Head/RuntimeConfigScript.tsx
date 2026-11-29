@@ -1,6 +1,6 @@
-import type { ManagementWebRuntimeConfig } from '../../config/runtime-config';
-
 import Script from 'next/script';
+
+import type { ManagementWebRuntimeConfig } from '../../config/runtime-config';
 
 const serialize = (config: ManagementWebRuntimeConfig): string =>
   JSON.stringify(config).replace(/</g, '\\u003c');

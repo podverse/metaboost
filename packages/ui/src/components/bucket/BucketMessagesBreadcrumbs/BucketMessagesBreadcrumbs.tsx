@@ -1,7 +1,6 @@
 'use client';
 
 import type { BreadcrumbItem } from '@metaboost/ui';
-
 import { Breadcrumbs, Link } from '@metaboost/ui';
 
 export type BucketMessagesBreadcrumbsProps = {

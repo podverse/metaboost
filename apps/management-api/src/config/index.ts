@@ -2,7 +2,6 @@ import type {
   AccountSignupModeCapabilities as SharedAccountSignupModeCapabilities,
   AccountSignupModeValue,
 } from '@metaboost/helpers';
-
 import {
   getAccountSignupModeCapabilities as getSharedAccountSignupModeCapabilities,
   normalizeVersionPath,

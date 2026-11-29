@@ -1,10 +1,11 @@
-import 'server-only';
 import { cookies, headers } from 'next/headers';
 
 import { request } from '@metaboost/helpers-requests';
 
 import { getServerApiBaseUrl } from '../config/env';
-import { parseAuthEnvelope, parseAuthUserHeaderJson, type AuthUserPayload } from './auth-user';
+import { type AuthUserPayload, parseAuthEnvelope, parseAuthUserHeaderJson } from './auth-user';
+
+import 'server-only';
 
 export type ServerUser = AuthUserPayload;
 

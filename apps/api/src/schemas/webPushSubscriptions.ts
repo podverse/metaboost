@@ -1,11 +1,10 @@
-import type {
-  UpsertWebPushSubscriptionBody,
-  UpdateWebPushSubscriptionBody,
-} from '@metaboost/helpers-requests';
-
 import Joi from 'joi';
 
 import { SHORT_TEXT_MAX_LENGTH, URL_MAX_LENGTH } from '@metaboost/helpers';
+import type {
+  UpdateWebPushSubscriptionBody,
+  UpsertWebPushSubscriptionBody,
+} from '@metaboost/helpers-requests';
 
 const webPushKey = Joi.string().min(1);
 

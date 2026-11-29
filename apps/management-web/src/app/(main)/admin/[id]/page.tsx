@@ -1,12 +1,10 @@
-import type { ManagementUser } from '../../../../types/management-api';
-import type { CrudBit } from '@metaboost/helpers';
-import type { BreadcrumbItem } from '@metaboost/ui';
-
-import { getTranslations } from 'next-intl/server';
 import { notFound, redirect } from 'next/navigation';
+import { getTranslations } from 'next-intl/server';
 
+import type { CrudBit } from '@metaboost/helpers';
 import { bitmaskToFlags } from '@metaboost/helpers';
 import { request } from '@metaboost/helpers-requests';
+import type { BreadcrumbItem } from '@metaboost/ui';
 import {
   Breadcrumbs,
   ButtonLink,
@@ -21,9 +19,10 @@ import { ResourcePageCard } from '../../../../components/ResourcePageCard';
 import { getServerManagementApiBaseUrl } from '../../../../config/env';
 import { getCrudFlags, hasReadPermission } from '../../../../lib/main-nav';
 import { withDashboardBreadcrumb } from '../../../../lib/management-breadcrumbs';
-import { ROUTES, adminEditRoute } from '../../../../lib/routes';
+import { adminEditRoute, ROUTES } from '../../../../lib/routes';
 import { getServerUser } from '../../../../lib/server-auth';
 import { getCookieHeader } from '../../../../lib/server-request';
+import type { ManagementUser } from '../../../../types/management-api';
 
 type ViewAdminPageProps = {
   params: Promise<{ id: string }>;

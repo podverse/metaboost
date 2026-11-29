@@ -1,12 +1,11 @@
 'use client';
 
-import type { TableFilterBarColumn } from '@metaboost/ui';
-
 import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
 
 import { webBuckets } from '@metaboost/helpers-requests';
-import { ResourceTableWithFilter, type FilterableTableRow } from '@metaboost/ui';
+import type { TableFilterBarColumn } from '@metaboost/ui';
+import { type FilterableTableRow, ResourceTableWithFilter } from '@metaboost/ui';
 
 import { bucketTypeCellLabel } from '../lib/bucketTypeLabel';
 import { fetchDashboardBucketsTableSnapshot } from '../lib/client/dashboardBucketsListClient';

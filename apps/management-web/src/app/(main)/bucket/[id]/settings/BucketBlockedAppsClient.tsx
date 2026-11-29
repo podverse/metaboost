@@ -1,10 +1,9 @@
 'use client';
 
-import type { RegistryBucketAppPolicyItem } from '@metaboost/helpers-requests';
-
 import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+import type { RegistryBucketAppPolicyItem } from '@metaboost/helpers-requests';
 import { managementWebBuckets } from '@metaboost/helpers-requests';
 import {
   CheckboxField,

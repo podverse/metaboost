@@ -1,14 +1,14 @@
-import type { CreateBucketAdminBody, UpdateBucketAdminBody } from '../schemas/buckets.js';
-import type { UserWithRelations } from '@metaboost/orm';
 import type { Request, Response } from 'express';
 
 import { CRUD_BITS } from '@metaboost/helpers';
+import type { UserWithRelations } from '@metaboost/orm';
 import { BucketAdminService, UserService } from '@metaboost/orm';
 
 import { normalizeBucketMessageCrud } from '../lib/bucket-admin-permissions.js';
 import { getBucketContext } from '../lib/bucket-context.js';
 import { canManageBucketAdmins } from '../lib/bucket-policy.js';
 import { userToPublicSummary } from '../lib/userToJson.js';
+import type { CreateBucketAdminBody, UpdateBucketAdminBody } from '../schemas/buckets.js';
 
 /** Admin CRUD always includes read; enforce when serializing or persisting. */
 const ADMIN_CRUD_READ = CRUD_BITS.read;

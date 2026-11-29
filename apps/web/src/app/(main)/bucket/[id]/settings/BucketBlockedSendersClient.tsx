@@ -1,11 +1,10 @@
 'use client';
 
-import type { BucketBlockedSender } from '@metaboost/helpers-requests';
-
-import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { useCallback, useLayoutEffect, useMemo, useState } from 'react';
 
+import type { BucketBlockedSender } from '@metaboost/helpers-requests';
 import { webBuckets } from '@metaboost/helpers-requests';
 import { Button, Input, SectionWithHeading, Stack, Table, Text } from '@metaboost/ui';
 

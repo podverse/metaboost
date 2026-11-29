@@ -1,11 +1,10 @@
 'use client';
 
-import type { MainAppUser } from '../../types/management-api';
-
 import { request } from '@metaboost/helpers-requests';
 import { getSortPrefsFromCookie, getTableListStateEntryFromCookie } from '@metaboost/ui';
 
 import { getManagementApiBaseUrl } from '../../config/env';
+import type { MainAppUser } from '../../types/management-api';
 import { parseFilterColumns } from '../parseFilterColumns';
 
 type UsersResponse = {

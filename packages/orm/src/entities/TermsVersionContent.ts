@@ -1,6 +1,6 @@
-import type { TermsVersion } from './TermsVersion.js';
-
 import { Column, Entity, JoinColumn, OneToOne, PrimaryColumn } from 'typeorm';
+
+import type { TermsVersion } from './TermsVersion.js';
 
 @Entity('terms_version_content')
 export class TermsVersionContent {

@@ -1,15 +1,14 @@
-import type { BillingRenewalProviderAdapter } from '@metaboost/helpers';
-
 /**
  * Near-expiry renewal orchestration (stub adapter).
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+import type { BillingRenewalProviderAdapter } from '@metaboost/helpers';
 import { MembershipTier } from '@metaboost/helpers';
 import {
-  UserService,
   appDataSourceReadWrite,
   BillingRenewalOrchestratorService,
+  UserService,
 } from '@metaboost/orm';
 
 import { hashPassword } from '../lib/auth/hash.js';

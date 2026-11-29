@@ -1,6 +1,5 @@
 import type { RequestHandler } from 'express';
 import type { Store } from 'express-rate-limit';
-
 import { RedisStore } from 'rate-limit-redis';
 
 /**

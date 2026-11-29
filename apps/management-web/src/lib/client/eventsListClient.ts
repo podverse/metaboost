@@ -1,10 +1,9 @@
 'use client';
 
-import type { FilterableTableRow } from '@metaboost/ui';
-
 import { DEFAULT_PAGE_LIMIT } from '@metaboost/helpers';
 import { formatDateTimeReadable } from '@metaboost/helpers-i18n/client';
 import { request } from '@metaboost/helpers-requests';
+import type { FilterableTableRow } from '@metaboost/ui';
 import { getSortPrefsFromCookie, getTableListStateEntryFromCookie } from '@metaboost/ui';
 
 import { getManagementApiBaseUrl } from '../../config/env';

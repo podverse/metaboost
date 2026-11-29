@@ -1,8 +1,7 @@
 'use client';
 
 import type { TableFilterBarColumn } from '@metaboost/ui';
-
-import { ResourceTableWithFilter, type FilterableTableRow } from '@metaboost/ui';
+import { type FilterableTableRow, ResourceTableWithFilter } from '@metaboost/ui';
 
 import { termsVersionEditRoute } from '../lib/routes';
 

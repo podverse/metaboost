@@ -1,12 +1,11 @@
 'use client';
 
-import type { TableFilterBarColumn } from '@metaboost/ui';
-
 import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
 
 import { managementWebBuckets } from '@metaboost/helpers-requests';
-import { ResourceTableWithFilter, type FilterableTableRow } from '@metaboost/ui';
+import type { TableFilterBarColumn } from '@metaboost/ui';
+import { type FilterableTableRow, ResourceTableWithFilter } from '@metaboost/ui';
 
 import { fetchBucketsTableFromCookies } from '../lib/client/bucketsListClient';
 import { bucketEditRoute, bucketViewRoute } from '../lib/routes';

@@ -1,6 +1,6 @@
-import type { ManagementUser } from './ManagementUser.js';
+import { Column, Entity, JoinColumn, OneToOne, PrimaryColumn } from 'typeorm';
 
-import { Entity, PrimaryColumn, Column, OneToOne, JoinColumn } from 'typeorm';
+import type { ManagementUser } from './ManagementUser.js';
 
 export type EventVisibility = 'own' | 'all_admins' | 'all';
 

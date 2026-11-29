@@ -1,6 +1,6 @@
-import type { User } from './User.js';
-
 import { Column, Entity, JoinColumn, OneToOne, PrimaryColumn } from 'typeorm';
+
+import type { User } from './User.js';
 
 @Entity('user_membership')
 export class UserMembership {

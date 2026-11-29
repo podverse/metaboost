@@ -1,16 +1,15 @@
-import type { BreadcrumbItem } from '@metaboost/ui';
-
+import { notFound, redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { redirect, notFound } from 'next/navigation';
 
+import type { BreadcrumbItem } from '@metaboost/ui';
 import { Breadcrumbs, Container, Link, SectionWithHeading } from '@metaboost/ui';
 
 import { canCreateChildBuckets } from '../../../../../lib/bucket-authz';
 import { fetchBucket } from '../../../../../lib/buckets';
 import {
-  ROUTES,
-  bucketDetailRssNetworkAfterAddCancelRoute,
   bucketDetailRoute,
+  bucketDetailRssNetworkAfterAddCancelRoute,
+  ROUTES,
 } from '../../../../../lib/routes';
 import { getServerUser } from '../../../../../lib/server-auth';
 import { MbChildForm } from '../../../buckets/MbChildForm';

@@ -1,8 +1,5 @@
 'use client';
 
-import type { AuthTermsVersionPayload } from '../lib/auth-user';
-import type { AuthUserPayload } from '../lib/auth-user';
-
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
 import { AUTH_MESSAGE_LOGIN_FAILED, LOGOUT_REDIRECT_TIMEOUT_MS } from '@metaboost/helpers';
@@ -15,6 +12,8 @@ import {
 
 import { getSessionRefreshIntervalMs } from '../config/env';
 import { getApiBaseUrl } from '../lib/api-client';
+import type { AuthTermsVersionPayload } from '../lib/auth-user';
+import type { AuthUserPayload } from '../lib/auth-user';
 import { parseAuthEnvelope } from '../lib/auth-user';
 import { isPublicPath, ROUTES } from '../lib/routes';
 

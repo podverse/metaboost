@@ -1,8 +1,8 @@
-import type { Bucket } from './Bucket.js';
-
-import { Entity, PrimaryColumn, Column, OneToOne, JoinColumn } from 'typeorm';
+import { Column, Entity, JoinColumn, OneToOne, PrimaryColumn } from 'typeorm';
 
 import { SHORT_TEXT_MAX_LENGTH } from '@metaboost/helpers';
+
+import type { Bucket } from './Bucket.js';
 
 @Entity('bucket_settings')
 export class BucketSettings {

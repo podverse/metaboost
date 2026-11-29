@@ -2,7 +2,6 @@ process.env.ACCOUNT_SIGNUP_MODE = 'user_signup_email';
 
 import type { Express } from 'express';
 import type request from 'supertest';
-
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 /** Unique per file to avoid collisions when tests run in parallel. */

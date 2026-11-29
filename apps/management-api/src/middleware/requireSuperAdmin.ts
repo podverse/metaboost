@@ -1,4 +1,4 @@
-import type { Request, Response, NextFunction } from 'express';
+import type { NextFunction, Request, Response } from 'express';
 
 /**
  * Requires req.managementUser to be set (by requireManagementAuth) and to be super admin.

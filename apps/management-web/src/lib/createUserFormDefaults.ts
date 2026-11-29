@@ -3,7 +3,6 @@ import type {
   PremiumBillingCadence,
   ResolvedProductMembership,
 } from '@metaboost/helpers';
-
 import {
   DEFAULT_FREE_TRIAL_EXPIRATION,
   PRODUCT_MEMBERSHIP_DEFAULTS_FROM_ENV_FALLBACK,

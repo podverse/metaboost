@@ -1,10 +1,7 @@
-import type { CreateUserBody, UpdateUserBody, ChangeUserPasswordBody } from '../schemas/users.js';
-import type { SqlSortDirection } from '@metaboost/helpers';
-import type { PremiumBillingCadence, UserWithRelations } from '@metaboost/orm';
+import crypto from 'crypto';
 import type { Request, Response } from 'express';
 
-import crypto from 'crypto';
-
+import type { SqlSortDirection } from '@metaboost/helpers';
 import {
   flagsToBitmask,
   MembershipTier,
@@ -14,20 +11,22 @@ import {
 } from '@metaboost/helpers';
 import { getPasswordValidationMessages, resolveLocale } from '@metaboost/helpers-i18n';
 import { EVENT_ACTIONS, EVENT_TARGET_TYPES } from '@metaboost/management-orm';
+import type { PremiumBillingCadence, UserWithRelations } from '@metaboost/orm';
 import {
-  BucketAdminService,
-  UserService,
-  VerificationTokenService,
   appDataSourceRead,
   appDataSourceReadWrite,
+  BucketAdminService,
   User,
   UserBio,
+  UserService,
+  VerificationTokenService,
 } from '@metaboost/orm';
 
 import { config } from '../config/index.js';
 import { hashPassword } from '../lib/auth/hash.js';
 import { recordEvent } from '../lib/recordEvent.js';
 import { generateToken, getSetPasswordExpiry, hashToken } from '../lib/set-password-token.js';
+import type { ChangeUserPasswordBody, CreateUserBody, UpdateUserBody } from '../schemas/users.js';
 
 /**
  * Single place to serialize a main-app user for responses. Returns only safe, non-sensitive fields.

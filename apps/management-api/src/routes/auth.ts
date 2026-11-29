@@ -1,11 +1,10 @@
 import type { RequestHandler } from 'express';
-
 import { Router } from 'express';
 
 import * as authController from '../controllers/authController.js';
 import { loginRateLimiter, moderateAuthRateLimiter } from '../middleware/rateLimit.js';
 import { validateBody } from '../middleware/validateBody.js';
-import { loginSchema, changePasswordSchema, updateProfileSchema } from '../schemas/auth.js';
+import { changePasswordSchema, loginSchema, updateProfileSchema } from '../schemas/auth.js';
 
 export function createAuthRouter(requireAuth: RequestHandler): Router {
   const router = Router();

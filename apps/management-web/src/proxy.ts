@@ -1,13 +1,12 @@
 import type { NextRequest } from 'next/server';
-
 import { NextResponse } from 'next/server';
 
 import { getServerManagementApiBaseUrl } from './config/env';
-import { hasRuntimeConfig, setRuntimeConfig } from './config/runtime-config-store';
 import { fetchManagementWebRuntimeConfigFromSidecar } from './config/runtime-config.server';
+import { hasRuntimeConfig, setRuntimeConfig } from './config/runtime-config-store';
 import {
-  parseManagementMeEnvelope,
   type ManagementSessionUser,
+  parseManagementMeEnvelope,
 } from './lib/management-me-envelope';
 import { PUBLIC_PATHS, ROUTES } from './lib/routes';
 

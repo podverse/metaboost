@@ -1,6 +1,5 @@
 import type { ManagementUser } from '@metaboost/management-orm';
-
-import { ManagementEventService, type ActorType } from '@metaboost/management-orm';
+import { type ActorType, ManagementEventService } from '@metaboost/management-orm';
 
 export type RecordEventParams = {
   actor: ManagementUser;

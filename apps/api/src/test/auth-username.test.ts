@@ -5,7 +5,6 @@
  * Env (ACCOUNT_SIGNUP_MODE) is applied in `beforeAll` via `apiTestAuthEnv`.
  */
 import type { Express } from 'express';
-
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 

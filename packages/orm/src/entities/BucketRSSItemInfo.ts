@@ -1,8 +1,8 @@
-import type { Bucket } from './Bucket.js';
-
 import { Column, Entity, JoinColumn, OneToOne } from 'typeorm';
 
 import { URL_MAX_LENGTH } from '@metaboost/helpers';
+
+import type { Bucket } from './Bucket.js';
 
 @Entity('bucket_rss_item_info')
 export class BucketRSSItemInfo {

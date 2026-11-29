@@ -1,8 +1,8 @@
-import type { BucketMessage } from './BucketMessage.js';
-
 import { Column, Entity, JoinColumn, OneToOne, PrimaryColumn } from 'typeorm';
 
 import { SHORT_TEXT_MAX_LENGTH } from '@metaboost/helpers';
+
+import type { BucketMessage } from './BucketMessage.js';
 
 @Entity('bucket_message_value')
 export class BucketMessageValue {

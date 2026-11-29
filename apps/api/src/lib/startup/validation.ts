@@ -4,26 +4,25 @@
  * Requires AUTH_JWT_SECRET (min length 32, must not be a weak/predictable value).
  */
 import type { ValidationResult } from '@metaboost/helpers';
-
 import {
-  API_EXCHANGE_RATES_PROVIDER_DEFAULT_HOSTS,
   ACCOUNT_SIGNUP_MODE_ADMIN_ONLY_EMAIL,
   ACCOUNT_SIGNUP_MODE_ADMIN_ONLY_USERNAME,
   ACCOUNT_SIGNUP_MODE_USER_SIGNUP_EMAIL,
-  DEFAULT_METABOOST_REGISTRY_BASE_URL,
-  STANDARD_ENDPOINT_REGISTRY_DEFAULT_HOSTS,
+  API_EXCHANGE_RATES_PROVIDER_DEFAULT_HOSTS,
   buildHostnameAllowSet,
+  DEFAULT_METABOOST_REGISTRY_BASE_URL,
   hostnameAllowed,
   hostnameFromHttpUrl,
   isValidEnvBooleanToken,
-  normalizedAccountSignupMode,
   normalizeBaseUrl,
+  normalizedAccountSignupMode,
   parseCommaSeparatedHostExtras,
   parseEnvBooleanToken,
-  validateApiVersionPath,
+  STANDARD_ENDPOINT_REGISTRY_DEFAULT_HOSTS,
   validateAccountSignupMode as validateAccountSignupModeEnv,
-  validateJwtSecret,
+  validateApiVersionPath,
   validateHttpOrHttpsUrl,
+  validateJwtSecret,
   validateOptional,
   validatePositiveInteger,
   validatePositiveNumber,

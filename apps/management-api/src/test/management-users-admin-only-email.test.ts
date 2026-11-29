@@ -1,13 +1,12 @@
 process.env.ACCOUNT_SIGNUP_MODE = 'admin_only_email';
 
+import crypto from 'crypto';
 import type { Express } from 'express';
 import type request from 'supertest';
-
-import crypto from 'crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { MS_PER_SECOND, ONE_MINUTE_MS } from '@metaboost/helpers';
-import { VerificationToken, appDataSourceRead } from '@metaboost/orm';
+import { appDataSourceRead, VerificationToken } from '@metaboost/orm';
 
 /** Unique per file to avoid collisions when tests run in parallel. */
 const FILE_PREFIX = 'mgmt-users-admin-only';

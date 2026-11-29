@@ -1,12 +1,12 @@
-import type { CreateBucketRoleBody, UpdateBucketRoleBody } from '../schemas/buckets.js';
-import type { BucketRole } from '@metaboost/orm';
 import type { Request, Response } from 'express';
 
 import { PREDEFINED_BUCKET_ROLES } from '@metaboost/helpers';
+import type { BucketRole } from '@metaboost/orm';
 import { BucketRoleService } from '@metaboost/orm';
 
 import { normalizeBucketMessageCrud } from '../lib/bucket-admin-permissions.js';
 import { getBucketResolved } from '../lib/bucket-context.js';
+import type { CreateBucketRoleBody, UpdateBucketRoleBody } from '../schemas/buckets.js';
 
 function predefinedToJson(role: (typeof PREDEFINED_BUCKET_ROLES)[number]) {
   return {

@@ -1,8 +1,7 @@
-import type { Bucket, BucketAdmin } from '@metaboost/orm';
-
 import { describe, expect, it } from 'vitest';
 
 import { CRUD_BITS } from '@metaboost/helpers';
+import type { Bucket, BucketAdmin } from '@metaboost/orm';
 
 import {
   canCreateBucket,

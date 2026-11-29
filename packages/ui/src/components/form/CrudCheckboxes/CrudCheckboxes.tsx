@@ -1,8 +1,8 @@
 'use client';
 
-import type { CrudBit } from '@metaboost/helpers';
-
 import { useEffect, useRef } from 'react';
+
+import type { CrudBit } from '@metaboost/helpers';
 
 import { InfoIcon } from '../../feedback/InfoIcon/InfoIcon';
 import { Tooltip } from '../../feedback/Tooltip/Tooltip';

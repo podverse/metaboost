@@ -1,6 +1,6 @@
-import type { SessionCookieOptions } from '@metaboost/helpers';
 import type { Response } from 'express';
 
+import type { SessionCookieOptions } from '@metaboost/helpers';
 import { effectiveCookieDomainForSetCookie } from '@metaboost/helpers';
 
 export interface CookieOptions extends SessionCookieOptions {

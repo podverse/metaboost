@@ -1,6 +1,6 @@
-import type { BillingDomainEventType } from '@metaboost/helpers';
-
 import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from 'typeorm';
+
+import type { BillingDomainEventType } from '@metaboost/helpers';
 
 @Entity('billing_domain_event')
 export class BillingDomainEvent {

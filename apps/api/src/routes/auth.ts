@@ -1,8 +1,7 @@
-import type { AccountSignupModeCapabilities } from '../config/index.js';
 import type { RequestHandler } from 'express';
-
 import { Router } from 'express';
 
+import type { AccountSignupModeCapabilities } from '../config/index.js';
 import * as authController from '../controllers/authController.js';
 import * as billingController from '../controllers/billingController.js';
 import * as webPushSubscriptionsController from '../controllers/webPushSubscriptionsController.js';
@@ -10,16 +9,16 @@ import { asyncHandler } from '../middleware/asyncHandler.js';
 import { moderateAuthRateLimiter, strictAuthRateLimiter } from '../middleware/rateLimit.js';
 import { validateBody } from '../middleware/validateBody.js';
 import {
-  loginSchema,
-  signupSchema,
-  changePasswordSchema,
-  forgotPasswordSchema,
-  resetPasswordSchema,
-  createSetPasswordSchema,
-  requestEmailChangeSchema,
-  updateProfileSchema,
   acceptLatestTermsSchema,
+  changePasswordSchema,
   confirmEmailChangeSchema,
+  createSetPasswordSchema,
+  forgotPasswordSchema,
+  loginSchema,
+  requestEmailChangeSchema,
+  resetPasswordSchema,
+  signupSchema,
+  updateProfileSchema,
   verifyEmailSchema,
 } from '../schemas/auth.js';
 import {

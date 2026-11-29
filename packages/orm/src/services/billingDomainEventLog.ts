@@ -1,5 +1,6 @@
-import type { BillingDomainEventType } from '@metaboost/helpers';
 import type { EntityManager } from 'typeorm';
+
+import type { BillingDomainEventType } from '@metaboost/helpers';
 
 import { appDataSourceReadWrite } from '../data-source.js';
 import { BillingDomainEvent } from '../entities/BillingDomainEvent.js';

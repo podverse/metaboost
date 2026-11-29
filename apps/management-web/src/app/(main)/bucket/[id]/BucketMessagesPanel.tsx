@@ -1,9 +1,8 @@
 'use client';
 
-import type { BucketMessageListItem } from '@metaboost/ui';
-
 import { DEFAULT_PAGE_LIMIT } from '@metaboost/helpers';
 import { managementWebBucketMessages } from '@metaboost/helpers-requests';
+import type { BucketMessageListItem } from '@metaboost/ui';
 import { BucketMessageList, mergeBucketDetailNavInCookie, Pagination } from '@metaboost/ui';
 
 import { getManagementApiBaseUrl } from '../../../../config/env';

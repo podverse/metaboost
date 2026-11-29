@@ -1,9 +1,8 @@
-import type { CreateMbrssV1BoostBody } from '../../schemas/mbrssV1.js';
-import type { CreateMbV1BoostBody } from '../../schemas/mbV1.js';
-
 import { MAX_PUBLIC_BOOST_DISPLAY_MINIMUM_MINOR } from '@metaboost/helpers';
 import { BucketMessageService, BucketService } from '@metaboost/orm';
 
+import type { CreateMbrssV1BoostBody } from '../../schemas/mbrssV1.js';
+import type { CreateMbV1BoostBody } from '../../schemas/mbV1.js';
 import { convertToBaselineMinorAmount, getExchangeRates } from '../exchangeRates.js';
 import { notifyNewBucketMessage } from '../notifications/notifyNewBucketMessage.js';
 

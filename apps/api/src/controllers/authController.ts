@@ -1,3 +1,7 @@
+import type { Request, Response } from 'express';
+
+import { AUTH_MESSAGE_INVALID_CREDENTIALS, validatePassword } from '@metaboost/helpers';
+import { getPasswordValidationMessages, resolveLocale } from '@metaboost/helpers-i18n';
 import type {
   AcceptLatestTermsBody,
   ChangePasswordBody,
@@ -10,33 +14,29 @@ import type {
   UpdateProfileBody,
 } from '@metaboost/helpers-requests';
 import type { UserWithRelations } from '@metaboost/orm';
-import type { Request, Response } from 'express';
-
-import { AUTH_MESSAGE_INVALID_CREDENTIALS, validatePassword } from '@metaboost/helpers';
-import { getPasswordValidationMessages, resolveLocale } from '@metaboost/helpers-i18n';
 import {
+  RefreshTokenService,
   TermsVersionService,
   UserService,
-  VerificationTokenService,
-  RefreshTokenService,
   UserTermsAcceptanceService,
+  VerificationTokenService,
 } from '@metaboost/orm';
 
 import { config } from '../config/index.js';
-import { setSessionCookies, clearSessionCookies } from '../lib/auth/cookies.js';
-import { hashPassword, comparePassword } from '../lib/auth/hash.js';
+import { clearSessionCookies, setSessionCookies } from '../lib/auth/cookies.js';
+import { comparePassword, hashPassword } from '../lib/auth/hash.js';
 import { signAccessToken, verifyToken } from '../lib/auth/jwt.js';
 import {
   generateToken,
-  hashToken,
+  getEmailChangeExpiry,
   getEmailVerifyExpiry,
   getPasswordResetExpiry,
-  getEmailChangeExpiry,
+  hashToken,
 } from '../lib/auth/verification-token.js';
 import {
-  sendVerificationEmail,
-  sendPasswordResetEmail,
   sendEmailChangeVerificationEmail,
+  sendPasswordResetEmail,
+  sendVerificationEmail,
 } from '../lib/mailer/send.js';
 import { evaluateTermsPolicyForUser } from '../lib/terms-policy/index.js';
 import { userToJson } from '../lib/userToJson.js';

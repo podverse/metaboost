@@ -1,6 +1,6 @@
 'use client';
 
-import { TableWithFilter, type FilterableTableRow, type TableFilterBarColumn } from '@metaboost/ui';
+import { type FilterableTableRow, type TableFilterBarColumn, TableWithFilter } from '@metaboost/ui';
 
 export type { FilterableTableRow };
 

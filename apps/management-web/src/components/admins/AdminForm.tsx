@@ -1,20 +1,19 @@
 'use client';
 
-import type { CrudBit } from '@metaboost/helpers';
-import type {
-  ManagementAdminRoleItem,
-  CreateAdminBody,
-  EventVisibility,
-  UpdateAdminBody,
-} from '@metaboost/helpers-requests';
-import type { CrudFlags } from '@metaboost/ui';
-
-import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { useEffect, useMemo, useState } from 'react';
 
+import type { CrudBit } from '@metaboost/helpers';
 import { bitmaskToFlags, flagsToBitmask, validatePassword } from '@metaboost/helpers';
+import type {
+  CreateAdminBody,
+  EventVisibility,
+  ManagementAdminRoleItem,
+  UpdateAdminBody,
+} from '@metaboost/helpers-requests';
 import { managementWebAdminRoles, managementWebAdmins } from '@metaboost/helpers-requests';
+import type { CrudFlags } from '@metaboost/ui';
 import {
   Button,
   CrudCheckboxes,

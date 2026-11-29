@@ -1,7 +1,7 @@
-import type { BucketMessage } from '@metaboost/orm';
 import type { Request } from 'express';
 
 import { isNonNegativeInteger, parseNonNegativeIntegerQueryParam } from '@metaboost/helpers';
+import type { BucketMessage } from '@metaboost/orm';
 import { BucketMessageService, BucketService } from '@metaboost/orm';
 
 type ListFilteredBoostMessagesInput = {

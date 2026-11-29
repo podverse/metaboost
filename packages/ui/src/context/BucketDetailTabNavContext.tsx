@@ -1,8 +1,8 @@
 'use client';
 
-import type { BucketDetailNavTab } from '../components/table/bucketDetailNavCookie';
-
 import { createContext, useContext } from 'react';
+
+import type { BucketDetailNavTab } from '../components/table/bucketDetailNavCookie';
 
 export type BucketDetailTabNavContextValue = {
   selectTab: (tab: BucketDetailNavTab) => void;

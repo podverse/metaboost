@@ -1,12 +1,12 @@
+import { notFound, redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { redirect, notFound } from 'next/navigation';
 
 import { CRUD_BITS, formatUserLabel } from '@metaboost/helpers';
 import { request } from '@metaboost/helpers-requests';
 import { PageHeader, Text } from '@metaboost/ui';
 
 import { fetchBucket } from '../../../../../../../../lib/buckets';
-import { ROUTES, bucketSettingsAdminsRoute } from '../../../../../../../../lib/routes';
+import { bucketSettingsAdminsRoute, ROUTES } from '../../../../../../../../lib/routes';
 import { getServerUser } from '../../../../../../../../lib/server-auth';
 import { getCookieHeader, getServerApiBaseUrl } from '../../../../../../../../lib/server-request';
 import { EditBucketAdminFormClient } from '../../../../EditBucketAdminFormClient';

@@ -1,12 +1,11 @@
 'use client';
 
-import type { ManagementUser } from '../../types/management-api';
-
 import { DEFAULT_PAGE_LIMIT } from '@metaboost/helpers';
 import { request } from '@metaboost/helpers-requests';
 import { getSortPrefsFromCookie, getTableListStateEntryFromCookie } from '@metaboost/ui';
 
 import { getManagementApiBaseUrl } from '../../config/env';
+import type { ManagementUser } from '../../types/management-api';
 import { parseFilterColumns } from '../parseFilterColumns';
 import { ROUTES } from '../routes';
 

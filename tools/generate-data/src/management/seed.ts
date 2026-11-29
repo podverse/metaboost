@@ -1,6 +1,3 @@
-import type { CrudMatrix, SeedRuntimeOptions } from '../types.js';
-import type { ActorType, EventVisibility } from '@metaboost/management-orm';
-
 /**
  * Seeds the management DB with diverse personas, permissions, events, and refresh-token permutations.
  * Call only after loading apps/management-api .env so managementDataSource has DB_HOST/DB_PORT and DB_MANAGEMENT_*.
@@ -9,11 +6,12 @@ import { faker } from '@faker-js/faker';
 import bcrypt from 'bcrypt';
 import { v4 as uuidv4 } from 'uuid';
 
+import type { ActorType, EventVisibility } from '@metaboost/management-orm';
 import {
-  EVENT_ACTIONS,
-  managementDataSource,
   AdminPermissions,
+  EVENT_ACTIONS,
   ManagementAdminRole,
+  managementDataSource,
   ManagementEvent,
   ManagementRefreshToken,
   ManagementUser,
@@ -27,6 +25,7 @@ import {
   assertString,
   makeNamespacedValue,
 } from '../contracts.js';
+import type { CrudMatrix, SeedRuntimeOptions } from '../types.js';
 import { resolveManagementProfileCardinality } from '../types.js';
 import {
   cleanupManagementDataSource,

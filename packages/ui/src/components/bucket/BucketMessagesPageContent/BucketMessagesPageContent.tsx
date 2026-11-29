@@ -1,9 +1,8 @@
 'use client';
 
+import { ContentPageLayout } from '../../layout/ContentPageLayout/index';
 import type { BreadcrumbItem } from '../../navigation/Breadcrumbs/index';
 import type { BucketMessageListItem } from '../BucketMessageList/index';
-
-import { ContentPageLayout } from '../../layout/ContentPageLayout/index';
 import { BucketMessageList } from '../BucketMessageList/index';
 import { BucketMessagesBreadcrumbs } from '../BucketMessagesBreadcrumbs/index';
 

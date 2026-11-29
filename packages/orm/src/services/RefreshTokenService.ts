@@ -1,7 +1,6 @@
-import type { User } from '../entities/User.js';
-
 import { appDataSourceReadWrite } from '../data-source.js';
 import { RefreshToken } from '../entities/RefreshToken.js';
+import type { User } from '../entities/User.js';
 
 export class RefreshTokenService {
   static async createToken(

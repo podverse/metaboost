@@ -1,17 +1,17 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { managementWebBuckets } from '@metaboost/helpers-requests';
 import {
   Button,
-  Input,
+  CheckboxField,
   FormActions,
   FormContainer,
-  CheckboxField,
   InfoIcon,
+  Input,
   Link,
   Row,
   Stack,

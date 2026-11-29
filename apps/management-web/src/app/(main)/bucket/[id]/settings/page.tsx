@@ -1,18 +1,17 @@
-import type { BucketSettingsTab } from '../../../../../lib/routes';
-import type { ManagementBucket } from '@metaboost/helpers-requests';
-
-import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+import { getTranslations } from 'next-intl/server';
 
+import type { ManagementBucket } from '@metaboost/helpers-requests';
 import { request } from '@metaboost/helpers-requests';
 
 import { BucketForm } from '../../../../../components/buckets/BucketForm';
 import { getServerManagementApiBaseUrl } from '../../../../../config/env';
 import { hasReadPermission } from '../../../../../lib/main-nav';
+import type { BucketSettingsTab } from '../../../../../lib/routes';
 import {
-  bucketSettingsRoute,
   bucketSettingsAdminsRoute,
   bucketSettingsRolesRoute,
+  bucketSettingsRoute,
 } from '../../../../../lib/routes';
 import { getServerUser } from '../../../../../lib/server-auth';
 import { getCookieHeader } from '../../../../../lib/server-request';

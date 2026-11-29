@@ -1,11 +1,12 @@
-import { expect, type APIRequestContext } from '@playwright/test';
+import { randomUUID } from 'node:crypto';
+
+import { type APIRequestContext, expect } from '@playwright/test';
 import {
   buildSignedRequestHeaders,
   createAssertionClaims,
   hashRequestBody,
   signAppAssertion,
 } from 'metaboost-signing';
-import { randomUUID } from 'node:crypto';
 
 import { getE2EApiV1BaseUrl } from './apiBase';
 

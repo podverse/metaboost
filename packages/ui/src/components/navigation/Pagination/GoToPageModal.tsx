@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useState, useId, useEffect } from 'react';
+import { useEffect, useId, useState } from 'react';
 
 import { Button } from '../../form/Button/Button';
 import { Input } from '../../form/Input/Input';

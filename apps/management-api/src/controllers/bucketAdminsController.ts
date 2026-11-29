@@ -1,12 +1,12 @@
-import type { UpdateBucketAdminBody } from '../schemas/buckets.js';
-import type { UserWithRelations } from '@metaboost/orm';
 import type { Request, Response } from 'express';
 
 import { CRUD_BITS } from '@metaboost/helpers';
+import type { UserWithRelations } from '@metaboost/orm';
 import { BucketAdminService, UserService } from '@metaboost/orm';
 
 import { normalizeBucketMessageCrud } from '../lib/bucket-admin-permissions.js';
 import { getBucketResolved } from '../lib/bucket-context.js';
+import type { UpdateBucketAdminBody } from '../schemas/buckets.js';
 
 const ADMIN_CRUD_READ = CRUD_BITS.read;
 

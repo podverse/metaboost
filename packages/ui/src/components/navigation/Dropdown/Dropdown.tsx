@@ -1,12 +1,12 @@
 'use client';
 
 import {
+  type KeyboardEvent,
+  type ReactNode,
   useCallback,
   useEffect,
   useRef,
   useState,
-  type KeyboardEvent,
-  type ReactNode,
 } from 'react';
 
 import { Link } from '../Link/index';

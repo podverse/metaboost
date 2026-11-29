@@ -1,13 +1,14 @@
-import type {
-  DeprecateBillingPriceBody,
-  ScheduleBillingPriceBody,
-} from '../schemas/billingPrices.js';
 import type { Request, Response } from 'express';
 
 import {
   BILLING_PRICE_GOVERNANCE_DEFAULT_CURRENCY,
   BillingPriceGovernanceService,
 } from '@metaboost/orm';
+
+import type {
+  DeprecateBillingPriceBody,
+  ScheduleBillingPriceBody,
+} from '../schemas/billingPrices.js';
 
 const governance = new BillingPriceGovernanceService();
 

@@ -2,7 +2,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { ContentPageLayout, Link, SectionWithHeading, Stack, Text } from '@metaboost/ui';
 
-import { getMbV1OpenApiSpecUrl, getMbrssV1OpenApiSpecUrl } from '../../../../config/env';
+import { getMbrssV1OpenApiSpecUrl, getMbV1OpenApiSpecUrl } from '../../../../config/env';
 import { ROUTES } from '../../../../lib/routes';
 
 export default async function HowToDevelopersPage() {

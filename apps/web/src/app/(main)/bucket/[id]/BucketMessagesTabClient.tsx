@@ -1,11 +1,10 @@
 'use client';
 
-import type { Bucket } from '@metaboost/helpers-requests';
-import type { BucketMessageListItem } from '@metaboost/ui';
-
 import { useLocale, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import type { Bucket } from '@metaboost/helpers-requests';
+import type { BucketMessageListItem } from '@metaboost/ui';
 import {
   getBucketDetailNavEntryFromCookie,
   getMessagesSortFromCookie,

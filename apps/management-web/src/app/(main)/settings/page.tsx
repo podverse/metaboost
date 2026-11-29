@@ -1,7 +1,6 @@
-import type { AccountSettingsTab } from '../../../lib/routes';
-
 import { redirect } from 'next/navigation';
 
+import type { AccountSettingsTab } from '../../../lib/routes';
 import { ROUTES } from '../../../lib/routes';
 import { getServerUser } from '../../../lib/server-auth';
 import { SettingsContent } from './SettingsContent';

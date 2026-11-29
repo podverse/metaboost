@@ -1,6 +1,5 @@
-import type { RegistryAppRecord } from './types.js';
-
 import { buildAppRegistryRecordUrl } from '../../config/standardEndpointRegistry.js';
+import type { RegistryAppRecord } from './types.js';
 
 export type LoadAppRecordFailureReason = 'not_found' | 'unavailable';
 

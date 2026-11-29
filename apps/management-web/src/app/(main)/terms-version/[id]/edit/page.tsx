@@ -1,10 +1,9 @@
-import type { ManagementTermsVersion } from '@metaboost/helpers-requests';
-import type { BreadcrumbItem } from '@metaboost/ui';
-
-import { getTranslations } from 'next-intl/server';
 import { notFound, redirect } from 'next/navigation';
+import { getTranslations } from 'next-intl/server';
 
+import type { ManagementTermsVersion } from '@metaboost/helpers-requests';
 import { request } from '@metaboost/helpers-requests';
+import type { BreadcrumbItem } from '@metaboost/ui';
 import { Breadcrumbs, ContentPageLayout, Stack } from '@metaboost/ui';
 
 import { ManagementBreadcrumbLink } from '../../../../../components/ManagementBreadcrumbLink';

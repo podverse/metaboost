@@ -1,11 +1,10 @@
 'use client';
 
-import type { BucketMessageListItem } from '@metaboost/ui';
-
 import { useRouter } from 'next/navigation';
 
 import { DEFAULT_PAGE_LIMIT } from '@metaboost/helpers';
 import { webBuckets } from '@metaboost/helpers-requests';
+import type { BucketMessageListItem } from '@metaboost/ui';
 import { BucketMessageList, mergeBucketDetailNavInCookie, Pagination } from '@metaboost/ui';
 
 import { getApiBaseUrl } from '../../../../lib/api-client';

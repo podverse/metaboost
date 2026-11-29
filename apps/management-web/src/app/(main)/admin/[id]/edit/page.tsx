@@ -1,22 +1,21 @@
-import type { AdminFormInitialValues } from '../../../../../components/admins/AdminForm';
-import type { ManagementUser } from '../../../../../types/management-api';
-import type { BreadcrumbItem } from '@metaboost/ui';
-
-import { getTranslations } from 'next-intl/server';
 import { notFound, redirect } from 'next/navigation';
+import { getTranslations } from 'next-intl/server';
 
 import { request } from '@metaboost/helpers-requests';
+import type { BreadcrumbItem } from '@metaboost/ui';
 import { Breadcrumbs, ContentPageLayout } from '@metaboost/ui';
 
+import type { AdminFormInitialValues } from '../../../../../components/admins/AdminForm';
 import { AdminForm } from '../../../../../components/admins/AdminForm';
 import { ManagementBreadcrumbLink } from '../../../../../components/ManagementBreadcrumbLink';
 import { ResourcePageCard } from '../../../../../components/ResourcePageCard';
 import { getServerManagementApiBaseUrl } from '../../../../../config/env';
 import { getCrudFlags } from '../../../../../lib/main-nav';
 import { withDashboardBreadcrumb } from '../../../../../lib/management-breadcrumbs';
-import { ROUTES, adminViewRoute } from '../../../../../lib/routes';
+import { adminViewRoute, ROUTES } from '../../../../../lib/routes';
 import { getServerUser } from '../../../../../lib/server-auth';
 import { getCookieHeader } from '../../../../../lib/server-request';
+import type { ManagementUser } from '../../../../../types/management-api';
 
 type EditAdminPageProps = {
   params: Promise<{ id: string }>;

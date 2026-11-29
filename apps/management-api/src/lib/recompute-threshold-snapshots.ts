@@ -1,5 +1,5 @@
 import { MAX_PUBLIC_BOOST_DISPLAY_MINIMUM_MINOR } from '@metaboost/helpers';
-import { BucketService, appDataSourceRead, appDataSourceReadWrite } from '@metaboost/orm';
+import { appDataSourceRead, appDataSourceReadWrite, BucketService } from '@metaboost/orm';
 
 import { convertToBaselineMinorAmount, getExchangeRates } from './exchangeRates.js';
 

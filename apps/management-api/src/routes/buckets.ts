@@ -1,5 +1,4 @@
 import type { RequestHandler } from 'express';
-
 import { Router } from 'express';
 
 import * as bucketAdminInvitationsController from '../controllers/bucketAdminInvitationsController.js';
@@ -11,14 +10,14 @@ import * as bucketsController from '../controllers/bucketsController.js';
 import { requireCrud } from '../middleware/requireCrud.js';
 import { validateBody } from '../middleware/validateBody.js';
 import {
+  addBlockedAppSchema,
+  createBucketAdminInvitationSchema,
+  createBucketRoleSchema,
   createBucketSchema,
   createChildBucketSchema,
-  updateBucketSchema,
-  createBucketAdminInvitationSchema,
   updateBucketAdminSchema,
-  createBucketRoleSchema,
   updateBucketRoleSchema,
-  addBlockedAppSchema,
+  updateBucketSchema,
 } from '../schemas/buckets.js';
 
 export function createBucketsRouter(requireAuth: RequestHandler): Router {
