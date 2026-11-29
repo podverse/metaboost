@@ -6,7 +6,7 @@ export class BucketAdminService {
     const repo = appDataSourceRead.getRepository(BucketAdmin);
     return repo.find({
       where: { bucketId },
-      relations: ['user', 'user.credentials', 'user.bio'],
+      relations: { user: { credentials: true, bio: true } },
       order: { createdAt: 'ASC' },
     });
   }

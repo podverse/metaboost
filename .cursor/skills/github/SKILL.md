@@ -64,8 +64,8 @@ grep -r "@types/node" --include="package.json"
 
 1. Identify affected workspaces
 2. Update versions consistently
-3. On macOS after lockfile Linux refresh: `./scripts/development/update-lockfile-linux.sh`, then
-   host `npm install` (see **native-deps-platform-mismatch**)
+3. On macOS, refresh the lockfile with `./scripts/development/update-lockfile-linux.sh`. That
+   script does not change host `node_modules`.
 4. Operator runs `npm run lint` and targeted tests
 
 ## Git history for PRs

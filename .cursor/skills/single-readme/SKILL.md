@@ -6,6 +6,8 @@ version: 1.0.0
 
 # Single README (Metaboost)
 
+Full-path documentation names and plan index names are **documentation-conventions**. This file keeps two Metaboost checks: one `README.md`, at the repo root, and one `INDEX.md`, at `.cursor/skills/INDEX.md`.
+
 The **Metaboost monorepo must have exactly one README.md**, at the **repository root** (`README.md`).
 
 ## Do

@@ -10,7 +10,9 @@ Two workflows cover release artifacts:
 | `staging`  | Full build + push    | `X.Y.Z-staging.N` (N via Git ref API)   | `staging`         |
 | `main`     | Promote (crane copy) | `X.Y.Z` (from root `package.json` base) | `latest`          |
 
-**GitHub Releases:** Staging prereleases and main production releases get a short auto-generated description. Maintain richer notes on GitHub when needed.
+**GitHub Releases:** Staging prereleases and the main production release use the committed
+`release-notes/X.Y.Z.md` file (formal version from root `package.json`, suffix removed). The
+staging sync refuses while `release-notes/scratchpad.md` still has entries.
 
 **Promotion scripts** (under `scripts/publish/`): `sync-develop-to-staging.sh`, then (after a green staging build, when you want RTM) `sync-staging-to-main.sh`. Use **`staging`** for preprod builds and **`main`** to ship. Do **not** update **`main` directly from `develop`**; **`main`** only advances from **`staging`**.
 
@@ -40,7 +42,12 @@ Pre-release image tags use **`X.Y.Z-staging.N`** and a floating **`:staging`** s
 
 ## What the staging branch is for
 
-The **`staging`** branch is the preprod build line. Default development branch remains **`develop`**. When you fast-forward `staging` from `develop` (or run **Publish (staging)** via **Run workflow** on a chosen ref), the GitHub Action validates, reserves `X.Y.Z-staging.N`, builds images, pushes to GHCR, verifies tags, creates a matching **Git tag**, and creates/updates a **prerelease GitHub Release** with a short auto-generated description.
+The **`staging`** branch is the preprod build line. The default development branch is
+**`develop`**.
+When you fast-forward `staging` from `develop` (or run **Publish (staging)** via **Run workflow**
+on a chosen ref), the GitHub Action validates, reserves `X.Y.Z-staging.N`, builds images, pushes
+to GHCR, verifies tags, creates a matching **Git tag**, and creates a **prerelease GitHub
+Release** whose body is `release-notes/X.Y.Z.md`.
 
 No Kubernetes manifests are applied from this repo to remote clusters. Clusters consume image pins from your **GitOps** repository (e.g. Argo CD `Application` `targetRevision`, Kustomize `newTag`).
 

@@ -14,8 +14,9 @@
           nodejs_24
           git
           kubectl
+          kustomize
           age
-          postgresql
+          postgresql_18
         ];
         shellHook = ''
           echo "Metaboost (Node $(node -v))"

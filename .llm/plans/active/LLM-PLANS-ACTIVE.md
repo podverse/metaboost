@@ -8,3 +8,9 @@ In-progress multi-step plan sets (one directory per feature or initiative). **No
   move each finished `NN-*.md` to `completed/<set>/`, then move the whole set to `plans/completed/`
   when all prompts are complete.
 - See [LLM.md](/.llm/LLM.md).
+
+## metaboost-refresh
+
+Scoped briefs for bringing this repo back in line with current Podverse practice, without
+changing product behavior. Worktrees and merge order:
+[00-WORKTREES.md](metaboost-refresh/00-WORKTREES.md).

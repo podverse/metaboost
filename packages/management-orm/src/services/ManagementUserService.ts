@@ -41,7 +41,7 @@ export class ManagementUserService {
     const repo = managementDataSource.getRepository(ManagementUser);
     return repo.findOne({
       where: { credentials: { username } },
-      relations: ['credentials', 'bio', 'permissions'],
+      relations: { credentials: true, bio: true, permissions: true },
     });
   }
 
@@ -49,7 +49,7 @@ export class ManagementUserService {
     const repo = managementDataSource.getRepository(ManagementUser);
     return repo.findOne({
       where: { bio: { displayName } },
-      relations: ['credentials', 'bio', 'permissions'],
+      relations: { credentials: true, bio: true, permissions: true },
     });
   }
 
@@ -57,7 +57,7 @@ export class ManagementUserService {
     const repo = managementDataSource.getRepository(ManagementUser);
     return repo.findOne({
       where: { isSuperAdmin: true },
-      relations: ['credentials', 'bio', 'permissions'],
+      relations: { credentials: true, bio: true, permissions: true },
     });
   }
 
@@ -65,7 +65,7 @@ export class ManagementUserService {
     const repo = managementDataSource.getRepository(ManagementUser);
     return repo.findOne({
       where: { id },
-      relations: ['credentials', 'bio', 'permissions'],
+      relations: { credentials: true, bio: true, permissions: true },
     });
   }
 
@@ -74,7 +74,7 @@ export class ManagementUserService {
     const repo = managementDataSource.getRepository(ManagementUser);
     return repo.find({
       where: { isSuperAdmin: false },
-      relations: ['credentials', 'bio', 'permissions'],
+      relations: { credentials: true, bio: true, permissions: true },
       order: { createdAt: 'ASC' },
     });
   }
@@ -110,7 +110,7 @@ export class ManagementUserService {
     if (!hasSearch) {
       if (orderBy === 'createdAt') {
         const [admins, total] = await repo.findAndCount({
-          relations: ['credentials', 'bio', 'permissions'],
+          relations: { credentials: true, bio: true, permissions: true },
           order: { createdAt: orderDir },
           take: limit,
           skip: offset,

@@ -1,0 +1,58 @@
+---
+description: Log shipped changes to the release scratchpad for later release notes
+alwaysApply: true
+---
+
+# Log changes to the release scratchpad
+
+When you finish a change to something that ships, append an entry to
+`release-notes/scratchpad.md` in the same working tree as the change, so the entry is committed
+with it. Do this before your final response, without being asked.
+
+The scratchpad is raw material. **abcreleasenotes** later decides which entries reach the GitHub
+release notes, rewrites them for each audience, and removes the entries. Be more descriptive
+here than any release note would be, and do not decide the audience yourself.
+
+The file keeps this description line. It is not an entry. Append entries after it:
+
+`Unreleased change entries. abcreleasenotes moves them into release notes and removes them.`
+
+## What gets an entry
+
+Anything that changes behavior of a shipped surface: features, fixes, user-visible copy, API
+request or response changes, server behavior, env vars, migrations, and GitOps keys.
+
+No entry for: plan files, abcmemory, tests alone, comments, and refactors with no behavior
+change. When unsure, add the entry; abcreleasenotes can drop it.
+
+## Entry format
+
+Append at the end of the file. One entry per change, separated by a blank line:
+
+```markdown
+## Short title of the change
+
+- Surfaces: api, web
+- Change: what changed, in enough detail that a later agent can write the note without the diff
+- Who notices: who would see it after it ships
+- Operator steps: none, or the step someone running the software must take
+```
+
+Name the surfaces (api, web, management-api, management-web, metaboost-signing, k8s), what
+changed, who would notice, and any step someone running the software must take. Leave out
+secrets, account ids, and anything else **public-repo-no-secrets** forbids.
+
+## Plan prompts that run at the same time
+
+A plan-set prompt that shares a phase with other prompts does not write the scratchpad. It puts
+its entry in its final message under "Release notes entry". The set's last prompt, which always
+runs alone, appends every such entry from `.artifacts/plan-runner/<set>/`.
+
+## Keeping it clean
+
+- Never edit or remove another change's entry, except during abcreleasenotes.
+- A merge conflict in the scratchpad keeps both sides.
+- The staging sync refuses while the scratchpad has entries. Run **abcreleasenotes** to clear
+  them. Do not remove entries any other way. Leave the description line.
+
+Process: [abcreleasenotes skill](/.cursor/skills/abcreleasenotes/SKILL.md).

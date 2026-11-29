@@ -12,13 +12,15 @@ validation flows that affect build execution order.
 
 From repo root, build in this order:
 
-1. `npm run build:packages` — `@metaboost/helpers` first, then parallel helper packages, then
-   `orm` / `management-orm`, then `helpers-i18n` (see root `package.json` `build:packages` script)
-2. `npm run build:apps` — api, management-api, web, sidecars, management-web
+1. `npm run build:packages` — one workspace at a time, in this order: `@metaboost/helpers`,
+   the other helper packages, `metaboost-signing`, `@metaboost/rss-parser`, `orm`,
+   `management-orm`, then `helpers-i18n` (see root `package.json` `build:packages`)
+2. `npm run build:apps` — api, management-api, web, web sidecar, management-web,
+   management-web sidecar
 
-For local dev and CI, prefer **`build:packages` then `build:apps`**. Root `npm run build` runs
-`npm run build --workspaces --if-present`; do not rely on it alone for a clean first-time build when
-package `dist/` outputs are missing.
+Root `npm run build` runs `build:packages`, then `build:apps`. CI calls those two scripts
+separately and does not call root `build`. The lists use package names. An npm path filter
+such as `apps/web` also selects `apps/web/sidecar`.
 
 ## Why
 

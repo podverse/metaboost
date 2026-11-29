@@ -6,3 +6,5 @@ Reusable agent-facing prompt snippets (abcmemory). One topic per kebab-case `.md
 - Do not put human plan/history templates here — use `.llm/templates/` instead.
 - When the user says **abcremember** with prompt-shaped guidance, prefer this directory.
 - See **abcmemory** skill and [LLM-TEMPLATES.md](/.llm/templates/LLM-TEMPLATES.md).
+- `abcplan/plan-COPY-PASTA.md` is the planning-run template for `./scripts/abcplan/run.sh`.
+- `abctest/*-COPY-PASTA.md` are the templates for `./scripts/abctest/run.sh`.

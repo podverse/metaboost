@@ -18,14 +18,14 @@ Each app with i18n (`apps/web`, `apps/management-web`) and the backend package (
 
 ## Commands (run from repo root)
 
-- **`npm run i18n:sync`** — Sync originals from en-US for web, management-web, and helpers-i18n: add any keys present in en-US but missing in other locales’ originals with **empty string** (do not put English into es or other locale files; those must be in the target language, e.g. Spanish for es). Run after adding keys to en-US so key parity is achieved; then translate empty keys to the locale language. The **compile** step does not sync from en-US; sync is done by this script or by the i18n workflow.
+- **`npm run i18n:sync`** — Sync originals from en-US for web, management-web, and helpers-i18n: add any keys present in en-US but missing in other locales’ originals with **empty string** (do not put English into es or other locale files; those must be in the target language, e.g. Spanish for es). Run after adding keys to en-US so key parity is achieved; then translate empty keys to the locale language. The **compile** step does not sync from en-US. Run this script locally.
 - **`npm run i18n:compile`** — For web, management-web, and **helpers-i18n**: sync override file structure **from each locale’s originals** (new keys get empty string in overrides), then merge originals + overrides into compiled. Run after changing originals or overrides.
 - **`npm run i18n:validate`** — Check that all locale files (originals + overrides) have the same keys **and key order** as `en-US`; **en-US** originals must have no empty values; non–en-US originals may have empty (pending translation). Overrides match structure. Validates web, management-web, and helpers-i18n. Run in CI and locally before committing i18n changes.
 
 ## Adding or changing keys
 
 1. Edit **`i18n/originals/en-US.json`** in the app (or in each app/package that has the key). Use nested keys and namespaces (e.g. `auth.login.title`, `common.loading`, `ui.auth.login.email`). Do **not** leave empty values in en-US.
-2. **Other locales:** Run **`npm run i18n:sync`** then **`npm run i18n:compile`** so originals and overrides for other locales get the new keys (sync adds missing keys with empty string; do not put English in es or other locale files—translate to the target language, e.g. Spanish for es). Alternatively, merge to the mainline branch and let the **i18n workflow** run sync + compile + validate; then add translations for any new empty keys.
+2. **Other locales:** Run **`npm run i18n:sync`** then **`npm run i18n:compile`** so originals and overrides for other locales get the new keys (sync adds missing keys with empty string; do not put English in es or other locale files—translate to the target language, e.g. Spanish for es).
 3. Run **`npm run i18n:validate`** to confirm (same keys and key order as en-US; only en-US must have no empty).
 4. In code: `useTranslations('auth')` then `t('login.title')`, or `useTranslations('ui')` then `t('auth.login.email')` for UI package keys.
 
@@ -83,15 +83,18 @@ contain only `RUNTIME_CONFIG_URL`.
 | UI keys reference                     | `packages/ui/I18N-KEYS.md`                                                                                                                                                                              |
 | Full doc                              | `docs/localization/I18N.md`                                                                                                                                                                             |
 
-## i18n workflow (Podverse-style)
+## i18n workflow
 
-When en-US changes are pushed to **develop**, `.github/workflows/i18n.yml` runs: **sync** originals from en-US (add missing keys with en-US value), **compile** (sync overrides from each locale’s originals, merge to compiled), **validate**, then commit and push originals + overrides if changed (message: `chore: sync i18n keys from en-US [bot]`). No LLM; key parity is achieved by the sync script. Locally you can run `npm run i18n:sync` then `npm run i18n:compile` to get the same result before pushing.
+`.github/workflows/i18n.yml` runs on pull requests that touch i18n originals,
+`scripts/i18n/validate.mjs`, or the root `package.json`. It runs `npm run i18n:validate`.
+Sync and compile stay local: `npm run i18n:sync`, then `npm run i18n:compile`. Compiled catalogs
+stay gitignored.
 
 ## Quick checklist when you add or change strings
 
 - [ ] Add or edit key in `apps/<app>/i18n/originals/en-US.json` (no empty values).
 - [ ] If the string is from `@metaboost/ui`, add/update key in `packages/ui/I18N-KEYS.md` and ensure each app’s `ui` object has it.
-- [ ] Run `npm run i18n:sync` then `npm run i18n:compile` (or merge to develop and let the workflow do it).
+- [ ] Run `npm run i18n:sync` then `npm run i18n:compile`.
 - [ ] Run `npm run i18n:validate`.
 - [ ] Use `useTranslations('namespace')` and `t('key')` in code (or pass translated strings as props from app to UI components).
 

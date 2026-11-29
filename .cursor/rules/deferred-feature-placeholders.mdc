@@ -1,0 +1,61 @@
+---
+description: A visible placeholder for deferred work explains itself when interacted with, and never persists or fakes state
+globs:
+  - "apps/web/src/**/*.tsx"
+  - "apps/management-web/src/**/*.tsx"
+  - "packages/ui/src/**/*.tsx"
+alwaysApply: false
+---
+
+# Placeholders for deferred features answer when you touch them
+
+Sometimes a plan keeps a product affordance **visible** while its implementation is deferred, so the
+idea is not silently lost. That placeholder has one job: tell the user the feature is not available
+yet **at the moment they reach for it**, and change nothing.
+
+## Required
+
+- **Interaction is how the user learns.** The control looks and behaves like a control; pressing it
+  shows a short message saying the feature is not available yet. People discover availability by
+  trying things, and standing "not available yet" text next to every deferred control turns the UI
+  into a list of what we have not built.
+- **The message is a response, not a label.** It appears because of the interaction and goes away.
+  It is not permanent copy sitting under the control, and it is not a caption crowding an icon row.
+- **i18n like any other copy.** The message is a sentence, so it stays sentence case. Chrome
+  around it follows [`ui-copy-casing`](/.cursor/rules/ui-copy-casing.mdc). Prefer one shared
+  "not available yet" string per app over a bespoke sentence per control.
+- **Nothing changes.** No state flips, nothing is written to storage, no request is sent, no spinner
+  runs. A control that flips and forgets reads as a bug; a remembered setting the product cannot
+  honor is a promise broken on every launch.
+- **Accessible.** The control keeps a real accessible name. Because it is interactive, it must
+  not claim to be disabled. The message must be announced when it appears.
+
+## Mechanism
+
+Use `Modal` from `@metaboost/ui` on web and management-web. The message is a dialog
+(`role="dialog"`) or an `aria-live` notice so a screen reader hears it. Do not add a second
+modal component, and do not add a toast system, for this message.
+
+## Don't
+
+- Don't ship a disabled control with a caption explaining the absence. The control stays enabled
+  and explains itself when pressed.
+- Don't persist a value the product cannot honor, and don't add storage for a feature that is
+  not built. The next agent will find the wiring and assume the feature half-exists.
+- Don't hide the real state behind optimistic UI — nothing is pending, so nothing should spin.
+- Don't let the message imply a date or a plan ("in the next release").
+- Don't cite the deferral's plan or step number in a code comment
+  ([`comments-future-forward`](/.cursor/rules/comments-future-forward.mdc)). The file only needs
+  to be honest about today.
+
+## Where the reasoning lives
+
+The placeholder answers what the user sees. Open questions — who can use it, defaults, storage,
+which app gets it — stay in the plan that deferred the work. If the deferral also constrains
+future edits, give it a rule so the constraint is enforced rather than remembered.
+
+## Related
+
+- **entitlement-gating-rollout** — a feature that exists and is gated is a different case
+- [`screen-reader-accessibility`](/.cursor/rules/screen-reader-accessibility.mdc) — the message
+  needs to reach a screen reader user
