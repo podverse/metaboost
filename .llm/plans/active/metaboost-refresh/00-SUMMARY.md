@@ -109,8 +109,9 @@ port starts from Podverse's shipped code (`packages/ui/src/lib/customThemes/`,
 ## Shared tools already in use
 
 - `llm-guidance` submodule for rules and skills that are the same text in every repo.
-- Sibling `plan-runner` (`../plan-runner`). Plan 07 adds the wrapper Podverse has. Do not
-  fork plan-runner.
+- Sibling `agent-tools` (`../agent-tools`). Plan-runner is `../agent-tools/plan-runner`.
+  Plan 07 adds the wrapper Podverse has. Do not fork plan-runner or add a `../plan-runner`
+  directory.
 - New practice rules stay in this repo. They are adapted (no mobile, no podcast, no v4).
   Moving them into `llm-guidance` waits until a second consumer would use the same text.
 

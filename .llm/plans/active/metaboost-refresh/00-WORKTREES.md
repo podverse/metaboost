@@ -8,6 +8,17 @@ on `develop`. It is plan 15.
 MetaBoost has no `.vscode/terminals.json` yet (plan 14 adds a Root tab). Run the blocks
 below from a terminal whose cwd is the checkout the block names.
 
+Phase 1 can run unattended from this checkout. The runner is `../agent-tools/plan-runner`.
+There is no `../plan-runner` directory.
+
+```bash
+node ../agent-tools/plan-runner/run-plan-set.mjs metaboost-refresh --worktrees
+```
+
+That command creates the eight phase-1 worktrees, runs prompts that share a branch in order,
+and runs different branches at the same time. It stops before phase 2. The blocks below are
+the same lanes when you want a window per branch instead.
+
 Fish paste. Each fence is valid fish. Do not insert a bash heredoc.
 
 ## Before any worktree

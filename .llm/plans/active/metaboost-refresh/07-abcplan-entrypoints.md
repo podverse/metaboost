@@ -5,8 +5,8 @@
 ## Goal
 
 Let this repo run plan-runner the way Podverse does: a wrapper script, the skills that
-write plan sets, and a worktree helper. plan-runner stays the sibling checkout
-`../plan-runner`. Do not fork it.
+write plan sets, and a worktree helper. plan-runner stays the tool at
+`../agent-tools/plan-runner`. Do not fork it. Do not recreate a `../plan-runner` directory.
 
 ## Constraints
 
@@ -30,7 +30,7 @@ write plan sets, and a worktree helper. plan-runner stays the sibling checkout
 - Podverse `.cursor/prompts/abcplan/` and `.cursor/prompts/abctest/`
 - Podverse `.cursor/rules/copy-pasta-recommend-model.mdc`
 - This repo's `.cursor/skills/git-worktree-sibling/SKILL.md` and root `Makefile`
-- Sibling `../plan-runner/README.md` if present
+- Sibling `../agent-tools/plan-runner/README.md` if present
 
 Skip `abce2efulltestdebug` and `abce2etestdebug` when they assume Maestro or Podverse
 report paths. MetaBoost E2E is `make e2e_*`. A thin pointer inside `abctestall` is
@@ -39,7 +39,7 @@ enough if the Podverse debug skills do not apply.
 ## Steps
 
 1. Read `run.sh` and the prompt templates. Copy them and replace Podverse path names.
-   The runner directory remains `../plan-runner`.
+   The runner directory remains `../agent-tools/plan-runner`.
 2. Copy `find-stops.mjs` and `abctest/run.sh` the same way. Point templates at
    `.cursor/prompts/abctest/`.
 3. Add `scripts/start-feature-worktree.sh` and `makefiles/git/Makefile.git.mk` with a
@@ -79,8 +79,8 @@ enough if the Podverse debug skills do not apply.
 - Installing plan-runner. The PR body tells the operator, once per machine:
 
 ```bash
-npm --prefix ../plan-runner install
-node ../plan-runner/run-plan-set.mjs --login
+npm --prefix ../agent-tools/plan-runner install
+node ../agent-tools/plan-runner/run-plan-set.mjs --login
 ```
 
 ## Verification
