@@ -2,8 +2,9 @@
 
 This document preserves the **optional human workflow** for maintaining notes under `.llm/history/`. It is **not** Cursor agent policy. The file is listed in `.cursorignore` so IDE AI features do not load it by default.
 
-When a PR merges to `develop`, `.github/workflows/complete-feature.yml` may archive matching
-`.llm/history/active/<feature-name>/` folders automatically (see [.llm/LLM.md](/.llm/LLM.md)).
+Merges to `develop` leave `.llm/history/` where it is. The automatic archive job was
+removed. Move a folder by hand if a team still keeps these notes. Layout:
+[.llm/LLM.md](/.llm/LLM.md).
 
 ---
 
