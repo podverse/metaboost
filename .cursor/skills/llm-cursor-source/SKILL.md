@@ -60,7 +60,7 @@ this checkout unchanged.
   When the shared file list changed, also commit the symlink change from
   `./llm-guidance/link-into-consumer.sh`.
 - Do not add duplicate guidance elsewhere; keep one source of truth under `.cursor/`.
-- Use an **`llm/<kebab-name>`** branch when the PR changes only LLM-related paths (`.cursor/**`, `.cursorrules`, `.cursorignore`, `docs/development/llm/**`, `.llm/**`, relevant `AGENTS.md` sections). See [DOCS-DEVELOPMENT-LLM.md](/docs/development/llm/DOCS-DEVELOPMENT-LLM.md) § Branch naming.
+- Name the branch per **branch-naming**. An LLM-only change uses `llm/<slug>`. See [DOCS-DEVELOPMENT-LLM.md](/docs/development/llm/DOCS-DEVELOPMENT-LLM.md) § Branch naming.
 
 ## Skill file hygiene
 

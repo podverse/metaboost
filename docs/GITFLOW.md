@@ -2,8 +2,11 @@
 
 ## Branch model
 
-- **Default branch:** `develop`. All PRs merge into `develop`; release or hotfix branches may target `main` when used.
-- **Feature branches:** Create from `develop` with `npm run start-feature` (or `./scripts/start-feature.sh`). The script creates branches named e.g. `feature/name`, `fix/name`, `chore/name`, `docs/name`, `hotfix/name`, `release/name`, or `llm/name` (LLM-only paths; see [docs/development/llm/DOCS-DEVELOPMENT-LLM.md](development/llm/DOCS-DEVELOPMENT-LLM.md)).
+- **Default branch:** `develop`. Pull requests merge into `develop`.
+- **Feature branches:** Create from `develop` with `npm run start-feature` (or
+  `./scripts/start-feature.sh`). The name is `<type>/<slug>`. The slug is kebab-case and starts
+  with a letter (`feature/add-podcast-chapters`). See
+  [Branch naming](development/llm/DOCS-DEVELOPMENT-LLM.md#branch-naming).
 - **Staging and main (mirrors, no direct feature commits on those branches):** `staging` is the preprod line—fast-forward it from `develop`, then run **Publish (staging)**. When you are ready for production, fast-forward `main` from `staging` (not from `develop` in one hop); **Publish (main)** promotes existing staging images in GHCR to `X.Y.Z` / `:latest` without rebuilding. See [PUBLISH.md](PUBLISH.md).
 
 ## When CI runs
