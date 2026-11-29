@@ -13,14 +13,18 @@ import { UserBio } from '../entities/UserBio.js';
 import { UserCredentials } from '../entities/UserCredentials.js';
 import { UserMembership } from '../entities/UserMembership.js';
 import { resolveDefaultMembershipExpiresAt } from '../lib/defaultMembershipExpiresAt.js';
-const USER_RELATIONS = ['credentials', 'bio', 'membership'] as const;
+const USER_RELATIONS = {
+  credentials: true,
+  bio: true,
+  membership: true,
+} as const;
 
 export class UserService {
   static async findById(id: string): Promise<UserWithRelations | null> {
     const repo = appDataSourceRead.getRepository(User);
     return repo.findOne({
       where: { id },
-      relations: [...USER_RELATIONS],
+      relations: USER_RELATIONS,
     }) as Promise<UserWithRelations | null>;
   }
 
@@ -28,7 +32,7 @@ export class UserService {
     const repo = appDataSourceRead.getRepository(User);
     return repo.findOne({
       where: { idText },
-      relations: [...USER_RELATIONS],
+      relations: USER_RELATIONS,
     }) as Promise<UserWithRelations | null>;
   }
 
@@ -129,7 +133,7 @@ export class UserService {
         await qr.commitTransaction();
         const withRelations = await userRepo.findOne({
           where: { id: savedUser.id },
-          relations: [...USER_RELATIONS],
+          relations: USER_RELATIONS,
         });
         if (withRelations !== null) return withRelations as UserWithRelations;
         throw new Error('User created but failed to load with relations');

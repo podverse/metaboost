@@ -8,7 +8,7 @@ export class BucketBlockedSenderService {
     const repo = appDataSourceRead.getRepository(BucketBlockedSender);
     const rows = await repo.find({
       where: { rootBucketId },
-      select: ['senderGuid'],
+      select: { senderGuid: true },
     });
     return rows.map((r) => r.senderGuid);
   }
