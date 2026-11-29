@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  ROUTES,
   bucketPathFromAncestry,
   isPublicPath,
   loginRoute,
   parseBucketPath,
+  ROUTES,
 } from './routes';
 
 describe('routes helpers', () => {

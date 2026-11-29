@@ -1,12 +1,11 @@
-import type { BreadcrumbItem } from '@metaboost/ui';
-
-import { getLocale, getTranslations } from 'next-intl/server';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { getLocale, getTranslations } from 'next-intl/server';
 
 import { DEFAULT_PAGE_LIMIT } from '@metaboost/helpers';
 import { formatDateTimeReadable } from '@metaboost/helpers-i18n/client';
 import { request } from '@metaboost/helpers-requests';
+import type { BreadcrumbItem } from '@metaboost/ui';
 import {
   Breadcrumbs,
   Container,

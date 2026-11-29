@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 
 import { PASSWORD_MAX_LENGTH } from '../db/field-lengths.js';
 import {
-  PASSWORD_MIN_LENGTH,
-  PASSWORD_MIN_STRENGTH,
   getPasswordStrength,
   isPasswordValid,
+  PASSWORD_MIN_LENGTH,
+  PASSWORD_MIN_STRENGTH,
   validatePassword,
 } from './password.js';
 

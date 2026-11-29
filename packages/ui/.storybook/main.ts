@@ -1,7 +1,7 @@
-import type { StorybookConfig } from '@storybook/react-vite';
-
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import type { StorybookConfig } from '@storybook/react-vite';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 

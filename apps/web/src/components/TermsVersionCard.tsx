@@ -1,8 +1,8 @@
-import type { AuthTermsVersionPayload } from '../lib/auth-user';
-
 import { Fragment } from 'react';
 
 import { SectionWithHeading, Stack, Text } from '@metaboost/ui';
+
+import type { AuthTermsVersionPayload } from '../lib/auth-user';
 
 import styles from './TermsVersionCard.module.scss';
 

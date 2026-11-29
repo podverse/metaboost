@@ -1,5 +1,3 @@
-import 'server-only';
-
 import type {
   Bucket,
   BucketBlockedSender,
@@ -9,10 +7,11 @@ import type {
   BucketSummaryData,
   BucketSummaryRangePreset,
 } from '@metaboost/helpers-requests';
-
 import { request, webBuckets } from '@metaboost/helpers-requests';
 
 import { getCookieHeader, getServerApiBaseUrl, withServerCookie } from './server-request';
+
+import 'server-only';
 
 /**
  * Server-side: fetch a single bucket by id. Returns null if not found or response invalid.

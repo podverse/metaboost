@@ -1,8 +1,8 @@
-import type { ManagementUser } from './ManagementUser.js';
-
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 
 import { TOKEN_HASH_HEX_LENGTH } from '@metaboost/helpers';
+
+import type { ManagementUser } from './ManagementUser.js';
 
 @Entity('management_refresh_token')
 export class ManagementRefreshToken {

@@ -1,7 +1,5 @@
 'use client';
 
-import type { BucketSummaryData, BucketSummaryRangePreset } from '@metaboost/helpers-requests';
-
 import { useLocale, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
@@ -11,6 +9,7 @@ import {
   toUtcIsoForLocalDateEnd,
   toUtcIsoForLocalDateStart,
 } from '@metaboost/helpers';
+import type { BucketSummaryData, BucketSummaryRangePreset } from '@metaboost/helpers-requests';
 import { webBuckets } from '@metaboost/helpers-requests';
 import { BucketSummary, CaretMenuDropdown, DropdownMenuCheckboxRow } from '@metaboost/ui';
 
@@ -18,9 +17,9 @@ import { useAuth } from '../context/AuthContext';
 import { getApiBaseUrl } from '../lib/api-client';
 import {
   BUCKET_SUMMARY_PREFS_COOKIE_KEY_BUCKET_DETAIL,
-  getBucketSummaryPrefFromCookieValue,
   type BucketSummaryPref,
   type BucketSummaryView,
+  getBucketSummaryPrefFromCookieValue,
 } from '../lib/bucketSummaryPrefs';
 import { BUCKET_SUMMARY_PREFS_COOKIE_NAME } from '../lib/cookies';
 import { ROUTES } from '../lib/routes';

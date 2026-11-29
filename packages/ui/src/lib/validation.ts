@@ -4,7 +4,6 @@
  */
 
 import type { PasswordValidationMessages } from '@metaboost/helpers';
-
 import { validatePassword as validatePasswordHelper } from '@metaboost/helpers';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

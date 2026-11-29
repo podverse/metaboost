@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  MinimalRssParserError,
   hashFeedContent,
+  MinimalRssParserError,
   normalizeMinimalRss,
   parseMinimalRss,
 } from './index.js';

@@ -1,6 +1,6 @@
-import type { WebRuntimeConfig } from './runtime-config';
-
 import { request } from '@metaboost/helpers-requests';
+
+import type { WebRuntimeConfig } from './runtime-config';
 
 const getRuntimeConfigUrl = (): string => {
   const url = process.env.RUNTIME_CONFIG_URL;

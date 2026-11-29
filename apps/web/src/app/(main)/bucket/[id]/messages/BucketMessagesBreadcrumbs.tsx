@@ -1,9 +1,8 @@
 'use client';
 
-import type { BreadcrumbItem } from '@metaboost/ui';
-
 import { useTranslations } from 'next-intl';
 
+import type { BreadcrumbItem } from '@metaboost/ui';
 import { Breadcrumbs, Link } from '@metaboost/ui';
 
 import { bucketDetailRoute } from '../../../../../lib/routes';

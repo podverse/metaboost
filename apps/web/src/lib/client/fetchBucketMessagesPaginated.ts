@@ -1,7 +1,6 @@
 'use client';
 
 import type { BucketMessage } from '@metaboost/helpers-requests';
-
 import { request } from '@metaboost/helpers-requests';
 
 import { getApiBaseUrl } from '../api-client';

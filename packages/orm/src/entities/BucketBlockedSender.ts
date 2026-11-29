@@ -1,5 +1,3 @@
-import type { Bucket } from './Bucket.js';
-
 import {
   Column,
   CreateDateColumn,
@@ -11,6 +9,8 @@ import {
 } from 'typeorm';
 
 import { MEDIUM_TEXT_MAX_LENGTH, SHORT_TEXT_MAX_LENGTH } from '@metaboost/helpers';
+
+import type { Bucket } from './Bucket.js';
 
 @Entity('bucket_blocked_sender')
 @Unique(['rootBucketId', 'senderGuid'])

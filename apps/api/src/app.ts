@@ -2,10 +2,9 @@
  * Express app factory. Builds the app without calling listen() so it can be used
  * by the server (index.ts) and by integration tests (supertest).
  */
-import type { Express, NextFunction, Request, Response } from 'express';
-
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
+import type { Express, NextFunction, Request, Response } from 'express';
 import express from 'express';
 
 import { isEnvLogLevelDebug } from '@metaboost/helpers';

@@ -1,12 +1,11 @@
 'use client';
 
-import type { FormLinkComponent } from '../../Form/index';
-
 import { useTranslations } from 'next-intl';
 
 import { SectionWithHeading } from '../../../layout/SectionWithHeading/index';
 import { Text } from '../../../layout/Text/index';
 import { Button } from '../../Button/index';
+import type { FormLinkComponent } from '../../Form/index';
 import { Form, FormLinks } from '../../Form/index';
 import { Input } from '../../Input/index';
 

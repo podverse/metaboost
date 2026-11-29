@@ -3,7 +3,7 @@
 /// <reference lib="dom" />
 import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 
-import { THEMES, type Theme } from '../../lib/settingsCookie';
+import { type Theme, THEMES } from '../../lib/settingsCookie';
 import { setSettingsCookie } from '../../lib/settingsCookieClient';
 
 export type { Theme };

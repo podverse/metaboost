@@ -1,5 +1,3 @@
-import type { UserWithRelations } from '../types/UserWithRelations.js';
-
 import {
   generateRandomIdText,
   MembershipTier,
@@ -13,6 +11,7 @@ import { UserBio } from '../entities/UserBio.js';
 import { UserCredentials } from '../entities/UserCredentials.js';
 import { UserMembership } from '../entities/UserMembership.js';
 import { resolveDefaultMembershipExpiresAt } from '../lib/defaultMembershipExpiresAt.js';
+import type { UserWithRelations } from '../types/UserWithRelations.js';
 const USER_RELATIONS = {
   credentials: true,
   bio: true,

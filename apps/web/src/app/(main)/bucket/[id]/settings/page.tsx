@@ -1,21 +1,20 @@
-import type { BucketSettingsTab } from '../../../../../lib/routes';
-import type { BucketForForm } from '../../../buckets/BucketForm';
-
 import { notFound } from 'next/navigation';
 
 import { canDeleteBucket, canDeleteBucketMessages } from '../../../../../lib/bucket-authz';
 import {
-  fetchBucket,
-  fetchAdmins,
-  fetchRegistryAppsForBucket,
-  fetchBlockedSenders,
-  fetchPendingInvitations,
-  type RegistryBucketAppPolicyItem,
-  type BucketAdminRow,
   type BucketAdminInvitationRow,
+  type BucketAdminRow,
+  fetchAdmins,
+  fetchBlockedSenders,
+  fetchBucket,
+  fetchPendingInvitations,
+  fetchRegistryAppsForBucket,
+  type RegistryBucketAppPolicyItem,
 } from '../../../../../lib/buckets';
-import { ROUTES, bucketDetailRoute } from '../../../../../lib/routes';
+import type { BucketSettingsTab } from '../../../../../lib/routes';
+import { bucketDetailRoute, ROUTES } from '../../../../../lib/routes';
 import { getServerUser } from '../../../../../lib/server-auth';
+import type { BucketForForm } from '../../../buckets/BucketForm';
 import { BucketSettingsContent } from './BucketSettingsContent';
 
 export default async function BucketSettingsPage({

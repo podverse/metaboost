@@ -1,9 +1,8 @@
-import type { ApiDocsBundle } from '../lib/api-docs.js';
 import type { Router } from 'express';
 import type { Request, Response } from 'express';
-
 import { Router as createRouter } from 'express';
 
+import type { ApiDocsBundle } from '../lib/api-docs.js';
 import { requireAppAssertionForPost } from '../middleware/requireAppAssertion.js';
 import { requireHttpsForStandardEndpoints } from '../middleware/requireHttpsForStandardEndpoints.js';
 import { createMbrssV1Router } from './mbrssV1.js';

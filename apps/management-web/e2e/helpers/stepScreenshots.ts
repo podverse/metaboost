@@ -1,5 +1,4 @@
 import type { Locator, Page, TestInfo } from '@playwright/test';
-
 import path from 'path';
 
 import { isEnvBooleanTruthyToken, normalizeEnvBooleanTokenInput } from '@metaboost/helpers';

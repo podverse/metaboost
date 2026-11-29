@@ -1,5 +1,4 @@
 import type { AccountSignupModeValue } from './auth-mode-constants.js';
-
 import {
   ACCOUNT_SIGNUP_MODE_ADMIN_ONLY_EMAIL,
   ACCOUNT_SIGNUP_MODE_ADMIN_ONLY_USERNAME,

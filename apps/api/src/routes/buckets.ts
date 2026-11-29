@@ -1,5 +1,4 @@
 import type { RequestHandler } from 'express';
-
 import { Router } from 'express';
 
 import * as bucketAdminInvitationsController from '../controllers/bucketAdminInvitationsController.js';
@@ -14,17 +13,17 @@ import * as publicBucketsController from '../controllers/publicBucketsController
 import { asyncHandler } from '../middleware/asyncHandler.js';
 import { validateBody } from '../middleware/validateBody.js';
 import {
-  createBucketSchema,
-  updateBucketSchema,
-  createChildBucketSchema,
-  createBucketAdminSchema,
-  updateBucketAdminSchema,
-  createBucketAdminInvitationSchema,
-  createBucketRoleSchema,
-  updateBucketRoleSchema,
   addBlockedAppSchema,
   addBlockedSenderSchema,
+  createBucketAdminInvitationSchema,
+  createBucketAdminSchema,
+  createBucketRoleSchema,
+  createBucketSchema,
+  createChildBucketSchema,
+  updateBucketAdminSchema,
   updateBucketNotificationPreferenceSchema,
+  updateBucketRoleSchema,
+  updateBucketSchema,
 } from '../schemas/buckets.js';
 
 export function createBucketsRouter(requireAuthMiddleware: RequestHandler): Router {

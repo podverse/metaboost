@@ -1,9 +1,7 @@
 'use client';
 
-import type { RegistryBucketAppPolicyItem } from '../../../../../lib/buckets';
-
-import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { useCallback, useMemo, useState } from 'react';
 
 import { request } from '@metaboost/helpers-requests';
@@ -18,6 +16,7 @@ import {
 } from '@metaboost/ui';
 
 import { getApiBaseUrl } from '../../../../../lib/api-client';
+import type { RegistryBucketAppPolicyItem } from '../../../../../lib/buckets';
 
 import styles from './BucketBlockedAppsClient.module.scss';
 

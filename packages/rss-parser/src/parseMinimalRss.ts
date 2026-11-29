@@ -1,8 +1,7 @@
-import type { ParsedMinimalRss, ParsedMinimalRssItem } from './types.js';
-
 import { XMLParser, XMLValidator } from 'fast-xml-parser';
 
 import { MinimalRssParserError } from './errors.js';
+import type { ParsedMinimalRss, ParsedMinimalRssItem } from './types.js';
 
 type XmlNode = Record<string, unknown>;
 

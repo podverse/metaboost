@@ -1,14 +1,14 @@
-import type {
-  UpsertWebPushSubscriptionBody,
-  UpdateWebPushSubscriptionBody,
-} from '../schemas/webPushSubscriptions.js';
-import type { WebPushSubscriptionDto } from '@metaboost/helpers-requests';
-import type { UserWebPushSubscription } from '@metaboost/orm';
 import type { Request, Response } from 'express';
 
+import type { WebPushSubscriptionDto } from '@metaboost/helpers-requests';
+import type { UserWebPushSubscription } from '@metaboost/orm';
 import { UserWebPushSubscriptionService } from '@metaboost/orm';
 
 import { requireUser } from '../middleware/auth.js';
+import type {
+  UpdateWebPushSubscriptionBody,
+  UpsertWebPushSubscriptionBody,
+} from '../schemas/webPushSubscriptions.js';
 
 function subscriptionToJson(row: UserWebPushSubscription): WebPushSubscriptionDto {
   return {

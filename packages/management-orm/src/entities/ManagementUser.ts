@@ -1,9 +1,8 @@
-import type { ManagementUserCredentials } from './ManagementUserCredentials.js';
-
-import { Entity, PrimaryColumn, Column, OneToOne } from 'typeorm';
+import { Column, Entity, OneToOne, PrimaryColumn } from 'typeorm';
 
 import { AdminPermissions } from './AdminPermissions.js';
 import { ManagementUserBio } from './ManagementUserBio.js';
+import type { ManagementUserCredentials } from './ManagementUserCredentials.js';
 
 @Entity('management_user')
 export class ManagementUser {

@@ -1,5 +1,4 @@
 import type { NextFunction, Request, RequestHandler, Response } from 'express';
-
 import { Router } from 'express';
 
 import { BillingPriceCatalogService } from '@metaboost/orm';

@@ -1,14 +1,13 @@
 'use client';
 
-import type { EventVisibility } from '@metaboost/helpers-requests';
-import type { CrudFlags } from '@metaboost/ui';
-
-import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { bitmaskToFlags, flagsToBitmask, safeReturnPathOrFallback } from '@metaboost/helpers';
+import type { EventVisibility } from '@metaboost/helpers-requests';
 import { managementWebAdminRoles } from '@metaboost/helpers-requests';
+import type { CrudFlags } from '@metaboost/ui';
 import {
   Button,
   CrudCheckboxes,

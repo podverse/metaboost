@@ -1,6 +1,3 @@
-import type { SeedRuntimeOptions } from '../types.js';
-import type { BucketType } from '@metaboost/orm';
-
 /**
  * Seeds the main DB with broad, high-variation permutations for local UI/QA validation.
  * Call only after loading apps/api .env so appDataSource has DB_*.
@@ -15,6 +12,7 @@ import {
   MIN_MESSAGE_BODY_MAX_LENGTH,
   SHORT_TEXT_MAX_LENGTH,
 } from '@metaboost/helpers';
+import type { BucketType } from '@metaboost/orm';
 import {
   appDataSource,
   Bucket,
@@ -40,6 +38,7 @@ import {
   randomCrudMask,
   randomIdText,
 } from '../contracts.js';
+import type { SeedRuntimeOptions } from '../types.js';
 import { resolveMainProfileCardinality } from '../types.js';
 import {
   cleanupMainDataSource,

@@ -1,5 +1,4 @@
 import type { RequestHandler } from 'express';
-
 import { Router } from 'express';
 
 import * as globalBlockedAppsController from '../controllers/globalBlockedAppsController.js';

@@ -1,15 +1,13 @@
 'use client';
 
-import type { DataDetailItem } from '../../layout/DataDetail/DataDetail';
-import type { TableWithSortColumn } from '../../table/TableWithSort/index';
 import type { ReactNode } from 'react';
-
 import { useCallback, useMemo } from 'react';
 
 import { useCookieModeListRefresh } from '../../../hooks/useCookieModeListRefresh';
 import { ButtonLink } from '../../form/ButtonLink/ButtonLink';
 import { CrudButtons } from '../../form/CrudButtons/CrudButtons';
 import { Container } from '../../layout/Container/Container';
+import type { DataDetailItem } from '../../layout/DataDetail/DataDetail';
 import { DataDetail } from '../../layout/DataDetail/DataDetail';
 import { PageHeader } from '../../layout/PageHeader/PageHeader';
 import { Row } from '../../layout/Row/Row';
@@ -18,6 +16,7 @@ import { Stack } from '../../layout/Stack/Stack';
 import { Link } from '../../navigation/Link/Link';
 import { BUCKET_DETAIL_BUCKETS_LIST_KEY } from '../../table/sortPrefsCookie';
 import { Table } from '../../table/Table/Table';
+import type { TableWithSortColumn } from '../../table/TableWithSort/index';
 import { TableWithSort } from '../../table/TableWithSort/index';
 
 import styles from './BucketDetailContent.module.scss';

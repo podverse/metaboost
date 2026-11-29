@@ -1,14 +1,13 @@
 'use client';
 
-import type { ManagementBucketDetailContentProps } from '../../../../components/ManagementBucketDetailContent';
-import type { BucketDetailBucket, BucketDetailNavTab, TabItem } from '@metaboost/ui';
-import type { ReactNode } from 'react';
-
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import type { ReactNode } from 'react';
 import { useCallback, useMemo, useState } from 'react';
 
+import type { BucketDetailBucket, BucketDetailNavTab, TabItem } from '@metaboost/ui';
 import { BucketDetailTabNavContext } from '@metaboost/ui';
 
+import type { ManagementBucketDetailContentProps } from '../../../../components/ManagementBucketDetailContent';
 import { ManagementBucketDetailContent } from '../../../../components/ManagementBucketDetailContent';
 import { BucketDetailTabsClient } from './BucketDetailTabsClient';
 

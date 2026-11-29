@@ -1,5 +1,4 @@
 import type { APIRequestContext, Page, TestInfo } from '@playwright/test';
-
 import { expect } from '@playwright/test';
 
 import { getE2EApiV1BaseUrl } from './apiBase';

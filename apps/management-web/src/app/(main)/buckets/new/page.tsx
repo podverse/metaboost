@@ -1,10 +1,8 @@
-import type { MainAppUser } from '../../../../types/management-api';
-import type { BreadcrumbItem } from '@metaboost/ui';
-
-import { getTranslations } from 'next-intl/server';
 import { redirect } from 'next/navigation';
+import { getTranslations } from 'next-intl/server';
 
 import { request } from '@metaboost/helpers-requests';
+import type { BreadcrumbItem } from '@metaboost/ui';
 import { Breadcrumbs, ContentPageLayout } from '@metaboost/ui';
 
 import { BucketForm } from '../../../../components/buckets/BucketForm';
@@ -16,6 +14,7 @@ import { withDashboardBreadcrumb } from '../../../../lib/management-breadcrumbs'
 import { ROUTES } from '../../../../lib/routes';
 import { getServerUser } from '../../../../lib/server-auth';
 import { getCookieHeader } from '../../../../lib/server-request';
+import type { MainAppUser } from '../../../../types/management-api';
 
 type UsersResponse = { users: MainAppUser[] };
 

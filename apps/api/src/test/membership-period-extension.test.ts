@@ -5,9 +5,9 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { MembershipTier } from '@metaboost/helpers';
 import {
+  appDataSourceReadWrite,
   MembershipPeriodExtensionService,
   UserService,
-  appDataSourceReadWrite,
 } from '@metaboost/orm';
 
 import { hashPassword } from '../lib/auth/hash.js';

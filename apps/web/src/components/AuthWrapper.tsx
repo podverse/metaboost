@@ -1,7 +1,6 @@
 'use client';
 
 import type { AuthUser } from '../context/AuthContext';
-
 import { AuthProvider } from '../context/AuthContext';
 
 type AuthWrapperProps = {

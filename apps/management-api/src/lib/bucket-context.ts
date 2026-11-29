@@ -1,6 +1,6 @@
-import type { BucketAndEffective } from './bucket-effective.js';
 import type { Request, Response } from 'express';
 
+import type { BucketAndEffective } from './bucket-effective.js';
 import { getBucketAndEffective } from './bucket-effective.js';
 
 export type GetBucketResolvedOptions = {

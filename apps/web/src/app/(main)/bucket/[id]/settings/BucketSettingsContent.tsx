@@ -1,21 +1,20 @@
 'use client';
 
-import type { RegistryBucketAppPolicyItem } from '../../../../../lib/buckets';
-import type { BucketSettingsTab } from '../../../../../lib/routes';
-import type { BucketForForm } from '../../../buckets/BucketForm';
-import type { BucketBlockedSender } from '@metaboost/helpers-requests';
-
 import { useTranslations } from 'next-intl';
 import { useLayoutEffect } from 'react';
 
+import type { BucketBlockedSender } from '@metaboost/helpers-requests';
 import { BucketSettingsTabs } from '@metaboost/ui';
 
+import type { RegistryBucketAppPolicyItem } from '../../../../../lib/buckets';
+import type { BucketSettingsTab } from '../../../../../lib/routes';
 import {
   bucketDetailRoute,
-  bucketSettingsRoute,
   bucketSettingsAdminsRoute,
   bucketSettingsRolesRoute,
+  bucketSettingsRoute,
 } from '../../../../../lib/routes';
+import type { BucketForForm } from '../../../buckets/BucketForm';
 import { BucketForm } from '../../../buckets/BucketForm';
 import { BucketAdminsClient } from '../BucketAdminsClient';
 import { BucketRolesClient } from '../BucketRolesClient';

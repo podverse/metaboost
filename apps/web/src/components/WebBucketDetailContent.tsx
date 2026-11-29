@@ -1,10 +1,9 @@
 'use client';
 
-import type { BucketDetailContentProps } from '@metaboost/ui';
-
 import { useLocale, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
 
+import type { BucketDetailContentProps } from '@metaboost/ui';
 import { BucketDetailContent } from '@metaboost/ui';
 
 import { fetchBucketDetailChildBucketsMapped } from '../lib/client/childBucketsListClient';

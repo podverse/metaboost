@@ -1,14 +1,13 @@
 'use client';
 
-import type { LinkProps } from '../../navigation/Link/index';
-import type { ButtonVariant } from '../Button/Button';
-
 import NextLink from 'next/link';
 import { usePathname } from 'next/navigation';
 
 import { isInternalHref, normalizePath, pathnameFromHref } from '@metaboost/helpers';
 
 import { useNavigationContext } from '../../../contexts/NavigationContext';
+import type { LinkProps } from '../../navigation/Link/index';
+import type { ButtonVariant } from '../Button/Button';
 
 import styles from './ButtonLink.module.scss';
 

@@ -1,7 +1,6 @@
 'use client';
 
 import type { TabItem } from '@metaboost/ui';
-
 import { Link, Tabs } from '@metaboost/ui';
 
 export type BucketSettingsTabsProps = {

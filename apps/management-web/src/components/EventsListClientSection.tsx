@@ -1,8 +1,8 @@
 'use client';
 
-import type { FilterableTableRow, TableFilterBarColumn } from '@metaboost/ui';
-
 import { useCallback, useEffect, useState } from 'react';
+
+import type { FilterableTableRow, TableFilterBarColumn } from '@metaboost/ui';
 
 import { fetchEventsTableFromCookies } from '../lib/client/eventsListClient';
 import { TABLE_LIST_STATE_COOKIE_NAME, TABLE_SORT_PREFS_COOKIE_NAME } from '../lib/cookies';

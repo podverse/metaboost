@@ -1,5 +1,6 @@
-import type { UserWithRelations } from '@metaboost/orm';
 import type { Request, Response } from 'express';
+
+import type { UserWithRelations } from '@metaboost/orm';
 
 /**
  * Handlers mounted after requireAuth should always have req.user set; this guard

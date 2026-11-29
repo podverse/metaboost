@@ -1,11 +1,11 @@
-import 'server-only';
-import type { ApiResponse } from '@metaboost/helpers-requests';
-
 import { cookies } from 'next/headers';
 
 import { parseFilterColumns as parseSharedFilterColumns } from '@metaboost/helpers';
+import type { ApiResponse } from '@metaboost/helpers-requests';
 
 import { getServerApiBaseUrl } from '../config/env';
+
+import 'server-only';
 
 export { getServerApiBaseUrl };
 

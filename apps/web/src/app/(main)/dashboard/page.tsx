@@ -1,9 +1,8 @@
-import type { BucketType } from '@metaboost/helpers-requests';
-
-import { getTranslations } from 'next-intl/server';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { getTranslations } from 'next-intl/server';
 
+import type { BucketType } from '@metaboost/helpers-requests';
 import { webBuckets } from '@metaboost/helpers-requests';
 import {
   Container,

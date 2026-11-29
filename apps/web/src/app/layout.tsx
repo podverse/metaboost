@@ -1,10 +1,8 @@
 import type { Metadata } from 'next';
-
+import { cookies } from 'next/headers';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages } from 'next-intl/server';
-import { cookies } from 'next/headers';
 
-import '@fortawesome/fontawesome-free/css/all.min.css';
 import {
   AppView,
   getThemeFromSettingsCookieValue,
@@ -14,10 +12,11 @@ import {
 
 import { AuthWrapper } from '../components/AuthWrapper';
 import RuntimeConfigScript from '../components/Head/RuntimeConfigScript';
-import { getRuntimeConfig, setRuntimeConfig } from '../config/runtime-config-store';
 import { fetchWebRuntimeConfigFromSidecar } from '../config/runtime-config.server';
+import { getRuntimeConfig, setRuntimeConfig } from '../config/runtime-config-store';
 import { getServerUser } from '../lib/server-auth';
 
+import '@fortawesome/fontawesome-free/css/all.min.css';
 import '../styles/globals.scss';
 
 const SETTINGS_COOKIE_NAME = 'web-settings';

@@ -4,7 +4,6 @@ import type {
   ListBucketMessagesResponse,
   ManagementBucketMessage,
 } from '@metaboost/helpers-requests';
-
 import { request } from '@metaboost/helpers-requests';
 
 import { getManagementApiBaseUrl } from '../../config/env';

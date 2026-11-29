@@ -1,5 +1,4 @@
 import type { Bucket } from '@metaboost/orm';
-
 import { BucketService } from '@metaboost/orm';
 
 export type BucketAndEffective = {

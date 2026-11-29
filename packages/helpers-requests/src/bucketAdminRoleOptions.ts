@@ -1,6 +1,6 @@
-import type { BucketRoleItem, PredefinedBucketRoleItem } from './management-web/bucketRoles.js';
-
 import { PREDEFINED_BUCKET_ROLES } from '@metaboost/helpers';
+
+import type { BucketRoleItem, PredefinedBucketRoleItem } from './management-web/bucketRoles.js';
 
 /**
  * Shape of a bucket admin role option for dropdowns (matches @metaboost/ui BucketAdminRoleOption).

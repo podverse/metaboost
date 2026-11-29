@@ -1,8 +1,7 @@
-import type { CrudFlags } from './CrudCheckboxes';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-
 import { useState } from 'react';
 
+import type { CrudFlags } from './CrudCheckboxes';
 import { CrudCheckboxes } from './CrudCheckboxes';
 
 const defaultLabels = {

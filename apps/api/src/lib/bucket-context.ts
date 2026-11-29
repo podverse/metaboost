@@ -1,9 +1,9 @@
-import type { BucketAndEffective } from './bucket-effective.js';
-import type { Bucket } from '@metaboost/orm';
 import type { Request, Response } from 'express';
 
+import type { Bucket } from '@metaboost/orm';
 import { BucketAdminService } from '@metaboost/orm';
 
+import type { BucketAndEffective } from './bucket-effective.js';
 import { getBucketAndEffective } from './bucket-effective.js';
 
 export type BucketPermissionFn = (

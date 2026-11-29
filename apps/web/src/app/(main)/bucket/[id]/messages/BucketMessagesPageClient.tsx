@@ -1,9 +1,8 @@
 'use client';
 
-import type { BreadcrumbItem, BucketMessageListItem } from '@metaboost/ui';
-
 import { useRouter } from 'next/navigation';
 
+import type { BreadcrumbItem, BucketMessageListItem } from '@metaboost/ui';
 import { BucketMessagesPageContent } from '@metaboost/ui';
 
 import { getApiBaseUrl } from '../../../../../lib/api-client';

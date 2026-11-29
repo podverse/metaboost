@@ -1,18 +1,18 @@
-import type { Bucket, BucketType } from './Bucket.js';
-import type { BucketMessageAppMeta } from './BucketMessageAppMeta.js';
-import type { BucketMessageValue } from './BucketMessageValue.js';
-
 import {
-  Entity,
-  PrimaryGeneratedColumn,
   Column,
-  ManyToOne,
-  JoinColumn,
   CreateDateColumn,
+  Entity,
+  JoinColumn,
+  ManyToOne,
   OneToOne,
+  PrimaryGeneratedColumn,
 } from 'typeorm';
 
 import { SHORT_TEXT_MAX_LENGTH } from '@metaboost/helpers';
+
+import type { Bucket, BucketType } from './Bucket.js';
+import type { BucketMessageAppMeta } from './BucketMessageAppMeta.js';
+import type { BucketMessageValue } from './BucketMessageValue.js';
 
 export type BucketMessageSourceBucketSummary = {
   id: string;

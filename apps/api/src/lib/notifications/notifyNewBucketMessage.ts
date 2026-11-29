@@ -1,5 +1,4 @@
 import type { BucketMessage } from '@metaboost/orm';
-
 import { BucketService } from '@metaboost/orm';
 
 import { boostMessageMeetsRootPublicMinimumThreshold } from '../message-threshold-filter.js';

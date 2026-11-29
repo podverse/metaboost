@@ -1,7 +1,6 @@
 'use client';
 
 import type { Dispatch, ReactNode, SetStateAction } from 'react';
-
 import { createContext, useContext } from 'react';
 
 export type BucketSettingsSetTabsSlot = Dispatch<SetStateAction<ReactNode>>;

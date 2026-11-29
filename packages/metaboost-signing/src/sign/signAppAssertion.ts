@@ -1,6 +1,6 @@
-import type { AppAssertionClaims } from '../types.js';
-
 import { importPKCS8, SignJWT } from 'jose';
+
+import type { AppAssertionClaims } from '../types.js';
 
 /**
  * Signs an AppAssertion JWT with Ed25519 (`alg: EdDSA`, `typ: JWT`).

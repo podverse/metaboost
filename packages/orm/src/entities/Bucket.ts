@@ -1,20 +1,20 @@
-import type { BucketSettings } from './BucketSettings.js';
-import type { User } from './User.js';
-import type { BucketType, MbBucketType, RssBucketType } from '@metaboost/helpers-requests';
-
 import {
-  Entity,
-  PrimaryGeneratedColumn,
   Column,
   CreateDateColumn,
-  UpdateDateColumn,
-  ManyToOne,
+  Entity,
   JoinColumn,
+  ManyToOne,
   OneToMany,
   OneToOne,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn,
 } from 'typeorm';
 
 import { NANO_ID_V2_MAX_LENGTH, SHORT_TEXT_MAX_LENGTH } from '@metaboost/helpers';
+import type { BucketType, MbBucketType, RssBucketType } from '@metaboost/helpers-requests';
+
+import type { BucketSettings } from './BucketSettings.js';
+import type { User } from './User.js';
 
 export type { BucketType, MbBucketType, RssBucketType };
 

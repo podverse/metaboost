@@ -5,7 +5,7 @@ import { getPasswordValidationMessages, resolveLocale } from '@metaboost/helpers
 import { ManagementRefreshTokenService, ManagementUserService } from '@metaboost/management-orm';
 
 import { config } from '../config/index.js';
-import { setSessionCookies, clearSessionCookies } from '../lib/auth/cookies.js';
+import { clearSessionCookies, setSessionCookies } from '../lib/auth/cookies.js';
 import { comparePassword, hashPassword } from '../lib/auth/hash.js';
 import { signManagementAccessToken } from '../lib/auth/jwt.js';
 import { generateToken, hashToken } from '../lib/auth/refresh-token.js';

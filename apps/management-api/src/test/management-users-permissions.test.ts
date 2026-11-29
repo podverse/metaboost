@@ -1,5 +1,4 @@
 import type request from 'supertest';
-
 /**
  * Management API – users CRUD permission-based integration tests.
  * Tests that admins with limited permissions are properly gated by requireCrud.

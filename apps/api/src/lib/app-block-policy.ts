@@ -1,8 +1,7 @@
-import type { AppRegistryService } from './appRegistry/AppRegistryService.js';
-import type { RegistryAppRecord } from './appRegistry/types.js';
-
 import { GlobalBlockedAppService } from '@metaboost/orm';
 
+import type { AppRegistryService } from './appRegistry/AppRegistryService.js';
+import type { RegistryAppRecord } from './appRegistry/types.js';
 import { isAppIdBlockedForTargetBucket } from './blocked-app-scope.js';
 
 export type AppBlockReason =

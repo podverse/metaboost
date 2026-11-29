@@ -8,7 +8,7 @@ import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { AUTH_MESSAGE_INVALID_CREDENTIALS, MS_PER_SECOND, ONE_MINUTE_MS } from '@metaboost/helpers';
-import { VerificationToken, appDataSourceRead } from '@metaboost/orm';
+import { appDataSourceRead, VerificationToken } from '@metaboost/orm';
 
 import { config } from '../config/index.js';
 import { createManagementLoginAgent } from './helpers/login-agent.js';

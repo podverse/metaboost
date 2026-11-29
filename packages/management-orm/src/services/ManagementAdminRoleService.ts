@@ -1,6 +1,5 @@
-import type { EventVisibility } from '../entities/AdminPermissions.js';
-
 import { managementDataSource } from '../data-source.js';
+import type { EventVisibility } from '../entities/AdminPermissions.js';
 import { ManagementAdminRole } from '../entities/ManagementAdminRole.js';
 
 export type CreateManagementAdminRoleData = {

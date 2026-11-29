@@ -1,8 +1,7 @@
-import type { BreadcrumbItem } from '@metaboost/ui';
-
-import { getTranslations } from 'next-intl/server';
 import { redirect } from 'next/navigation';
+import { getTranslations } from 'next-intl/server';
 
+import type { BreadcrumbItem } from '@metaboost/ui';
 import { Breadcrumbs, Container, Stack } from '@metaboost/ui';
 
 import { ManagementBreadcrumbLink } from '../../../components/ManagementBreadcrumbLink';

@@ -1,10 +1,9 @@
-import type { ManagementBucket } from '@metaboost/helpers-requests';
-import type { BreadcrumbItem } from '@metaboost/ui';
-
+import { notFound, redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { redirect, notFound } from 'next/navigation';
 
+import type { ManagementBucket } from '@metaboost/helpers-requests';
 import { request } from '@metaboost/helpers-requests';
+import type { BreadcrumbItem } from '@metaboost/ui';
 
 import { getServerManagementApiBaseUrl } from '../../../../../config/env';
 import { hasReadPermission } from '../../../../../lib/main-nav';

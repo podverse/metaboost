@@ -4,7 +4,6 @@
  * validation errors, and permission gating.
  */
 import type request from 'supertest';
-
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { config } from '../config/index.js';

@@ -1,15 +1,16 @@
-import type {
-  CreateManagementAdminRoleBody,
-  UpdateManagementAdminRoleBody,
-} from '../schemas/admins.js';
-import type { ManagementAdminRole } from '@metaboost/management-orm';
 import type { Request, Response } from 'express';
 
 import {
   getPredefinedManagementAdminRoleById,
   PREDEFINED_MANAGEMENT_ADMIN_ROLES,
 } from '@metaboost/helpers';
+import type { ManagementAdminRole } from '@metaboost/management-orm';
 import { ManagementAdminRoleService } from '@metaboost/management-orm';
+
+import type {
+  CreateManagementAdminRoleBody,
+  UpdateManagementAdminRoleBody,
+} from '../schemas/admins.js';
 
 function predefinedRoleToJson(role: (typeof PREDEFINED_MANAGEMENT_ADMIN_ROLES)[number]) {
   return {

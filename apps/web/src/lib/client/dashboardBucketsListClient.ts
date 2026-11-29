@@ -1,9 +1,8 @@
 'use client';
 
 import type { BucketType } from '@metaboost/helpers-requests';
-import type { FilterableTableRow } from '@metaboost/ui';
-
 import { webBuckets } from '@metaboost/helpers-requests';
+import type { FilterableTableRow } from '@metaboost/ui';
 
 import { getApiBaseUrl } from '../api-client';
 import { mergedDashboardStateToTopLevelBucketsQuery } from '../dashboardBucketsApiQuery';

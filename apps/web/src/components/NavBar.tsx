@@ -1,7 +1,7 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 
 import { runLogoutThenReplace } from '@metaboost/helpers';
 import { AppTypeTitle, NavBar as UINavBar } from '@metaboost/ui';

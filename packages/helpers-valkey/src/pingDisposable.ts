@@ -1,7 +1,6 @@
-import type { CreateValkeyRedisClientOptions } from './client.js';
-
 import { isEnvLogLevelDebug } from '@metaboost/helpers';
 
+import type { CreateValkeyRedisClientOptions } from './client.js';
 import { createValkeyRedisClient } from './client.js';
 
 const DEFAULT_PING_TIMEOUT_MS = 5000;

@@ -6,8 +6,8 @@ import {
   BucketRSSChannelInfoService,
   BucketService,
   GlobalBlockedAppService,
-  UserTermsAcceptanceService,
   UserService,
+  UserTermsAcceptanceService,
 } from '@metaboost/orm';
 
 import { config } from '../config/index.js';

@@ -1,10 +1,9 @@
 import type { ApiResponse } from '../request.js';
+import { request } from '../request.js';
 import type {
   AuthenticatedBillingMembershipReadModelData,
   PublicProductMembershipReadModelData,
 } from '../types/billing-read-model-types.js';
-
-import { request } from '../request.js';
 
 export type PublicProductMembershipPayload = {
   data: PublicProductMembershipReadModelData;

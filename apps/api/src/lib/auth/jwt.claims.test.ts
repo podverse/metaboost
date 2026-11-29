@@ -1,9 +1,8 @@
-import type { User, UserWithRelations } from '@metaboost/orm';
-
 import jwt from 'jsonwebtoken';
 import { describe, expect, it } from 'vitest';
 
 import { TEST_JWT_SECRET_API } from '@metaboost/helpers';
+import type { User, UserWithRelations } from '@metaboost/orm';
 
 import { signAccessToken, signToken, verifyToken } from './jwt.js';
 

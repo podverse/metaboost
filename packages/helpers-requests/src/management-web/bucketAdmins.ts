@@ -1,5 +1,4 @@
 import type { ApiResponse } from '../request.js';
-
 import { request } from '../request.js';
 
 /** Main-app user in bucket admin context (id, idText for URLs, username, displayName; email optional). */

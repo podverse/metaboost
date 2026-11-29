@@ -1,11 +1,10 @@
 'use client';
 
-import type { TableFilterBarColumn } from '@metaboost/ui';
-
 import { useCallback, useEffect, useState } from 'react';
 
 import { managementWebUsers } from '@metaboost/helpers-requests';
-import { ResourceTableWithFilter, type FilterableTableRow } from '@metaboost/ui';
+import type { TableFilterBarColumn } from '@metaboost/ui';
+import { type FilterableTableRow, ResourceTableWithFilter } from '@metaboost/ui';
 
 import { fetchUsersTableFromCookies } from '../lib/client/usersListClient';
 import { userEditRoute, userViewRoute } from '../lib/routes';

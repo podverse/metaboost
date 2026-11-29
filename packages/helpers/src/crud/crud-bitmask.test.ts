@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { CRUD_BITS, bitmaskToFlags, flagsToBitmask } from './crud-bitmask.js';
+import { bitmaskToFlags, CRUD_BITS, flagsToBitmask } from './crud-bitmask.js';
 
 describe('crud bitmask helpers', () => {
   it('maps known bitmask values to expected flags', () => {

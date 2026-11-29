@@ -1,18 +1,17 @@
 'use client';
 
-import type { ResolvedProductMembership } from '@metaboost/helpers';
-import type { CreateUserBody, ManagementBucket } from '@metaboost/helpers-requests';
-
-import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 
+import type { ResolvedProductMembership } from '@metaboost/helpers';
 import {
   MembershipTier,
-  type PremiumBillingCadence,
   membershipTierToApiBodyValue,
+  type PremiumBillingCadence,
   validatePassword,
 } from '@metaboost/helpers';
+import type { CreateUserBody, ManagementBucket } from '@metaboost/helpers-requests';
 import {
   managementWebBuckets,
   managementWebProductMembership,
@@ -34,10 +33,10 @@ import {
 
 import { getManagementApiBaseUrl } from '../../config/env';
 import {
-  STORAGE_CADENCE_KEY,
-  STORAGE_EXPIRY_KEY,
   computeDefaultMembershipExpiresAtInput,
   fallbackProductMembershipFromEnv,
+  STORAGE_CADENCE_KEY,
+  STORAGE_EXPIRY_KEY,
 } from '../../lib/createUserFormDefaults';
 import { ROUTES } from '../../lib/routes';
 

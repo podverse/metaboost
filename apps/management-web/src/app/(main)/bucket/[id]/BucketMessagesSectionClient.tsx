@@ -1,10 +1,9 @@
 'use client';
 
-import type { ManagementBucketMessage } from '@metaboost/helpers-requests';
-import type { BucketMessageListItem } from '@metaboost/ui';
-
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import type { ManagementBucketMessage } from '@metaboost/helpers-requests';
+import type { BucketMessageListItem } from '@metaboost/ui';
 import {
   getBucketDetailNavEntryFromCookie,
   getMessagesSortFromCookie,

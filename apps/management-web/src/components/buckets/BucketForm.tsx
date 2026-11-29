@@ -1,9 +1,7 @@
 'use client';
 
-import type { Bucket, CreateBucketBody } from '@metaboost/helpers-requests';
-
-import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import {
@@ -14,6 +12,7 @@ import {
   getCurrencyDenominationSpec,
   SUPPORTED_CURRENCIES_ORDERED,
 } from '@metaboost/helpers-currency';
+import type { Bucket, CreateBucketBody } from '@metaboost/helpers-requests';
 import { managementWebBuckets } from '@metaboost/helpers-requests';
 import {
   Button,
@@ -32,7 +31,7 @@ import {
 } from '@metaboost/ui';
 
 import { getManagementApiBaseUrl, getManagementWebBrandName } from '../../config/env';
-import { ROUTES, bucketViewRoute } from '../../lib/routes';
+import { bucketViewRoute, ROUTES } from '../../lib/routes';
 
 const MIN_MESSAGE_BODY_MAX_LENGTH = 140;
 const MAX_MESSAGE_BODY_MAX_LENGTH = 2500;

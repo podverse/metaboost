@@ -1,5 +1,4 @@
 import type { Request } from 'express';
-
 import { describe, expect, it, vi } from 'vitest';
 
 import { AppRegistryService } from '../appRegistry/AppRegistryService.js';

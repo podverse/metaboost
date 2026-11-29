@@ -1,11 +1,9 @@
 'use client';
 
-import type { CrudFlags } from '../../../../lib/main-nav';
-import type { ResolvedProductMembership } from '@metaboost/helpers';
-
 import { useLocale, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
 
+import type { ResolvedProductMembership } from '@metaboost/helpers';
 import { formatDateTimeReadable } from '@metaboost/helpers-i18n/client';
 import {
   type BillingPriceAuditEntryDto,
@@ -26,6 +24,7 @@ import {
 } from '@metaboost/ui';
 
 import { getManagementApiBaseUrl } from '../../../../config/env';
+import type { CrudFlags } from '../../../../lib/main-nav';
 
 type ProductsMembershipClientProps = {
   crudFlags: CrudFlags;

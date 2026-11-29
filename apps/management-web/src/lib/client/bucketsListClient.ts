@@ -1,8 +1,7 @@
 'use client';
 
-import type { ListBucketsData } from '@metaboost/helpers-requests';
-
 import { DEFAULT_PAGE_LIMIT } from '@metaboost/helpers';
+import type { ListBucketsData } from '@metaboost/helpers-requests';
 import { request } from '@metaboost/helpers-requests';
 import { getSortPrefsFromCookie, getTableListStateEntryFromCookie } from '@metaboost/ui';
 

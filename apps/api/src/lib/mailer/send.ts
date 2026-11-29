@@ -1,12 +1,11 @@
 import type { Transporter } from 'nodemailer';
-
 import nodemailer from 'nodemailer';
 
 import { DEFAULT_LOCALE } from '@metaboost/helpers-i18n';
 import {
-  getVerificationEmailContent,
-  getPasswordResetEmailContent,
   getEmailChangeVerificationContent,
+  getPasswordResetEmailContent,
+  getVerificationEmailContent,
 } from '@metaboost/helpers-i18n';
 
 let transporter: Transporter | null = null;

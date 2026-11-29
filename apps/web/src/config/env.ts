@@ -3,10 +3,9 @@
  * When RUNTIME_CONFIG_URL is set, values come from the sidecar (getRuntimeConfig()); otherwise from process.env.
  */
 
-import type { WebRuntimeConfigEnvKey } from './runtime-config';
-
 import { parseEnvBooleanToken } from '@metaboost/helpers';
 
+import type { WebRuntimeConfigEnvKey } from './runtime-config';
 import { getRuntimeConfig } from './runtime-config-store';
 
 function env(key: WebRuntimeConfigEnvKey): string | undefined {

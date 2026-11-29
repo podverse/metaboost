@@ -1,7 +1,6 @@
-import type { BucketMessage, UserWebPushSubscription } from '@metaboost/orm';
-
 import webPush from 'web-push';
 
+import type { BucketMessage, UserWebPushSubscription } from '@metaboost/orm';
 import {
   BucketNotificationPreferenceService,
   BucketService,

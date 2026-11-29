@@ -1,11 +1,10 @@
-import 'server-only';
-
-import type { ServerUser } from './server-auth';
-
 import { CRUD_BITS } from '@metaboost/helpers';
 import { request } from '@metaboost/helpers-requests';
 
+import type { ServerUser } from './server-auth';
 import { getCookieHeader, getServerApiBaseUrl } from './server-request';
+
+import 'server-only';
 
 type BucketAdminRow = {
   bucketCrud: number;

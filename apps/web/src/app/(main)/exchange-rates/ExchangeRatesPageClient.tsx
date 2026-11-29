@@ -14,8 +14,8 @@ import { Button, FormContainer, Input, Select, Stack, Table, Text } from '@metab
 
 import { getApiBaseUrl } from '../../../lib/api-client';
 import {
-  reqFetchPublicExchangeRates,
   type PublicExchangeRatesConversion,
+  reqFetchPublicExchangeRates,
 } from '../../../lib/exchangeRates';
 
 type ExchangeRatesPageClientProps = {

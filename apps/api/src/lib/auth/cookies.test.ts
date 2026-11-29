@@ -1,5 +1,4 @@
 import type { Response } from 'express';
-
 import { describe, expect, it, vi } from 'vitest';
 
 import { clearSessionCookies, setSessionCookies } from './cookies.js';

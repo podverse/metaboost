@@ -1,16 +1,15 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import { useEffect, useMemo, useState } from 'react';
+
 import type {
   CreateManagementTermsVersionBody,
   ManagementTermsVersion,
   TermsVersionLifecycleStatus,
   UpdateManagementTermsVersionBody,
 } from '@metaboost/helpers-requests';
-
-import { useTranslations } from 'next-intl';
-import { useRouter } from 'next/navigation';
-import { useEffect, useMemo, useState } from 'react';
-
 import { managementWebTermsVersions } from '@metaboost/helpers-requests';
 import {
   Button,

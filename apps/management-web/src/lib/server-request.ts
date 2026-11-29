@@ -1,7 +1,8 @@
-import 'server-only';
 import { cookies } from 'next/headers';
 
 import { parseFilterColumns } from './parseFilterColumns';
+
+import 'server-only';
 
 export { parseFilterColumns };
 

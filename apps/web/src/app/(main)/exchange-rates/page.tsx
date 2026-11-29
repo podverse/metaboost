@@ -1,9 +1,8 @@
-import type { PublicExchangeRatesConversion } from '../../../lib/exchangeRates';
-
 import { getTranslations } from 'next-intl/server';
 
 import { ContentPageLayout } from '@metaboost/ui';
 
+import type { PublicExchangeRatesConversion } from '../../../lib/exchangeRates';
 import { reqFetchPublicExchangeRates } from '../../../lib/exchangeRates';
 import { getServerApiBaseUrl } from '../../../lib/server-request';
 import { ExchangeRatesPageClient } from './ExchangeRatesPageClient';

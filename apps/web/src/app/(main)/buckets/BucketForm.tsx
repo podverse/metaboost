@@ -1,9 +1,7 @@
 'use client';
 
-import type { BucketType, MbBucketType, RssBucketType } from '@metaboost/helpers-requests';
-
-import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import {
@@ -14,6 +12,7 @@ import {
   getCurrencyDenominationSpec,
   SUPPORTED_CURRENCIES_ORDERED,
 } from '@metaboost/helpers-currency';
+import type { BucketType, MbBucketType, RssBucketType } from '@metaboost/helpers-requests';
 import { webBuckets } from '@metaboost/helpers-requests';
 import {
   Button,

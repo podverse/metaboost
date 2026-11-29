@@ -1,13 +1,12 @@
 'use client';
 
-import type { ManagementBucket } from '@metaboost/helpers-requests';
-
 import { formatDateTimeReadable } from '@metaboost/helpers-i18n/client';
+import type { ManagementBucket } from '@metaboost/helpers-requests';
 import { managementWebBuckets } from '@metaboost/helpers-requests';
 import {
   BUCKET_DETAIL_BUCKETS_LIST_KEY,
-  getSortPrefsFromCookie,
   type BucketDetailBucket,
+  getSortPrefsFromCookie,
 } from '@metaboost/ui';
 
 import { getManagementApiBaseUrl } from '../../config/env';

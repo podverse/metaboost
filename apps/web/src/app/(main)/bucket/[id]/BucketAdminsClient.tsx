@@ -3,13 +3,13 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
 
-import { buildBucketAdminRoleOptions, type BucketRoleItem } from '@metaboost/helpers-requests';
+import { type BucketRoleItem, buildBucketAdminRoleOptions } from '@metaboost/helpers-requests';
 import {
+  type BucketAdminInvitationRow,
+  type BucketAdminRoleOption,
+  type BucketAdminRow,
   BucketAdminsView,
   Text,
-  type BucketAdminRoleOption,
-  type BucketAdminInvitationRow,
-  type BucketAdminRow,
 } from '@metaboost/ui';
 
 import { getApiBaseUrl } from '../../../../lib/api-client';

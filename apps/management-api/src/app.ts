@@ -1,10 +1,9 @@
 /**
  * Express app factory for management API. Used by server (index.ts) and integration tests.
  */
-import type { Express, NextFunction, Request, Response } from 'express';
-
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
+import type { Express, NextFunction, Request, Response } from 'express';
 import express from 'express';
 import swaggerUi from 'swagger-ui-express';
 

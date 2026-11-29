@@ -1,6 +1,5 @@
 import type { MembershipTier } from '@metaboost/helpers';
-
-import { resolveInitialMembershipExpiresAt, type PremiumBillingCadence } from '@metaboost/helpers';
+import { type PremiumBillingCadence, resolveInitialMembershipExpiresAt } from '@metaboost/helpers';
 
 import { readFreeTrialExpirationSeconds } from './freeTrialExpirationSeconds.js';
 

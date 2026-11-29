@@ -1,10 +1,10 @@
-import type { EventVisibility } from '../entities/AdminPermissions.js';
-import type { ActorType } from '../entities/ManagementEvent.js';
-import type { AscDescSortOrder, SqlSortDirection } from '@metaboost/helpers';
-
 import { v4 as uuidv4 } from 'uuid';
 
+import type { AscDescSortOrder, SqlSortDirection } from '@metaboost/helpers';
+
 import { managementDataSource } from '../data-source.js';
+import type { EventVisibility } from '../entities/AdminPermissions.js';
+import type { ActorType } from '../entities/ManagementEvent.js';
 import { ManagementEvent } from '../entities/ManagementEvent.js';
 
 type RecordEventParams = {

@@ -3,10 +3,9 @@
  * Tabs are shown only when the user has read access (or no permission is required).
  */
 
+import { bitmaskToFlags, CRUD_BITS } from '@metaboost/helpers';
+
 import type { ManagementUserPermissions } from '../types/management-api';
-
-import { CRUD_BITS, bitmaskToFlags } from '@metaboost/helpers';
-
 import { ROUTES } from './routes';
 
 /** Permission keys that hold a CRUD bitmask. Used to gate tab visibility by read access. */

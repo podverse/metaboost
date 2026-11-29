@@ -1,15 +1,14 @@
 'use client';
 
-import type { TableFilterBarColumn } from '@metaboost/ui';
-
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 
 import { logoutThenReplace } from '@metaboost/helpers';
 import { managementWebAdmins } from '@metaboost/helpers-requests';
+import type { TableFilterBarColumn } from '@metaboost/ui';
 import {
-  ResourceTableWithFilter,
   type FilterableTableRow,
+  ResourceTableWithFilter,
   type ResourceTableWithFilterPagination,
 } from '@metaboost/ui';
 

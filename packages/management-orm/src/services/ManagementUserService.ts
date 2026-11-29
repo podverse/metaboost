@@ -1,9 +1,9 @@
-import type { EventVisibility } from '../entities/AdminPermissions.js';
-import type { AscDescSortOrder, SqlSortDirection } from '@metaboost/helpers';
-
 import { v4 as uuidv4 } from 'uuid';
 
+import type { AscDescSortOrder, SqlSortDirection } from '@metaboost/helpers';
+
 import { managementDataSource } from '../data-source.js';
+import type { EventVisibility } from '../entities/AdminPermissions.js';
 import { AdminPermissions } from '../entities/AdminPermissions.js';
 import { ManagementUser } from '../entities/ManagementUser.js';
 import { ManagementUserBio } from '../entities/ManagementUserBio.js';

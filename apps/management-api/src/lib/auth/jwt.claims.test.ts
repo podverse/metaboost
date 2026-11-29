@@ -1,7 +1,7 @@
-import type { ManagementUser } from '@metaboost/management-orm';
-
 import jwt from 'jsonwebtoken';
 import { describe, expect, it } from 'vitest';
+
+import type { ManagementUser } from '@metaboost/management-orm';
 
 import { signManagementAccessToken, signManagementToken, verifyManagementToken } from './jwt.js';
 

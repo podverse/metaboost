@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 
 import { useTheme } from '../../../contexts/ThemeContext/index';
-import { THEMES, type Theme } from '../../../lib/settingsCookie';
+import { type Theme, THEMES } from '../../../lib/settingsCookie';
 import { Select } from '../../form/Select/index';
 
 function isTheme(value: string): value is Theme {

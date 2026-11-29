@@ -1,4 +1,3 @@
-import type { ActorType } from '@metaboost/management-orm';
 import type { Request, Response } from 'express';
 
 import {
@@ -7,6 +6,7 @@ import {
   MAX_TOTAL_CAP,
   parseSortOrderQueryParam,
 } from '@metaboost/helpers';
+import type { ActorType } from '@metaboost/management-orm';
 import { ManagementEventService } from '@metaboost/management-orm';
 
 /**

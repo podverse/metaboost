@@ -1,8 +1,7 @@
-import type { BillingCadence } from './billingDomain.js';
-import type { PremiumBillingCadence } from './premiumBillingCadence.js';
-
 import { addMonths } from '../time/addMonths.js';
 import { MembershipTier } from '../trust/constants.js';
+import type { BillingCadence } from './billingDomain.js';
+import type { PremiumBillingCadence } from './premiumBillingCadence.js';
 
 /**
  * Whole months to add for a premium cadence (calendar-month clamp via {@link addMonths}).

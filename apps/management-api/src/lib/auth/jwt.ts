@@ -1,8 +1,7 @@
-import type { ManagementUser } from '@metaboost/management-orm';
-
 import jwt, { type SignOptions } from 'jsonwebtoken';
 
 import { isValidManagementJwtIdText } from '@metaboost/helpers';
+import type { ManagementUser } from '@metaboost/management-orm';
 
 /**
  * JWT payload: `sub` loads the user; `id_text` must match `ManagementUserCredentials.username` (Podverse-alignment: bind session to id + id_text).

@@ -1,11 +1,10 @@
 'use client';
 
-import type { TermsVersionLifecycleStatus } from '@metaboost/helpers-requests';
-
-import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
+import type { TermsVersionLifecycleStatus } from '@metaboost/helpers-requests';
 import { managementWebTermsVersions } from '@metaboost/helpers-requests';
 import { Button, FormActions, Stack, Text } from '@metaboost/ui';
 

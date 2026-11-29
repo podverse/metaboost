@@ -6,12 +6,12 @@ import request from 'supertest';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
+  appDataSourceReadWrite,
   BucketMessageService,
   BucketMessageValue,
   BucketRSSItemInfoService,
   BucketService,
   UserService,
-  appDataSourceReadWrite,
 } from '@metaboost/orm';
 
 import { config } from '../config/index.js';

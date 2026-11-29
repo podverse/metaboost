@@ -1,35 +1,34 @@
 'use client';
 
-import type { AccountSettingsTab } from '../../../lib/routes';
-import type { ServerUser } from '../../../lib/server-auth';
-import type { TabItem } from '@metaboost/ui';
-
-import { useLocale, useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { useState, useCallback } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
+import { useCallback, useState } from 'react';
 
 import { ALL_AVAILABLE_LOCALES, type Locale } from '@metaboost/helpers';
 import { managementWebAuth } from '@metaboost/helpers-requests';
+import type { TabItem } from '@metaboost/ui';
 import {
+  Button,
   ContentPageLayout,
   FormContainer,
-  SectionWithHeading,
-  Stack,
   Input,
-  Button,
-  PasswordStrengthMeter,
-  Text,
   Link,
-  Tabs,
+  PasswordStrengthMeter,
+  SectionWithHeading,
   Select,
-  ThemeSelector,
   setSettingsCookie,
+  Stack,
+  Tabs,
+  Text,
+  ThemeSelector,
 } from '@metaboost/ui';
 
 import { useAuth } from '../../../context/AuthContext';
 import { getApiBaseUrl } from '../../../lib/api-client';
+import type { AccountSettingsTab } from '../../../lib/routes';
 import { accountSettingsRoute } from '../../../lib/routes';
+import type { ServerUser } from '../../../lib/server-auth';
 
 function parseUserFromResponse(
   data: unknown

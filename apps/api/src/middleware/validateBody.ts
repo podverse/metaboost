@@ -1,4 +1,4 @@
-import type { Request, Response, NextFunction } from 'express';
+import type { NextFunction, Request, Response } from 'express';
 import type { Schema } from 'joi';
 
 export function validateBody(schema: Schema) {

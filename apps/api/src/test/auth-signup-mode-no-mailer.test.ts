@@ -3,7 +3,6 @@
  * Signup and email-based verification routes must remain disabled.
  */
 import type { Express } from 'express';
-
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 

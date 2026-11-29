@@ -7,7 +7,6 @@
  * restored in `afterAll` via `apiTestAuthEnv`.
  */
 import type { Express } from 'express';
-
 import { vi } from 'vitest';
 
 const { captured } = vi.hoisted(() => ({

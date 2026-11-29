@@ -1,7 +1,6 @@
 'use client';
 
 import type { UserFormInitialValues } from '../../../../../components/users/UserForm';
-
 import { UserForm } from '../../../../../components/users/UserForm';
 
 export type EditUserPageContentProps = {

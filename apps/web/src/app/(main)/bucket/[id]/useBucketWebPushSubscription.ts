@@ -8,8 +8,8 @@ import { webAuth, webBuckets } from '@metaboost/helpers-requests';
 import { getApiBaseUrl } from '../../../../config/env';
 import {
   deleteServerSubscriptionIfMatches,
-  subscriptionBodyFromPushSubscription,
   subscribeWithVapid,
+  subscriptionBodyFromPushSubscription,
   unsubscribeCurrentBrowserPush,
 } from '../../../../lib/webPushBrowser';
 

@@ -1,15 +1,15 @@
-import type { Bucket } from './Bucket.js';
-
 import {
-  Entity,
-  PrimaryGeneratedColumn,
   Column,
-  ManyToOne,
-  JoinColumn,
   CreateDateColumn,
+  Entity,
+  JoinColumn,
+  ManyToOne,
+  PrimaryGeneratedColumn,
 } from 'typeorm';
 
 import { SHORT_TEXT_MAX_LENGTH } from '@metaboost/helpers';
+
+import type { Bucket } from './Bucket.js';
 
 @Entity('bucket_role')
 export class BucketRole {

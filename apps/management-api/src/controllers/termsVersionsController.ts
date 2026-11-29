@@ -1,7 +1,6 @@
-import type { CreateTermsVersionBody, UpdateTermsVersionBody } from '../schemas/termsVersions.js';
-import type { TermsVersion as TermsVersionEntity } from '@metaboost/orm';
 import type { Request, Response } from 'express';
 
+import type { TermsVersion as TermsVersionEntity } from '@metaboost/orm';
 import {
   appDataSourceRead,
   appDataSourceReadWrite,
@@ -9,6 +8,8 @@ import {
   TermsVersion,
   TermsVersionContent,
 } from '@metaboost/orm';
+
+import type { CreateTermsVersionBody, UpdateTermsVersionBody } from '../schemas/termsVersions.js';
 
 const DUPLICATE_UPCOMING_TERMS_MESSAGE = 'Only one upcoming terms version is allowed.';
 

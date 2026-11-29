@@ -1,9 +1,8 @@
 'use client';
 
-import type { BucketSettingsTabsProps } from '@metaboost/ui';
-
 import { useLayoutEffect } from 'react';
 
+import type { BucketSettingsTabsProps } from '@metaboost/ui';
 import { BucketSettingsTabs } from '@metaboost/ui';
 
 import { useSetBucketSettingsTabsSlot } from './BucketSettingsTabsSlotContext';

@@ -2,9 +2,9 @@
 
 import { useCallback } from 'react';
 
-import '@fortawesome/fontawesome-free/css/all.min.css';
 import { extractErrorsStringsFromMessagesDefault, GlobalErrorBoundary } from '@metaboost/ui';
 
+import '@fortawesome/fontawesome-free/css/all.min.css';
 import '../styles/globals.scss';
 
 const SETTINGS_COOKIE_NAME = 'management-settings';

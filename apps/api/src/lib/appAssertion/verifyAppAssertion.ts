@@ -1,11 +1,10 @@
-import type { AppRegistryService } from '../appRegistry/AppRegistryService.js';
-import type { RegistryAppRecord, RegistrySigningKey } from '../appRegistry/types.js';
+import { createHash } from 'crypto';
 import type { Request } from 'express';
 import type { JWTPayload } from 'jose';
-
-import { createHash } from 'crypto';
 import { decodeJwt, errors, importJWK, jwtVerify } from 'jose';
 
+import type { AppRegistryService } from '../appRegistry/AppRegistryService.js';
+import type { RegistryAppRecord, RegistrySigningKey } from '../appRegistry/types.js';
 import { tryRegisterAppAssertionNonce } from '../valkey/replayStore.js';
 import {
   APP_ASSERTION_AUTH_SCHEME,

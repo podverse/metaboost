@@ -1,10 +1,9 @@
-import type { BucketSummaryRangePreset } from '@metaboost/helpers-requests';
-
 import {
   isDateInputYyyyMmDd,
   toUtcIsoForLocalDateEnd,
   toUtcIsoForLocalDateStart,
 } from '@metaboost/helpers';
+import type { BucketSummaryRangePreset } from '@metaboost/helpers-requests';
 
 export type BucketSummaryView = 'data' | 'graphs';
 

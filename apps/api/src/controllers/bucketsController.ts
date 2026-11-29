@@ -1,16 +1,8 @@
-import type {
-  BucketNotificationPreferencePatchResponse,
-  BucketNotificationPreferenceResponse,
-  CreateBucketBody,
-  CreateChildBucketBody,
-  UpdateBucketBody,
-  UpdateBucketNotificationPreferenceBody,
-} from '../schemas/buckets.js';
-import type { Bucket } from '@metaboost/orm';
 import type { Request, Response } from 'express';
 
 import { compareStringsEmptyLastLexicographic, parseSortOrderQueryParam } from '@metaboost/helpers';
 import { normalizeCurrencyCode } from '@metaboost/helpers-currency';
+import type { Bucket } from '@metaboost/orm';
 import {
   BucketMessageService,
   BucketNotificationPreferenceService,
@@ -19,22 +11,30 @@ import {
   BucketService,
   isPgUniqueViolation,
 } from '@metaboost/orm';
-import { normalizeMinimalRss, parseMinimalRss, MinimalRssParserError } from '@metaboost/rss-parser';
+import { MinimalRssParserError, normalizeMinimalRss, parseMinimalRss } from '@metaboost/rss-parser';
 
 import { config } from '../config/index.js';
 import { listBlockedSenderGuidsForBucket } from '../lib/blocked-sender-scope.js';
 import { getBucketContext } from '../lib/bucket-context.js';
 import {
+  canCreateBucket,
+  canDeleteBucket,
   canReadBucket,
   canUpdateBucket,
-  canDeleteBucket,
-  canCreateBucket,
 } from '../lib/bucket-policy.js';
 import { toBucketResponse } from '../lib/bucket-response.js';
 import { recomputeRootThresholdSnapshots } from '../lib/recompute-threshold-snapshots.js';
 import { fetchRssFeedXmlWithTimeout } from '../lib/rss-safe-fetch.js';
 import { verifyAndSyncRssChannelBucket } from '../lib/rss-sync.js';
 import { requireUser } from '../middleware/auth.js';
+import type {
+  BucketNotificationPreferencePatchResponse,
+  BucketNotificationPreferenceResponse,
+  CreateBucketBody,
+  CreateChildBucketBody,
+  UpdateBucketBody,
+  UpdateBucketNotificationPreferenceBody,
+} from '../schemas/buckets.js';
 type BucketRssInfoResponse = {
   rssFeedUrl: string;
   rssPodcastGuid: string;

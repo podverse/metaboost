@@ -1,9 +1,8 @@
 /* eslint-disable no-console */
-import type { ValidationResult, ValidationSummary } from '@metaboost/helpers';
-
 import http from 'node:http';
 import { URL } from 'node:url';
 
+import type { ValidationResult, ValidationSummary } from '@metaboost/helpers';
 import {
   buildSummary,
   displayValidationResults,

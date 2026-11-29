@@ -1,11 +1,9 @@
-import type { MainAppUser } from '../../../../types/management-api';
-import type { BreadcrumbItem } from '@metaboost/ui';
-
-import { getTranslations } from 'next-intl/server';
 import { notFound, redirect } from 'next/navigation';
+import { getTranslations } from 'next-intl/server';
 
 import { MembershipTier, membershipTierFromStoredValue } from '@metaboost/helpers';
 import { request } from '@metaboost/helpers-requests';
+import type { BreadcrumbItem } from '@metaboost/ui';
 import {
   Breadcrumbs,
   ButtonLink,
@@ -23,6 +21,7 @@ import { withDashboardBreadcrumb } from '../../../../lib/management-breadcrumbs'
 import { ROUTES, userEditRoute } from '../../../../lib/routes';
 import { getServerUser } from '../../../../lib/server-auth';
 import { getCookieHeader } from '../../../../lib/server-request';
+import type { MainAppUser } from '../../../../types/management-api';
 
 type ViewUserPageProps = {
   params: Promise<{ id: string }>;

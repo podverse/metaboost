@@ -1,9 +1,3 @@
-import type {
-  CreateBucketBody,
-  CreateChildBucketBody,
-  UpdateBucketBody,
-} from '../schemas/buckets.js';
-import type { Bucket } from '@metaboost/orm';
 import type { Request, Response } from 'express';
 
 import {
@@ -15,6 +9,7 @@ import {
   parseSortOrderQueryParam,
 } from '@metaboost/helpers';
 import { normalizeCurrencyCode } from '@metaboost/helpers-currency';
+import type { Bucket } from '@metaboost/orm';
 import {
   BucketBlockedSenderService,
   BucketMessageService,
@@ -25,6 +20,11 @@ import {
 import { getBucketResolved } from '../lib/bucket-context.js';
 import { bucketToJson } from '../lib/bucketToJson.js';
 import { recomputeRootThresholdSnapshots } from '../lib/recompute-threshold-snapshots.js';
+import type {
+  CreateBucketBody,
+  CreateChildBucketBody,
+  UpdateBucketBody,
+} from '../schemas/buckets.js';
 
 const DERIVED_NAME_BUCKET_TYPES: Bucket['type'][] = ['rss-channel', 'rss-item'];
 

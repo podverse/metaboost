@@ -1,17 +1,16 @@
-import type { ManagementBucket } from '@metaboost/helpers-requests';
-import type { BreadcrumbItem } from '@metaboost/ui';
-
+import { notFound, redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { redirect, notFound } from 'next/navigation';
 
+import type { ManagementBucket } from '@metaboost/helpers-requests';
 import { request } from '@metaboost/helpers-requests';
+import type { BreadcrumbItem } from '@metaboost/ui';
 import { Breadcrumbs, Container, SectionWithHeading } from '@metaboost/ui';
 
 import { ManagementBreadcrumbLink } from '../../../../../components/ManagementBreadcrumbLink';
 import { getServerManagementApiBaseUrl } from '../../../../../config/env';
 import { getCrudFlags, hasReadPermission } from '../../../../../lib/main-nav';
 import { withDashboardBreadcrumb } from '../../../../../lib/management-breadcrumbs';
-import { ROUTES, bucketViewRoute } from '../../../../../lib/routes';
+import { bucketViewRoute, ROUTES } from '../../../../../lib/routes';
 import { getServerUser } from '../../../../../lib/server-auth';
 import { getCookieHeader } from '../../../../../lib/server-request';
 import { NewChildBucketFormClient } from './NewChildBucketFormClient';

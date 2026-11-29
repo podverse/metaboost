@@ -1,4 +1,4 @@
-import { MembershipTier, MEMBERSHIP_TIER_VALUES } from './constants.js';
+import { MEMBERSHIP_TIER_VALUES, MembershipTier } from './constants.js';
 
 /**
  * Maps a persisted `membership_tier` string (ORM column is `string`) to the public enum.

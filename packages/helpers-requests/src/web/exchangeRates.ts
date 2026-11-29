@@ -1,7 +1,6 @@
 import type { ApiResponse } from '../request.js';
-import type { PublicExchangeRatesConversion } from '../types/bucket-types.js';
-
 import { request } from '../request.js';
+import type { PublicExchangeRatesConversion } from '../types/bucket-types.js';
 
 const SERVER_OPTIONS = { cache: 'no-store' as RequestCache } as const;
 

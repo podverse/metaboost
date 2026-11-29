@@ -1,5 +1,4 @@
 import type { DataSourceOptions } from 'typeorm';
-
 /**
  * TypeORM DataSource for the management store (Postgres).
  * Uses the same instance as the main app: **`DB_HOST`**, **`DB_PORT`** (from **`db.db`**) and management database

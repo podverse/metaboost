@@ -2,8 +2,8 @@ import type { DataSource } from 'typeorm';
 
 import {
   BILLING_PRODUCT_CODE_MEMBERSHIP_PREMIUM,
-  resolveProductMembershipDefaultsFromEnv,
   type ResolvedProductMembership,
+  resolveProductMembershipDefaultsFromEnv,
 } from '@metaboost/helpers';
 
 import { appDataSourceRead, appDataSourceReadWrite } from '../data-source.js';

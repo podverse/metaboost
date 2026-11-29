@@ -1,6 +1,5 @@
 import type { BucketType } from '@metaboost/helpers-requests';
 import type { BucketMessage } from '@metaboost/orm';
-
 import { BucketService } from '@metaboost/orm';
 
 type SourceBucketSummary = {

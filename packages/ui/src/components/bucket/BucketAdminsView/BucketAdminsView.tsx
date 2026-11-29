@@ -1,13 +1,12 @@
 'use client';
 
-import type { CrudFlags } from '../../form/CrudCheckboxes/CrudCheckboxes';
-
 import { useEffect, useState } from 'react';
 
-import { CRUD_BITS, formatUserLabel, bitmaskToFlags, flagsToBitmask } from '@metaboost/helpers';
+import { bitmaskToFlags, CRUD_BITS, flagsToBitmask, formatUserLabel } from '@metaboost/helpers';
 
 import { Button } from '../../form/Button/Button';
 import { CrudButtons } from '../../form/CrudButtons/CrudButtons';
+import type { CrudFlags } from '../../form/CrudCheckboxes/CrudCheckboxes';
 import { CrudCheckboxes } from '../../form/CrudCheckboxes/CrudCheckboxes';
 import { FormContainer } from '../../form/FormContainer/FormContainer';
 import { Select } from '../../form/Select/Select';

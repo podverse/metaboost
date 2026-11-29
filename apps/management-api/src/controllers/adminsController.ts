@@ -1,4 +1,3 @@
-import type { ChangePasswordBody, CreateAdminBody, UpdateAdminBody } from '../schemas/admins.js';
 import type { Request, Response } from 'express';
 
 import {
@@ -17,6 +16,7 @@ import {
 import { hashPassword } from '../lib/auth/hash.js';
 import { managementUserToJson } from '../lib/managementUserToJson.js';
 import { recordEvent } from '../lib/recordEvent.js';
+import type { ChangePasswordBody, CreateAdminBody, UpdateAdminBody } from '../schemas/admins.js';
 import { resolveManagementAdminRole } from './adminRolesController.js';
 
 /**

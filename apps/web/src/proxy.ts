@@ -1,13 +1,12 @@
 import type { NextRequest } from 'next/server';
-
 import { NextResponse } from 'next/server';
 
 import { isSafeRelativeAppPath } from '@metaboost/helpers';
 
-import { getApiVersionPath, getAccountSignupMode, getServerApiBaseUrl } from './config/env';
-import { hasRuntimeConfig, setRuntimeConfig } from './config/runtime-config-store';
+import { getAccountSignupMode, getApiVersionPath, getServerApiBaseUrl } from './config/env';
 import { fetchWebRuntimeConfigFromSidecar } from './config/runtime-config.server';
-import { parseAuthEnvelope, type AuthUserPayload } from './lib/auth-user';
+import { hasRuntimeConfig, setRuntimeConfig } from './config/runtime-config-store';
+import { type AuthUserPayload, parseAuthEnvelope } from './lib/auth-user';
 import { getWebAccountSignupModeCapabilities } from './lib/authMode';
 import { isPublicPath, loginRoute, ROUTES } from './lib/routes';
 

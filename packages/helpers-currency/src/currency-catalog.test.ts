@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import {
   CurrencyDenominationError,
-  normalizeCurrencyCode,
   normalizeAmountUnitForCurrency,
+  normalizeCurrencyCode,
   roundHalfUp,
   toMinorAmountHalfUp,
 } from './currency-catalog.js';

@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 
-import { ROUTES, bucketViewRoute } from '../../../../../lib/routes';
+import { bucketViewRoute, ROUTES } from '../../../../../lib/routes';
 import { getServerUser } from '../../../../../lib/server-auth';
 
 /**

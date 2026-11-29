@@ -1,6 +1,6 @@
-import type { ApiResponse } from '../request.js';
 import type { ResolvedProductMembership } from '@metaboost/helpers';
 
+import type { ApiResponse } from '../request.js';
 import { request } from '../request.js';
 
 export type ResolvedProductMembershipResponse = {

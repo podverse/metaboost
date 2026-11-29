@@ -1,5 +1,4 @@
 import type { DataSourceOptions } from 'typeorm';
-
 /**
  * TypeORM DataSources: read-only (DB_APP_READ_*) and read-write (DB_APP_READ_WRITE_*).
  * Use the read connection in service methods that only read; use read-write where writes occur.
