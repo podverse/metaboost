@@ -8,3 +8,8 @@ alwaysApply: true
 Also follow **operator-only-git-operations**.
 
 Do not run a command that triggers **Publish (main)** or Metaboost signing publish. Publish tags for this repo come from `staging`.
+
+**abcwtpr metaboost** is the explicit request to implement the plan this chat just wrote in a new
+sibling worktree, commit on that branch, push that branch with no force, and open a pull request
+into `develop`. It does not authorize a merge, a push of `develop`, `staging`, or `main`, or a
+publish. See [abcwtpr](/.cursor/skills/abcwtpr/SKILL.md).
