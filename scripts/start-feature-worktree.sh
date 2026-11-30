@@ -22,7 +22,7 @@ echo ""
 echo -e "${GREEN}Starting new feature in a work tree...${NC}"
 echo ""
 
-echo -e "${CYAN}Select feature type:${NC}"
+echo -e "${CYAN}Select branch type (a defect is fix):${NC}"
 select TYPE in feature fix chore docs hotfix release llm; do
   [[ -n "$TYPE" ]] && break
 done
