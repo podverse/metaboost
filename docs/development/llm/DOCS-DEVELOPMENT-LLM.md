@@ -81,6 +81,8 @@ The GitHub issue number goes in the commit message (`#379`). The slug leaves it 
 | `release/` | A release branch                             |
 | `llm/`     | LLM guidance only                            |
 
+A defect uses `fix/`. `bug/` is not a type. Rename `bug/<slug>` to `fix/<slug>` before the push.
+
 `llm/<slug>` is for a change that stays inside these paths:
 
 - `.cursor/**`, `.cursorrules`, `.cursorignore`
@@ -89,6 +91,10 @@ The GitHub issue number goes in the commit message (`#379`). The slug leaves it 
 
 When a path outside that list changes, use `feature/`, `fix/`, `chore/`, `docs/`, `hotfix/`, or
 `release/`.
+
+This section is for this product repo. The llm-guidance repo commits on `develop` and pushes
+`git push origin develop`. The agent-tools repo commits on `main` and pushes
+`git push origin main`. Those two repos do not use a `<type>/<slug>` branch or a pull request.
 
 The branch starts at `develop`. The pull request merges into `develop`. `npm run start-feature`
 asks for the type and the slug. Or:

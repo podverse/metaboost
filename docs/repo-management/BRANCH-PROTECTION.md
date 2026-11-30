@@ -69,6 +69,8 @@ In addition to GitHub-hosted enforcement, local hooks can block risky pushes:
 - pre-push: block direct pushes to protected branches
 - pre-push: validate branch naming conventions (feature/_, fix/_, chore/_, docs/_, hotfix/_, release/_, llm/\_)
 
+A defect uses `fix/`. `bug/` is not a type. Rename `bug/<slug>` to `fix/<slug>` before the push.
+
 See `scripts/git-hooks/` for implementation details.
 
 ## Vendor-Specific Note
