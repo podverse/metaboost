@@ -1,6 +1,6 @@
 ---
 name: github
-description: gh CLI and GitHub issue/PR workflow for agents. Use when referencing PRs, issues, or Dependabot updates.
+description: gh CLI and GitHub issue/PR workflow for agents. Use when referencing PRs, issues, or Renovate updates.
 version: 1.0.0
 ---
 
@@ -42,13 +42,20 @@ permissions in sandboxed environments.
 - **PR**: `https://github.com/podverse/metaboost/pull/{number}`
 - **Issue**: `https://github.com/podverse/metaboost/issues/{number}`
 
-## Common Dependabot PR patterns
+## Common Renovate PR patterns
+
+Renovate opens dependency PRs against `develop` and never merges them. The rules are in
+`renovate.json` and the shared preset `podverse/renovate-config`. See
+[RENOVATE.md](/docs/repo-management/RENOVATE.md). Renovate PRs live on `renovate/` branches.
 
 ### PR title format
 
 ```
-chore(deps): bump {package} from {old-version} to {new-version}
+chore(deps): update dependency {package} to v{new-version}
+chore(deps): update {group name}
 ```
+
+A major update, and Node, wait for approval on the Dependency Dashboard issue before a PR opens.
 
 ### Labels
 
