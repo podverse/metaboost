@@ -46,12 +46,13 @@ No workflow in this repo needs a GitHub App token. Optional notes under `.llm/hi
 where contributors leave them. A retired description of the older session-logging workflow is in
 [LLM-HISTORY-WORKFLOW-ARCHIVE.md](/docs/development/llm/LLM-HISTORY-WORKFLOW-ARCHIVE.md).
 
-## 6. Dependency updates (Dependabot)
+## 6. Dependency updates (Renovate)
 
-Dependabot is configured in [`.github/dependabot.yml`](/.github/dependabot.yml) and opens
-PRs for npm, Docker, and GitHub Actions updates. Schedule, grouping, and Node LTS policy
-(≥ 24 only) are described in [DEPENDABOT.md](DEPENDABOT.md). Ensure labels `dependencies`
-and `docker` exist (section 2) so Dependabot can apply them.
+Renovate is configured in [`renovate.json`](/renovate.json) and opens PRs for npm, Docker,
+Kubernetes, and GitHub Actions updates. Schedule, grouping, and Node LTS policy (≥ 24 only) are
+described in [RENOVATE.md](RENOVATE.md). Turn on Issues for the repository, because the
+Dependency Dashboard is an issue. Ensure the `dependencies` label exists (section 2) so Renovate
+can apply it.
 
 ## 7. Scheduled automation
 
