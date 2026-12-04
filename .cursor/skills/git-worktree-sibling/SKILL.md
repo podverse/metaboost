@@ -173,11 +173,27 @@ git worktree list
 
 ## Remove a worktree
 
+When the operator asks to remove worktrees, the commands run from the primary checkout
+(`metaboost`) on `develop`. A checkout cannot remove itself.
+
+`git pull` on `develop` first when that checkout is behind `origin/develop`. Omit `develop`,
+omit any worktree the operator did not ask to remove, and omit remote deletes.
+
+Give `../llm-guidance/scripts/remove-worktree.sh`. That is the llm-guidance repo beside this
+checkout. `git worktree remove` stops when the worktree has a submodule checked out. The
+script removes that kind of worktree and leaves the primary checkout's submodules in place.
+It stops when the worktree has uncommitted or untracked files, or a submodule commit that is
+only in that worktree, and it prints those paths. Say what `--force` would discard before
+adding it. `--delete-branch` runs `git branch -d` and leaves a branch that is not in the
+current tip.
+
 ```bash
 cd /Users/mitcheldowney/repos/pv/metaboost
-git worktree remove ../metaboost_feature_my_feature
-git worktree prune
+git pull
+../llm-guidance/scripts/remove-worktree.sh --delete-branch ../metaboost_feature_my_feature
 ```
+
+Several worktrees are extra path arguments on that same command. Do not paste `git worktree remove`.
 
 ## Agent rules
 
