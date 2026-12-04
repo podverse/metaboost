@@ -22,6 +22,11 @@ Root `npm run build` runs `build:packages`, then `build:apps`. CI calls those tw
 separately and does not call root `build`. The lists use package names. An npm path filter
 such as `apps/web` also selects `apps/web/sidecar`.
 
+`npm run lint` and `npm run lint:fix` read each package's `dist/`. When a `build:packages`
+build is older than its source, type-check is skipped and the run asks for
+`npm run build:packages`. `npm run lint:build:fix` installs root deps when they are missing
+or older than `package-lock.json`, runs that build, then `lint:fix`.
+
 ## Why
 
 Package outputs (`dist/*.d.ts`) are required by downstream workspace builds. If order is broken,

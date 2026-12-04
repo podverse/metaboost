@@ -97,8 +97,9 @@ targets develop (on open/update) and when a maintainer comments **/test** on a P
 - `npm run dev:api:watch` – API with auto-rebuild on change (tsc --watch + nodemon)
 - `npm run dev:web:watch` – Web (Next.js dev; already hot-reloads)
 - `npm run dev:all:watch` – API, sidecar, and web with auto-rebuild on change
-- `npm run lint` – ESLint + Prettier check (TS/JS, YAML, JSON, MD, etc.)
-- `npm run lint:fix` – ESLint --fix + Prettier --write (fixes all supported files, including docker-compose)
+- `npm run lint` – Type-check, ESLint, security check, and Prettier
+- `npm run lint:fix` – Same checks, with ESLint --fix and Prettier --write
+- `npm run lint:build:fix` – Install root deps when stale, build packages, then `lint:fix`
 - `npm run prettier:check` / `npm run prettier:write` – Prettier only
 
 **Version bump:** Run `./scripts/publish/bump-version.sh` when cutting a release. It updates root and all workspace `package.json` versions, then commits and pushes (no npm publish or image push).

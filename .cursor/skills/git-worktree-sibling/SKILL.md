@@ -115,12 +115,13 @@ env and installs dependencies. A guidance-only set can stop after the submodule 
 git submodule update --init --recursive
 make local_env_link
 make local_env_setup
-./scripts/nix/with-env npm install
+./scripts/nix/with-env npm run deps:init
 ./scripts/abcplan/run.sh plan <slug>
 ```
 
 Use `run <slug>` instead of `plan <slug>` when the set is already planned. A plain plan set uses
-`node ../agent-tools/plan-runner/run-plan-set.mjs <slug>`. There is no `npm run deps:init`.
+`node ../agent-tools/plan-runner/run-plan-set.mjs <slug>`. `npm run deps:init` reinstalls
+workspace dependencies and builds packages.
 
 `llm-guidance/MARKER` should be readable after the submodule command. Run that command again
 after a later pull in that worktree changes the recorded commit.
