@@ -207,9 +207,9 @@ should not.
 From the primary checkout on `develop`:
 
 ```bash
-git worktree remove ../metaboost_chore_refresh_nix_flake
-git worktree prune
+../llm-guidance/scripts/remove-worktree.sh --delete-branch ../metaboost_chore_refresh_nix_flake
 ```
 
-Repeat for each sibling directory. `git worktree remove` stops when the directory still
-has uncommitted files.
+Repeat for each sibling directory by adding its path to that same command. The script
+removes a worktree that has a submodule checked out. It stops when that worktree has
+uncommitted files, and it prints those paths.
