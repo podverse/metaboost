@@ -81,6 +81,7 @@ export function BucketSettingsContent({
 }: BucketSettingsContentProps) {
   const activeHref = bucketSettingsRoute(bucketId, activeTab);
   const t = useTranslations('buckets');
+  const tTabs = useTranslations('ui.tabs');
   const setTabsSlot = useSetBucketSettingsTabsSlot();
 
   useLayoutEffect(() => {
@@ -100,12 +101,22 @@ export function BucketSettingsContent({
         deleteHref={canDeleteBucket ? bucketSettingsRoute(bucketId, 'delete') : undefined}
         deleteLabel={canDeleteBucket ? t('deleteSettingsTab') : undefined}
         activeHref={activeHref}
+        navAriaLabel={tTabs('navAriaLabel')}
       />
     );
     return () => {
       setTabsSlot(null);
     };
-  }, [activeHref, bucketId, canDeleteBucket, isTopLevel, setTabsSlot, showBlockedSendersTab, t]);
+  }, [
+    activeHref,
+    bucketId,
+    canDeleteBucket,
+    isTopLevel,
+    setTabsSlot,
+    showBlockedSendersTab,
+    t,
+    tTabs,
+  ]);
 
   return (
     <>

@@ -1,98 +1,152 @@
 # UI package i18n keys
 
-Components in `@metaboost/ui` that render user-facing text use the **`ui`** namespace via `useTranslations('ui')`. Consuming apps (e.g. `apps/web`, `apps/management-web`) must provide a **`ui`** object in their message bundles with the keys below.
+`@metaboost/ui` does not import `next-intl`. Apps pass strings as props. Keys stay on their
+current paths in `apps/web` and `apps/management-web` `i18n/originals`.
 
-All keys are under `ui.*`. Use nested objects in your `i18n/originals/en-US.json` (and other locales) so that `t('auth.login.title')` resolves to `ui.auth.login.title`.
+Glosses below are the en-US values. When the two apps differ, the row says so. Each `Labels`
+type is exported from the component `index.ts` and from `packages/ui/src/index.ts`.
 
-## auth.login
+## One string, no labels type
 
-- `title` — Log in
-- `email` — Email
-- `password` — Password
-- `placeholderEmail` — you@example.com
-- `placeholderPassword` — ••••••••
-- `submit` — Log in
-- `signUp` — Sign up
-- `forgotPassword` — Forgot password?
+- `LoadingSpinner` `ariaLabel`, and `NavigationProvider` `loadingAriaLabel`:
+  `ui.loadingSpinner.ariaLabel` — "Loading". `NavigationLoadingOverlay` takes `ariaLabel` and
+  receives `loadingAriaLabel`.
+- `Modal` `closeAriaLabel`, required together with `onClose`.
+  `modalCloseProps(onClose, closeAriaLabel)` is the helper when `onClose` may be omitted. Key:
+  `ui.modal.ariaClose` — "Close".
+- `Tabs` `navAriaLabel`: `ui.tabs.navAriaLabel` — "Section navigation". There is no `TabsLabels`
+  type. `BucketSettingsTabs` takes the same `navAriaLabel` and passes it to `Tabs`.
+- `FormLinks` `separatorLabel`: `ui.formLinks.separator` — " • " (space, bullet, space).
 
-## auth.signup
+## `labels` objects
 
-- `title` — Sign up
-- `email` — Email
-- `displayName` — Display name (optional)
-- `placeholderEmail` — you@example.com
-- `placeholderDisplayName` — Your name
-- `password` — Password
-- `confirmPassword` — Confirm password
-- `placeholderPassword` — ••••••••
-- `submit` — Sign up
-- `logIn` — Log in
-- `prefix` — Already have an account?
+- `ThemeSelectorLabels`: `light` "Light", `dark` "Dark", `dracula` "Dracula", `groupAriaLabel`
+  "Theme", from `ui.themeSelector`. Optional `label` is the caller's own string (`settings.theme`
+  "Theme" on the settings pages), not a `ui.themeSelector` key. `aria-label` is
+  `label ?? labels.groupAriaLabel`.
+- `NavBarLabels`: `logout` "Logout", `logIn` "Log in", `userMenuAria` "User menu", from
+  `ui.header`. `emptyUserLabel` is `ui.header.emptyUserLabel`. The value is "—" (U+2014 EM DASH).
+- `RateLimitModalLabels`: `title`, `body`, and `closeAriaLabel`, all plain strings. `title` is
+  `ui.rateLimitModal.title` — "Too many attempts". `body` is the finished sentence the caller
+  builds from `retryAfterSeconds` with `ui.rateLimitModal.bodyWithTime` ("You can try again in
+  {time}."), `bodyFallback` ("You can try again in a few minutes."), `timeMinutes`
+  ("{count, plural, one {# minute} other {# minutes}}"), and `timeSeconds`
+  ("{count, plural, one {# second} other {# seconds}}"), using `rateLimitRetryDuration` in
+  `packages/helpers/src/time/rateLimitRetryDuration.ts`. `closeAriaLabel` is `ui.modal.ariaClose`
+  — "Close". The modal does not take `retryAfterSeconds` and does not choose minutes or seconds.
+  Web: `apps/web/src/lib/useRateLimitModalLabels.ts` takes `retryAfterSeconds`. Management login
+  builds the same three strings on the page.
+- `ConfirmDeleteModalLabels`: `message` (the caller already formatted it, including the empty-name
+  fallback), `cancel`, `delete`, `closeAriaLabel` (`ui.modal.ariaClose` — "Close"). There is no
+  `displayName` and no `translationKeyPrefix`. Callers keep the `common.confirmDelete*` prefixes
+  they already use (`confirmDeleteUser`, `confirmDeleteBucket`, `confirmDeleteAdmin`,
+  `confirmDeleteTermsVersion`). Web user-delete screens use
+  `apps/web/src/lib/useConfirmDeleteUserLabels.ts`.
+- `GoToPageModalLabels`: `title` "Go to page", `pageLabel` "Page", `submitLabel` "Go",
+  `closeLabel` "Close", `pagesRange(totalPages)` "Pages 1 to {totalPages}", `pagesRangeSingle`
+  "Pages 1 to 1", `pageBetween(totalPages)` "Enter a page between 1 and {totalPages}",
+  `placeholder(max)` "1–{max}", from `ui.pagination.goToPageModal`. `closeAriaLabel` is
+  `ui.modal.ariaClose` — "Close". `closeLabel` is the visible Close button. `closeAriaLabel` is
+  the Modal control.
+- `PaginationLabels`: `goToPage` "Go to page", `ariaPagination` "Pagination", `ariaFirstPage`
+  "First page", `ariaPreviousPage` "Previous page", `ariaNextPage` "Next page", `ariaLastPage`
+  "Last page", `pagesRangeOf(max)` "Pages 1 to {max} of 500+", from `ui.pagination`, plus
+  `goToPageModal`. Callers pass `goToPageModal` through. Do not list `previous` or `next` as
+  fields. Hooks: `apps/web/src/lib/usePaginationLabels.ts` and
+  `apps/management-web/src/lib/client/usePaginationLabels.ts`. Both read `ui.pagination`, not
+  `common.pagination`.
+- `MessageCardLabels`: `anonymousLabel` (`buckets.anonymous` — "Anonymous"),
+  `miniBreadcrumbAriaLabel` (`buckets.messages` — "Messages"), `messageMenuAriaLabel`
+  (`buckets.messageMenuAriaLabel` — "Open message actions menu"), `detailsOpenLabel`
+  (`buckets.messageDetails.show` — "Show details"), `detailsCloseLabel`
+  (`buckets.messageDetails.hide` — "Hide details").
+- `BucketMessageListLabels`: `emptyMessage`, `deleteLabel` (`buckets.delete` — "Delete"),
+  `blockSenderLabel` (`buckets.blockSender` — "Block sender"), `card` (`MessageCardLabels`). Web
+  empty sentence is `buckets.noMessagesYet` — "No messages yet." Management empty sentence is
+  `common.bucketDetail.noMessagesYet` — "No messages yet." Each app builds the object once on the
+  bucket detail page (`apps/web/src/app/(main)/bucket/[id]/page.tsx` and
+  `apps/management-web/src/app/(main)/bucket/[id]/page.tsx`). There is no hook. Management-web
+  also has `buckets.anonymous`, `buckets.messageDetails.show`, `buckets.messageDetails.hide`, and
+  `buckets.blockSender`.
+- `PasswordStrengthMeterLabels`: `requireLength` "At least {count} characters", `requireMix`
+  "Mix of letters, numbers, and symbols", `tooShort` "Too short", `weak` "Weak", `fair` "Fair",
+  `good` "Good", `strong` "Strong", from `ui.passwordStrength`. The caller formats
+  `requireLength` with `PASSWORD_MIN_LENGTH`. Hooks: `apps/web/src/lib/usePasswordStrengthLabels.ts`
+  and `apps/management-web/src/lib/usePasswordStrengthLabels.ts`. `ui.passwordStrength.hint` is
+  not a meter field. Web `apps/web/src/lib/useAuthValidation.ts` reads it.
+- `LoginFormLabels` plus `separatorLabel`: `title` "Log in", `passwordLabel`
+  (`ui.auth.login.password` — "Password"), `passwordPlaceholder` (`placeholderPassword` —
+  "••••••••"), `submitLabel`
+  (`submit` — "Log in"), `signUpLabel` (`signUp` — "Sign up"), `forgotPasswordLabel`
+  (`forgotPassword` — "Forgot password?"). `identifierLabel` and `identifierPlaceholder` differ
+  by app. Web (`apps/web/src/lib/useLoginFormLabels.ts`) uses `emailOrUsername` ("Email or
+  username") and `placeholderEmailOrUsername` ("you@example.com or username"). Management login
+  uses `username` ("Username") and `placeholderUsername` ("username"). `LoginIdentifierType` is
+  gone. `separatorLabel` is `ui.formLinks.separator`.
+- `SignupFormLabels` plus `separatorLabel` and `passwordStrengthLabels`: `title` "Sign up",
+  `emailLabel` "Email", `emailPlaceholder` "you@example.com", `usernameLabel` "Username",
+  `usernamePlaceholder` "johndoe", `displayNameLabel` "Display name (optional)",
+  `displayNamePlaceholder` "Your name", `passwordLabel` "Password", `passwordPlaceholder`
+  "••••••••", `confirmPasswordLabel` "Confirm password", `submitLabel` "Sign up", `logInLabel`
+  "Log in", `prefix` "Already have an account? " (trailing space). Keys are `ui.auth.signup`
+  (`email`, `placeholderEmail`, `username`, `placeholderUsername`, `displayName`,
+  `placeholderDisplayName`, `password`, `placeholderPassword`, `confirmPassword`, `submit`,
+  `logIn`, `prefix`). Web is the app that renders this form.
+- `ForgotPasswordFormLabels` plus `separatorLabel`: `title` "Forgot password", `emailLabel`
+  "Email", `emailPlaceholder` "you@example.com", `submitLabel` "Send reset link", `successTitle`
+  "Check your email", `successMessage` "If an account exists for that email, we sent a reset
+  link.", `backToLoginLabel` "Back to log in". Keys are `ui.auth.forgotPassword` (`email`,
+  `placeholderEmail`, `submit`, `successTitle`, `successMessage`, `backToLogin`).
+- `ResetPasswordFormLabels` plus `separatorLabel` and `passwordStrengthLabels`: `title` "Reset
+  password", `tokenLabel` "Reset token", `tokenPlaceholder` "Paste the token from your email",
+  `newPasswordLabel` "New password", `passwordPlaceholder` "••••••••", `confirmPasswordLabel`
+  "Confirm new password", `submitLabel` "Reset password", `backToLoginLabel` "Back to log in".
+  Keys are `ui.auth.resetPassword` (`token`, `tokenPlaceholder`, `newPassword`,
+  `placeholderPassword`, `confirmPassword`, `submit`, `backToLogin`).
+- `TableFilterBarLabels`: `placeholder` "Filter…", `filterColumnsLabel` "Search in columns",
+  `funnelButtonLabel` "Choose columns to search", from `ui.tableFilterBar`.
+- `TableWithFilterLabels`: `filterBar` (`TableFilterBarLabels`), `emptyCell`
+  (`ui.table.emptyCell` — "—", U+2014 EM DASH), `pagination` (`PaginationLabels`, passed
+  through). Hooks: `apps/management-web/src/lib/client/useTableWithFilterLabels.ts` and
+  `apps/web/src/lib/useTableWithFilterLabels.ts`. Both call `usePaginationLabels()`.
+- `ResourceTableWithFilterLabels` extends `TableWithFilterLabels` with `add`, `actions`, optional
+  `view`, required `edit` and `delete`, `deleteFailed`, and
+  `confirmDelete: (displayName: string) => ConfirmDeleteModalLabels`. `pagination` is always on
+  the object. `message` is the finished sentence from the confirm-delete type, including the
+  empty-name fallback. Add, actions, view, edit, and delete stay the `common.*Table` strings each
+  wrapper already selects. `deleteFailed` is `errors.deleteFailed` — "Delete failed". There is no
+  `translationKeyPrefix`.
 
-## auth.forgotPassword
+## Not a component prop
 
-- `title` — Forgot password
-- `email` — Email
-- `placeholderEmail` — you@example.com
-- `submit` — Send reset link
-- `successTitle` — Check your email
-- `successMessage` — If an account exists for that email, we sent a reset link.
-- `backToLogin` — Back to log in
+`ui.validation.*` and `ui.passwordStrength.hint` are read by
+`apps/web/src/lib/useAuthValidation.ts`, not by a component in `@metaboost/ui`. The package still
+exports `validateEmailWithT`,
+`validatePasswordWithT`, and `AuthValidationTranslations`.
 
-## auth.resetPassword
+- `emailRequired` — "Email is required"
+- `invalidEmail` — "Enter a valid email address"
+- `fieldRequired` — "{field} is required"
+- `defaultPasswordLabel` — "Password"
+- `passwordMinLength` — "Password must be at least {count} characters"
+- `passwordMaxLength` — "Password must be no more than {count} characters"
+- `ui.passwordStrength.hint` — "Use at least {minLength} characters and include a mix of
+  letters, numbers, and symbols"
 
-- `title` — Reset password
-- `token` — Reset token
-- `tokenPlaceholder` — Paste the token from your email
-- `newPassword` — New password
-- `confirmPassword` — Confirm new password
-- `placeholderPassword` — ••••••••
-- `submit` — Reset password
-- `backToLogin` — Back to log in
+## Keys that stay in the catalogs and are not package props
 
-## header
+These stay in the JSON. A later edit should not wire them back in as package props.
 
-- `logout` — Logout
-- `logIn` — Log in
-- `userMenuAria` — User menu (aria-label)
+- `ui.auth.login.email` — "Email"
+- `ui.auth.login.placeholderEmail` — "you@example.com"
+- `ui.pagination.previous` — "Previous"
+- `ui.pagination.next` — "Next"
+- `ui.themeSelector.useThemeAriaLabel` — "Use {theme} theme"
+- `common.tableFilter` (management-web only). Live filter keys are `ui.tableFilterBar`. Web does
+  not have `common.tableFilter`.
+- Management-web also has `ui.auth.login.emailOrUsername` ("Username") and
+  `ui.auth.login.placeholderEmailOrUsername` ("username"). The management login page does not
+  read them. Web does not have `ui.auth.login.username` or `ui.auth.login.placeholderUsername`.
 
-## themeSelector
-
-- `groupAriaLabel` — Theme (aria-label for the theme selector group)
-- `useThemeAriaLabel` — Use {theme} theme (aria-label for each theme button; supports `theme` placeholder)
-- `light` — Light (theme option label)
-- `dark` — Dark (theme option label)
-- `dracula` — Dracula (theme option label)
-
-## passwordStrength
-
-- `hint` — Use at least {minLength} characters and include a mix of letters, numbers, and symbols (supports `minLength` placeholder)
-
-## loadingSpinner
-
-- `ariaLabel` — Loading (aria-label for the spinner)
-
-## tabs
-
-- `navAriaLabel` — Section navigation (aria-label for the tab list)
-
-## formLinks
-
-- `separator` — • (bullet between links)
-
-## rateLimitModal (RateLimitModal component)
-
-- `title` — Too many attempts (modal heading)
-- `bodyWithTime` — You can try again in {time}. (supports `time` placeholder; time is a localized duration from timeMinutes/timeSeconds)
-- `bodyFallback` — You can try again in a few minutes. (when retry-after is unknown)
-- `timeMinutes` — ICU plural: "{count, plural, one {# minute} other {# minutes}}" (duration in minutes; supports `count` placeholder)
-- `timeSeconds` — ICU plural: "{count, plural, one {# second} other {# seconds}}" (duration in seconds; supports `count` placeholder)
-
-## validation (auth form validation messages; used by useAuthValidation)
-
-- `emailRequired` — Email is required
-- `invalidEmail` — Enter a valid email address
-- `fieldRequired` — {field} is required (supports `field` placeholder)
-- `defaultPasswordLabel` — Password (default field label for password required message)
-- `passwordMinLength` — Password must be at least {count} characters (supports `count` placeholder; use so locale can place number correctly)
-- `passwordMaxLength` — Password must be no more than {count} characters (supports `count` placeholder)
+`FilterTablePageLayout` has no strings of its own. Do not give it a labels type. `title` and
+`error` are content the app already produced.

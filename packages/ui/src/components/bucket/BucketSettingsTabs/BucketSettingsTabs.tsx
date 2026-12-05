@@ -22,6 +22,8 @@ export type BucketSettingsTabsProps = {
   deleteHref?: string;
   deleteLabel?: string;
   activeHref: string;
+  /** Landmark label for the `<nav>`. The app passes the localized string. */
+  navAriaLabel: string;
 };
 
 /**
@@ -41,6 +43,7 @@ export function BucketSettingsTabs({
   deleteHref,
   deleteLabel,
   activeHref,
+  navAriaLabel,
 }: BucketSettingsTabsProps) {
   const items: TabItem[] = [{ href: generalHref, label: generalLabel }];
   if (currencyHref !== undefined && currencyLabel !== undefined) {
@@ -58,5 +61,13 @@ export function BucketSettingsTabs({
   if (deleteHref !== undefined && deleteLabel !== undefined) {
     items.push({ href: deleteHref, label: deleteLabel });
   }
-  return <Tabs items={items} LinkComponent={Link} activeHref={activeHref} exactMatch />;
+  return (
+    <Tabs
+      items={items}
+      LinkComponent={Link}
+      activeHref={activeHref}
+      exactMatch
+      navAriaLabel={navAriaLabel}
+    />
+  );
 }

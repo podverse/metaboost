@@ -29,6 +29,7 @@ import {
 
 import { getManagementApiBaseUrl } from '../../config/env';
 import { adminRolesNewRoute, ROUTES } from '../../lib/routes';
+import { usePasswordStrengthLabels } from '../../lib/usePasswordStrengthLabels';
 
 type ManagementAdminRoleOption = {
   id: string;
@@ -135,6 +136,7 @@ export function AdminForm({
   const router = useRouter();
   const t = useTranslations('common.adminForm');
   const tRoles = useTranslations('roles');
+  const passwordStrengthLabels = usePasswordStrengthLabels();
   const apiBaseUrl = getManagementApiBaseUrl();
 
   const crudLabels: Record<CrudBit, string> = {
@@ -449,7 +451,7 @@ export function AdminForm({
           error={passwordError}
           autoComplete="new-password"
         />
-        <PasswordStrengthMeter password={password} />
+        <PasswordStrengthMeter password={password} labels={passwordStrengthLabels} />
 
         {canEditPermissions && (mode === 'create' || !targetIsSuperAdmin) && (
           <FormSection title={t('permissions')}>

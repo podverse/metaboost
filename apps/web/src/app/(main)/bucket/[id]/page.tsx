@@ -5,7 +5,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { DEFAULT_PAGE_LIMIT, isTruthyQueryFlag } from '@metaboost/helpers';
 import { formatDateTimeReadable } from '@metaboost/helpers-i18n/client';
 import type { Bucket } from '@metaboost/helpers-requests';
-import type { BreadcrumbItem } from '@metaboost/ui';
+import type { BreadcrumbItem, BucketMessageListLabels } from '@metaboost/ui';
 import {
   Breadcrumbs,
   BUCKET_DETAIL_BUCKETS_LIST_KEY,
@@ -243,6 +243,18 @@ export default async function BucketDetailPage({
   }
 
   const t = await getTranslations('buckets');
+  const labels: BucketMessageListLabels = {
+    emptyMessage: t('noMessagesYet'),
+    deleteLabel: t('delete'),
+    blockSenderLabel: t('blockSender'),
+    card: {
+      anonymousLabel: t('anonymous'),
+      miniBreadcrumbAriaLabel: t('messages'),
+      messageMenuAriaLabel: t('messageMenuAriaLabel'),
+      detailsOpenLabel: t('messageDetails.show'),
+      detailsCloseLabel: t('messageDetails.hide'),
+    },
+  };
   const brandName = getWebBrandName() ?? 'metaboost-web';
   const locale = await getLocale();
   const canDeleteMessages = await canDeleteBucketMessages(bucket.id, bucket.ownerId, user);
@@ -363,7 +375,7 @@ export default async function BucketDetailPage({
             limit={messagesResult.limit}
             initialSort={sort === 'oldest' ? 'oldest' : 'recent'}
             initialIncludeBlockedSenderMessages={includeBlockedSenderMessages}
-            emptyMessage={t('noMessagesYet')}
+            labels={labels}
             messagesTitle={t('messages')}
             sortLabel={t('messagesSort.label')}
             sortOptionLabels={{

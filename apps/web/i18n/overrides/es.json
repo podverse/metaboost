@@ -521,7 +521,8 @@
     "header": {
       "logout": "",
       "logIn": "",
-      "userMenuAria": ""
+      "userMenuAria": "",
+      "emptyUserLabel": ""
     },
     "themeSelector": {
       "groupAriaLabel": "",
@@ -557,6 +558,9 @@
       "placeholder": "",
       "filterColumnsLabel": "",
       "funnelButtonLabel": ""
+    },
+    "table": {
+      "emptyCell": ""
     },
     "tabs": {
       "navAriaLabel": ""

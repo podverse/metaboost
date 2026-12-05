@@ -1,7 +1,7 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
-import { type KeyboardEvent, useCallback, useEffect, useRef, useState } from 'react';
+import type { KeyboardEvent } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { Input } from '../../form/Input/index';
 
@@ -18,6 +18,12 @@ export type TableFilterBarColumn = {
   defaultSortOrder?: 'asc' | 'desc';
 };
 
+export type TableFilterBarLabels = {
+  placeholder: string;
+  filterColumnsLabel: string;
+  funnelButtonLabel: string;
+};
+
 export type TableFilterBarProps = {
   /** Current search value (case-insensitive match applied by consumer). */
   searchValue: string;
@@ -27,12 +33,7 @@ export type TableFilterBarProps = {
   /** Which column IDs are included in the search. */
   selectedColumnIds: string[];
   onSelectedColumnIdsChange: (ids: string[]) => void;
-  /** Placeholder for the search input. */
-  placeholder?: string;
-  /** Label for the column-picker popover (e.g. "Search in columns"). */
-  filterColumnsLabel?: string;
-  /** Accessible label for the funnel button. */
-  funnelButtonLabel?: string;
+  labels: TableFilterBarLabels;
 };
 
 export function TableFilterBar({
@@ -41,15 +42,8 @@ export function TableFilterBar({
   columns,
   selectedColumnIds,
   onSelectedColumnIdsChange,
-  placeholder,
-  filterColumnsLabel,
-  funnelButtonLabel,
+  labels,
 }: TableFilterBarProps) {
-  const t = useTranslations('ui.tableFilterBar');
-  const effectivePlaceholder = placeholder ?? t('placeholder');
-  const effectiveFilterColumnsLabel = filterColumnsLabel ?? t('filterColumnsLabel');
-  const effectiveFunnelButtonLabel = funnelButtonLabel ?? t('funnelButtonLabel');
-
   const [popoverOpen, setPopoverOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
 
@@ -90,8 +84,8 @@ export function TableFilterBar({
           type="search"
           value={searchValue}
           onChange={onSearchChange}
-          placeholder={effectivePlaceholder}
-          aria-label={effectivePlaceholder}
+          placeholder={labels.placeholder}
+          aria-label={labels.placeholder}
           className={styles.input}
         />
         <button
@@ -100,8 +94,8 @@ export function TableFilterBar({
           onClick={() => setPopoverOpen((prev) => !prev)}
           aria-expanded={popoverOpen}
           aria-haspopup="dialog"
-          aria-label={effectiveFunnelButtonLabel}
-          title={effectiveFunnelButtonLabel}
+          aria-label={labels.funnelButtonLabel}
+          title={labels.funnelButtonLabel}
         >
           <i className="fa-solid fa-filter" aria-hidden />
         </button>
@@ -110,10 +104,10 @@ export function TableFilterBar({
         <div
           className={styles.popover}
           role="dialog"
-          aria-label={effectiveFilterColumnsLabel}
+          aria-label={labels.filterColumnsLabel}
           onKeyDown={handleKeyDown}
         >
-          <p className={styles.popoverTitle}>{effectiveFilterColumnsLabel}</p>
+          <p className={styles.popoverTitle}>{labels.filterColumnsLabel}</p>
           <div className={styles.checkboxList}>
             {columns.map((col) => {
               const checked = selectedColumnIds.includes(col.id);

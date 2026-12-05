@@ -1,12 +1,18 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
 
 import { managementWebUsers } from '@metaboost/helpers-requests';
-import type { TableFilterBarColumn } from '@metaboost/ui';
-import { type FilterableTableRow, ResourceTableWithFilter } from '@metaboost/ui';
+import type {
+  FilterableTableRow,
+  ResourceTableWithFilterLabels,
+  TableFilterBarColumn,
+} from '@metaboost/ui';
+import { ResourceTableWithFilter } from '@metaboost/ui';
 
 import { fetchUsersTableFromCookies } from '../lib/client/usersListClient';
+import { useTableWithFilterLabels } from '../lib/client/useTableWithFilterLabels';
 import { userEditRoute, userViewRoute } from '../lib/routes';
 
 export type { FilterableTableRow };
@@ -49,6 +55,31 @@ export function UsersTableWithFilter({
   sortPrefsListKey,
   tableListStateCookieName,
 }: UsersTableWithFilterProps) {
+  const shared = useTableWithFilterLabels();
+  const tCommon = useTranslations('common');
+  const tErrors = useTranslations('errors');
+  const tDelete = useTranslations('common.confirmDeleteUser');
+  const tModal = useTranslations('ui.modal');
+
+  const labels: ResourceTableWithFilterLabels = {
+    ...shared,
+    add: tCommon('addUser'),
+    actions: tCommon('usersTable.actions'),
+    view: tCommon('usersTable.view'),
+    edit: tCommon('usersTable.edit'),
+    delete: tCommon('usersTable.delete'),
+    deleteFailed: tErrors('deleteFailed'),
+    confirmDelete: (displayName: string) => {
+      const shownName = displayName !== '' ? displayName : tDelete('fallbackName');
+      return {
+        message: tDelete('message', { name: shownName }),
+        cancel: tDelete('cancel'),
+        delete: tDelete('delete'),
+        closeAriaLabel: tModal('ariaClose'),
+      };
+    },
+  };
+
   const [tableRowsState, setTableRowsState] = useState(tableRows);
   const [currentParamsState, setCurrentParamsState] = useState(currentQueryParams);
   const [initialSearchState, setInitialSearchState] = useState(initialSearch);
@@ -97,20 +128,15 @@ export function UsersTableWithFilter({
       tableListStateCookieName={tableListStateCookieName}
       onListMetadataChange={cookieListMode ? onListMetadataChange : undefined}
       viewRoute={userViewRoute}
-      viewLabelKey="usersTable.view"
       canView={canViewUser}
       editRoute={userEditRoute}
       onDelete={(baseUrl, id) => managementWebUsers.deleteUser(baseUrl, id)}
       addHref={addUserHref}
-      addLabelKey="addUser"
-      actionsLabelKey="usersTable.actions"
-      editLabelKey="usersTable.edit"
-      deleteLabelKey="usersTable.delete"
       canUpdate={canUpdateUser}
       canDelete={canDeleteUser}
       apiBaseUrl={userApiBaseUrl}
-      confirmDeleteTranslationKeyPrefix="common.confirmDeleteUser"
       getDisplayName={(row) => row.cells['displayName'] ?? row.cells['email'] ?? ''}
+      labels={labels}
     />
   );
 }

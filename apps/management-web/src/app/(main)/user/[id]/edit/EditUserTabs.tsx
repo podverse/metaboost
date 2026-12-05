@@ -16,6 +16,7 @@ export function EditUserTabs({
 }) {
   const pathname = usePathname();
   const t = useTranslations('common.userForm');
+  const tTabs = useTranslations('ui.tabs');
 
   const profileHref = userEditRoute(userId);
   const passwordHref = userEditRoute(userId, 'password');
@@ -31,6 +32,7 @@ export function EditUserTabs({
       LinkComponent={Link}
       activeHref={pathname !== null && pathname !== undefined ? currentHref : profileHref}
       exactMatch
+      navAriaLabel={tTabs('navAriaLabel')}
     />
   );
 }

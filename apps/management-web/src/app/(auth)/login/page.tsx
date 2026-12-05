@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
-import { AUTH_MESSAGE_LOGIN_FAILED } from '@metaboost/helpers';
+import { AUTH_MESSAGE_LOGIN_FAILED, rateLimitRetryDuration } from '@metaboost/helpers';
 import { LoginForm, RateLimitModal } from '@metaboost/ui';
 
 import { useAuth } from '../../../context/AuthContext';
@@ -12,6 +12,10 @@ import { ROUTES } from '../../../lib/routes';
 
 export default function LoginPage() {
   const tErrors = useTranslations('errors');
+  const t = useTranslations('ui.rateLimitModal');
+  const tModal = useTranslations('ui.modal');
+  const tLogin = useTranslations('ui.auth.login');
+  const tFormLinks = useTranslations('ui.formLinks');
   const { user, loading: authLoading, login } = useAuth();
   const router = useRouter();
   const [username, setUsername] = useState('');
@@ -27,6 +31,26 @@ export default function LoginPage() {
       router.replace(ROUTES.DASHBOARD);
     }
   }, [user, authLoading, router]);
+
+  const duration = rateLimitRetryDuration(rateLimitRetrySeconds);
+  let body: string;
+  if (duration === undefined) {
+    body = t('bodyFallback');
+  } else {
+    switch (duration.unit) {
+      case 'minutes':
+        body = t('bodyWithTime', { time: t('timeMinutes', { count: duration.count }) });
+        break;
+      case 'seconds':
+        body = t('bodyWithTime', { time: t('timeSeconds', { count: duration.count }) });
+        break;
+    }
+  }
+  const rateLimitLabels = {
+    title: t('title'),
+    body,
+    closeAriaLabel: tModal('ariaClose'),
+  };
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -53,9 +77,20 @@ export default function LoginPage() {
       <RateLimitModal
         open={showRateLimitModal}
         onClose={() => setShowRateLimitModal(false)}
-        retryAfterSeconds={rateLimitRetrySeconds}
+        labels={rateLimitLabels}
       />
       <LoginForm
+        labels={{
+          title: tLogin('title'),
+          identifierLabel: tLogin('username'),
+          identifierPlaceholder: tLogin('placeholderUsername'),
+          passwordLabel: tLogin('password'),
+          passwordPlaceholder: tLogin('placeholderPassword'),
+          submitLabel: tLogin('submit'),
+          signUpLabel: tLogin('signUp'),
+          forgotPasswordLabel: tLogin('forgotPassword'),
+        }}
+        separatorLabel={tFormLinks('separator')}
         email={username}
         password={password}
         onEmailChange={setUsername}
@@ -63,7 +98,6 @@ export default function LoginPage() {
         onSubmit={handleSubmit}
         loading={loading}
         submitError={submitError}
-        identifierType="usernameOnly"
       />
     </>
   );

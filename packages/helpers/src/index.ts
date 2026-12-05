@@ -49,6 +49,8 @@ export {
 } from './time/dateInput.js';
 export { addMonths } from './time/addMonths.js';
 export { toDateTimeLocalValue } from './time/toDateTimeLocalValue.js';
+export { rateLimitRetryDuration } from './time/rateLimitRetryDuration.js';
+export type { RateLimitRetryDuration } from './time/rateLimitRetryDuration.js';
 export { formatBaselineCurrencyAmount } from './format/baselineCurrencyAmount.js';
 export { normalizeCurrencyCodeForDisplay } from './format/currencyCode.js';
 export {

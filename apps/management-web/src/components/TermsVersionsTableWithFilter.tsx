@@ -1,8 +1,15 @@
 'use client';
 
-import type { TableFilterBarColumn } from '@metaboost/ui';
-import { type FilterableTableRow, ResourceTableWithFilter } from '@metaboost/ui';
+import { useTranslations } from 'next-intl';
 
+import type {
+  FilterableTableRow,
+  ResourceTableWithFilterLabels,
+  TableFilterBarColumn,
+} from '@metaboost/ui';
+import { ResourceTableWithFilter } from '@metaboost/ui';
+
+import { useTableWithFilterLabels } from '../lib/client/useTableWithFilterLabels';
 import { termsVersionEditRoute } from '../lib/routes';
 
 export type { FilterableTableRow };
@@ -34,6 +41,30 @@ export function TermsVersionsTableWithFilter({
   termsApiBaseUrl,
   addTermsVersionHref,
 }: TermsVersionsTableWithFilterProps) {
+  const shared = useTableWithFilterLabels();
+  const tCommon = useTranslations('common');
+  const tErrors = useTranslations('errors');
+  const tDelete = useTranslations('common.confirmDeleteTermsVersion');
+  const tModal = useTranslations('ui.modal');
+
+  const labels: ResourceTableWithFilterLabels = {
+    ...shared,
+    add: tCommon('addTermsVersion'),
+    actions: tCommon('termsVersionsTable.actions'),
+    edit: tCommon('termsVersionsTable.edit'),
+    delete: tCommon('termsVersionsTable.delete'),
+    deleteFailed: tErrors('deleteFailed'),
+    confirmDelete: (displayName: string) => {
+      const shownName = displayName !== '' ? displayName : tDelete('fallbackName');
+      return {
+        message: tDelete('message', { name: shownName }),
+        cancel: tDelete('cancel'),
+        delete: tDelete('delete'),
+        closeAriaLabel: tModal('ariaClose'),
+      };
+    },
+  };
+
   return (
     <ResourceTableWithFilter
       tableRows={tableRows}
@@ -55,10 +86,6 @@ export function TermsVersionsTableWithFilter({
       editRoute={termsVersionEditRoute}
       onDelete={async () => ({ ok: false, error: { message: 'Delete is not supported.' } })}
       addHref={addTermsVersionHref}
-      addLabelKey="addTermsVersion"
-      actionsLabelKey="termsVersionsTable.actions"
-      editLabelKey="termsVersionsTable.edit"
-      deleteLabelKey="termsVersionsTable.delete"
       canUpdate={canUpdateTermsVersion}
       canDelete={false}
       getRowActions={(row) => {
@@ -70,9 +97,9 @@ export function TermsVersionsTableWithFilter({
         };
       }}
       apiBaseUrl={termsApiBaseUrl}
-      confirmDeleteTranslationKeyPrefix="common.confirmDeleteTermsVersion"
       getDisplayName={(row) => row.cells['title'] ?? row.cells['versionKey'] ?? ''}
       searchSyncParams={{}}
+      labels={labels}
     />
   );
 }

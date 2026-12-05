@@ -1,7 +1,32 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 
+import type { PasswordStrengthMeterLabels } from '../../PasswordStrengthMeter/index';
+import type { ResetPasswordFormLabels } from './ResetPasswordForm';
 import { ResetPasswordForm } from './ResetPasswordForm';
+
+const labels: ResetPasswordFormLabels = {
+  title: 'Reset password',
+  tokenLabel: 'Reset token',
+  tokenPlaceholder: 'Paste the token from your email',
+  newPasswordLabel: 'New password',
+  passwordPlaceholder: '••••••••',
+  confirmPasswordLabel: 'Confirm new password',
+  submitLabel: 'Reset password',
+  backToLoginLabel: 'Back to log in',
+};
+
+const separatorLabel = ' • ';
+
+const passwordStrengthLabels: PasswordStrengthMeterLabels = {
+  requireLength: 'At least 8 characters',
+  requireMix: 'Mix of letters, numbers, and symbols',
+  tooShort: 'Too short',
+  weak: 'Weak',
+  fair: 'Fair',
+  good: 'Good',
+  strong: 'Strong',
+};
 
 const meta: Meta<typeof ResetPasswordForm> = {
   component: ResetPasswordForm,
@@ -41,6 +66,9 @@ export const Default: Story = {
   render: (args) => (
     <ResetPasswordFormWrapper
       {...args}
+      labels={labels}
+      separatorLabel={separatorLabel}
+      passwordStrengthLabels={passwordStrengthLabels}
       token=""
       password=""
       confirmPassword=""
@@ -56,6 +84,9 @@ export const WithErrors: Story = {
   render: (args) => (
     <ResetPasswordFormWrapper
       {...args}
+      labels={labels}
+      separatorLabel={separatorLabel}
+      passwordStrengthLabels={passwordStrengthLabels}
       token=""
       password="short"
       confirmPassword="different"
@@ -74,6 +105,9 @@ export const Loading: Story = {
   render: (args) => (
     <ResetPasswordFormWrapper
       {...args}
+      labels={labels}
+      separatorLabel={separatorLabel}
+      passwordStrengthLabels={passwordStrengthLabels}
       token="abc123"
       password="••••••••"
       confirmPassword="••••••••"

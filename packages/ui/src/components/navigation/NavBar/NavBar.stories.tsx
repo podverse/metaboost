@@ -15,6 +15,13 @@ export default meta;
 
 type Story = StoryObj<typeof NavBar>;
 
+const headerLabels = {
+  logout: 'Logout',
+  logIn: 'Log in',
+  userMenuAria: 'User menu',
+  emptyUserLabel: '—',
+};
+
 export const WithUser: Story = {
   args: {
     title: 'App name',
@@ -25,6 +32,7 @@ export const WithUser: Story = {
       { href: '#dashboard', label: 'Dashboard' },
       { href: '#settings', label: 'Settings' },
     ],
+    labels: headerLabels,
   },
 };
 
@@ -35,6 +43,7 @@ export const WithUserNoDisplayName: Story = {
     user: { displayName: null, email: 'user@example.com', username: null },
     onLogout: () => {},
     navItems: [{ href: '#dashboard', label: 'Dashboard' }],
+    labels: headerLabels,
   },
 };
 
@@ -46,6 +55,7 @@ export const LoggedOut: Story = {
     onLogout: () => {},
     navItems: [],
     loginHref: '#login',
+    labels: headerLabels,
   },
 };
 
@@ -56,5 +66,6 @@ export const LoggedOutNoLoginLink: Story = {
     user: null,
     onLogout: () => {},
     navItems: [],
+    labels: headerLabels,
   },
 };

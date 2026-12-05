@@ -1,6 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 
 import type { BucketDetailNavTab, TabItem } from '@metaboost/ui';
 import { Link, Tabs, useBucketDetailTabNav } from '@metaboost/ui';
@@ -26,6 +27,7 @@ export function BucketDetailTabsClient({
   bucketPath,
 }: BucketDetailTabsClientProps) {
   const router = useRouter();
+  const tTabs = useTranslations('ui.tabs');
   const tabNav = useBucketDetailTabNav();
   const mappedItems = items.map((item) => {
     const tabId = tabIdFromItemKey(item.itemKey);
@@ -58,6 +60,7 @@ export function BucketDetailTabsClient({
       activeHref={bucketPath}
       activeItemKey={activeItemKey}
       exactMatch
+      navAriaLabel={tTabs('navAriaLabel')}
     />
   );
 }

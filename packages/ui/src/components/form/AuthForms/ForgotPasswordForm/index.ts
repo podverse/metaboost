@@ -1,2 +1,2 @@
 export { ForgotPasswordForm } from './ForgotPasswordForm';
-export type { ForgotPasswordFormProps } from './ForgotPasswordForm';
+export type { ForgotPasswordFormLabels, ForgotPasswordFormProps } from './ForgotPasswordForm';

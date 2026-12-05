@@ -15,12 +15,15 @@ import { getRuntimeConfig } from '../../../config/runtime-config-store';
 import { useAuth } from '../../../context/AuthContext';
 import { getWebAccountSignupModeCapabilities } from '../../../lib/authMode';
 import { ROUTES } from '../../../lib/routes';
+import { useLoginFormLabels } from '../../../lib/useLoginFormLabels';
+import { useRateLimitModalLabels } from '../../../lib/useRateLimitModalLabels';
 
 import styles from './page.module.scss';
 
 export default function LoginPage() {
   const tErrors = useTranslations('errors');
   const tAuth = useTranslations('auth');
+  const { labels, separatorLabel } = useLoginFormLabels();
   const { login } = useAuth();
   const searchParams = useSearchParams();
   const returnUrl = searchParams.get('returnUrl');
@@ -31,6 +34,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [showRateLimitModal, setShowRateLimitModal] = useState(false);
   const [rateLimitRetrySeconds, setRateLimitRetrySeconds] = useState<number | undefined>(undefined);
+  const rateLimitLabels = useRateLimitModalLabels(rateLimitRetrySeconds);
   const runtimeConfig = getRuntimeConfig();
   const accountSignupModeCapabilities = getWebAccountSignupModeCapabilities(
     runtimeConfig.env.NEXT_PUBLIC_ACCOUNT_SIGNUP_MODE
@@ -66,7 +70,7 @@ export default function LoginPage() {
       <RateLimitModal
         open={showRateLimitModal}
         onClose={() => setShowRateLimitModal(false)}
-        retryAfterSeconds={rateLimitRetrySeconds}
+        labels={rateLimitLabels}
       />
       {showCheckEmailMessage && (
         <Text variant="success" className={styles.successMessage}>
@@ -74,6 +78,8 @@ export default function LoginPage() {
         </Text>
       )}
       <LoginForm
+        labels={labels}
+        separatorLabel={separatorLabel}
         email={email}
         password={password}
         onEmailChange={setEmail}

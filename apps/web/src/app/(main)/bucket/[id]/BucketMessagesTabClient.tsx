@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import type { Bucket } from '@metaboost/helpers-requests';
-import type { BucketMessageListItem } from '@metaboost/ui';
+import type { BucketMessageListItem, BucketMessageListLabels } from '@metaboost/ui';
 import {
   getBucketDetailNavEntryFromCookie,
   getMessagesSortFromCookie,
@@ -29,7 +29,7 @@ export type BucketMessagesTabClientProps = {
   limit: number;
   initialSort: 'recent' | 'oldest';
   initialIncludeBlockedSenderMessages: boolean;
-  emptyMessage: string;
+  labels: BucketMessageListLabels;
   messagesTitle: string;
   sortLabel: string;
   sortOptionLabels: { recent: string; oldest: string };
@@ -49,7 +49,7 @@ export function BucketMessagesTabClient({
   limit,
   initialSort,
   initialIncludeBlockedSenderMessages,
-  emptyMessage,
+  labels,
   messagesTitle,
   sortLabel,
   sortOptionLabels,
@@ -127,7 +127,7 @@ export function BucketMessagesTabClient({
       <BucketMessagesPanel
         bucketId={bucketId}
         messages={messages}
-        emptyMessage={emptyMessage}
+        labels={labels}
         page={page}
         totalPages={totalPages}
         limit={limit}

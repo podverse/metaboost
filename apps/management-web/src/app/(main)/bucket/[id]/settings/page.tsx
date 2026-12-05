@@ -75,6 +75,7 @@ export default async function BucketSettingsPage({
   }
 
   const t = await getTranslations('buckets');
+  const tTabs = await getTranslations('ui.tabs');
   const generalHref = bucketSettingsRoute(id);
 
   const activeHref =
@@ -102,6 +103,7 @@ export default async function BucketSettingsPage({
         blockedHref={canUseAdminTabs ? bucketSettingsRoute(id, 'blocked') : undefined}
         blockedLabel={canUseAdminTabs ? t('blockedAppsTab') : undefined}
         activeHref={activeHref}
+        navAriaLabel={tTabs('navAriaLabel')}
       />
       {activeTab === 'general' || activeTab === 'currency' ? (
         <BucketForm

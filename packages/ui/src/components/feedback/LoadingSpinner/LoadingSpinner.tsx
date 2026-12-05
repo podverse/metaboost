@@ -1,10 +1,10 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
-
 import styles from './LoadingSpinner.module.scss';
 
 export type LoadingSpinnerProps = {
+  /** Accessible name for the status role. */
+  ariaLabel: string;
   /** Size: 'sm' (1em), 'md' (1.5rem), 'lg' (2rem), 'xl' (3rem). Default 'md'. */
   size?: 'sm' | 'md' | 'lg' | 'xl';
   /** Use primary color for the spinner. Default false (muted color). */
@@ -25,11 +25,11 @@ const sizeClassMap = {
  * Requires Font Awesome CSS to be loaded (e.g. @fortawesome/fontawesome-free/css/all.min.css).
  */
 export function LoadingSpinner({
+  ariaLabel,
   size = 'md',
   variant = 'default',
   className = '',
 }: LoadingSpinnerProps) {
-  const t = useTranslations('ui.loadingSpinner');
   const cn = [
     styles.wrapper,
     styles[sizeClassMap[size]],
@@ -40,7 +40,7 @@ export function LoadingSpinner({
     .join(' ');
 
   return (
-    <span className={cn} role="status" aria-label={t('ariaLabel')}>
+    <span className={cn} role="status" aria-label={ariaLabel}>
       <i className="fa-solid fa-spinner fa-spin" aria-hidden />
     </span>
   );

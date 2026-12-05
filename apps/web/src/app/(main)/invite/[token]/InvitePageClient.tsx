@@ -18,6 +18,8 @@ import {
 import { useAuth } from '../../../../context/AuthContext';
 import { getApiBaseUrl } from '../../../../lib/api-client';
 import { bucketDetailRoute, ROUTES } from '../../../../lib/routes';
+import { useLoginFormLabels } from '../../../../lib/useLoginFormLabels';
+import { useRateLimitModalLabels } from '../../../../lib/useRateLimitModalLabels';
 
 type Invitation = {
   token: string;
@@ -49,6 +51,8 @@ export function InvitePageClient() {
   const [loginLoading, setLoginLoading] = useState(false);
   const [showRateLimitModal, setShowRateLimitModal] = useState(false);
   const [rateLimitRetrySeconds, setRateLimitRetrySeconds] = useState<number | undefined>(undefined);
+  const rateLimitLabels = useRateLimitModalLabels(rateLimitRetrySeconds);
+  const { labels, separatorLabel } = useLoginFormLabels();
 
   const fetchInvitation = useCallback(async () => {
     if (token === '') {
@@ -217,7 +221,7 @@ export function InvitePageClient() {
       <RateLimitModal
         open={showRateLimitModal}
         onClose={() => setShowRateLimitModal(false)}
-        retryAfterSeconds={rateLimitRetrySeconds}
+        labels={rateLimitLabels}
       />
       <CenterInViewport contentMaxWidth="readable" contentTextAlign="center">
         <Stack alignItems="center">
@@ -236,6 +240,8 @@ export function InvitePageClient() {
                 </Button>
               ) : (
                 <LoginForm
+                  labels={labels}
+                  separatorLabel={separatorLabel}
                   email={loginEmail}
                   password={loginPassword}
                   onEmailChange={setLoginEmail}

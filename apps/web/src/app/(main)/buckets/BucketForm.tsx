@@ -23,6 +23,7 @@ import {
   InfoIcon,
   Input,
   Modal,
+  modalCloseProps,
   ModalDialogContent,
   OptionTileSelector,
   Row,
@@ -98,6 +99,7 @@ export function BucketForm({
   editSection = 'general',
 }: BucketFormProps) {
   const t = useTranslations('buckets');
+  const tModal = useTranslations('ui.modal');
   const brandName = getWebBrandName() ?? 'metaboost-web';
   const router = useRouter();
   const [createType, setCreateType] = useState<TopLevelBucketCreateType>('rss-channel');
@@ -448,7 +450,10 @@ export function BucketForm({
         <Modal
           withBackdrop
           backdropOpaque
-          onClose={loading ? undefined : () => setShowApplyToDescendantsModal(false)}
+          {...modalCloseProps(
+            loading ? undefined : () => setShowApplyToDescendantsModal(false),
+            tModal('ariaClose')
+          )}
         >
           <ModalDialogContent
             actions={

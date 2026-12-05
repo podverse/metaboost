@@ -1,16 +1,17 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { SEARCH_DEBOUNCE_MS } from '@metaboost/helpers';
 
 import { useCookieModeListRefresh } from '../../../hooks/useCookieModeListRefresh';
+import type { PaginationLabels } from '../../navigation/Pagination/index';
 import { Pagination } from '../../navigation/Pagination/index';
 import { setSortPrefInCookie } from '../sortPrefsCookie';
 import { Table } from '../Table/index';
-import { TableFilterBar, type TableFilterBarColumn } from '../TableFilterBar/index';
+import type { TableFilterBarColumn, TableFilterBarLabels } from '../TableFilterBar/index';
+import { TableFilterBar } from '../TableFilterBar/index';
 import { mergeTableListStateInCookie } from '../tableListStateCookie';
 
 import styles from './TableWithFilter.module.scss';
@@ -18,6 +19,12 @@ import styles from './TableWithFilter.module.scss';
 export type FilterableTableRow = {
   id: string;
   cells: Record<string, string>;
+};
+
+export type TableWithFilterLabels = {
+  filterBar: TableFilterBarLabels;
+  emptyCell: string;
+  pagination: PaginationLabels;
 };
 
 export type TableWithFilterProps = {
@@ -54,6 +61,7 @@ export type TableWithFilterProps = {
   tableListStateCookieName?: string;
   /** When cookie list mode: async client refresh instead of full RSC router.refresh(). */
   onListMetadataChange?: () => Promise<void>;
+  labels: TableWithFilterLabels;
 };
 
 function filterRows(
@@ -92,12 +100,10 @@ export function TableWithFilter({
   sortPrefsListKey,
   tableListStateCookieName,
   onListMetadataChange,
+  labels,
 }: TableWithFilterProps) {
   const router = useRouter();
   const { afterCookieListMutation } = useCookieModeListRefresh(onListMetadataChange);
-  const tFilterBar = useTranslations('ui.tableFilterBar');
-  const tPagination = useTranslations('ui.pagination');
-  const tGoToModal = useTranslations('ui.pagination.goToPageModal');
 
   const cookieRefreshMode =
     tableListStateCookieName !== undefined &&
@@ -105,23 +111,6 @@ export function TableWithFilter({
     sortPrefsListKey !== undefined &&
     sortPrefsListKey.trim() !== '';
 
-  const filterPlaceholder = tFilterBar('placeholder');
-  const filterColumnsLabel = tFilterBar('filterColumnsLabel');
-  const funnelButtonLabel = tFilterBar('funnelButtonLabel');
-  const paginationLabels = useMemo(
-    () => ({
-      previous: tPagination('previous'),
-      next: tPagination('next'),
-      goToPage: tPagination('goToPage'),
-      goToPageModal: {
-        title: tGoToModal('title'),
-        pageLabel: tGoToModal('pageLabel'),
-        submitLabel: tGoToModal('submitLabel'),
-        closeLabel: tGoToModal('closeLabel'),
-      },
-    }),
-    [tPagination, tGoToModal]
-  );
   const filterColumns = useMemo(
     () =>
       filterableColumnIds !== undefined && filterableColumnIds.length > 0
@@ -308,9 +297,7 @@ export function TableWithFilter({
             columns={filterColumns}
             selectedColumnIds={selectedColumnIds}
             onSelectedColumnIdsChange={handleFilterColumnsChange}
-            placeholder={filterPlaceholder}
-            filterColumnsLabel={filterColumnsLabel}
-            funnelButtonLabel={funnelButtonLabel}
+            labels={labels.filterBar}
           />
         </div>
         {trailingToolbar !== undefined && trailingToolbar !== null && (
@@ -346,7 +333,7 @@ export function TableWithFilter({
             {rowsToShow.map((row) => (
               <Table.Row key={row.id}>
                 {columns.map((col) => (
-                  <Table.Cell key={col.id}>{row.cells[col.id] ?? '—'}</Table.Cell>
+                  <Table.Cell key={col.id}>{row.cells[col.id] ?? labels.emptyCell}</Table.Cell>
                 ))}
               </Table.Row>
             ))}
@@ -363,7 +350,7 @@ export function TableWithFilter({
           queryParams={paginationRefresh === undefined ? paginationQueryParams : undefined}
           refreshOnPage={paginationRefresh}
           maxGoToPage={maxGoToPage}
-          labels={paginationLabels}
+          labels={labels.pagination}
         />
       )}
     </>

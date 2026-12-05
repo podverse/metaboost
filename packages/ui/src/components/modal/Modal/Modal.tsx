@@ -1,10 +1,8 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
-
 import styles from './Modal.module.scss';
 
-export type ModalProps = {
+type ModalChromeProps = {
   children: React.ReactNode;
   /** When true, overlay has a dark backdrop; when false, fully transparent. Default false. */
   withBackdrop?: boolean;
@@ -16,25 +14,50 @@ export type ModalProps = {
   contentTransparent?: boolean;
   /** Optional className for the overlay. */
   className?: string;
-  /** When provided, a close button is shown in the upper-right corner of the modal content. */
-  onClose?: () => void;
 };
+
+export type ModalCloseProps =
+  | { onClose?: undefined }
+  | {
+      /** Close handler. The close button is shown when this and closeAriaLabel are set. */
+      onClose: () => void;
+      /** Accessible name for the close button. */
+      closeAriaLabel: string;
+    };
+
+export type ModalProps = ModalChromeProps & ModalCloseProps;
+
+export function modalCloseProps(
+  onClose: (() => void) | undefined,
+  closeAriaLabel: string
+): ModalCloseProps {
+  if (onClose === undefined) {
+    return {};
+  }
+  return { onClose, closeAriaLabel };
+}
 
 /**
  * Full-window overlay that centers its children. Use for loading overlays, dialogs, or
  * other modal content. Transparent by default; set withBackdrop for a dimmed backdrop.
- * When onClose is provided, a close button appears in the upper-right corner of the content.
+ * When onClose and closeAriaLabel are set, a close button appears in the upper-right
+ * corner of the content.
  */
-export function Modal({
-  children,
-  withBackdrop = false,
-  backdropOpaque = false,
-  clickThrough = false,
-  contentTransparent = false,
-  className = '',
-  onClose,
-}: ModalProps) {
-  const t = useTranslations('ui.modal');
+export function Modal(props: ModalProps) {
+  const {
+    children,
+    withBackdrop = false,
+    backdropOpaque = false,
+    clickThrough = false,
+    contentTransparent = false,
+    className = '',
+  } = props;
+
+  const close =
+    'closeAriaLabel' in props && props.onClose !== undefined
+      ? { onClose: props.onClose, closeAriaLabel: props.closeAriaLabel }
+      : undefined;
+
   const overlayClass = [
     styles.overlay,
     withBackdrop
@@ -53,8 +76,8 @@ export function Modal({
     : styles.contentInner;
 
   const handleOverlayClick = (): void => {
-    if (onClose !== undefined) {
-      onClose();
+    if (close !== undefined) {
+      close.onClose();
     }
   };
 
@@ -66,16 +89,16 @@ export function Modal({
     <div
       className={overlayClass}
       role="presentation"
-      onClick={onClose !== undefined ? handleOverlayClick : undefined}
+      onClick={close !== undefined ? handleOverlayClick : undefined}
     >
       <div className={styles.content}>
         <div className={contentInnerClass} onClick={handleContentClick}>
-          {onClose !== undefined && (
+          {close !== undefined && (
             <button
               type="button"
               className={styles.closeButton}
-              onClick={onClose}
-              aria-label={t('ariaClose')}
+              onClick={close.onClose}
+              aria-label={close.closeAriaLabel}
             >
               <i className="fa-solid fa-xmark" aria-hidden />
             </button>

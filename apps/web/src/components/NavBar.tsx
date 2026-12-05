@@ -11,6 +11,7 @@ import { ROUTES } from '../lib/routes';
 
 export function NavBar({ brandName }: { brandName: string }) {
   const t = useTranslations('common');
+  const tHeader = useTranslations('ui.header');
   const { user, logout } = useAuth();
   const router = useRouter();
 
@@ -27,6 +28,12 @@ export function NavBar({ brandName }: { brandName: string }) {
       user={user}
       onLogout={handleLogout}
       navItems={[{ href: ROUTES.SETTINGS, label: t('settings') }]}
+      labels={{
+        logout: tHeader('logout'),
+        logIn: tHeader('logIn'),
+        userMenuAria: tHeader('userMenuAria'),
+        emptyUserLabel: tHeader('emptyUserLabel'),
+      }}
       loginHref={ROUTES.LOGIN}
     />
   );

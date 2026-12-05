@@ -1,8 +1,9 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useCallback, useRef, useState } from 'react';
 
-import { Button, Modal, ModalDialogContent, Text } from '@metaboost/ui';
+import { Button, Modal, modalCloseProps, ModalDialogContent, Text } from '@metaboost/ui';
 
 export type ApplyToDescendantsModalLabels = {
   prompt: string;
@@ -15,6 +16,7 @@ export function useApplyToDescendantsModal(options: {
   labels: ApplyToDescendantsModalLabels;
   onResolved: (enable: boolean, applyToDescendants: boolean) => Promise<void>;
 }) {
+  const tModal = useTranslations('ui.modal');
   const [isOpen, setIsOpen] = useState(false);
   const forEnableRef = useRef(true);
 
@@ -45,7 +47,11 @@ export function useApplyToDescendantsModal(options: {
   );
 
   const modal = isOpen ? (
-    <Modal withBackdrop backdropOpaque onClose={options.loading ? undefined : dismiss}>
+    <Modal
+      withBackdrop
+      backdropOpaque
+      {...modalCloseProps(options.loading ? undefined : dismiss, tModal('ariaClose'))}
+    >
       <ModalDialogContent
         actions={
           <>

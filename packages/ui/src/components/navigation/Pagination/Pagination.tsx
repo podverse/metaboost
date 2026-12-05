@@ -1,12 +1,23 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 
 import { Button } from '../../form/Button/Button';
-import { GoToPageModal, type GoToPageModalProps } from './GoToPageModal';
+import type { GoToPageModalLabels } from './GoToPageModal';
+import { GoToPageModal } from './GoToPageModal';
 
 import styles from './Pagination.module.scss';
+
+export type PaginationLabels = {
+  goToPage: string;
+  ariaPagination: string;
+  ariaFirstPage: string;
+  ariaPreviousPage: string;
+  ariaNextPage: string;
+  ariaLastPage: string;
+  pagesRangeOf: (max: number) => string;
+  goToPageModal: GoToPageModalLabels;
+};
 
 export type PaginationProps = {
   /** Current 1-based page. */
@@ -28,13 +39,8 @@ export type PaginationProps = {
   refreshOnPage?: (page: number) => void;
   /** When set, go-to-page modal only allows 1..maxGoToPage and shows e.g. "Pages 1 to 500 of 500+". Next/Prev still use real totalPages. */
   maxGoToPage?: number;
-  /** Optional labels for the bar and modal. */
-  labels?: {
-    previous?: string;
-    next?: string;
-    goToPage?: string;
-    goToPageModal?: GoToPageModalProps['labels'];
-  };
+  /** Bar and go-to-page dialog copy. */
+  labels: PaginationLabels;
 };
 
 function buildPageUrl(
@@ -85,21 +91,18 @@ export function Pagination({
   queryParams,
   refreshOnPage,
   maxGoToPage,
-  labels = {},
+  labels,
 }: PaginationProps) {
-  const t = useTranslations('ui.pagination');
   const [goToPageOpen, setGoToPageOpen] = useState(false);
-  const goToPage = labels.goToPage ?? t('goToPage');
 
-  const effectiveGoToTotalPages =
-    maxGoToPage !== undefined && totalPages > maxGoToPage ? maxGoToPage : totalPages;
-  const goToPageModalLabels =
-    maxGoToPage !== undefined && totalPages > maxGoToPage
-      ? {
-          ...labels.goToPageModal,
-          rangeText: t('pagesRangeOf', { max: effectiveGoToTotalPages }),
-        }
-      : labels.goToPageModal;
+  const capped = maxGoToPage !== undefined && totalPages > maxGoToPage;
+  const effectiveGoToTotalPages = capped ? maxGoToPage : totalPages;
+  const goToPageModalLabels: GoToPageModalLabels = capped
+    ? {
+        ...labels.goToPageModal,
+        pagesRange: () => labels.pagesRangeOf(effectiveGoToTotalPages),
+      }
+    : labels.goToPageModal;
 
   const getPageUrl = (page: number) =>
     buildPageUrl(basePath, page, limit, defaultLimit, queryParams);
@@ -160,17 +163,17 @@ export function Pagination({
 
   return (
     <>
-      <nav className={styles.bar} aria-label={t('ariaPagination')}>
+      <nav className={styles.bar} aria-label={labels.ariaPagination}>
         <div className={styles.controls}>
           <PageNavControl
             targetPage={1}
-            ariaLabel={t('ariaFirstPage')}
+            ariaLabel={labels.ariaFirstPage}
             iconClass="fa-solid fa-angles-left"
             disabled={currentPage <= 1}
           />
           <PageNavControl
             targetPage={currentPage - 1}
-            ariaLabel={t('ariaPreviousPage')}
+            ariaLabel={labels.ariaPreviousPage}
             iconClass="fa-solid fa-chevron-left"
             disabled={currentPage <= 1}
           />
@@ -200,13 +203,13 @@ export function Pagination({
           </span>
           <PageNavControl
             targetPage={currentPage + 1}
-            ariaLabel={t('ariaNextPage')}
+            ariaLabel={labels.ariaNextPage}
             iconClass="fa-solid fa-chevron-right"
             disabled={currentPage >= totalPages}
           />
           <PageNavControl
             targetPage={totalPages}
-            ariaLabel={t('ariaLastPage')}
+            ariaLabel={labels.ariaLastPage}
             iconClass="fa-solid fa-angles-right"
             disabled={currentPage >= totalPages}
           />
@@ -218,7 +221,7 @@ export function Pagination({
             className={styles.goToPageButton}
             onClick={() => setGoToPageOpen(true)}
           >
-            {goToPage}
+            {labels.goToPage}
           </Button>
         </div>
       </nav>

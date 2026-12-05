@@ -13,13 +13,15 @@ import {
   Input,
   PasswordStrengthMeter,
   RateLimitModal,
-  useAuthValidation,
 } from '@metaboost/ui';
 
 import { getRuntimeConfig } from '../../../config/runtime-config-store';
 import { getApiBaseUrl } from '../../../lib/api-client';
 import { getWebAccountSignupModeCapabilities } from '../../../lib/authMode';
 import { ROUTES } from '../../../lib/routes';
+import { useAuthValidation } from '../../../lib/useAuthValidation';
+import { usePasswordStrengthLabels } from '../../../lib/usePasswordStrengthLabels';
+import { useRateLimitModalLabels } from '../../../lib/useRateLimitModalLabels';
 
 export default function SetPasswordPage() {
   const locale = useLocale();
@@ -27,6 +29,8 @@ export default function SetPasswordPage() {
   const tUi = useTranslations('ui');
   const tSignup = useTranslations('ui.auth.signup');
   const tReset = useTranslations('ui.auth.resetPassword');
+  const tFormLinks = useTranslations('ui.formLinks');
+  const passwordStrengthLabels = usePasswordStrengthLabels();
   const { validateEmail, validatePassword } = useAuthValidation();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -50,6 +54,7 @@ export default function SetPasswordPage() {
   const [loading, setLoading] = useState(false);
   const [showRateLimitModal, setShowRateLimitModal] = useState(false);
   const [rateLimitRetrySeconds, setRateLimitRetrySeconds] = useState<number | undefined>(undefined);
+  const rateLimitLabels = useRateLimitModalLabels(rateLimitRetrySeconds);
 
   useEffect(() => {
     if (!accountSignupModeCapabilities.canIssueAdminInviteLink) {
@@ -130,7 +135,7 @@ export default function SetPasswordPage() {
       <RateLimitModal
         open={showRateLimitModal}
         onClose={() => setShowRateLimitModal(false)}
-        retryAfterSeconds={rateLimitRetrySeconds}
+        labels={rateLimitLabels}
       />
       <Form title={tReset('title')} submitError={submitError} onSubmit={handleSubmit}>
         <Input
@@ -174,7 +179,7 @@ export default function SetPasswordPage() {
           autoComplete="new-password"
           disabled={loading}
         />
-        <PasswordStrengthMeter password={password} />
+        <PasswordStrengthMeter password={password} labels={passwordStrengthLabels} />
         <Input
           label={tReset('confirmPassword')}
           type="password"
@@ -193,7 +198,10 @@ export default function SetPasswordPage() {
         >
           {tReset('submit')}
         </Button>
-        <FormLinks items={[{ href: ROUTES.LOGIN, children: tReset('backToLogin') }]} />
+        <FormLinks
+          items={[{ href: ROUTES.LOGIN, children: tReset('backToLogin') }]}
+          separatorLabel={tFormLinks('separator')}
+        />
       </Form>
     </>
   );

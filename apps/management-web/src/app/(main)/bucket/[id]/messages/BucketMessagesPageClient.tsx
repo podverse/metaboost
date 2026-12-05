@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 
 import { managementWebBucketMessages } from '@metaboost/helpers-requests';
-import type { BreadcrumbItem, BucketMessageListItem } from '@metaboost/ui';
+import type { BreadcrumbItem, BucketMessageListItem, BucketMessageListLabels } from '@metaboost/ui';
 import { BucketMessagesPageContent } from '@metaboost/ui';
 
 import { getManagementApiBaseUrl } from '../../../../../config/env';
@@ -17,7 +17,7 @@ export type BucketMessagesPageClientProps = {
   messages: BucketMessageListItem[];
   messagesTitle: string;
   messagesAriaLabel: string;
-  emptyMessage: string;
+  labels: BucketMessageListLabels;
 };
 
 export function BucketMessagesPageClient({
@@ -28,7 +28,7 @@ export function BucketMessagesPageClient({
   messages,
   messagesTitle,
   messagesAriaLabel,
-  emptyMessage,
+  labels,
 }: BucketMessagesPageClientProps) {
   const router = useRouter();
   const apiBaseUrl = getManagementApiBaseUrl();
@@ -53,7 +53,7 @@ export function BucketMessagesPageClient({
       messagesTitle={messagesTitle}
       messages={messages}
       bucketId={bucketId}
-      emptyMessage={emptyMessage}
+      labels={labels}
       onDelete={handleDelete}
     />
   );

@@ -1,16 +1,27 @@
-'use client';
-
-import { useTranslations } from 'next-intl';
-
 import { isPasswordValid } from '@metaboost/helpers';
 
 import { Button } from '../../Button/index';
 import type { FormLinkComponent } from '../../Form/index';
 import { Form, FormLinks } from '../../Form/index';
 import { Input } from '../../Input/index';
+import type { PasswordStrengthMeterLabels } from '../../PasswordStrengthMeter/index';
 import { PasswordStrengthMeter } from '../../PasswordStrengthMeter/index';
 
+export type ResetPasswordFormLabels = {
+  title: string;
+  tokenLabel: string;
+  tokenPlaceholder: string;
+  newPasswordLabel: string;
+  passwordPlaceholder: string;
+  confirmPasswordLabel: string;
+  submitLabel: string;
+  backToLoginLabel: string;
+};
+
 export type ResetPasswordFormProps = {
+  labels: ResetPasswordFormLabels;
+  separatorLabel: string;
+  passwordStrengthLabels: PasswordStrengthMeterLabels;
   token: string;
   password: string;
   confirmPassword: string;
@@ -29,6 +40,9 @@ export type ResetPasswordFormProps = {
 };
 
 export function ResetPasswordForm({
+  labels,
+  separatorLabel,
+  passwordStrengthLabels,
   token,
   password,
   confirmPassword,
@@ -44,35 +58,34 @@ export function ResetPasswordForm({
   loginHref,
   LinkComponent,
 }: ResetPasswordFormProps) {
-  const t = useTranslations('ui.auth.resetPassword');
   return (
-    <Form title={t('title')} submitError={submitError} onSubmit={onSubmit}>
+    <Form title={labels.title} submitError={submitError} onSubmit={onSubmit}>
       <Input
-        label={t('token')}
+        label={labels.tokenLabel}
         type="text"
         value={token}
         onChange={onTokenChange}
-        placeholder={t('tokenPlaceholder')}
+        placeholder={labels.tokenPlaceholder}
         error={tokenError}
         disabled={loading}
       />
       <Input
-        label={t('newPassword')}
+        label={labels.newPasswordLabel}
         type="password"
         value={password}
         onChange={onPasswordChange}
-        placeholder={t('placeholderPassword')}
+        placeholder={labels.passwordPlaceholder}
         error={passwordError}
         autoComplete="new-password"
         disabled={loading}
       />
-      <PasswordStrengthMeter password={password} />
+      <PasswordStrengthMeter password={password} labels={passwordStrengthLabels} />
       <Input
-        label={t('confirmPassword')}
+        label={labels.confirmPasswordLabel}
         type="password"
         value={confirmPassword}
         onChange={onConfirmPasswordChange}
-        placeholder={t('placeholderPassword')}
+        placeholder={labels.passwordPlaceholder}
         error={confirmError}
         autoComplete="new-password"
         disabled={loading}
@@ -83,11 +96,12 @@ export function ResetPasswordForm({
         loading={loading}
         disabled={loading || !isPasswordValid(password)}
       >
-        {t('submit')}
+        {labels.submitLabel}
       </Button>
       <FormLinks
         {...(LinkComponent !== undefined && { LinkComponent })}
-        items={[{ href: loginHref, children: t('backToLogin') }]}
+        items={[{ href: loginHref, children: labels.backToLoginLabel }]}
+        separatorLabel={separatorLabel}
       />
     </Form>
   );

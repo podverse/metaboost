@@ -1,7 +1,3 @@
-'use client';
-
-import { useTranslations } from 'next-intl';
-
 import { SectionWithHeading } from '../../../layout/SectionWithHeading/index';
 import { Text } from '../../../layout/Text/index';
 import { Button } from '../../Button/index';
@@ -9,7 +5,19 @@ import type { FormLinkComponent } from '../../Form/index';
 import { Form, FormLinks } from '../../Form/index';
 import { Input } from '../../Input/index';
 
+export type ForgotPasswordFormLabels = {
+  title: string;
+  emailLabel: string;
+  emailPlaceholder: string;
+  submitLabel: string;
+  successTitle: string;
+  successMessage: string;
+  backToLoginLabel: string;
+};
+
 export type ForgotPasswordFormProps = {
+  labels: ForgotPasswordFormLabels;
+  separatorLabel: string;
   email: string;
   onEmailChange: (value: string) => void;
   onSubmit: (e: React.SubmitEvent<HTMLFormElement>) => void;
@@ -23,6 +31,8 @@ export type ForgotPasswordFormProps = {
 };
 
 export function ForgotPasswordForm({
+  labels,
+  separatorLabel,
   email,
   onEmailChange,
   onSubmit,
@@ -33,37 +43,38 @@ export function ForgotPasswordForm({
   loginHref,
   LinkComponent,
 }: ForgotPasswordFormProps) {
-  const t = useTranslations('ui.auth.forgotPassword');
   if (success) {
     return (
-      <SectionWithHeading title={t('successTitle')}>
-        <Text variant="success">{t('successMessage')}</Text>
+      <SectionWithHeading title={labels.successTitle}>
+        <Text variant="success">{labels.successMessage}</Text>
         <FormLinks
           {...(LinkComponent !== undefined && { LinkComponent })}
-          items={[{ href: loginHref, children: t('backToLogin') }]}
+          items={[{ href: loginHref, children: labels.backToLoginLabel }]}
+          separatorLabel={separatorLabel}
         />
       </SectionWithHeading>
     );
   }
 
   return (
-    <Form title={t('title')} submitError={submitError} onSubmit={onSubmit}>
+    <Form title={labels.title} submitError={submitError} onSubmit={onSubmit}>
       <Input
-        label={t('email')}
+        label={labels.emailLabel}
         type="email"
         value={email}
         onChange={onEmailChange}
-        placeholder={t('placeholderEmail')}
+        placeholder={labels.emailPlaceholder}
         error={emailError}
         autoComplete="email"
         disabled={loading}
       />
       <Button type="submit" variant="primary" loading={loading}>
-        {t('submit')}
+        {labels.submitLabel}
       </Button>
       <FormLinks
         {...(LinkComponent !== undefined && { LinkComponent })}
-        items={[{ href: loginHref, children: t('backToLogin') }]}
+        items={[{ href: loginHref, children: labels.backToLoginLabel }]}
+        separatorLabel={separatorLabel}
       />
     </Form>
   );

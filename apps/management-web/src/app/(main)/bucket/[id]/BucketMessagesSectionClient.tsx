@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import type { ManagementBucketMessage } from '@metaboost/helpers-requests';
-import type { BucketMessageListItem } from '@metaboost/ui';
+import type { BucketMessageListItem, BucketMessageListLabels } from '@metaboost/ui';
 import {
   getBucketDetailNavEntryFromCookie,
   getMessagesSortFromCookie,
@@ -40,7 +40,7 @@ export type BucketMessagesSectionClientProps = {
   initialTotalPages: number;
   limit: number;
   initialSort: 'recent' | 'oldest';
-  emptyMessage: string;
+  labels: BucketMessageListLabels;
   messagesTitle: string;
   sortLabel: string;
   sortOptionLabels: { recent: string; oldest: string };
@@ -57,7 +57,7 @@ export function BucketMessagesSectionClient({
   initialTotalPages,
   limit,
   initialSort,
-  emptyMessage,
+  labels,
   messagesTitle,
   sortLabel,
   sortOptionLabels,
@@ -117,7 +117,7 @@ export function BucketMessagesSectionClient({
       <BucketMessagesPanel
         bucketId={bucketId}
         messages={messages}
-        emptyMessage={emptyMessage}
+        labels={labels}
         page={page}
         totalPages={totalPages}
         limit={limit}

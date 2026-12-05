@@ -2,6 +2,8 @@
 
 import { type FilterableTableRow, type TableFilterBarColumn, TableWithFilter } from '@metaboost/ui';
 
+import { useTableWithFilterLabels } from '../lib/client/useTableWithFilterLabels';
+
 export type { FilterableTableRow };
 
 export type EventsTableWithFilterProps = {
@@ -30,6 +32,7 @@ export type EventsTableWithFilterProps = {
 };
 
 export function EventsTableWithFilter(props: EventsTableWithFilterProps) {
+  const labels = useTableWithFilterLabels();
   const {
     sort,
     trailingToolbar,
@@ -50,6 +53,7 @@ export function EventsTableWithFilter(props: EventsTableWithFilterProps) {
       sortPrefsListKey={sortPrefsListKey}
       tableListStateCookieName={tableListStateCookieName}
       onListMetadataChange={onListMetadataChange}
+      labels={labels}
     />
   );
 }

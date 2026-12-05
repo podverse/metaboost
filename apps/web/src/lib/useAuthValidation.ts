@@ -3,13 +3,12 @@
 import { useTranslations } from 'next-intl';
 
 import { PASSWORD_MIN_LENGTH } from '@metaboost/helpers';
-
-import { validateEmailWithT, validatePasswordWithT } from '../lib/validation';
+import type { AuthValidationTranslations } from '@metaboost/ui';
+import { validateEmailWithT, validatePasswordWithT } from '@metaboost/ui';
 
 /**
- * Returns validateEmail and validatePassword that use the ui namespace for
- * translated error messages. Use in auth pages (login, signup, forgot-password,
- * reset-password) so validation and messaging are consistent across apps.
+ * Email and password checks for the web auth pages.
+ * Messages come from the ui.validation and ui.passwordStrength.hint keys.
  */
 export function useAuthValidation(): {
   validateEmail: (value: string) => string | null;
@@ -17,7 +16,7 @@ export function useAuthValidation(): {
 } {
   const t = useTranslations('ui');
 
-  const authT = {
+  const authT: AuthValidationTranslations = {
     emailRequired: t('validation.emailRequired'),
     invalidEmail: t('validation.invalidEmail'),
     fieldRequired: (params: { field: string }) =>

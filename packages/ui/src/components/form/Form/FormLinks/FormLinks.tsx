@@ -1,7 +1,3 @@
-'use client';
-
-import { useTranslations } from 'next-intl';
-
 import { Link } from '../../../navigation/Link/index';
 import type { FormLinkComponent } from '../types';
 
@@ -15,14 +11,11 @@ export type FormLinkItem = {
 export type FormLinksProps = {
   LinkComponent?: FormLinkComponent;
   items: FormLinkItem[];
-  separator?: string;
+  separatorLabel: string;
   prefix?: React.ReactNode;
 };
 
-export function FormLinks({ LinkComponent = Link, items, separator, prefix }: FormLinksProps) {
-  const t = useTranslations('ui.formLinks');
-  const defaultSeparator = t('separator');
-  const sep = separator !== undefined ? separator : defaultSeparator;
+export function FormLinks({ LinkComponent = Link, items, separatorLabel, prefix }: FormLinksProps) {
   if (items.length === 0) {
     return null;
   }
@@ -31,7 +24,7 @@ export function FormLinks({ LinkComponent = Link, items, separator, prefix }: Fo
       {prefix}
       {items.map((item, i) => (
         <span key={item.href}>
-          {i > 0 ? sep : null}
+          {i > 0 ? separatorLabel : null}
           <LinkComponent href={item.href}>{item.children}</LinkComponent>
         </span>
       ))}

@@ -1,14 +1,22 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
-
 import { Card } from '../../layout/Card/Card';
-import { CaretMenuDropdown, type DropdownItem } from '../../navigation/Dropdown/index';
+import type { DropdownItem } from '../../navigation/Dropdown/index';
+import { CaretMenuDropdown } from '../../navigation/Dropdown/index';
 import { Link } from '../../navigation/Link/Link';
 
 import styles from './MessageCard.module.scss';
 
+export type MessageCardLabels = {
+  anonymousLabel: string;
+  miniBreadcrumbAriaLabel: string;
+  messageMenuAriaLabel: string;
+  detailsOpenLabel: string;
+  detailsCloseLabel: string;
+};
+
 export type MessageCardProps = {
+  labels: MessageCardLabels;
   senderName: string | null;
   createdAt: string;
   body: string;
@@ -18,10 +26,7 @@ export type MessageCardProps = {
     title: string;
     items: Array<{ label: string; value: string }>;
   }>;
-  detailsOpenLabel?: string;
-  detailsCloseLabel?: string;
   miniBreadcrumbItems?: Array<{ label: string; href: string }>;
-  anonymousLabel?: string;
   /** 'full' shows full body with pre-wrap; 'snippet' truncates to ~80 chars. */
   bodyVariant: 'full' | 'snippet';
   verificationStatus?: {
@@ -51,25 +56,21 @@ function snippet(body: string, max = 80): string {
 }
 
 export function MessageCard({
+  labels,
   senderName,
   createdAt,
   body,
   amountLine,
   appName,
   detailsSections = [],
-  detailsOpenLabel,
-  detailsCloseLabel,
   miniBreadcrumbItems = [],
-  anonymousLabel,
   bodyVariant,
   verificationStatus,
   overflowMenu,
   overflowCaretVerticalCenter,
   className = '',
 }: MessageCardProps) {
-  const t = useTranslations('buckets');
-  const sender =
-    senderName !== null && senderName !== '' ? senderName : (anonymousLabel ?? t('anonymous'));
+  const sender = senderName !== null && senderName !== '' ? senderName : labels.anonymousLabel;
   const populatedDetailsSections = detailsSections.filter((section) => section.items.length > 0);
   const showDetails = populatedDetailsSections.length > 0;
   const hasMiniBreadcrumb = miniBreadcrumbItems.length > 0;
@@ -98,7 +99,7 @@ export function MessageCard({
   return (
     <Card variant="surface" className={`${styles.root} ${className}`.trim()}>
       {hasMiniBreadcrumb ? (
-        <div className={styles.miniBreadcrumbRow} aria-label={t('messages')}>
+        <div className={styles.miniBreadcrumbRow} aria-label={labels.miniBreadcrumbAriaLabel}>
           {miniBreadcrumbItems.map((item, index) => (
             <span key={`${item.href}-${item.label}`} className={styles.miniBreadcrumbItem}>
               {index > 0 ? <span className={styles.miniBreadcrumbSeparator}>&gt;</span> : null}
@@ -120,7 +121,7 @@ export function MessageCard({
               className={`${styles.overflowMenuWrap} ${centerCaretInHeader ? styles.overflowMenuWrapStretch : ''}`.trim()}
             >
               <CaretMenuDropdown
-                aria-label={t('messageMenuAriaLabel')}
+                aria-label={labels.messageMenuAriaLabel}
                 centerTriggerVertically={centerCaretInHeader}
                 items={overflowItems}
               />
@@ -152,12 +153,8 @@ export function MessageCard({
       {showDetails ? (
         <details className={styles.detailsDisclosure}>
           <summary>
-            <span className={styles.detailsOpenText}>
-              {detailsOpenLabel ?? t('messageDetails.show')}
-            </span>
-            <span className={styles.detailsCloseText}>
-              {detailsCloseLabel ?? t('messageDetails.hide')}
-            </span>
+            <span className={styles.detailsOpenText}>{labels.detailsOpenLabel}</span>
+            <span className={styles.detailsCloseText}>{labels.detailsCloseLabel}</span>
             <i className={`fa-solid fa-chevron-down ${styles.detailsCaret}`} aria-hidden />
           </summary>
           {populatedDetailsSections.map((section) => (

@@ -18,7 +18,7 @@ export function filterErrorStrings(
 }
 
 /**
- * Reads `messages.errors` from a loaded next-intl-style module default export.
+ * Reads the errors string record from a messages module default export.
  */
 export function extractErrorsStringsFromMessagesDefault(messages: unknown): Record<string, string> {
   if (!isPlainRecord(messages)) {

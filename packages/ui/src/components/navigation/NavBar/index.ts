@@ -1,2 +1,2 @@
 export { NavBar } from './NavBar';
-export type { NavBarProps, NavBarUser, NavBarLinkComponentProps } from './NavBar';
+export type { NavBarLabels, NavBarLinkComponentProps, NavBarProps, NavBarUser } from './NavBar';

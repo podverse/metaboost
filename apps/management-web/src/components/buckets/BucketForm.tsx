@@ -22,6 +22,7 @@ import {
   InfoIcon,
   Input,
   Modal,
+  modalCloseProps,
   ModalDialogContent,
   Row,
   Select,
@@ -84,6 +85,7 @@ export function BucketForm({
 }: BucketFormProps) {
   const router = useRouter();
   const t = useTranslations('common.bucketForm');
+  const tModal = useTranslations('ui.modal');
   const apiBaseUrl = getManagementApiBaseUrl();
 
   const [name, setName] = useState(initialValues?.name ?? '');
@@ -374,7 +376,10 @@ export function BucketForm({
         <Modal
           withBackdrop
           backdropOpaque
-          onClose={loading ? undefined : () => setShowApplyToDescendantsModal(false)}
+          {...modalCloseProps(
+            loading ? undefined : () => setShowApplyToDescendantsModal(false),
+            tModal('ariaClose')
+          )}
         >
           <ModalDialogContent
             actions={

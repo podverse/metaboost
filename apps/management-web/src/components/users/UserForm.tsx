@@ -39,6 +39,7 @@ import {
   STORAGE_EXPIRY_KEY,
 } from '../../lib/createUserFormDefaults';
 import { ROUTES } from '../../lib/routes';
+import { usePasswordStrengthLabels } from '../../lib/usePasswordStrengthLabels';
 
 export type UserFormInitialValues = {
   email: string;
@@ -64,6 +65,7 @@ export function UserForm({ mode, userId, initialValues, activeEditTab }: UserFor
   const router = useRouter();
   const t = useTranslations('common.userForm');
   const tCommon = useTranslations('common');
+  const passwordStrengthLabels = usePasswordStrengthLabels();
   const apiBaseUrl = getManagementApiBaseUrl();
 
   const [email, setEmail] = useState(initialValues?.email ?? '');
@@ -395,7 +397,7 @@ export function UserForm({ mode, userId, initialValues, activeEditTab }: UserFor
               error={passwordError}
               autoComplete="new-password"
             />
-            <PasswordStrengthMeter password={password} />
+            <PasswordStrengthMeter password={password} labels={passwordStrengthLabels} />
             <Text variant="muted">{t('passwordInviteHint')}</Text>
             <Input
               label={t('displayNameOptional')}
@@ -557,7 +559,7 @@ export function UserForm({ mode, userId, initialValues, activeEditTab }: UserFor
                 error={newPasswordError}
                 autoComplete="new-password"
               />
-              <PasswordStrengthMeter password={newPassword} />
+              <PasswordStrengthMeter password={newPassword} labels={passwordStrengthLabels} />
               {changePasswordError !== null && (
                 <Text variant="error" role="alert">
                   {changePasswordError}
@@ -584,7 +586,7 @@ export function UserForm({ mode, userId, initialValues, activeEditTab }: UserFor
                 error={newPasswordError}
                 autoComplete="new-password"
               />
-              <PasswordStrengthMeter password={newPassword} />
+              <PasswordStrengthMeter password={newPassword} labels={passwordStrengthLabels} />
               {changePasswordError !== null && (
                 <Text variant="error" role="alert">
                   {changePasswordError}

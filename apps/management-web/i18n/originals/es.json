@@ -50,6 +50,12 @@
     "privateLabel": "Privado",
     "messages": "Mensajes",
     "messageMenuAriaLabel": "",
+    "messageDetails": {
+      "show": "Mostrar detalles",
+      "hide": "Ocultar detalles"
+    },
+    "blockSender": "Bloquear remitente",
+    "anonymous": "Anónimo",
     "noMessagesYet": "Aún no hay mensajes.",
     "bucketSettings": "Ajustes",
     "general": "",
@@ -664,7 +670,8 @@
     "header": {
       "logout": "Cerrar sesión",
       "logIn": "Iniciar sesión",
-      "userMenuAria": "Menú de usuario"
+      "userMenuAria": "Menú de usuario",
+      "emptyUserLabel": "—"
     },
     "themeSelector": {
       "groupAriaLabel": "Tema",
@@ -700,6 +707,9 @@
       "placeholder": "Filtrar…",
       "filterColumnsLabel": "Buscar en columnas",
       "funnelButtonLabel": "Elegir columnas para buscar"
+    },
+    "table": {
+      "emptyCell": "—"
     },
     "tabs": {
       "navAriaLabel": "Navegación de sección"

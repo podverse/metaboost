@@ -34,6 +34,8 @@ import { getWebAccountSignupModeCapabilities } from '../../../lib/authMode';
 import type { AccountSettingsTab } from '../../../lib/routes';
 import { accountSettingsRoute, ROUTES } from '../../../lib/routes';
 import type { ServerUser } from '../../../lib/server-auth';
+import { useConfirmDeleteUserLabels } from '../../../lib/useConfirmDeleteUserLabels';
+import { usePasswordStrengthLabels } from '../../../lib/usePasswordStrengthLabels';
 
 function parseUserFromResponse(data: unknown) {
   const parsed = parseAuthEnvelope(data);
@@ -51,6 +53,9 @@ export type SettingsPageContentProps = {
 export function SettingsPageContent({ initialUser, activeTab }: SettingsPageContentProps) {
   const t = useTranslations('profile');
   const tSettings = useTranslations('settings');
+  const tTabs = useTranslations('ui.tabs');
+  const tTheme = useTranslations('ui.themeSelector');
+  const passwordStrengthLabels = usePasswordStrengthLabels();
   const brandName = getRuntimeConfig().env.NEXT_PUBLIC_WEB_BRAND_NAME ?? 'metaboost-web';
   const locale = useLocale();
   const router = useRouter();
@@ -292,14 +297,28 @@ export function SettingsPageContent({ initialUser, activeTab }: SettingsPageCont
       contentMaxWidth="form"
       constrainMainOnly
       fullWidthAboveConstrained={
-        <Tabs items={tabItems} LinkComponent={Link} activeHref={currentHref} exactMatch />
+        <Tabs
+          items={tabItems}
+          LinkComponent={Link}
+          activeHref={currentHref}
+          exactMatch
+          navAriaLabel={tTabs('navAriaLabel')}
+        />
       }
     >
       {activeTab === 'general' && (
         <Stack>
           <SectionWithHeading title={tSettings('preferences')}>
             <FormContainer onSubmit={(e) => e.preventDefault()}>
-              <ThemeSelector label={tSettings('theme')} />
+              <ThemeSelector
+                label={tSettings('theme')}
+                labels={{
+                  light: tTheme('light'),
+                  dark: tTheme('dark'),
+                  dracula: tTheme('dracula'),
+                  groupAriaLabel: tTheme('groupAriaLabel'),
+                }}
+              />
               <Select
                 label={tSettings('languages.language')}
                 options={localeOptions}
@@ -432,7 +451,7 @@ export function SettingsPageContent({ initialUser, activeTab }: SettingsPageCont
               disabled={passwordSaving}
               autoComplete="new-password"
             />
-            <PasswordStrengthMeter password={newPassword} />
+            <PasswordStrengthMeter password={newPassword} labels={passwordStrengthLabels} />
             <Input
               label={t('confirmNewPassword')}
               type="password"
@@ -499,8 +518,7 @@ export function SettingsPageContent({ initialUser, activeTab }: SettingsPageCont
       )}
       <ConfirmDeleteModal
         open={confirmDeleteOpen}
-        displayName={deleteDisplayName}
-        translationKeyPrefix="common.confirmDeleteUser"
+        labels={useConfirmDeleteUserLabels(deleteDisplayName)}
         onCancel={() => setConfirmDeleteOpen(false)}
         onConfirm={() => {
           void handleDeleteAccount();

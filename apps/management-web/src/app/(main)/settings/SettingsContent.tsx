@@ -29,6 +29,7 @@ import { getApiBaseUrl } from '../../../lib/api-client';
 import type { AccountSettingsTab } from '../../../lib/routes';
 import { accountSettingsRoute } from '../../../lib/routes';
 import type { ServerUser } from '../../../lib/server-auth';
+import { usePasswordStrengthLabels } from '../../../lib/usePasswordStrengthLabels';
 
 function parseUserFromResponse(
   data: unknown
@@ -62,6 +63,9 @@ export function SettingsContent({
 }: SettingsContentProps) {
   const t = useTranslations('profile');
   const tSettings = useTranslations('settings');
+  const tTabs = useTranslations('ui.tabs');
+  const tTheme = useTranslations('ui.themeSelector');
+  const passwordStrengthLabels = usePasswordStrengthLabels();
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
@@ -166,13 +170,27 @@ export function SettingsContent({
       contentMaxWidth="form"
       constrainMainOnly
       fullWidthAboveConstrained={
-        <Tabs items={tabItems} LinkComponent={Link} activeHref={currentHref} exactMatch />
+        <Tabs
+          items={tabItems}
+          LinkComponent={Link}
+          activeHref={currentHref}
+          exactMatch
+          navAriaLabel={tTabs('navAriaLabel')}
+        />
       }
     >
       {activeTab === 'general' && (
         <SectionWithHeading title={tSettings('preferences')}>
           <FormContainer onSubmit={(e) => e.preventDefault()}>
-            <ThemeSelector label={tSettings('theme')} />
+            <ThemeSelector
+              label={tSettings('theme')}
+              labels={{
+                light: tTheme('light'),
+                dark: tTheme('dark'),
+                dracula: tTheme('dracula'),
+                groupAriaLabel: tTheme('groupAriaLabel'),
+              }}
+            />
             <Select
               label={tSettings('languages.language')}
               options={localeOptions}
@@ -240,7 +258,7 @@ export function SettingsContent({
               disabled={passwordSaving}
               autoComplete="new-password"
             />
-            <PasswordStrengthMeter password={newPassword} />
+            <PasswordStrengthMeter password={newPassword} labels={passwordStrengthLabels} />
             <Input
               label={t('confirmNewPassword')}
               type="password"

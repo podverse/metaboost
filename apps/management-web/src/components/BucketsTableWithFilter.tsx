@@ -4,10 +4,15 @@ import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
 
 import { managementWebBuckets } from '@metaboost/helpers-requests';
-import type { TableFilterBarColumn } from '@metaboost/ui';
-import { type FilterableTableRow, ResourceTableWithFilter } from '@metaboost/ui';
+import type {
+  FilterableTableRow,
+  ResourceTableWithFilterLabels,
+  TableFilterBarColumn,
+} from '@metaboost/ui';
+import { ResourceTableWithFilter } from '@metaboost/ui';
 
 import { fetchBucketsTableFromCookies } from '../lib/client/bucketsListClient';
+import { useTableWithFilterLabels } from '../lib/client/useTableWithFilterLabels';
 import { bucketEditRoute, bucketViewRoute } from '../lib/routes';
 
 export type { FilterableTableRow };
@@ -50,6 +55,29 @@ export function BucketsTableWithFilter({
   tableListStateCookieName,
 }: BucketsTableWithFilterProps) {
   const tCommon = useTranslations('common');
+  const shared = useTableWithFilterLabels();
+  const tErrors = useTranslations('errors');
+  const tDelete = useTranslations('common.confirmDeleteBucket');
+  const tModal = useTranslations('ui.modal');
+
+  const labels: ResourceTableWithFilterLabels = {
+    ...shared,
+    add: tCommon('addBucket'),
+    actions: tCommon('bucketsTable.actions'),
+    view: tCommon('bucketsTable.view'),
+    edit: tCommon('bucketsTable.edit'),
+    delete: tCommon('bucketsTable.delete'),
+    deleteFailed: tErrors('deleteFailed'),
+    confirmDelete: (displayName: string) => {
+      const shownName = displayName !== '' ? displayName : tDelete('fallbackName');
+      return {
+        message: tDelete('message', { name: shownName }),
+        cancel: tDelete('cancel'),
+        delete: tDelete('delete'),
+        closeAriaLabel: tModal('ariaClose'),
+      };
+    },
+  };
 
   const [tableRowsState, setTableRowsState] = useState(tableRows);
   const [currentParamsState, setCurrentParamsState] = useState(currentQueryParams);
@@ -98,20 +126,15 @@ export function BucketsTableWithFilter({
       tableListStateCookieName={tableListStateCookieName}
       onListMetadataChange={cookieListMode ? onListMetadataChange : undefined}
       viewRoute={bucketViewRoute}
-      viewLabelKey="bucketsTable.view"
       canView={canViewBucket}
       editRoute={bucketEditRoute}
       onDelete={(baseUrl, id) => managementWebBuckets.deleteBucket(baseUrl, id)}
       addHref={addBucketHref}
-      addLabelKey="addBucket"
-      actionsLabelKey="bucketsTable.actions"
-      editLabelKey="bucketsTable.edit"
-      deleteLabelKey="bucketsTable.delete"
       canUpdate={canUpdateBucket}
       canDelete={canDeleteBucket}
       apiBaseUrl={apiBaseUrl}
-      confirmDeleteTranslationKeyPrefix="common.confirmDeleteBucket"
       getDisplayName={(row) => (row.cells['name'] as string) ?? ''}
+      labels={labels}
     />
   );
 }

@@ -39,11 +39,14 @@ const defaultItems = [
   { href: '/events', label: 'Events' },
 ];
 
+const navAriaLabel = 'Section navigation';
+
 export const Default: Story = {
   args: {
     items: defaultItems,
     LinkComponent: MockLink,
     activeHref: '/dashboard',
+    navAriaLabel,
   },
 };
 
@@ -52,6 +55,7 @@ export const AdminsActive: Story = {
     items: defaultItems,
     LinkComponent: MockLink,
     activeHref: '/admins',
+    navAriaLabel,
   },
 };
 
@@ -71,6 +75,7 @@ export const WrappingNarrow: Story = {
     LinkComponent: MockLink,
     activeHref: '/a',
     exactMatch: true,
+    navAriaLabel,
   },
   decorators: [
     (Story) => (

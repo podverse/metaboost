@@ -7,7 +7,7 @@ const meta: Meta<typeof FormLinks> = {
   component: FormLinks,
   tags: ['autodocs'],
   argTypes: {
-    separator: { control: 'text' },
+    separatorLabel: { control: 'text' },
   },
 };
 
@@ -27,6 +27,7 @@ export const Default: Story = {
       { href: '#signup', children: 'Sign up' },
       { href: '#forgot', children: 'Forgot password?' },
     ],
+    separatorLabel: ' • ',
   },
 };
 
@@ -38,7 +39,7 @@ export const CustomSeparator: Story = {
       { href: '#b', children: 'Link B' },
       { href: '#c', children: 'Link C' },
     ],
-    separator: ' | ',
+    separatorLabel: ' | ',
   },
 };
 
@@ -47,6 +48,7 @@ export const WithPrefix: Story = {
     LinkComponent: Link,
     items: [{ href: '#help', children: 'Help' }],
     prefix: 'Need help? ',
+    separatorLabel: ' • ',
   },
 };
 
@@ -54,5 +56,6 @@ export const Empty: Story = {
   args: {
     LinkComponent: Link,
     items: [],
+    separatorLabel: ' • ',
   },
 };
