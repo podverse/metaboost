@@ -30,7 +30,6 @@
   },
   "peerDependencies": {
     "next": "^16.4.5",
-    "next-intl": "^4.14.5",
     "react": "^19.3.1"
   },
   "devDependencies": {
@@ -44,7 +43,6 @@
     "eslint-plugin-storybook": "10.2.19",
     "jsdom": "^26.1.0",
     "next": "^16.4.5",
-    "next-intl": "^4.14.5",
     "react-dom": "^19.3.1",
     "sass": "^1.98.0",
     "storybook": "^10.2.14",

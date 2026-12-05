@@ -28,6 +28,7 @@ export function BucketSettingsTabsSlotMount(props: BucketSettingsTabsProps): nul
     props.deleteLabel,
     props.generalHref,
     props.generalLabel,
+    props.navAriaLabel,
     props.rolesHref,
     props.rolesLabel,
     setTabsSlot,

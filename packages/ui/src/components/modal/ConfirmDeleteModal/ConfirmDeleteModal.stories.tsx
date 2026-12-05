@@ -1,18 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { NextIntlClientProvider } from 'next-intl';
 import { useState } from 'react';
 
 import { ConfirmDeleteModal } from './ConfirmDeleteModal';
 
-const messages = {
-  common: {
-    confirmDeleteBucket: {
-      message: 'Are you sure you want to delete {name}? This cannot be undone.',
-      fallbackName: 'this bucket',
-      cancel: 'Cancel',
-      delete: 'Delete',
-    },
-  },
+const actionLabels = {
+  cancel: 'Cancel',
+  delete: 'Delete',
+  closeAriaLabel: 'Close',
 };
 
 const meta: Meta<typeof ConfirmDeleteModal> = {
@@ -20,14 +14,9 @@ const meta: Meta<typeof ConfirmDeleteModal> = {
   tags: ['autodocs'],
   argTypes: {
     open: { control: 'boolean' },
-    displayName: { control: 'text' },
     confirmLoading: { control: 'boolean' },
   },
-  render: (args) => (
-    <NextIntlClientProvider locale="en" messages={messages}>
-      <ConfirmDeleteModal {...args} onConfirm={() => {}} onCancel={() => {}} />
-    </NextIntlClientProvider>
-  ),
+  render: (args) => <ConfirmDeleteModal {...args} onConfirm={() => {}} onCancel={() => {}} />,
 };
 
 export default meta;
@@ -37,8 +26,10 @@ type Story = StoryObj<typeof ConfirmDeleteModal>;
 export const Closed: Story = {
   args: {
     open: false,
-    displayName: 'My Bucket',
-    translationKeyPrefix: 'common.confirmDeleteBucket',
+    labels: {
+      ...actionLabels,
+      message: 'Are you sure you want to delete My Bucket? This cannot be undone.',
+    },
     onConfirm: () => {},
     onCancel: () => {},
   },
@@ -47,8 +38,10 @@ export const Closed: Story = {
 export const Open: Story = {
   args: {
     open: true,
-    displayName: 'My Bucket',
-    translationKeyPrefix: 'common.confirmDeleteBucket',
+    labels: {
+      ...actionLabels,
+      message: 'Are you sure you want to delete My Bucket? This cannot be undone.',
+    },
     onConfirm: () => {},
     onCancel: () => {},
   },
@@ -57,8 +50,10 @@ export const Open: Story = {
 export const OpenWithFallbackName: Story = {
   args: {
     open: true,
-    displayName: '',
-    translationKeyPrefix: 'common.confirmDeleteBucket',
+    labels: {
+      ...actionLabels,
+      message: 'Are you sure you want to delete this bucket? This cannot be undone.',
+    },
     onConfirm: () => {},
     onCancel: () => {},
   },
@@ -67,8 +62,10 @@ export const OpenWithFallbackName: Story = {
 export const ConfirmLoading: Story = {
   args: {
     open: true,
-    displayName: 'Item to delete',
-    translationKeyPrefix: 'common.confirmDeleteBucket',
+    labels: {
+      ...actionLabels,
+      message: 'Are you sure you want to delete Item to delete? This cannot be undone.',
+    },
     confirmLoading: true,
     onConfirm: () => {},
     onCancel: () => {},
@@ -80,27 +77,27 @@ export const Interactive: Story = {
     const [open, setOpen] = useState(false);
     const [loading, setLoading] = useState(false);
     return (
-      <NextIntlClientProvider locale="en" messages={messages}>
-        <div>
-          <button type="button" onClick={() => setOpen(true)}>
-            Open modal
-          </button>
-          <ConfirmDeleteModal
-            open={open}
-            displayName="My Bucket"
-            translationKeyPrefix="common.confirmDeleteBucket"
-            confirmLoading={loading}
-            onConfirm={() => {
-              setLoading(true);
-              setTimeout(() => {
-                setLoading(false);
-                setOpen(false);
-              }, 1000);
-            }}
-            onCancel={() => setOpen(false)}
-          />
-        </div>
-      </NextIntlClientProvider>
+      <div>
+        <button type="button" onClick={() => setOpen(true)}>
+          Open modal
+        </button>
+        <ConfirmDeleteModal
+          open={open}
+          labels={{
+            ...actionLabels,
+            message: 'Are you sure you want to delete My Bucket? This cannot be undone.',
+          }}
+          confirmLoading={loading}
+          onConfirm={() => {
+            setLoading(true);
+            setTimeout(() => {
+              setLoading(false);
+              setOpen(false);
+            }, 1000);
+          }}
+          onCancel={() => setOpen(false)}
+        />
+      </div>
     );
   },
 };

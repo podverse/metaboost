@@ -19,4 +19,15 @@ export default meta;
 
 type Story = StoryObj<typeof ThemeSelector>;
 
-export const Default: Story = {};
+const themeLabels = {
+  light: 'Light',
+  dark: 'Dark',
+  dracula: 'Dracula',
+  groupAriaLabel: 'Theme',
+};
+
+export const Default: Story = {
+  args: {
+    labels: themeLabels,
+  },
+};

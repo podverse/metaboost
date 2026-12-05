@@ -5,17 +5,22 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
 import { getRateLimitRetrySeconds, webAuth } from '@metaboost/helpers-requests';
-import { RateLimitModal, ResetPasswordForm, useAuthValidation } from '@metaboost/ui';
+import { RateLimitModal, ResetPasswordForm } from '@metaboost/ui';
 
 import { getRuntimeConfig } from '../../../config/runtime-config-store';
 import { getApiBaseUrl } from '../../../lib/api-client';
 import { getWebAccountSignupModeCapabilities } from '../../../lib/authMode';
 import { ROUTES } from '../../../lib/routes';
+import { useAuthValidation } from '../../../lib/useAuthValidation';
+import { usePasswordStrengthLabels } from '../../../lib/usePasswordStrengthLabels';
+import { useRateLimitModalLabels } from '../../../lib/useRateLimitModalLabels';
 
 function ResetPasswordContent() {
   const locale = useLocale();
   const tErrors = useTranslations('errors');
-  const tUi = useTranslations('ui');
+  const tReset = useTranslations('ui.auth.resetPassword');
+  const tFormLinks = useTranslations('ui.formLinks');
+  const passwordStrengthLabels = usePasswordStrengthLabels();
   const { validatePassword } = useAuthValidation();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -30,6 +35,7 @@ function ResetPasswordContent() {
   const [loading, setLoading] = useState(false);
   const [showRateLimitModal, setShowRateLimitModal] = useState(false);
   const [rateLimitRetrySeconds, setRateLimitRetrySeconds] = useState<number | undefined>(undefined);
+  const rateLimitLabels = useRateLimitModalLabels(rateLimitRetrySeconds);
   const runtimeConfig = getRuntimeConfig();
   const accountSignupModeCapabilities = getWebAccountSignupModeCapabilities(
     runtimeConfig.env.NEXT_PUBLIC_ACCOUNT_SIGNUP_MODE
@@ -53,7 +59,7 @@ function ResetPasswordContent() {
     const cErr =
       password !== confirmPassword
         ? tErrors('passwordsDoNotMatch')
-        : validatePassword(confirmPassword, tUi('auth.resetPassword.confirmPassword'));
+        : validatePassword(confirmPassword, tReset('confirmPassword'));
     setTokenError(tErr);
     setPasswordError(pErr);
     setConfirmError(cErr);
@@ -88,9 +94,21 @@ function ResetPasswordContent() {
       <RateLimitModal
         open={showRateLimitModal}
         onClose={() => setShowRateLimitModal(false)}
-        retryAfterSeconds={rateLimitRetrySeconds}
+        labels={rateLimitLabels}
       />
       <ResetPasswordForm
+        labels={{
+          title: tReset('title'),
+          tokenLabel: tReset('token'),
+          tokenPlaceholder: tReset('tokenPlaceholder'),
+          newPasswordLabel: tReset('newPassword'),
+          passwordPlaceholder: tReset('placeholderPassword'),
+          confirmPasswordLabel: tReset('confirmPassword'),
+          submitLabel: tReset('submit'),
+          backToLoginLabel: tReset('backToLogin'),
+        }}
+        separatorLabel={tFormLinks('separator')}
+        passwordStrengthLabels={passwordStrengthLabels}
         token={token}
         password={password}
         confirmPassword={confirmPassword}

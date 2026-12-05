@@ -268,7 +268,7 @@ export type BucketSummaryProps = {
   onApplyCustomRange: () => void;
   rangeOptions?: BucketSummaryRangePreset[];
   rangeLabels?: Partial<Record<BucketSummaryRangePreset, string>>;
-  /** Passed to `Intl` for currency formatting (e.g. from next-intl `useLocale`). */
+  /** Locale passed to Intl for currency formatting. */
   locale?: string;
   /** Optional controls after Data/Graphs toggles (e.g. summary options menu). */
   toolbarEndSlot?: ReactNode;

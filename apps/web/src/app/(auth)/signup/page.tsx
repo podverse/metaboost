@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 
 import { USERNAME_MAX_LENGTH } from '@metaboost/helpers';
 import { getRateLimitRetrySeconds, webAuth } from '@metaboost/helpers-requests';
-import { RateLimitModal, SignupForm, useAuthValidation } from '@metaboost/ui';
+import { RateLimitModal, SignupForm } from '@metaboost/ui';
 
 import { getRuntimeConfig } from '../../../config/runtime-config-store';
 import { mapAuthPayloadToUser, useAuth } from '../../../context/AuthContext';
@@ -14,12 +14,16 @@ import { getApiBaseUrl } from '../../../lib/api-client';
 import { parseAuthEnvelope } from '../../../lib/auth-user';
 import { getWebAccountSignupModeCapabilities } from '../../../lib/authMode';
 import { ROUTES } from '../../../lib/routes';
+import { useAuthValidation } from '../../../lib/useAuthValidation';
+import { usePasswordStrengthLabels } from '../../../lib/usePasswordStrengthLabels';
+import { useRateLimitModalLabels } from '../../../lib/useRateLimitModalLabels';
 
 export default function SignupPage() {
   const locale = useLocale();
   const tErrors = useTranslations('errors');
-  const tUi = useTranslations('ui');
   const tSignup = useTranslations('ui.auth.signup');
+  const tFormLinks = useTranslations('ui.formLinks');
+  const passwordStrengthLabels = usePasswordStrengthLabels();
   const { validateEmail, validatePassword } = useAuthValidation();
   const { setSession } = useAuth();
   const router = useRouter();
@@ -36,6 +40,7 @@ export default function SignupPage() {
   const [loading, setLoading] = useState(false);
   const [showRateLimitModal, setShowRateLimitModal] = useState(false);
   const [rateLimitRetrySeconds, setRateLimitRetrySeconds] = useState<number | undefined>(undefined);
+  const rateLimitLabels = useRateLimitModalLabels(rateLimitRetrySeconds);
   const runtimeConfig = getRuntimeConfig();
   const accountSignupModeCapabilities = getWebAccountSignupModeCapabilities(
     runtimeConfig.env.NEXT_PUBLIC_ACCOUNT_SIGNUP_MODE
@@ -72,7 +77,7 @@ export default function SignupPage() {
     const cErr =
       password !== confirmPassword
         ? tErrors('passwordsDoNotMatch')
-        : validatePassword(confirmPassword, tUi('auth.signup.confirmPassword'));
+        : validatePassword(confirmPassword, tSignup('confirmPassword'));
     setEmailError(eErr);
     setUsernameError(uErr);
     setPasswordError(pErr);
@@ -121,9 +126,26 @@ export default function SignupPage() {
       <RateLimitModal
         open={showRateLimitModal}
         onClose={() => setShowRateLimitModal(false)}
-        retryAfterSeconds={rateLimitRetrySeconds}
+        labels={rateLimitLabels}
       />
       <SignupForm
+        labels={{
+          title: tSignup('title'),
+          emailLabel: tSignup('email'),
+          emailPlaceholder: tSignup('placeholderEmail'),
+          usernameLabel: tSignup('username'),
+          usernamePlaceholder: tSignup('placeholderUsername'),
+          displayNameLabel: tSignup('displayName'),
+          displayNamePlaceholder: tSignup('placeholderDisplayName'),
+          passwordLabel: tSignup('password'),
+          passwordPlaceholder: tSignup('placeholderPassword'),
+          confirmPasswordLabel: tSignup('confirmPassword'),
+          submitLabel: tSignup('submit'),
+          logInLabel: tSignup('logIn'),
+          prefix: tSignup('prefix'),
+        }}
+        separatorLabel={tFormLinks('separator')}
+        passwordStrengthLabels={passwordStrengthLabels}
         email={email}
         username={username}
         password={password}

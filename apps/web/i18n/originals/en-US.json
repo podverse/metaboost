@@ -521,7 +521,8 @@
     "header": {
       "logout": "Logout",
       "logIn": "Log in",
-      "userMenuAria": "User menu"
+      "userMenuAria": "User menu",
+      "emptyUserLabel": "—"
     },
     "themeSelector": {
       "groupAriaLabel": "Theme",
@@ -557,6 +558,9 @@
       "placeholder": "Filter…",
       "filterColumnsLabel": "Search in columns",
       "funnelButtonLabel": "Choose columns to search"
+    },
+    "table": {
+      "emptyCell": "—"
     },
     "tabs": {
       "navAriaLabel": "Section navigation"

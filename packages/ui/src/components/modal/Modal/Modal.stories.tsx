@@ -24,14 +24,14 @@ type Story = StoryObj<typeof Modal>;
 export const Transparent: Story = {
   args: {
     withBackdrop: false,
-    children: <LoadingSpinner size="xl" />,
+    children: <LoadingSpinner size="xl" ariaLabel="Loading" />,
   },
 };
 
 export const WithBackdrop: Story = {
   args: {
     withBackdrop: true,
-    children: <LoadingSpinner size="xl" />,
+    children: <LoadingSpinner size="xl" ariaLabel="Loading" />,
   },
 };
 
@@ -54,6 +54,7 @@ export const WithDialogContent: Story = {
   args: {
     withBackdrop: true,
     onClose: () => undefined,
+    closeAriaLabel: 'Close',
     children: (
       <ModalDialogContent
         actions={

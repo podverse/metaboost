@@ -1,11 +1,16 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
-
 import { Dropdown } from '../Dropdown/index';
 import { Link } from '../Link/index';
 
 import styles from './NavBar.module.scss';
+
+export type NavBarLabels = {
+  logout: string;
+  logIn: string;
+  userMenuAria: string;
+  emptyUserLabel: string;
+};
 
 export type NavBarUser = {
   displayName: string | null;
@@ -29,6 +34,7 @@ export type NavBarProps = {
   user: NavBarUser | null;
   onLogout: () => void;
   navItems: { href: string; label: string }[];
+  labels: NavBarLabels;
   loginHref?: string;
   LinkComponent?: React.ComponentType<NavBarLinkComponentProps>;
 };
@@ -39,13 +45,13 @@ export function NavBar({
   user,
   onLogout,
   navItems,
+  labels,
   loginHref,
   LinkComponent = Link,
 }: NavBarProps) {
-  const t = useTranslations('ui.header');
   const items = [
     ...navItems.map((item) => ({ type: 'link' as const, href: item.href, label: item.label })),
-    { type: 'button' as const, label: t('logout'), onClick: onLogout },
+    { type: 'button' as const, label: labels.logout, onClick: onLogout },
   ];
 
   return (
@@ -56,14 +62,14 @@ export function NavBar({
       <div className={styles.actions}>
         {user !== null ? (
           <Dropdown
-            aria-label={t('userMenuAria')}
+            aria-label={labels.userMenuAria}
             LinkComponent={LinkComponent}
             items={items}
             trigger={
               <>
                 <i className="fa-solid fa-user" aria-hidden />
                 <span className={styles.userLabel}>
-                  {user.displayName ?? user.username ?? user.email ?? '—'}
+                  {user.displayName ?? user.username ?? user.email ?? labels.emptyUserLabel}
                 </span>
                 <i className={`${styles.chevron} fa-solid fa-chevron-down`} aria-hidden />
               </>
@@ -71,7 +77,7 @@ export function NavBar({
           />
         ) : loginHref !== undefined ? (
           <LinkComponent href={loginHref}>
-            <span className={styles.loginLink}>{t('logIn')}</span>
+            <span className={styles.loginLink}>{labels.logIn}</span>
           </LinkComponent>
         ) : null}
       </div>

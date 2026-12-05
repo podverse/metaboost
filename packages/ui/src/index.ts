@@ -19,13 +19,18 @@ export {
   SignupForm,
 } from './components/form/AuthForms/index';
 export type {
+  ForgotPasswordFormLabels,
   ForgotPasswordFormProps,
+  LoginFormLabels,
   LoginFormProps,
+  ResetPasswordFormLabels,
   ResetPasswordFormProps,
+  SignupFormLabels,
   SignupFormProps,
 } from './components/form/AuthForms/index';
 export { NavBar } from './components/navigation/NavBar/index';
 export type {
+  NavBarLabels,
   NavBarLinkComponentProps,
   NavBarProps,
   NavBarUser,
@@ -101,7 +106,10 @@ export type {
   OptionTileSelectorProps,
 } from './components/form/OptionTileSelector/index';
 export { PasswordStrengthMeter } from './components/form/PasswordStrengthMeter/index';
-export type { PasswordStrengthMeterProps } from './components/form/PasswordStrengthMeter/index';
+export type {
+  PasswordStrengthMeterLabels,
+  PasswordStrengthMeterProps,
+} from './components/form/PasswordStrengthMeter/index';
 export { List } from './components/layout/List/index';
 export type { ListProps } from './components/layout/List/index';
 export { UnorderedList } from './components/layout/UnorderedList/index';
@@ -120,10 +128,11 @@ export type {
 export { BucketMessageList } from './components/bucket/BucketMessageList/index';
 export type {
   BucketMessageListItem,
+  BucketMessageListLabels,
   BucketMessageListProps,
 } from './components/bucket/BucketMessageList/index';
 export { MessageCard } from './components/bucket/MessageCard/index';
-export type { MessageCardProps } from './components/bucket/MessageCard/index';
+export type { MessageCardLabels, MessageCardProps } from './components/bucket/MessageCard/index';
 export { BucketMessagesBreadcrumbs } from './components/bucket/BucketMessagesBreadcrumbs/index';
 export type { BucketMessagesBreadcrumbsProps } from './components/bucket/BucketMessagesBreadcrumbs/index';
 export { BucketMessagesPageContent } from './components/bucket/BucketMessagesPageContent/index';
@@ -171,12 +180,15 @@ export {
 export type { Theme } from './lib/settingsCookie';
 export { getSettingsCookieValue, setSettingsCookie } from './lib/settingsCookieClient';
 export type { SetSettingsCookieOptions } from './lib/settingsCookieClient';
-export { useAuthValidation } from './hooks/useAuthValidation';
 export type { AuthValidationTranslations } from './lib/validation';
 export { validateEmailWithT, validatePasswordWithT } from './lib/validation';
 export { ThemeProvider, ThemeWrapper, useTheme } from './contexts/ThemeContext/index';
 export type { ThemeContextValue, ThemeWrapperProps } from './contexts/ThemeContext/index';
 export { ThemeSelector } from './components/navigation/ThemeSelector/index';
+export type {
+  ThemeSelectorLabels,
+  ThemeSelectorProps,
+} from './components/navigation/ThemeSelector/index';
 export { Tabs } from './components/navigation/Tabs/index';
 export type {
   TabItem,
@@ -206,13 +218,19 @@ export {
   NavigationLoadingOverlay,
   RateLimitModal,
 } from './components/modal/Modal/index';
+export { modalCloseProps } from './components/modal/Modal/index';
 export type {
+  ModalCloseProps,
   ModalDialogContentProps,
   ModalProps,
+  RateLimitModalLabels,
   RateLimitModalProps,
 } from './components/modal/Modal/index';
-export { ConfirmDeleteModal } from './components/modal/ConfirmDeleteModal/ConfirmDeleteModal';
-export type { ConfirmDeleteModalProps } from './components/modal/ConfirmDeleteModal/ConfirmDeleteModal';
+export { ConfirmDeleteModal } from './components/modal/ConfirmDeleteModal/index';
+export type {
+  ConfirmDeleteModalLabels,
+  ConfirmDeleteModalProps,
+} from './components/modal/ConfirmDeleteModal/index';
 export { Table } from './components/table/Table/index';
 export type {
   TableProps,
@@ -255,13 +273,18 @@ export {
 export { TableFilterBar } from './components/table/TableFilterBar/index';
 export type {
   TableFilterBarColumn,
+  TableFilterBarLabels,
   TableFilterBarProps,
 } from './components/table/TableFilterBar/index';
 export { TableWithFilter } from './components/table/TableWithFilter/index';
-export type { TableWithFilterProps } from './components/table/TableWithFilter/index';
+export type {
+  TableWithFilterLabels,
+  TableWithFilterProps,
+} from './components/table/TableWithFilter/index';
 export { ResourceTableWithFilter } from './components/table/ResourceTableWithFilter/ResourceTableWithFilter';
 export type {
   FilterableTableRow,
+  ResourceTableWithFilterLabels,
   ResourceTableWithFilterPagination,
   ResourceTableWithFilterProps,
 } from './components/table/ResourceTableWithFilter/ResourceTableWithFilter';
@@ -270,7 +293,12 @@ export type { DeleteTarget, UseDeleteModalOptions } from './hooks/useDeleteModal
 export { useTableFilterState } from './hooks/useTableFilterState';
 export type { UseTableFilterStateOptions } from './hooks/useTableFilterState';
 export { Pagination, GoToPageModal } from './components/navigation/Pagination/index';
-export type { PaginationProps, GoToPageModalProps } from './components/navigation/Pagination/index';
+export type {
+  GoToPageModalLabels,
+  GoToPageModalProps,
+  PaginationLabels,
+  PaginationProps,
+} from './components/navigation/Pagination/index';
 export { NavigationProvider, useNavigationContext } from './contexts/NavigationContext';
 export {
   BucketDetailTabNavContext,

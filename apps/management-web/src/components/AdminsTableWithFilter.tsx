@@ -1,19 +1,22 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
 
 import { logoutThenReplace } from '@metaboost/helpers';
 import { managementWebAdmins } from '@metaboost/helpers-requests';
-import type { TableFilterBarColumn } from '@metaboost/ui';
-import {
-  type FilterableTableRow,
-  ResourceTableWithFilter,
-  type ResourceTableWithFilterPagination,
+import type {
+  FilterableTableRow,
+  ResourceTableWithFilterLabels,
+  ResourceTableWithFilterPagination,
+  TableFilterBarColumn,
 } from '@metaboost/ui';
+import { ResourceTableWithFilter } from '@metaboost/ui';
 
 import { useAuth } from '../context/AuthContext';
 import { fetchAdminsTableFromCookies } from '../lib/client/adminsListClient';
+import { useTableWithFilterLabels } from '../lib/client/useTableWithFilterLabels';
 import { adminEditRoute, adminViewRoute, ROUTES } from '../lib/routes';
 
 export type { FilterableTableRow };
@@ -67,6 +70,30 @@ export function AdminsTableWithFilter({
 }: AdminsTableWithFilterProps) {
   const router = useRouter();
   const { logout } = useAuth();
+  const shared = useTableWithFilterLabels();
+  const tCommon = useTranslations('common');
+  const tErrors = useTranslations('errors');
+  const tDelete = useTranslations('common.confirmDeleteAdmin');
+  const tModal = useTranslations('ui.modal');
+
+  const labels: ResourceTableWithFilterLabels = {
+    ...shared,
+    add: tCommon('addAdmin'),
+    actions: tCommon('adminsTable.actions'),
+    view: tCommon('adminsTable.view'),
+    edit: tCommon('adminsTable.edit'),
+    delete: tCommon('adminsTable.delete'),
+    deleteFailed: tErrors('deleteFailed'),
+    confirmDelete: (displayName: string) => {
+      const shownName = displayName !== '' ? displayName : tDelete('fallbackName');
+      return {
+        message: tDelete('message', { name: shownName }),
+        cancel: tDelete('cancel'),
+        delete: tDelete('delete'),
+        closeAriaLabel: tModal('ariaClose'),
+      };
+    },
+  };
 
   const [tableRowsState, setTableRowsState] = useState(tableRows);
   const [currentParamsState, setCurrentParamsState] = useState(currentQueryParams);
@@ -146,20 +173,14 @@ export function AdminsTableWithFilter({
       tableListStateCookieName={tableListStateCookieName}
       onListMetadataChange={cookieListMode ? onListMetadataChange : undefined}
       viewRoute={adminViewRoute}
-      viewLabelKey="adminsTable.view"
       canView={canViewAdmin}
       editRoute={adminEditRoute}
       onDelete={(baseUrl, id) => managementWebAdmins.deleteAdmin(baseUrl, id)}
       addHref={addAdminHref}
-      addLabelKey="addAdmin"
-      actionsLabelKey="adminsTable.actions"
-      editLabelKey="adminsTable.edit"
-      deleteLabelKey="adminsTable.delete"
       canUpdate={canUpdateAdmin}
       canDelete={canDeleteAdmin}
       getRowActions={getRowActions}
       apiBaseUrl={adminApiBaseUrl}
-      confirmDeleteTranslationKeyPrefix="common.confirmDeleteAdmin"
       getDisplayName={(row) => row.cells['displayName'] ?? ''}
       pagination={pagination}
       currentUserId={currentUserId}
@@ -167,6 +188,7 @@ export function AdminsTableWithFilter({
         await logoutThenReplace(logout, router.replace, ROUTES.LOGIN);
       }}
       searchSyncParams={{ page: '1' }}
+      labels={labels}
     />
   );
 }

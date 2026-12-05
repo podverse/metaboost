@@ -33,6 +33,15 @@ New primitives (buttons, inputs, text) belong in **form/** or **layout/** as app
 
 - **useDeleteModal** – Open/close state and handlers for a delete confirmation modal; used by ResourceTableWithFilter and any list that needs row delete + confirm. Export: `@metaboost/ui`.
 - **useTableFilterState** – Filter state for table filter bars (column values, apply/reset). Export: `@metaboost/ui`.
-- **useAuthValidation** – Auth-related validation (e.g. email/password with `validateEmailWithT`, `validatePasswordWithT`). Export: `@metaboost/ui`.
 
 Use these when a component needs the same state + handler pattern; avoid one-off local state that duplicates the pattern. For app-specific submit/loading/error patterns, keep logic in the app or add a shared hook only if reuse is clear (e.g. 3+ call sites).
+
+## Copy
+
+Shared components do not import `next-intl`. Apps and Storybook pass user-visible strings as
+props. Prop names and catalog keys are in `I18N-KEYS.md`. The rule is
+`.cursor/rules/shared-ui-i18n.mdc`.
+
+`validateEmailWithT`, `validatePasswordWithT`, and `AuthValidationTranslations` stay exported
+from `@metaboost/ui`. They do not read a catalog. Web calls them from
+`apps/web/src/lib/useAuthValidation.ts`.

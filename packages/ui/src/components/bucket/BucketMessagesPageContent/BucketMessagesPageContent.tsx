@@ -2,13 +2,13 @@
 
 import { ContentPageLayout } from '../../layout/ContentPageLayout/index';
 import type { BreadcrumbItem } from '../../navigation/Breadcrumbs/index';
-import type { BucketMessageListItem } from '../BucketMessageList/index';
+import type { BucketMessageListItem, BucketMessageListLabels } from '../BucketMessageList/index';
 import { BucketMessageList } from '../BucketMessageList/index';
 import { BucketMessagesBreadcrumbs } from '../BucketMessagesBreadcrumbs/index';
 
 /**
  * Shared bucket messages page content for web and management-web.
- * Renders breadcrumbs + title + message list only. No "Add message" — that is only on the public bucket page.
+ * Renders breadcrumbs, the title, and the message list.
  */
 export type BucketMessagesPageContentProps = {
   /** Optional segments before ancestry in breadcrumbs (e.g. Dashboard). */
@@ -21,7 +21,7 @@ export type BucketMessagesPageContentProps = {
   messagesTitle: string;
   messages: BucketMessageListItem[];
   bucketId: string;
-  emptyMessage: string;
+  labels: BucketMessageListLabels;
   onDelete?: (messageId: string) => void | Promise<void>;
 };
 
@@ -34,7 +34,7 @@ export function BucketMessagesPageContent({
   messagesTitle,
   messages,
   bucketId,
-  emptyMessage,
+  labels,
   onDelete,
 }: BucketMessagesPageContentProps) {
   return (
@@ -56,7 +56,7 @@ export function BucketMessagesPageContent({
         messages={messages}
         variant="management"
         bucketId={bucketId}
-        emptyMessage={emptyMessage}
+        labels={labels}
         onDelete={onDelete}
       />
     </ContentPageLayout>

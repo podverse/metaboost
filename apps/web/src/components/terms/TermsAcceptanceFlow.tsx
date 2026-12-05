@@ -20,6 +20,7 @@ import { mapAuthPayloadToUser, useAuth } from '../../context/AuthContext';
 import { getApiBaseUrl } from '../../lib/api-client';
 import { type AuthTermsVersionPayload, parseAuthEnvelope } from '../../lib/auth-user';
 import { ROUTES } from '../../lib/routes';
+import { useConfirmDeleteUserLabels } from '../../lib/useConfirmDeleteUserLabels';
 import { TermsVersionCard } from '../TermsVersionCard';
 
 import styles from './TermsAcceptanceFlow.module.scss';
@@ -149,8 +150,7 @@ export function TermsAcceptanceFlow({ terms }: TermsAcceptanceFlowProps) {
 
       <ConfirmDeleteModal
         open={confirmDeleteOpen}
-        displayName={displayName}
-        translationKeyPrefix="common.confirmDeleteUser"
+        labels={useConfirmDeleteUserLabels(displayName)}
         onCancel={() => setConfirmDeleteOpen(false)}
         onConfirm={() => {
           void handleDeleteAccount();

@@ -1,7 +1,6 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { useTranslations } from 'next-intl';
 
 import styles from './Tabs.module.scss';
 
@@ -26,6 +25,8 @@ export type TabsProps = {
   items: TabItem[];
   /** Link component for client-side navigation (e.g. Next.js Link from @metaboost/ui). */
   LinkComponent: React.ComponentType<TabsLinkComponentProps>;
+  /** Landmark label for the `<nav>`. The app passes the localized string. */
+  navAriaLabel: string;
   /**
    * Current location used for active state. Must equal the href of the tab item for the current tab.
    * When using exactMatch with URLs that have query params (e.g. ?tab=messages&sort=oldest), pass
@@ -48,16 +49,16 @@ export type TabsProps = {
 export function Tabs({
   items,
   LinkComponent,
+  navAriaLabel,
   activeHref,
   activeItemKey,
   exactMatch = false,
 }: TabsProps) {
-  const t = useTranslations('ui.tabs');
   const pathname = usePathname();
   const currentHref = activeHref ?? pathname ?? '';
 
   return (
-    <nav aria-label={t('navAriaLabel')}>
+    <nav aria-label={navAriaLabel}>
       <div className={styles.wrap}>
         <ul className={styles.nav}>
           {items.map((item) => {

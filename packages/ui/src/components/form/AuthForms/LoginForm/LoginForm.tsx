@@ -1,16 +1,22 @@
-'use client';
-
-import { useTranslations } from 'next-intl';
-
 import { Button } from '../../Button/index';
 import type { FormLinkComponent } from '../../Form/index';
 import { Form, FormLinks } from '../../Form/index';
 import { Input } from '../../Input/index';
 
-/** Web: one field for email or username. Management-web: username only. */
-export type LoginIdentifierType = 'emailOrUsername' | 'usernameOnly';
+export type LoginFormLabels = {
+  title: string;
+  identifierLabel: string;
+  identifierPlaceholder: string;
+  passwordLabel: string;
+  passwordPlaceholder: string;
+  submitLabel: string;
+  signUpLabel: string;
+  forgotPasswordLabel: string;
+};
 
 export type LoginFormProps = {
+  labels: LoginFormLabels;
+  separatorLabel: string;
   email: string;
   password: string;
   onEmailChange: (value: string) => void;
@@ -20,8 +26,6 @@ export type LoginFormProps = {
   emailError?: string | null;
   passwordError?: string | null;
   submitError?: string | null;
-  /** Web: "Email or username". Management-web: "Username" only. Defaults to emailOrUsername. */
-  identifierType?: LoginIdentifierType;
   /** When omitted, the sign-up link is not rendered. */
   signupHref?: string;
   /** When omitted, the forgot-password link is not rendered. */
@@ -31,6 +35,8 @@ export type LoginFormProps = {
 };
 
 export function LoginForm({
+  labels,
+  separatorLabel,
   email,
   password,
   onEmailChange,
@@ -40,50 +46,47 @@ export function LoginForm({
   emailError,
   passwordError,
   submitError,
-  identifierType = 'emailOrUsername',
   signupHref,
   forgotPasswordHref,
   LinkComponent,
 }: LoginFormProps) {
-  const t = useTranslations('ui.auth.login');
-  const isUsernameOnly = identifierType === 'usernameOnly';
-  const identifierLabel = isUsernameOnly ? t('username') : t('emailOrUsername');
-  const identifierPlaceholder = isUsernameOnly
-    ? t('placeholderUsername')
-    : t('placeholderEmailOrUsername');
   const linkItems = [
-    signupHref !== undefined ? { href: signupHref, children: t('signUp') } : null,
+    signupHref !== undefined ? { href: signupHref, children: labels.signUpLabel } : null,
     forgotPasswordHref !== undefined
-      ? { href: forgotPasswordHref, children: t('forgotPassword') }
+      ? { href: forgotPasswordHref, children: labels.forgotPasswordLabel }
       : null,
   ].filter((item): item is { href: string; children: string } => item !== null);
   return (
-    <Form title={t('title')} submitError={submitError} onSubmit={onSubmit}>
+    <Form title={labels.title} submitError={submitError} onSubmit={onSubmit}>
       <Input
-        label={identifierLabel}
+        label={labels.identifierLabel}
         type="text"
         value={email}
         onChange={onEmailChange}
-        placeholder={identifierPlaceholder}
+        placeholder={labels.identifierPlaceholder}
         error={emailError}
         autoComplete="username"
         disabled={loading}
       />
       <Input
-        label={t('password')}
+        label={labels.passwordLabel}
         type="password"
         value={password}
         onChange={onPasswordChange}
-        placeholder={t('placeholderPassword')}
+        placeholder={labels.passwordPlaceholder}
         error={passwordError}
         autoComplete="current-password"
         disabled={loading}
       />
       <Button type="submit" variant="primary" loading={loading}>
-        {t('submit')}
+        {labels.submitLabel}
       </Button>
       {linkItems.length > 0 && (
-        <FormLinks {...(LinkComponent !== undefined && { LinkComponent })} items={linkItems} />
+        <FormLinks
+          {...(LinkComponent !== undefined && { LinkComponent })}
+          items={linkItems}
+          separatorLabel={separatorLabel}
+        />
       )}
     </Form>
   );

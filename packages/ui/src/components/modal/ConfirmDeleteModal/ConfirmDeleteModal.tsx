@@ -1,43 +1,46 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
-
 import { Button } from '../../form/Button/index';
-import { Modal } from '../Modal/index';
+import { Modal, modalCloseProps } from '../Modal/index';
 import { ModalDialogContent } from '../Modal/ModalDialogContent';
+
+export type ConfirmDeleteModalLabels = {
+  message: string;
+  cancel: string;
+  delete: string;
+  closeAriaLabel: string;
+};
 
 export type ConfirmDeleteModalProps = {
   open: boolean;
-  displayName: string;
-  /** e.g. 'common.confirmDeleteBucket'. Must provide message, fallbackName, cancel, delete. */
-  translationKeyPrefix: string;
+  labels: ConfirmDeleteModalLabels;
   onConfirm: () => void;
   onCancel: () => void;
-  /** When true, disables actions and indicates confirm in progress. */
   confirmLoading?: boolean;
 };
 
 export function ConfirmDeleteModal({
   open,
-  displayName,
-  translationKeyPrefix,
+  labels,
   onConfirm,
   onCancel,
   confirmLoading = false,
 }: ConfirmDeleteModalProps) {
-  const t = useTranslations(translationKeyPrefix);
-
   if (!open) {
     return null;
   }
 
   return (
-    <Modal withBackdrop backdropOpaque onClose={confirmLoading ? undefined : onCancel}>
+    <Modal
+      withBackdrop
+      backdropOpaque
+      {...modalCloseProps(confirmLoading ? undefined : onCancel, labels.closeAriaLabel)}
+    >
       <ModalDialogContent
         actions={
           <>
             <Button type="button" variant="secondary" onClick={onCancel} disabled={confirmLoading}>
-              {t('cancel')}
+              {labels.cancel}
             </Button>
             <Button
               type="button"
@@ -46,12 +49,12 @@ export function ConfirmDeleteModal({
               disabled={confirmLoading}
               loading={confirmLoading}
             >
-              {t('delete')}
+              {labels.delete}
             </Button>
           </>
         }
       >
-        <p>{t('message', { name: displayName !== '' ? displayName : t('fallbackName') })}</p>
+        <p>{labels.message}</p>
       </ModalDialogContent>
     </Modal>
   );

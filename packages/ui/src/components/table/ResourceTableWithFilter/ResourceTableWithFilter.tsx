@@ -1,7 +1,6 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useTranslations } from 'next-intl';
 import { useCallback, useMemo } from 'react';
 
 import { useCookieModeListRefresh } from '../../../hooks/useCookieModeListRefresh';
@@ -10,13 +9,16 @@ import { useTableFilterState } from '../../../hooks/useTableFilterState';
 import { ButtonLink } from '../../form/ButtonLink/index';
 import { CrudButtons } from '../../form/CrudButtons/index';
 import { Text } from '../../layout/Text/index';
-import { ConfirmDeleteModal } from '../../modal/ConfirmDeleteModal/ConfirmDeleteModal';
+import type { ConfirmDeleteModalLabels } from '../../modal/ConfirmDeleteModal/index';
+import { ConfirmDeleteModal } from '../../modal/ConfirmDeleteModal/index';
 import { Link } from '../../navigation/Link/index';
 import { Pagination } from '../../navigation/Pagination/index';
 import { setSortPrefInCookie } from '../sortPrefsCookie';
 import { Table } from '../Table/index';
-import { TableFilterBar, type TableFilterBarColumn } from '../TableFilterBar/index';
+import type { TableFilterBarColumn } from '../TableFilterBar/index';
+import { TableFilterBar } from '../TableFilterBar/index';
 import { mergeTableListStateInCookie } from '../tableListStateCookie';
+import type { TableWithFilterLabels } from '../TableWithFilter/index';
 
 import styles from './ResourceTableWithFilter.module.scss';
 
@@ -34,6 +36,16 @@ export type ResourceTableWithFilterPagination = {
   maxGoToPage?: number;
 };
 
+export type ResourceTableWithFilterLabels = TableWithFilterLabels & {
+  add: string;
+  actions: string;
+  view?: string;
+  edit: string;
+  delete: string;
+  deleteFailed: string;
+  confirmDelete: (displayName: string) => ConfirmDeleteModalLabels;
+};
+
 export type ResourceTableWithFilterProps = {
   tableRows: FilterableTableRow[];
   emptyMessage?: string;
@@ -43,7 +55,6 @@ export type ResourceTableWithFilterProps = {
   basePath: string;
   currentQueryParams: Record<string, string>;
   viewRoute?: (id: string) => string;
-  viewLabelKey?: string;
   /**
    * When set, row cell links use this route (e.g. open edit directly from the table).
    * Takes precedence over `viewRoute` for cell links; the view action button still uses `viewRoute` when `canView`.
@@ -61,10 +72,6 @@ export type ResourceTableWithFilterProps = {
     error?: { message?: string };
   }>;
   addHref?: string;
-  addLabelKey: string;
-  actionsLabelKey: string;
-  editLabelKey: string;
-  deleteLabelKey: string;
   canUpdate: boolean;
   canDelete: boolean;
   getRowActions?: (row: FilterableTableRow) => {
@@ -73,7 +80,6 @@ export type ResourceTableWithFilterProps = {
     canDelete?: boolean;
   };
   apiBaseUrl: string;
-  confirmDeleteTranslationKeyPrefix: string;
   getDisplayName: (row: FilterableTableRow) => string;
   pagination?: ResourceTableWithFilterPagination;
   currentUserId?: string;
@@ -91,6 +97,7 @@ export type ResourceTableWithFilterProps = {
   tableListStateCookieName?: string;
   /** When cookie list mode: async client refresh instead of full RSC router.refresh(). */
   onListMetadataChange?: () => Promise<void>;
+  labels: ResourceTableWithFilterLabels;
 };
 
 export function ResourceTableWithFilter({
@@ -103,22 +110,16 @@ export function ResourceTableWithFilter({
   basePath,
   currentQueryParams,
   viewRoute,
-  viewLabelKey,
   rowLinkRoute,
   viewLinkColumnId,
   canView = false,
   editRoute,
   onDelete,
   addHref,
-  addLabelKey,
-  actionsLabelKey,
-  editLabelKey,
-  deleteLabelKey,
   canUpdate,
   canDelete,
   getRowActions,
   apiBaseUrl,
-  confirmDeleteTranslationKeyPrefix,
   getDisplayName,
   pagination,
   currentUserId,
@@ -129,42 +130,16 @@ export function ResourceTableWithFilter({
   sortPrefsListKey,
   tableListStateCookieName,
   onListMetadataChange,
+  labels,
 }: ResourceTableWithFilterProps) {
   const router = useRouter();
   const { afterCookieListMutation } = useCookieModeListRefresh(onListMetadataChange);
-  const tFilterBar = useTranslations('ui.tableFilterBar');
-  const tPagination = useTranslations('ui.pagination');
-  const tGoToModal = useTranslations('ui.pagination.goToPageModal');
-  const tCommon = useTranslations('common');
-  const tErrors = useTranslations('errors');
 
   const cookieRefreshMode =
     tableListStateCookieName !== undefined &&
     tableListStateCookieName.trim() !== '' &&
     sortPrefsListKey !== undefined &&
     sortPrefsListKey.trim() !== '';
-
-  const filterPlaceholder = tFilterBar('placeholder');
-  const filterColumnsLabel = tFilterBar('filterColumnsLabel');
-  const funnelButtonLabel = tFilterBar('funnelButtonLabel');
-
-  const paginationLabels = useMemo(
-    () =>
-      pagination !== undefined
-        ? {
-            previous: tPagination('previous'),
-            next: tPagination('next'),
-            goToPage: tPagination('goToPage'),
-            goToPageModal: {
-              title: tGoToModal('title'),
-              pageLabel: tGoToModal('pageLabel'),
-              submitLabel: tGoToModal('submitLabel'),
-              closeLabel: tGoToModal('closeLabel'),
-            },
-          }
-        : undefined,
-    [pagination, tPagination, tGoToModal]
-  );
 
   const filterColumns = useMemo(
     () =>
@@ -196,7 +171,7 @@ export function ResourceTableWithFilter({
   } = useDeleteModal({
     onDelete,
     apiBaseUrl,
-    deleteFailedMessage: tErrors('deleteFailed'),
+    deleteFailedMessage: labels.deleteFailed,
     currentUserId,
     onSelfDelete,
   });
@@ -317,14 +292,12 @@ export function ResourceTableWithFilter({
             columns={filterColumns}
             selectedColumnIds={selectedColumnIds}
             onSelectedColumnIdsChange={handleFilterColumnsChange}
-            placeholder={filterPlaceholder}
-            filterColumnsLabel={filterColumnsLabel}
-            funnelButtonLabel={funnelButtonLabel}
+            labels={labels.filterBar}
           />
         </div>
         {addHref !== undefined && (
           <ButtonLink href={addHref} variant="primary" className={styles.addButton}>
-            {tCommon(addLabelKey)}
+            {labels.add}
           </ButtonLink>
         )}
       </div>
@@ -353,7 +326,7 @@ export function ResourceTableWithFilter({
                   <Table.HeaderCell key={col.id}>{col.label}</Table.HeaderCell>
                 );
               })}
-              {showActions && <Table.HeaderCell>{tCommon(actionsLabelKey)}</Table.HeaderCell>}
+              {showActions && <Table.HeaderCell>{labels.actions}</Table.HeaderCell>}
             </Table.Row>
           </Table.Head>
           <Table.Body>
@@ -369,7 +342,7 @@ export function ResourceTableWithFilter({
               const rowHref =
                 rowLinkRoute !== undefined
                   ? rowLinkRoute(row.id)
-                  : viewRoute !== undefined && viewLabelKey !== undefined
+                  : viewRoute !== undefined && labels.view !== undefined
                     ? viewRoute(row.id)
                     : undefined;
               const cellIsViewLink = (colId: string) =>
@@ -378,7 +351,7 @@ export function ResourceTableWithFilter({
               return (
                 <Table.Row key={row.id}>
                   {columns.map((col) => {
-                    const cellContent = row.cells[col.id] ?? '—';
+                    const cellContent = row.cells[col.id] ?? labels.emptyCell;
                     const columnHref = col.getHref?.(row);
                     const href = columnHref ?? (cellIsViewLink(col.id) ? rowHref : undefined);
                     return (
@@ -402,13 +375,13 @@ export function ResourceTableWithFilter({
                           viewHref={
                             rowActions.canView &&
                             viewRoute !== undefined &&
-                            viewLabelKey !== undefined
+                            labels.view !== undefined
                               ? viewRoute(row.id)
                               : undefined
                           }
-                          viewLabel={viewLabelKey !== undefined ? tCommon(viewLabelKey) : undefined}
+                          viewLabel={labels.view}
                           editHref={rowActions.canUpdate ? editRoute(row.id) : undefined}
-                          editLabel={tCommon(editLabelKey)}
+                          editLabel={labels.edit}
                           onDelete={
                             rowActions.canDelete
                               ? () =>
@@ -418,7 +391,7 @@ export function ResourceTableWithFilter({
                                   })
                               : undefined
                           }
-                          deleteLabel={tCommon(deleteLabelKey)}
+                          deleteLabel={labels.delete}
                         />
                       </div>
                     </Table.Cell>
@@ -429,7 +402,7 @@ export function ResourceTableWithFilter({
           </Table.Body>
         </Table>
       </Table.ScrollContainer>
-      {pagination !== undefined && paginationLabels !== undefined && pagination.totalPages > 1 && (
+      {pagination !== undefined && pagination.totalPages > 1 && (
         <Pagination
           currentPage={pagination.currentPage}
           totalPages={pagination.totalPages}
@@ -443,13 +416,12 @@ export function ResourceTableWithFilter({
           }
           refreshOnPage={paginationRefresh}
           maxGoToPage={pagination.maxGoToPage}
-          labels={paginationLabels}
+          labels={labels.pagination}
         />
       )}
       <ConfirmDeleteModal
         open={deleteTarget !== null}
-        displayName={deleteTarget?.displayName ?? ''}
-        translationKeyPrefix={confirmDeleteTranslationKeyPrefix}
+        labels={labels.confirmDelete(deleteTarget?.displayName ?? '')}
         onConfirm={() => {
           void handleDeleteConfirm();
         }}

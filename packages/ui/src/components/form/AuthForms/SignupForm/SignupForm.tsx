@@ -1,16 +1,32 @@
-'use client';
-
-import { useTranslations } from 'next-intl';
-
 import { isPasswordValid } from '@metaboost/helpers';
 
 import { Button } from '../../Button/index';
 import type { FormLinkComponent } from '../../Form/index';
 import { Form, FormLinks } from '../../Form/index';
 import { Input } from '../../Input/index';
+import type { PasswordStrengthMeterLabels } from '../../PasswordStrengthMeter/index';
 import { PasswordStrengthMeter } from '../../PasswordStrengthMeter/index';
 
+export type SignupFormLabels = {
+  title: string;
+  emailLabel: string;
+  emailPlaceholder: string;
+  usernameLabel: string;
+  usernamePlaceholder: string;
+  displayNameLabel: string;
+  displayNamePlaceholder: string;
+  passwordLabel: string;
+  passwordPlaceholder: string;
+  confirmPasswordLabel: string;
+  submitLabel: string;
+  logInLabel: string;
+  prefix: string;
+};
+
 export type SignupFormProps = {
+  labels: SignupFormLabels;
+  separatorLabel: string;
+  passwordStrengthLabels: PasswordStrengthMeterLabels;
   email: string;
   username: string;
   password: string;
@@ -34,6 +50,9 @@ export type SignupFormProps = {
 };
 
 export function SignupForm({
+  labels,
+  separatorLabel,
+  passwordStrengthLabels,
   email,
   username,
   password,
@@ -54,55 +73,54 @@ export function SignupForm({
   loginHref,
   LinkComponent,
 }: SignupFormProps) {
-  const t = useTranslations('ui.auth.signup');
   return (
-    <Form title={t('title')} submitError={submitError} onSubmit={onSubmit}>
+    <Form title={labels.title} submitError={submitError} onSubmit={onSubmit}>
       <Input
-        label={t('email')}
+        label={labels.emailLabel}
         type="email"
         value={email}
         onChange={onEmailChange}
-        placeholder={t('placeholderEmail')}
+        placeholder={labels.emailPlaceholder}
         error={emailError}
         autoComplete="email"
         disabled={loading}
       />
       <Input
-        label={t('username')}
+        label={labels.usernameLabel}
         type="text"
         value={username}
         onChange={onUsernameChange}
-        placeholder={t('placeholderUsername')}
+        placeholder={labels.usernamePlaceholder}
         error={usernameError}
         autoComplete="username"
         disabled={loading}
       />
       <Input
-        label={t('displayName')}
+        label={labels.displayNameLabel}
         type="text"
         value={displayName}
         onChange={onDisplayNameChange}
-        placeholder={t('placeholderDisplayName')}
+        placeholder={labels.displayNamePlaceholder}
         autoComplete="name"
         disabled={loading}
       />
       <Input
-        label={t('password')}
+        label={labels.passwordLabel}
         type="password"
         value={password}
         onChange={onPasswordChange}
-        placeholder={t('placeholderPassword')}
+        placeholder={labels.passwordPlaceholder}
         error={passwordError}
         autoComplete="new-password"
         disabled={loading}
       />
-      <PasswordStrengthMeter password={password} />
+      <PasswordStrengthMeter password={password} labels={passwordStrengthLabels} />
       <Input
-        label={t('confirmPassword')}
+        label={labels.confirmPasswordLabel}
         type="password"
         value={confirmPassword}
         onChange={onConfirmPasswordChange}
-        placeholder={t('placeholderPassword')}
+        placeholder={labels.passwordPlaceholder}
         error={confirmError}
         autoComplete="new-password"
         disabled={loading}
@@ -113,12 +131,13 @@ export function SignupForm({
         loading={loading}
         disabled={loading || !isPasswordValid(password)}
       >
-        {t('submit')}
+        {labels.submitLabel}
       </Button>
       <FormLinks
         {...(LinkComponent !== undefined && { LinkComponent })}
-        items={[{ href: loginHref, children: t('logIn') }]}
-        prefix={t('prefix')}
+        items={[{ href: loginHref, children: labels.logInLabel }]}
+        prefix={labels.prefix}
+        separatorLabel={separatorLabel}
       />
     </Form>
   );

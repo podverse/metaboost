@@ -44,7 +44,6 @@ export const DevelopmentDetailsVisible: Story = {
   },
 };
 
-/** Strings prop supplies every label — matches runtime fallback when next-intl is unavailable. */
 export const StringsFallbackOnly: Story = {
   args: {
     strings: {

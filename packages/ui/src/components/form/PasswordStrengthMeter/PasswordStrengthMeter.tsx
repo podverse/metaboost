@@ -1,20 +1,29 @@
-'use client';
-
-import { useTranslations } from 'next-intl';
-
-import { getPasswordStrength, PASSWORD_MIN_LENGTH } from '@metaboost/helpers';
+import { getPasswordStrength } from '@metaboost/helpers';
 
 import styles from './PasswordStrengthMeter.module.scss';
 
+export type PasswordStrengthMeterLabels = {
+  requireLength: string;
+  requireMix: string;
+  tooShort: string;
+  weak: string;
+  fair: string;
+  good: string;
+  strong: string;
+};
+
 export type PasswordStrengthMeterProps = {
   password: string;
+  labels: PasswordStrengthMeterLabels;
 };
 
 const SEGMENTS = 4;
 
+type StrengthLabelKey = 'tooShort' | 'weak' | 'fair' | 'good' | 'strong';
+
 type StrengthMeta = {
   segmentsFilled: number;
-  labelKey: string;
+  labelKey: StrengthLabelKey;
   colorClass: string | undefined;
 };
 
@@ -37,16 +46,15 @@ function getStrengthMeta(password: string, strength: number): StrengthMeta | nul
  * strength indicator (Too short / Weak / Fair / Good / Strong) to the right.
  * Does not validate; use isPasswordValid from @metaboost/helpers to gate submit.
  */
-export function PasswordStrengthMeter({ password }: PasswordStrengthMeterProps) {
-  const t = useTranslations('ui.passwordStrength');
+export function PasswordStrengthMeter({ password, labels }: PasswordStrengthMeterProps) {
   const strength = getPasswordStrength(password);
   const meta = getStrengthMeta(password, strength);
 
   return (
     <div className={styles.wrapper} role="status" aria-live="polite">
       <ul className={styles.requirements}>
-        <li>{t('requireLength', { count: PASSWORD_MIN_LENGTH })}</li>
-        <li>{t('requireMix')}</li>
+        <li>{labels.requireLength}</li>
+        <li>{labels.requireMix}</li>
       </ul>
       <div className={styles.barRow}>
         <div className={styles.bar} aria-hidden>
@@ -64,7 +72,7 @@ export function PasswordStrengthMeter({ password }: PasswordStrengthMeterProps) 
         </div>
         {meta !== null && (
           <span className={[styles.label, meta.colorClass].filter(Boolean).join(' ')}>
-            {t(meta.labelKey)}
+            {labels[meta.labelKey]}
           </span>
         )}
       </div>

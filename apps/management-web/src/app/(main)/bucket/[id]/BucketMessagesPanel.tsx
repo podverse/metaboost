@@ -2,15 +2,16 @@
 
 import { DEFAULT_PAGE_LIMIT } from '@metaboost/helpers';
 import { managementWebBucketMessages } from '@metaboost/helpers-requests';
-import type { BucketMessageListItem } from '@metaboost/ui';
+import type { BucketMessageListItem, BucketMessageListLabels } from '@metaboost/ui';
 import { BucketMessageList, mergeBucketDetailNavInCookie, Pagination } from '@metaboost/ui';
 
 import { getManagementApiBaseUrl } from '../../../../config/env';
+import { usePaginationLabels } from '../../../../lib/client/usePaginationLabels';
 
 export type BucketMessagesPanelProps = {
   bucketId: string;
   messages: BucketMessageListItem[];
-  emptyMessage: string;
+  labels: BucketMessageListLabels;
   page: number;
   totalPages: number;
   limit: number;
@@ -23,7 +24,7 @@ export type BucketMessagesPanelProps = {
 export function BucketMessagesPanel({
   bucketId,
   messages,
-  emptyMessage,
+  labels,
   page,
   totalPages,
   limit,
@@ -32,6 +33,7 @@ export function BucketMessagesPanel({
   afterCookieListMutation,
   refetchMessages,
 }: BucketMessagesPanelProps) {
+  const paginationLabels = usePaginationLabels();
   const apiBaseUrl = getManagementApiBaseUrl();
 
   const handleDelete = async (messageId: string): Promise<void> => {
@@ -56,7 +58,7 @@ export function BucketMessagesPanel({
         messages={messages}
         variant="management"
         bucketId={bucketId}
-        emptyMessage={emptyMessage}
+        labels={labels}
         onDelete={handleDelete}
       />
       {totalPages > 1 ? (
@@ -67,6 +69,7 @@ export function BucketMessagesPanel({
           limit={limit}
           defaultLimit={DEFAULT_PAGE_LIMIT}
           refreshOnPage={refreshPagination}
+          labels={paginationLabels}
         />
       ) : null}
     </>

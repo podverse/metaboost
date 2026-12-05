@@ -1,5 +1,7 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
+
 import type { TabItem } from '@metaboost/ui';
 import { Link, Tabs } from '@metaboost/ui';
 
@@ -9,5 +11,6 @@ export type NavTabsProps = {
 };
 
 export function NavTabs({ items }: NavTabsProps) {
-  return <Tabs items={items} LinkComponent={Link} />;
+  const tTabs = useTranslations('ui.tabs');
+  return <Tabs items={items} LinkComponent={Link} navAriaLabel={tTabs('navAriaLabel')} />;
 }

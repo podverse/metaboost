@@ -7,7 +7,7 @@ import { formatDateTimeReadable } from '@metaboost/helpers-i18n/client';
 import type { ListBucketMessagesResponse } from '@metaboost/helpers-requests';
 import type { ManagementBucket, ManagementBucketMessage } from '@metaboost/helpers-requests';
 import { managementWebBuckets, request } from '@metaboost/helpers-requests';
-import type { BreadcrumbItem, BucketDetailNavTab } from '@metaboost/ui';
+import type { BreadcrumbItem, BucketDetailNavTab, BucketMessageListLabels } from '@metaboost/ui';
 import {
   Breadcrumbs,
   BUCKET_DETAIL_BUCKETS_LIST_KEY,
@@ -252,6 +252,19 @@ export default async function BucketDetailPage({
   const locale = await getLocale();
 
   const tCommon = await getTranslations('common');
+  const tBuckets = await getTranslations('buckets');
+  const labels: BucketMessageListLabels = {
+    emptyMessage: tCommon('bucketDetail.noMessagesYet'),
+    deleteLabel: tBuckets('delete'),
+    blockSenderLabel: tBuckets('blockSender'),
+    card: {
+      anonymousLabel: tBuckets('anonymous'),
+      miniBreadcrumbAriaLabel: tBuckets('messages'),
+      messageMenuAriaLabel: tBuckets('messageMenuAriaLabel'),
+      detailsOpenLabel: tBuckets('messageDetails.show'),
+      detailsCloseLabel: tBuckets('messageDetails.hide'),
+    },
+  };
   const showMessagesTab =
     user.isSuperAdmin === true || hasReadPermission(user.permissions, 'bucketMessagesCrud');
   const bucketsCrud = getCrudFlags(user.isSuperAdmin === true, user.permissions, 'bucketsCrud');
@@ -370,7 +383,7 @@ export default async function BucketDetailPage({
               initialTotalPages={messagesResult.totalPages}
               limit={messagesResult.limit}
               initialSort={sort === 'oldest' ? 'oldest' : 'recent'}
-              emptyMessage={tCommon('bucketDetail.noMessagesYet')}
+              labels={labels}
               messagesTitle={tCommon('bucketDetail.messages')}
               sortLabel={tCommon('eventsSort.label')}
               sortOptionLabels={{

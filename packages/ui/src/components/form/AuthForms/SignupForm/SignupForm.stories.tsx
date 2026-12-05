@@ -1,7 +1,37 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 
+import type { PasswordStrengthMeterLabels } from '../../PasswordStrengthMeter/index';
+import type { SignupFormLabels } from './SignupForm';
 import { SignupForm } from './SignupForm';
+
+const labels: SignupFormLabels = {
+  title: 'Sign up',
+  emailLabel: 'Email',
+  emailPlaceholder: 'you@example.com',
+  usernameLabel: 'Username',
+  usernamePlaceholder: 'johndoe',
+  displayNameLabel: 'Display name (optional)',
+  displayNamePlaceholder: 'Your name',
+  passwordLabel: 'Password',
+  passwordPlaceholder: '••••••••',
+  confirmPasswordLabel: 'Confirm password',
+  submitLabel: 'Sign up',
+  logInLabel: 'Log in',
+  prefix: 'Already have an account? ',
+};
+
+const separatorLabel = ' • ';
+
+const passwordStrengthLabels: PasswordStrengthMeterLabels = {
+  requireLength: 'At least 8 characters',
+  requireMix: 'Mix of letters, numbers, and symbols',
+  tooShort: 'Too short',
+  weak: 'Weak',
+  fair: 'Fair',
+  good: 'Good',
+  strong: 'Strong',
+};
 
 const meta: Meta<typeof SignupForm> = {
   component: SignupForm,
@@ -48,6 +78,9 @@ export const Default: Story = {
   render: (args) => (
     <SignupFormWrapper
       {...args}
+      labels={labels}
+      separatorLabel={separatorLabel}
+      passwordStrengthLabels={passwordStrengthLabels}
       email=""
       username=""
       password=""
@@ -65,6 +98,9 @@ export const WithErrors: Story = {
   render: (args) => (
     <SignupFormWrapper
       {...args}
+      labels={labels}
+      separatorLabel={separatorLabel}
+      passwordStrengthLabels={passwordStrengthLabels}
       email="bad@"
       username=""
       password="short"
@@ -87,6 +123,9 @@ export const Loading: Story = {
   render: (args) => (
     <SignupFormWrapper
       {...args}
+      labels={labels}
+      separatorLabel={separatorLabel}
+      passwordStrengthLabels={passwordStrengthLabels}
       email="user@example.com"
       username="jane"
       password="••••••••"

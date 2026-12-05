@@ -6,17 +6,21 @@ import { useState } from 'react';
 import { useEffect } from 'react';
 
 import { getRateLimitRetrySeconds, webAuth } from '@metaboost/helpers-requests';
-import { ForgotPasswordForm, RateLimitModal, useAuthValidation } from '@metaboost/ui';
+import { ForgotPasswordForm, RateLimitModal } from '@metaboost/ui';
 
 import { getRuntimeConfig } from '../../../config/runtime-config-store';
 import { getApiBaseUrl } from '../../../lib/api-client';
 import { getWebAccountSignupModeCapabilities } from '../../../lib/authMode';
 import { ROUTES } from '../../../lib/routes';
+import { useAuthValidation } from '../../../lib/useAuthValidation';
+import { useRateLimitModalLabels } from '../../../lib/useRateLimitModalLabels';
 
 export default function ForgotPasswordPage() {
   const locale = useLocale();
   const router = useRouter();
   const tErrors = useTranslations('errors');
+  const tForgot = useTranslations('ui.auth.forgotPassword');
+  const tFormLinks = useTranslations('ui.formLinks');
   const { validateEmail } = useAuthValidation();
   const [email, setEmail] = useState('');
   const [emailError, setEmailError] = useState<string | null>(null);
@@ -25,6 +29,7 @@ export default function ForgotPasswordPage() {
   const [loading, setLoading] = useState(false);
   const [showRateLimitModal, setShowRateLimitModal] = useState(false);
   const [rateLimitRetrySeconds, setRateLimitRetrySeconds] = useState<number | undefined>(undefined);
+  const rateLimitLabels = useRateLimitModalLabels(rateLimitRetrySeconds);
   const runtimeConfig = getRuntimeConfig();
   const accountSignupModeCapabilities = getWebAccountSignupModeCapabilities(
     runtimeConfig.env.NEXT_PUBLIC_ACCOUNT_SIGNUP_MODE
@@ -69,9 +74,19 @@ export default function ForgotPasswordPage() {
       <RateLimitModal
         open={showRateLimitModal}
         onClose={() => setShowRateLimitModal(false)}
-        retryAfterSeconds={rateLimitRetrySeconds}
+        labels={rateLimitLabels}
       />
       <ForgotPasswordForm
+        labels={{
+          title: tForgot('title'),
+          emailLabel: tForgot('email'),
+          emailPlaceholder: tForgot('placeholderEmail'),
+          submitLabel: tForgot('submit'),
+          successTitle: tForgot('successTitle'),
+          successMessage: tForgot('successMessage'),
+          backToLoginLabel: tForgot('backToLogin'),
+        }}
+        separatorLabel={tFormLinks('separator')}
         email={email}
         onEmailChange={setEmail}
         onSubmit={handleSubmit}

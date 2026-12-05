@@ -1,7 +1,21 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 
+import type { LoginFormLabels } from './LoginForm';
 import { LoginForm } from './LoginForm';
+
+const labels: LoginFormLabels = {
+  title: 'Log in',
+  identifierLabel: 'Email or username',
+  identifierPlaceholder: 'you@example.com or username',
+  passwordLabel: 'Password',
+  passwordPlaceholder: '••••••••',
+  submitLabel: 'Log in',
+  signUpLabel: 'Sign up',
+  forgotPasswordLabel: 'Forgot password?',
+};
+
+const separatorLabel = ' • ';
 
 const meta: Meta<typeof LoginForm> = {
   component: LoginForm,
@@ -39,6 +53,8 @@ export const Default: Story = {
   render: (args) => (
     <LoginFormWrapper
       {...args}
+      labels={labels}
+      separatorLabel={separatorLabel}
       email=""
       password=""
       signupHref="#signup"
@@ -54,6 +70,8 @@ export const WithErrors: Story = {
   render: (args) => (
     <LoginFormWrapper
       {...args}
+      labels={labels}
+      separatorLabel={separatorLabel}
       email="bad@"
       password=""
       signupHref="#signup"
@@ -71,6 +89,8 @@ export const Loading: Story = {
   render: (args) => (
     <LoginFormWrapper
       {...args}
+      labels={labels}
+      separatorLabel={separatorLabel}
       email="user@example.com"
       password="••••••••"
       signupHref="#signup"
@@ -83,7 +103,15 @@ export const Loading: Story = {
 };
 
 export const NoLinks: Story = {
-  render: (args) => <LoginFormWrapper {...args} email="" password="" />,
+  render: (args) => (
+    <LoginFormWrapper
+      {...args}
+      labels={labels}
+      separatorLabel={separatorLabel}
+      email=""
+      password=""
+    />
+  ),
   args: {
     loading: false,
   },

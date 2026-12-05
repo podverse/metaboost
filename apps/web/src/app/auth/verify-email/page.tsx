@@ -11,12 +11,15 @@ import { getRuntimeConfig } from '../../../config/runtime-config-store';
 import { getApiBaseUrl } from '../../../lib/api-client';
 import { getWebAccountSignupModeCapabilities } from '../../../lib/authMode';
 import { ROUTES } from '../../../lib/routes';
+import { useRateLimitModalLabels } from '../../../lib/useRateLimitModalLabels';
 
 function VerifyEmailContent() {
   const locale = useLocale();
   const tErrors = useTranslations('errors');
   const tCommon = useTranslations('common');
   const tVerify = useTranslations('ui.auth.verifyEmail');
+  const tSpinner = useTranslations('ui.loadingSpinner');
+  const tFormLinks = useTranslations('ui.formLinks');
   const router = useRouter();
   const searchParams = useSearchParams();
   const tokenFromQuery = searchParams.get('token') ?? '';
@@ -28,6 +31,7 @@ function VerifyEmailContent() {
   const [message, setMessage] = useState<string | null>(null);
   const [showRateLimitModal, setShowRateLimitModal] = useState(false);
   const [rateLimitRetrySeconds, setRateLimitRetrySeconds] = useState<number | undefined>(undefined);
+  const rateLimitLabels = useRateLimitModalLabels(rateLimitRetrySeconds);
 
   useEffect(() => {
     if (!accountSignupModeCapabilities.canUseEmailVerificationFlows) {
@@ -82,7 +86,7 @@ function VerifyEmailContent() {
   if (loading) {
     return (
       <CenterInViewport contentMaxWidth="form" contentTextAlign="center">
-        <LoadingSpinner size="md" />
+        <LoadingSpinner size="md" ariaLabel={tSpinner('ariaLabel')} />
       </CenterInViewport>
     );
   }
@@ -92,7 +96,7 @@ function VerifyEmailContent() {
       <RateLimitModal
         open={showRateLimitModal}
         onClose={() => setShowRateLimitModal(false)}
-        retryAfterSeconds={rateLimitRetrySeconds}
+        labels={rateLimitLabels}
       />
       <CenterInViewport contentMaxWidth="form" contentTextAlign="center">
         <Form title={tVerify('title')} submitError={message} onSubmit={(e) => e.preventDefault()}>
@@ -101,6 +105,7 @@ function VerifyEmailContent() {
               { href: ROUTES.HOME, children: tCommon('dashboard') },
               { href: ROUTES.LOGIN, children: tCommon('backToLogin') },
             ]}
+            separatorLabel={tFormLinks('separator')}
           />
         </Form>
       </CenterInViewport>

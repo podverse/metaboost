@@ -1,12 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { NextIntlClientProvider } from 'next-intl';
 
 import { PasswordStrengthMeter } from './PasswordStrengthMeter';
 
-const messages = {
-  ui: {
-    passwordStrength: {
-      requireLength: 'At least {count} characters',
+const meta: Meta<typeof PasswordStrengthMeter> = {
+  component: PasswordStrengthMeter,
+  tags: ['autodocs'],
+  args: {
+    labels: {
+      requireLength: 'At least 8 characters',
       requireMix: 'Mix of letters, numbers, and symbols',
       tooShort: 'Too short',
       weak: 'Weak',
@@ -15,19 +16,9 @@ const messages = {
       strong: 'Strong',
     },
   },
-};
-
-const meta: Meta<typeof PasswordStrengthMeter> = {
-  component: PasswordStrengthMeter,
-  tags: ['autodocs'],
   argTypes: {
     password: { control: 'text' },
   },
-  render: (args) => (
-    <NextIntlClientProvider locale="en" messages={messages}>
-      <PasswordStrengthMeter {...args} />
-    </NextIntlClientProvider>
-  ),
 };
 
 export default meta;

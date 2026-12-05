@@ -27,12 +27,18 @@ Each app with i18n (`apps/web`, `apps/management-web`) and the backend package (
 1. Edit **`i18n/originals/en-US.json`** in the app (or in each app/package that has the key). Use nested keys and namespaces (e.g. `auth.login.title`, `common.loading`, `ui.auth.login.email`). Do **not** leave empty values in en-US.
 2. **Other locales:** Run **`npm run i18n:sync`** then **`npm run i18n:compile`** so originals and overrides for other locales get the new keys (sync adds missing keys with empty string; do not put English in es or other locale files—translate to the target language, e.g. Spanish for es).
 3. Run **`npm run i18n:validate`** to confirm (same keys and key order as en-US; only en-US must have no empty).
-4. In code: `useTranslations('auth')` then `t('login.title')`, or `useTranslations('ui')` then `t('auth.login.email')` for UI package keys.
+4. In app code, `useTranslations('auth')` then `t('login.title')`. When `@metaboost/ui` shows the
+   string, the app calls `useTranslations` or `getTranslations` and passes the string as a prop.
+   The package does not call `useTranslations`.
 
 ## Key conventions
 
 - **Namespaces:** `auth`, `common`, `dashboard`, `settings`, `errors`, **`ui`** (see below).
-- **UI package:** Components in `@metaboost/ui` that render their own text use the **`ui`** namespace. Each app must include a full **`ui`** object in its `i18n/originals/en-US.json` (and other locales). Required keys are listed in **`packages/ui/I18N-KEYS.md`**. When adding or changing UI strings, update that file and add the key to each app’s originals (and other locales).
+- **UI package:** `@metaboost/ui` does not import `next-intl`. Apps pass every user-visible string
+  as props. One string is a `Label` prop. Several strings are one `labels` object. Keys stay in
+  each app's `i18n/originals` (`ui.*`, `buckets.*`, `common.*`, `errors.*`). The prop-to-key map
+  is `packages/ui/I18N-KEYS.md`. A new shared string is a key in each app that renders it, plus a
+  line in that file. Do not add `packages/i18n-catalog`.
 
 ## Generating translations (other locales)
 
@@ -93,9 +99,11 @@ stay gitignored.
 ## Quick checklist when you add or change strings
 
 - [ ] Add or edit key in `apps/<app>/i18n/originals/en-US.json` (no empty values).
-- [ ] If the string is from `@metaboost/ui`, add/update key in `packages/ui/I18N-KEYS.md` and ensure each app’s `ui` object has it.
+- [ ] If the string is shown by `@metaboost/ui`, add the key to each app that renders the string,
+      and record the prop in `packages/ui/I18N-KEYS.md`.
 - [ ] Run `npm run i18n:sync` then `npm run i18n:compile`.
 - [ ] Run `npm run i18n:validate`.
-- [ ] Use `useTranslations('namespace')` and `t('key')` in code (or pass translated strings as props from app to UI components).
+- [ ] Apps call `useTranslations`. Shared components receive the result as props. Do not import
+      `next-intl` from `packages/ui`.
 
 When **adding a new locale** (e.g. `fr`): add the locale to **`packages/helpers/src/locale/constants.ts`** (`ALL_AVAILABLE_LOCALES`). Web and management-web import from `@metaboost/helpers`; helpers-i18n re-exports from helpers. Then add originals/overrides for the new locale in each app and in helpers-i18n (see **Sync points** above).

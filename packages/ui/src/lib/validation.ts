@@ -1,6 +1,6 @@
 /**
- * Auth form validation (email, password). Uses @metaboost/helpers for password rules.
- * Use the useAuthValidation hook so messages are translated via the ui namespace.
+ * Email and password checks for auth forms.
+ * Callers pass AuthValidationTranslations. This module does not import a message catalog.
  */
 
 import type { PasswordValidationMessages } from '@metaboost/helpers';

@@ -20,7 +20,12 @@ export function useNavigationContext(): NavigationContextValue | null {
   return useContext(NavigationContext);
 }
 
-export function NavigationProvider({ children }: { children: React.ReactNode }) {
+export type NavigationProviderProps = {
+  children: React.ReactNode;
+  loadingAriaLabel: string;
+};
+
+export function NavigationProvider({ children, loadingAriaLabel }: NavigationProviderProps) {
   const [isNavigating, setIsNavigating] = useState(false);
   const [asyncLoadCount, setAsyncLoadCount] = useState(0);
   const pathname = usePathname();
@@ -56,7 +61,7 @@ export function NavigationProvider({ children }: { children: React.ReactNode }) 
   return (
     <NavigationContext.Provider value={value}>
       {children}
-      {showOverlay ? <NavigationLoadingOverlay /> : null}
+      {showOverlay ? <NavigationLoadingOverlay ariaLabel={loadingAriaLabel} /> : null}
     </NavigationContext.Provider>
   );
 }

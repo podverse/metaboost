@@ -7,6 +7,7 @@ import styles from './LoadingSpinner.stories.module.scss';
 const meta: Meta<typeof LoadingSpinner> = {
   component: LoadingSpinner,
   tags: ['autodocs'],
+  args: { ariaLabel: 'Loading' },
   argTypes: {
     size: { control: 'select', options: ['sm', 'md', 'lg', 'xl'] },
     variant: { control: 'select', options: ['default', 'primary'] },
@@ -28,10 +29,10 @@ export const Primary: Story = {
 export const Sizes: Story = {
   render: () => (
     <div className={styles.sizesRow}>
-      <LoadingSpinner size="sm" />
-      <LoadingSpinner size="md" />
-      <LoadingSpinner size="lg" />
-      <LoadingSpinner size="xl" />
+      <LoadingSpinner size="sm" ariaLabel="Loading" />
+      <LoadingSpinner size="md" ariaLabel="Loading" />
+      <LoadingSpinner size="lg" ariaLabel="Loading" />
+      <LoadingSpinner size="xl" ariaLabel="Loading" />
     </div>
   ),
 };

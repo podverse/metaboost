@@ -35,7 +35,7 @@ Node and npm are provided by the repo's Nix flake, not a global install. When ru
 - `apps/api/` – Standalone Express HTTP API
 - `apps/web/` – Next.js app (fetches runtime config from sidecar when `RUNTIME_CONFIG_URL` is set; optional `npm run validate-env -w @metaboost/web` / `-w @metaboost/management-web` for a Podverse-style env check)
 - `apps/web/sidecar/` – Runtime-config sidecar (serves env-derived config for the Next.js app)
-- `packages/ui/` – Shared UI: design tokens and mixins in `packages/ui/src/styles/` (variables, mixins); component groups (form, layout, modal, navigation, table, feedback, bucket) and hooks (useDeleteModal, useTableFilterState, useAuthValidation) documented in [packages/ui/PACKAGES-UI.md](packages/ui/PACKAGES-UI.md). Form controls live under `packages/ui/src/components/form/` (see that directory’s PACKAGES-UI-SRC-COMPONENTS-FORM.md).
+- `packages/ui/` – Shared UI: design tokens and mixins in `packages/ui/src/styles/` (variables, mixins); component groups (form, layout, modal, navigation, table, feedback, bucket) and hooks (useDeleteModal, useTableFilterState) documented in [packages/ui/PACKAGES-UI.md](packages/ui/PACKAGES-UI.md). Form controls live under `packages/ui/src/components/form/` (see that directory’s PACKAGES-UI-SRC-COMPONENTS-FORM.md).
 - **Validation schemas:** Joi validation lives in `apps/api/src/schemas/` and `apps/management-api/src/schemas/`. Controllers and routes import from these directories only; no ad-hoc schema definitions in controllers or routes. Shared request/response types may live in `packages/helpers-requests` or `packages/helpers`. See each app’s `schemas/APPS-API-SRC-SCHEMAS.md` and `schemas/APPS-MANAGEMENT-API-SRC-SCHEMAS.md` for the file layout.
 
 ## Local env

@@ -1,2 +1,2 @@
 export { ResetPasswordForm } from './ResetPasswordForm';
-export type { ResetPasswordFormProps } from './ResetPasswordForm';
+export type { ResetPasswordFormLabels, ResetPasswordFormProps } from './ResetPasswordForm';

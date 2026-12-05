@@ -8,11 +8,6 @@ import styles from './TableFilterBar.stories.module.scss';
 const meta: Meta<typeof TableFilterBar> = {
   component: TableFilterBar,
   tags: ['autodocs'],
-  argTypes: {
-    placeholder: { control: 'text' },
-    filterColumnsLabel: { control: 'text' },
-    funnelButtonLabel: { control: 'text' },
-  },
 };
 
 export default meta;
@@ -39,9 +34,11 @@ export const Default: Story = {
           columns={columns}
           selectedColumnIds={selectedColumnIds}
           onSelectedColumnIdsChange={setSelectedColumnIds}
-          placeholder="Filter table…"
-          filterColumnsLabel="Search in columns"
-          funnelButtonLabel="Choose which columns to search"
+          labels={{
+            placeholder: 'Filter table…',
+            filterColumnsLabel: 'Search in columns',
+            funnelButtonLabel: 'Choose which columns to search',
+          }}
         />
       </div>
     );
@@ -63,9 +60,11 @@ export const TwoColumns: Story = {
           ]}
           selectedColumnIds={selectedColumnIds}
           onSelectedColumnIdsChange={setSelectedColumnIds}
-          placeholder="Filter table…"
-          filterColumnsLabel="Search in columns"
-          funnelButtonLabel="Choose which columns to search"
+          labels={{
+            placeholder: 'Filter table…',
+            filterColumnsLabel: 'Search in columns',
+            funnelButtonLabel: 'Choose which columns to search',
+          }}
         />
       </div>
     );

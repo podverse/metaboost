@@ -21,6 +21,8 @@ export function BucketSettingsDeleteClient({
   redirectAfterDeleteHref,
 }: BucketSettingsDeleteClientProps) {
   const t = useTranslations('buckets');
+  const tDelete = useTranslations('buckets.settingsDeleteConfirm');
+  const tModal = useTranslations('ui.modal');
   const router = useRouter();
   const [modalOpen, setModalOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -40,6 +42,8 @@ export function BucketSettingsDeleteClient({
     router.push(redirectAfterDeleteHref);
   };
 
+  const shownName = bucketName !== '' ? bucketName : tDelete('fallbackName');
+
   return (
     <>
       <SectionWithHeading title={t('deleteSettingsTab')}>
@@ -55,8 +59,12 @@ export function BucketSettingsDeleteClient({
       </SectionWithHeading>
       <ConfirmDeleteModal
         open={modalOpen}
-        displayName={bucketName}
-        translationKeyPrefix="buckets.settingsDeleteConfirm"
+        labels={{
+          message: tDelete('message', { name: shownName }),
+          cancel: tDelete('cancel'),
+          delete: tDelete('delete'),
+          closeAriaLabel: tModal('ariaClose'),
+        }}
         onConfirm={runDelete}
         onCancel={() => setModalOpen(false)}
         confirmLoading={deleting}

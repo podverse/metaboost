@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import { NextIntlClientProvider } from 'next-intl';
-import { getLocale, getMessages } from 'next-intl/server';
+import { getLocale, getMessages, getTranslations } from 'next-intl/server';
 
 import {
   AppView,
@@ -44,6 +44,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     cookieStore.get(SETTINGS_COOKIE_NAME)?.value
   );
   const initialUser = await getServerUser();
+  const tSpinner = await getTranslations('ui.loadingSpinner');
 
   return (
     <html lang={locale}>
@@ -54,7 +55,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ThemeWrapper initialTheme={initialTheme} settingsCookieName={SETTINGS_COOKIE_NAME}>
             <AuthWrapper initialUser={initialUser}>
-              <NavigationProvider>
+              <NavigationProvider loadingAriaLabel={tSpinner('ariaLabel')}>
                 <AppView>{children}</AppView>
               </NavigationProvider>
             </AuthWrapper>
