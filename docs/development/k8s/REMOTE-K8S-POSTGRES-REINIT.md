@@ -14,6 +14,13 @@ Replace **`metaboost-alpha`** with your namespace if different.
 
 **Existing data / drift / password rotation without wipe:** Use **§4** (manual SQL from your machine), the **ops schema-reset job sequence** in [DB-MIGRATIONS.md](/docs/development/DB-MIGRATIONS.md) (drop → rebootstrap → migrate → verify → superuser), or delete the Postgres PVC and bring the pod back so **`PGDATA`** is empty and first-start init runs again (**§3**).
 
+**Major image bump:** Each major stores its cluster at
+`/var/lib/postgresql/<major>/docker` on the same PVC. The `postgres:19` image
+does not open an `18/docker` cluster. When `PG_VERSION` is present in another
+directory, the official entrypoint exits before initdb and the database pod
+stays down. Delete the PVC (§3) when a wipe is acceptable. To keep the data,
+run `pg_upgrade` or a dump/restore before the new image starts.
+
 ---
 
 ## 1. Align committed GitOps files (ConfigMaps / plain secrets)

@@ -63,9 +63,14 @@ If using per-service compose files, create the network first:
 
 ## Postgres 18+ volume
 
-Postgres 18+ uses a volume mount at `/var/lib/postgresql` (not `/var/lib/postgresql/data`). If
-Postgres exits with a "pg_ctlcluster" or data-directory error (e.g. after upgrading the image),
-remove the old volume and start again:
+Postgres 18 and later mount the volume at `/var/lib/postgresql` (not
+`/var/lib/postgresql/data`). The cluster lives at `/var/lib/postgresql/<major>/docker`.
+A new major does not open the previous major's directory. When that directory still has
+`PG_VERSION`, the container exits with a pg_ctlcluster / data-directory error and does not
+initdb.
+
+Remove the local volume and start again. Init recreates the databases. To keep the data,
+upgrade the cluster with `pg_upgrade` before starting the new image.
 
 ```bash
 make local_down

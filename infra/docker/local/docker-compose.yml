@@ -15,7 +15,7 @@ volumes:
 
 services:
   postgres:
-    image: postgres:18.7
+    image: postgres:19.0
     container_name: metaboost_local_postgres
     env_file:
       - infra/config/local/db.env
