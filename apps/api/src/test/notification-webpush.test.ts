@@ -4,7 +4,7 @@ import type { Mock } from 'vitest';
  * apply-to-descendants, dispatch gating (threshold), and web-push send attempts.
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import webPush from 'web-push';
+import { sendNotification } from 'web-push';
 
 import {
   BucketAdminService,
@@ -24,10 +24,8 @@ import { createApiLoginAgent } from './helpers/login-agent.js';
 import { createApiTestApp, destroyApiTestDataSources } from './helpers/setup.js';
 
 vi.mock('web-push', () => ({
-  default: {
-    setVapidDetails: vi.fn(),
-    sendNotification: vi.fn().mockResolvedValue(undefined),
-  },
+  setVapidDetails: vi.fn(),
+  sendNotification: vi.fn().mockResolvedValue(undefined),
 }));
 
 const API = config.apiVersionPath;
@@ -64,7 +62,7 @@ describe('notification web push (API integration)', () => {
   });
 
   beforeEach(() => {
-    vi.mocked(webPush.sendNotification).mockClear();
+    vi.mocked(sendNotification).mockClear();
   });
 
   afterAll(async () => {
@@ -394,7 +392,7 @@ describe('notification web push (API integration)', () => {
     }
     expect(firstArg).toHaveLength(2);
     expect(firstArg).toEqual(expect.arrayContaining([ownerId, otherUser.id]));
-    expect(vi.mocked(webPush.sendNotification)).toHaveBeenCalledTimes(
+    expect(vi.mocked(sendNotification)).toHaveBeenCalledTimes(
       ownerSubCount + otherSubCount
     );
     await deleteAllWebPushSubscriptionsForUser(ownerId);
@@ -436,7 +434,7 @@ describe('notification web push (API integration)', () => {
 
     await notifyNewBucketMessage({ bucketId: bucket.id, message: msg });
 
-    expect(vi.mocked(webPush.sendNotification)).toHaveBeenCalledTimes(1);
+    expect(vi.mocked(sendNotification)).toHaveBeenCalledTimes(1);
   });
 
   it('notifyNewBucketMessage does not send when boost is below root public minimum threshold', async () => {
@@ -473,6 +471,6 @@ describe('notification web push (API integration)', () => {
 
     await notifyNewBucketMessage({ bucketId: bucket.id, message: msg });
 
-    expect(vi.mocked(webPush.sendNotification)).not.toHaveBeenCalled();
+    expect(vi.mocked(sendNotification)).not.toHaveBeenCalled();
   });
 });

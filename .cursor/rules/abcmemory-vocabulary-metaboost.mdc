@@ -11,8 +11,8 @@ Also follow **abcmemory-vocabulary**. These hold even before the skill is read.
   is in use. Alpha means `alpha.metaboost.cc`. This repo has no mobile app.
 - **abcplan** `metaboost` writes a plan set and runs it with `./scripts/abcplan/run.sh`.
   Do not file a GitHub issue.
-- **abcresume** `metaboost` lists stopped plan-runner runs. Do not run the resume commands.
-- **abconeatatime** `metaboost` asks the session's open questions one at a time.
+- **abcrenovate** `metaboost` finishes open Renovate pull requests with
+  `./scripts/abcrenovate/run.sh`. It does not edit the Dependency Dashboard and does not merge.
 - **abctestall** `metaboost` runs unit, API, and Playwright with `./scripts/abctest/run.sh`.
   This repo has no Maestro.
 - **abctestdeferred** `metaboost` works `.llm/plans/active/abctestall-deferred.md` via
