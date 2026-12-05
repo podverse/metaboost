@@ -34,7 +34,7 @@
   },
   "devDependencies": {
     "metaboost-signing": "*",
-    "@next/bundle-analyzer": "^15.1.0",
+    "@next/bundle-analyzer": "^16.0.0",
     "@playwright/test": "^1.49.0",
     "@types/node": "^24.10.12",
     "@types/react": "^19.2.11",
