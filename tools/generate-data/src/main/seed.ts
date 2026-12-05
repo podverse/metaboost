@@ -45,6 +45,7 @@ import {
   initializeMainDataSource,
   truncateMainData,
 } from './data-source.js';
+import { readCorpusManifest } from './manifest.js';
 
 const TEST_PASSWORD_PLAIN = 'Test!1Aa';
 
@@ -115,7 +116,8 @@ async function createBucketWithSettings(
   name: string,
   type: BucketType,
   isPublic: boolean,
-  messageBodyMaxLength: number
+  messageBodyMaxLength: number,
+  idText: string = randomIdText()
 ): Promise<Bucket> {
   const bucketRepo = appDataSource.getRepository(Bucket);
   const settingsRepo = appDataSource.getRepository(BucketSettings);
@@ -125,7 +127,7 @@ async function createBucketWithSettings(
     name: truncateShortText(name),
     type,
     isPublic,
-    idText: randomIdText(),
+    idText,
   });
   await bucketRepo.save(bucket);
   const settings = settingsRepo.create({
@@ -140,7 +142,8 @@ async function seedMessagesForBucket(
   bucket: Bucket,
   namespace: string,
   messagesPerBucket: number,
-  messageOffset: number
+  messageOffset: number,
+  podcastIndexFeedId: number | null = null
 ): Promise<number> {
   const messageRepo = appDataSource.getRepository(BucketMessage);
   const appMetaRepo = appDataSource.getRepository(BucketMessageAppMeta);
@@ -188,7 +191,7 @@ async function seedMessagesForBucket(
         appName: truncateShortText(`gd-app-${namespace}`),
         appVersion: sequence % 5 === 0 ? null : `1.${sequence % 10}.${(sequence + 3) % 10}`,
         senderGuid: sequence % 2 === 0 ? `sender-${namespace}-${sequence}` : null,
-        podcastIndexFeedId: sequence % 4 === 0 ? null : 100_000 + sequence,
+        podcastIndexFeedId: podcastIndexFeedId ?? (sequence % 4 === 0 ? null : 100_000 + sequence),
         timePosition:
           sequence % 4 === 0 ? null : faker.number.float({ min: 0, max: 8_000 }).toFixed(2),
       });
@@ -199,6 +202,112 @@ async function seedMessagesForBucket(
   }
 
   return created;
+}
+
+const MANIFEST_BUCKET_OWNER_EMAIL = 'localdev@example.com';
+
+type ManifestSeedCounts = { channels: number; items: number; messages: number; skipped: number };
+
+/**
+ * One public `rss-channel` bucket per manifest feed that names a bucket, with an `rss-item` bucket
+ * per item. Bucket ids, feed URL, podcast GUID, and item GUIDs come from the manifest, so the
+ * feed's `podcast:metaBoost` URL and Podverse's parsed copy point at these rows. The local dev
+ * user owns them when present. A feed whose bucket id already exists is skipped, so re-runs add
+ * nothing.
+ */
+async function seedManifestBuckets(
+  manifestPath: string,
+  fallbackOwner: User | undefined,
+  namespace: string,
+  messagesPerBucket: number,
+  messageOffset: number
+): Promise<ManifestSeedCounts> {
+  const manifest = readCorpusManifest(manifestPath);
+  const bucketRepo = appDataSource.getRepository(Bucket);
+  const channelInfoRepo = appDataSource.getRepository(BucketRSSChannelInfo);
+  const itemInfoRepo = appDataSource.getRepository(BucketRSSItemInfo);
+  const localDev = await appDataSource
+    .getRepository(UserCredentials)
+    .findOne({ where: { email: MANIFEST_BUCKET_OWNER_EMAIL } });
+  const ownerId = localDev?.userId ?? fallbackOwner?.id;
+  if (ownerId === undefined) {
+    throw new Error('Manifest seed needs an owner: no local dev user and no seeded users.');
+  }
+
+  const counts: ManifestSeedCounts = { channels: 0, items: 0, messages: 0, skipped: 0 };
+  let offset = messageOffset;
+  const verifiedAt = new Date();
+
+  for (const feed of manifest.feeds) {
+    const existing = await bucketRepo.findOne({ where: { idText: feed.bucketIdText } });
+    if (existing !== null) {
+      counts.skipped += 1;
+      continue;
+    }
+
+    const channel = await createBucketWithSettings(
+      ownerId,
+      null,
+      feed.title,
+      'rss-channel',
+      true,
+      chooseBucketMessageLength(counts.channels),
+      feed.bucketIdText
+    );
+    await channelInfoRepo.save(
+      channelInfoRepo.create({
+        bucketId: channel.id,
+        rssFeedUrl: feed.feedUrl,
+        rssPodcastGuid: feed.podcastGuid,
+        rssChannelTitle: truncateShortText(feed.title),
+        rssLastParseAttempt: verifiedAt,
+        rssLastSuccessfulParse: verifiedAt,
+        rssVerified: verifiedAt,
+        rssVerificationFailedAt: null,
+        rssLastParsedFeedHash: null,
+      })
+    );
+    counts.channels += 1;
+    counts.messages += await seedMessagesForBucket(
+      channel,
+      namespace,
+      messagesPerBucket,
+      offset,
+      feed.directoryId
+    );
+    offset += messagesPerBucket;
+
+    for (const manifestItem of feed.items) {
+      const item = await createBucketWithSettings(
+        ownerId,
+        channel.id,
+        manifestItem.title,
+        'rss-item',
+        true,
+        chooseBucketMessageLength(counts.items)
+      );
+      await itemInfoRepo.save(
+        itemInfoRepo.create({
+          bucketId: item.id,
+          parentRssChannelBucketId: channel.id,
+          rssItemGuid: manifestItem.guid,
+          rssItemPubDate: new Date(manifestItem.pubDate),
+          orphaned: false,
+        })
+      );
+      counts.items += 1;
+      counts.messages += await seedMessagesForBucket(
+        item,
+        namespace,
+        messagesPerBucket,
+        offset,
+        feed.directoryId
+      );
+      offset += messagesPerBucket;
+    }
+  }
+
+  return counts;
 }
 
 async function validateMainSeed(namespace: string): Promise<void> {
@@ -273,6 +382,25 @@ export async function seedMain(options: SeedRuntimeOptions): Promise<void> {
   }
 
   const profile = resolveMainProfileCardinality(options);
+
+  if (options.manifestOnly) {
+    if (options.manifestPath === null) {
+      throw new Error('--manifestOnly requires --manifest <path>.');
+    }
+    const manifestCounts = await seedManifestBuckets(
+      options.manifestPath,
+      undefined,
+      options.namespace,
+      profile.messagesPerBucket,
+      0
+    );
+    process.stdout.write(
+      `Seeded corpus buckets from ${options.manifestPath}: channels=${manifestCounts.channels}, items=${manifestCounts.items}, messages=${manifestCounts.messages}, already present=${manifestCounts.skipped}.\n`
+    );
+    await cleanupMainDataSource();
+    return;
+  }
+
   const passwordHash = await getPasswordHash();
   const userRepo = appDataSource.getRepository(User);
   const credentialsRepo = appDataSource.getRepository(UserCredentials);
@@ -596,6 +724,19 @@ export async function seedMain(options: SeedRuntimeOptions): Promise<void> {
   process.stdout.write(
     `Seeded main DB (${options.namespace}): users=${users.length}, buckets=${allBuckets.length}, channels=${channelBuckets.length}, items=${itemBuckets.length}, messages=${messageCount}.\n`
   );
+
+  if (options.manifestPath !== null) {
+    const manifestCounts = await seedManifestBuckets(
+      options.manifestPath,
+      users[0],
+      options.namespace,
+      profile.messagesPerBucket,
+      messageOffset
+    );
+    process.stdout.write(
+      `Seeded corpus buckets from ${options.manifestPath}: channels=${manifestCounts.channels}, items=${manifestCounts.items}, messages=${manifestCounts.messages}, already present=${manifestCounts.skipped}.\n`
+    );
+  }
 
   await cleanupMainDataSource();
 }

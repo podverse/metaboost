@@ -72,6 +72,14 @@ To run with auto-rebuild on file changes:
 npm run dev:all:watch
 ```
 
+### With Podverse and shared feeds (pv-dev-env)
+
+The sibling [pv-dev-env](https://github.com/podverse/pv-dev-env) checkout (`../pv-dev-env`) brings
+up MetaBoost and Podverse together on Path A. It serves one generated set of feeds on
+`localhost:4300`, writes the `dev-env.env` home override (`API_RSS_ALLOW_LOOPBACK`), and seeds
+MetaBoost RSS buckets whose ids match each feed's `podcast:metaBoost` tag
+(`make local_generate_data` with `--manifest`). See its README for the make targets.
+
 ## Path B: Everything in Docker
 
 Same clone and env setup, then run the full stack (API, web, sidecar, Postgres, Valkey) in

@@ -248,3 +248,11 @@ local_down_volumes: compose_local_teardown_paths
 
 # Also stop test/E2E containers (metaboost_test_postgres, metaboost_test_valkey, metaboost_e2e_mailpit).
 local_clean: local_down local_down_volumes test_clean
+
+# Seed the local app (and/or management) DB with generated data. Needs local_db_init and a build
+# of @metaboost/generate-data. ARGS go to tools/generate-data (see its --help), for example
+# ARGS='main --rows 10 --manifest ../pv-dev-env/.data/corpus/manifest.json'.
+.PHONY: local_generate_data
+local_generate_data:
+	@test -n "$(ARGS)" || (echo "Usage: make local_generate_data ARGS='<main|management|both> [options]'"; exit 1)
+	npm run generate -w @metaboost/generate-data -- $(ARGS)
