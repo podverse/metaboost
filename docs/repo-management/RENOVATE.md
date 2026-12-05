@@ -32,7 +32,7 @@ Podverse images (`ghcr.io/podverse/**`) are left to the publish and deploy flow.
 
 ### Node.js
 
-The minimum is Node.js 24 LTS. Node and `@types/node` move to even majors only (24, 26, 28, and so
+The minimum is Node.js 26 LTS. Node and `@types/node` move to even majors only (24, 26, 28, and so
 on). Odd majors (25, 27, 29) are Current releases that never become LTS, so Renovate does not
 propose them. See the [Node.js release schedule](https://github.com/nodejs/release#release-schedule).
 
@@ -59,12 +59,17 @@ After Renovate opens pull requests, finish them with:
 
 That command never checks Dependency Dashboard boxes. It checks every open Renovate pull request
 and skips the green ones: the newest `<!-- abcrenovate head=<sha> -->` comment names the current
-head, there is no merge conflict, and no check failed. For each other pull request it runs one
-agent in a sibling worktree with the reasons (unfinished upgrade, failing check, conflict, or a
-new head). The agent fixes them, runs lint, type-check, build, and the unit tier, pushes the
-`renovate/*` branch when needed, and leaves a ready-to-merge comment. Run it again after a check
-fails or `develop` moves. `--dry-run` prints the selection only. It does not merge and does not
-comment `/test`. See **abcrenovate**.
+head, there is no merge conflict, and no check failed. When more than one Renovate pull request
+is open, a read-only ordering pass decides which non-green ones must wait for another open pull
+request (for example TypeScript that needs Node 26) or for a dashboard approval. Only the ready
+ones get an agent in a sibling worktree. The agent fixes them, runs lint, type-check, build, and
+the unit tier, pushes the `renovate/*` branch when needed, and leaves a ready-to-merge comment.
+Waiting pull requests get no comment.
+
+Typical loop: run the script, merge the ready pull requests, run the script again for the next
+batch. Repeat until nothing is left. Run it again after a check fails or `develop` moves.
+`--dry-run` prints the selection and whether an ordering pass would run. It does not merge and
+does not comment `/test`. See **abcrenovate**.
 
 ## Working with the pull requests
 

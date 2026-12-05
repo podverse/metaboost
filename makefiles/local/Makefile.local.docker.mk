@@ -92,7 +92,7 @@ local_management_superuser_create: infra/config/local/db.env
 	  -e DB_MANAGEMENT_MIGRATOR_PASSWORD="$$DB_MANAGEMENT_MIGRATOR_PASSWORD" \
 	  -e DB_APP_OWNER_USER="$$DB_APP_OWNER_USER" \
 	  -e DB_APP_OWNER_PASSWORD="$$DB_APP_OWNER_PASSWORD" \
-	  node:24-slim \
+	  node:26-slim \
 	  sh -c "npm install --no-save dotenv pg bcrypt >/dev/null 2>&1 && node create-super-admin.mjs $$SUPERUSER_ARGS"
 	@echo "Next step: make local_apps_up"
 
@@ -120,7 +120,7 @@ local_management_superuser_update: infra/config/local/db.env
 	  -e DB_MANAGEMENT_MIGRATOR_PASSWORD="$$DB_MANAGEMENT_MIGRATOR_PASSWORD" \
 	  -e DB_APP_OWNER_USER="$$DB_APP_OWNER_USER" \
 	  -e DB_APP_OWNER_PASSWORD="$$DB_APP_OWNER_PASSWORD" \
-	  node:24-slim \
+	  node:26-slim \
 	  sh -c "npm install --no-save dotenv pg bcrypt >/dev/null 2>&1 && node update-super-admin.mjs $$SUPERUSER_ARGS"
 	@echo "Next step: make local_apps_up"
 
