@@ -7,8 +7,9 @@ blocker is gone so the next run can pick the pull request up again.
 
 ## renovate/typescript-7.x
 
-typescript-eslint has no release whose peer range accepts TypeScript 7 (current
-peer is `>=4.8.4 <6.1.0`), and TypeScript 7.0 ships no compiler API that
-typescript-eslint can load. Keep [#103](https://github.com/podverse/metaboost/pull/103)
-open. Delete this heading when `npm view typescript-eslint@latest peerDependencies`
-allows `7`.
+[#103](https://github.com/podverse/metaboost/pull/103) is merged. `tsc` is TypeScript 7
+through the `@typescript/native` alias. The package named `typescript` stays on
+`@typescript/typescript6` until `typescript-eslint` accepts 7, because TypeScript 7.0
+ships no compiler API. Skip a pull request on this branch when it would point
+`typescript` at TypeScript 7. Delete this heading when
+`npm view typescript-eslint@latest peerDependencies` allows `7`.
