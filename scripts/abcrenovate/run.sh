@@ -8,10 +8,11 @@
 #   - its newest <!-- abcrenovate head=<sha> --> comment names the current head SHA
 #   - GitHub does not report a merge conflict with the base branch
 #   - no check on the head commit failed
-# Anything else is a candidate. When more than one Renovate PR is open, a read-only ordering
-# agent decides which candidates must wait for another PR (or a dashboard approval) first.
-# Only the ready ones get an upgrade agent. A PR whose checks are still running is skipped
-# until they finish.
+# A branch listed under ## in scripts/abcrenovate/deferred.md is deferred (no agent, no
+# comment, no close) until that heading is removed. Anything else is a candidate. When more
+# than one Renovate PR is open, a read-only ordering agent decides which candidates must wait
+# for another PR (or a dashboard approval) first. Only the ready ones get an upgrade agent.
+# A PR whose checks are still running is skipped until they finish.
 #
 # Usage: ./scripts/abcrenovate/run.sh [--dry-run] [--resume 'msg'] [--clear] [--stop-after NN]
 
@@ -87,6 +88,27 @@ latest_marker() {
   gh api "repos/{owner}/{repo}/issues/$1/comments" --paginate \
     --jq '.[] | select(.body | test("<!-- abcrenovate head=[0-9a-f]+ -->")) | .body | capture("<!-- abcrenovate head=(?<sha>[0-9a-f]+) -->").sha' \
     2>/dev/null | tail -n 1
+}
+
+# Prints the first body paragraph under ## <branch> in deferred.md, or nothing.
+# A missing file, or a branch with no heading, means the pull request is not deferred.
+deferred_reason() {
+  local branch="$1" file="$SCRIPT_DIR/deferred.md"
+  [ -f "$file" ] || return 0
+  awk -v branch="$branch" '
+    $0 == "## " branch { in_section = 1; next }
+    in_section && /^## / { exit }
+    in_section && /^[[:space:]]*$/ {
+      if (started) exit
+      next
+    }
+    in_section {
+      if (started) printf " "
+      printf "%s", $0
+      started = 1
+    }
+    END { if (started) printf "\n" }
+  ' "$file"
 }
 
 worktree_dir() {
@@ -519,6 +541,7 @@ gh pr list --state open --limit 50 \
 
 OPEN_TOTAL=0
 SELECTED=0
+DEFERRED=0
 while IFS="$SEP" read -r number title url branch head labels mergeable running failing; do
   [ -z "${number:-}" ] && continue
   OPEN_TOTAL=$((OPEN_TOTAL + 1))
@@ -545,6 +568,13 @@ while IFS="$SEP" read -r number title url branch head labels mergeable running f
     continue
   fi
 
+  deferred="$(deferred_reason "$branch")"
+  if [ -n "$deferred" ]; then
+    DEFERRED=$((DEFERRED + 1))
+    echo "Deferred #$number ($branch): $deferred"
+    continue
+  fi
+
   joined="$(printf '%s; ' "${reasons[@]}")"
   joined="${joined%; }"
   printf '%s\n' "$number$SEP$title$SEP$url$SEP$branch$SEP$head$SEP$labels$SEP$joined$SEP$failing" >>"$QUEUE"
@@ -553,7 +583,11 @@ while IFS="$SEP" read -r number title url branch head labels mergeable running f
 done <"$TMP_LIST"
 
 if [ "$SELECTED" -eq 0 ]; then
-  echo "Nothing to do: every open Renovate pull request is green."
+  if [ "$DEFERRED" -gt 0 ]; then
+    echo "Nothing to do: remaining open Renovate pull requests are deferred (see scripts/abcrenovate/deferred.md)."
+  else
+    echo "Nothing to do: every open Renovate pull request is green."
+  fi
   exit 0
 fi
 
