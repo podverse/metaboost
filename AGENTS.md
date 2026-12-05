@@ -69,6 +69,7 @@ When implementing features or executing plans that touch **api** or **management
 - **Do** add or update tests when the change requires them (see paragraph above and **feature-implementation-testing**).
 - **After each implementation response:** tell the **operator** which command(s) to run in a fenced `bash` block — see **response-ending-make-verify** skill, **end-with-targeted-make-report-verify** rule, and `.cursorrules` § Agent/plan work.
 - **Final COPY-PASTA step:** when completing the last prompt in a plan set, list **all** cumulative verification commands for the whole set (assume the operator ran all COPY-PASTA prompts without testing until the end). See **plan-files-convention** and **plan-execution-completion-tracking** rule.
+- **Exceptions:** the last **abcplan** prompt and every **abcrenovate** step run lint, type-check, build, and `npm run test:unit` themselves and fix until they pass. Their operator verification list then omits those commands.
 - Default E2E verification commands for the operator **without** `E2E_API_GATE_MODE` unless API or integration code changed across the set.
 - The maintainer merge checklist below applies to **operators and humans**, not to in-session agent runs.
 

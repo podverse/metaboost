@@ -13,6 +13,7 @@ Use this skill when answering implementation requests in this repo.
 ## Do not run tests during agent or plan work
 
 - **Never run test or verification commands** (e.g. `make e2e_test_web`, `npm run test`, `make e2e_test_web_signup_enabled`) as part of your agent or plan implementation work.
+- **Exceptions:** the last **abcplan** prompt and every **abcrenovate** step run lint, type-check, build, and `npm run test:unit` themselves (**abcplan**, **abcrenovate**).
 - **Only instruct the user** to run those commands after your work is done. Provide the exact command(s) in a fenced `bash` block so the user can copy and run them.
 - For **UI changes** (`apps/web/src`, `apps/management-web/src`, or `packages/ui/src` consumed by those apps), follow **ui-e2e-screenshot-report** to pick the narrowest `make e2e_test_*_report_spec` command and tell the operator where reports appear (`.artifacts/e2e-reports/latest/.../index.html`).
 - This keeps agent sessions fast, avoids flaky runs in automation, and leaves verification to the user in their environment.
@@ -74,8 +75,12 @@ Multi-spec input:
 When you complete the **last** step in a plan set (`COPY-PASTA.md` / `00-EXECUTION-ORDER.md`):
 
 1. Assume the operator ran every COPY-PASTA prompt back-to-back **without** running tests until this final step.
-2. Collect **Verification** sections from each numbered plan file in the set.
-3. Merge into one fenced `bash` block for the operator: `npm run build`, `npm run lint`, `npm run test:unit`, `npm run test:e2e:api`, scoped `make e2e_test_*_report_spec`, etc., as applicable to the set.
+2. An **abcplan** last prompt already ran lint, type-check, build, and `npm run test:unit`. Collect
+   **Verification** sections from each numbered plan file in the set.
+3. Merge into one fenced `bash` block for the operator. After an abcplan gate, omit lint, build,
+   and unit; list API and E2E only. Otherwise include `npm run build`, `npm run lint`,
+   `npm run test:unit`, `npm run test:e2e:api`, scoped `make e2e_test_*_report_spec`, etc., as
+   applicable to the set.
 4. Deduplicate commands; order: build/lint → unit → API → E2E (scoped before full suite).
 5. Default E2E commands **without** `E2E_API_GATE_MODE` unless API/integration code changed across the set.
 6. For intermediate COPY-PASTA steps (not the last), end with verification commands for **that step only**.
