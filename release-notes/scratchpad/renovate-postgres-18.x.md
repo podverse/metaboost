@@ -9,3 +9,12 @@
   cluster syncs.
 - Operator steps: Merge so Argo CD can sync the database image. Restart local and test Postgres
   containers so they pull `postgres:18.7`. No schema migration.
+
+## Linear baseline archives for Postgres 18.7
+
+- Surfaces: k8s
+- Change: Regenerated `0003a_app_linear_baseline.sql.gz` and
+  `0003b_management_linear_baseline.sql.gz` with pg_dump from Postgres 18.7. The SQL is unchanged
+  aside from the dump version header.
+- Who notices: Validate in CI, and a new database initialized from the bootstrap archives.
+- Operator steps: none
