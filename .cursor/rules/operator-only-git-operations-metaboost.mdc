@@ -13,3 +13,8 @@ Do not run a command that triggers **Publish (main)** or Metaboost signing publi
 implement that plan in a new sibling worktree, commit on that branch, push that branch with no
 force, and open a pull request into `develop`. It does not authorize a merge, a push of
 `develop`, `staging`, or `main`, or a publish. See [abcwtpr](/.cursor/skills/abcwtpr/SKILL.md).
+
+**abcrenovate metaboost** finishes open Renovate pull requests via
+`./scripts/abcrenovate/run.sh`. It authorizes a non-force push of each `renovate/*` branch and a
+`gh pr comment` on that pull request. It does not merge, does not comment `/test`, and does not
+edit the Dependency Dashboard. See [abcrenovate](/.cursor/skills/abcrenovate/SKILL.md).

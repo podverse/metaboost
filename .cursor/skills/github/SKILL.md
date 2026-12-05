@@ -13,6 +13,9 @@ For agents, **`gh` counts as git** — same operator-only policy as `git`. Read-
 (`gh pr create`, `gh pr merge`, `gh release create`, mutating `gh api`, etc.) unless the user
 explicitly requests that exact command in that message.
 
+**abcrenovate** is the exception for Renovate pull requests: it may `gh pr comment` on the pull
+request it is finishing. It does not merge, approve, close, or edit. See **abcrenovate**.
+
 After implementation, give the operator fenced `bash` commands (`git` and `gh`) for commit, push,
 PR, and merge. See **operator-only-git-operations** rule.
 
