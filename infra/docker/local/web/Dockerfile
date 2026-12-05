@@ -1,5 +1,5 @@
-# Metaboost Web – local Docker (build from repo root). Node 24.
-FROM node:24-slim
+# Metaboost Web – local Docker (build from repo root). Node 26.
+FROM node:26-slim
 
 WORKDIR /app
 

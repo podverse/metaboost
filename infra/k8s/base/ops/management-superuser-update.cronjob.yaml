@@ -20,7 +20,7 @@ spec:
           enableServiceLinks: false
           containers:
             - name: management-superuser-update
-              image: node:24-slim
+              image: node:26-slim
               imagePullPolicy: Always
               command:
                 - /bin/sh
