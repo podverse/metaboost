@@ -22,7 +22,7 @@
     "uuid": "^14.0.2"
   },
   "devDependencies": {
-    "@types/node": "^24.10.12",
+    "@types/node": "^26.0.0",
     "typescript": "^5.9.2"
   }
 }
