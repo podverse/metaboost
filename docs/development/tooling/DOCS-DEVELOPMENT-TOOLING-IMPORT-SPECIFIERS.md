@@ -34,9 +34,7 @@ ESLint: local plugin **`nodeNextRelativeImports`** / rule **`require-relative-js
 
 ## Convergence checklist
 
-When upstream fixes land and you adopt a compatible Next release, follow:
-
-`.llm/plans/completed/tiered-import-specifiers-node-vs-next/06-future-convergence-todo.md`
+When a Next release you adopt supports extension-alias resolution, re-spike the web builds, unify the ESLint tiers, and update this document.
 
 ## Related
 

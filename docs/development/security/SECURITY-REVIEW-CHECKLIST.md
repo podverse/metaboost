@@ -1,6 +1,6 @@
 # Security review checklist (contributors & reviewers)
 
-Use this list for PRs that touch auth, HTTP boundaries, SQL, redirects, or outbound fetches. It mirrors the regression-guard section of the consolidated security audit ([06-FINAL-SECURITY-REVIEW-REPORT.md](/.llm/plans/completed/metaboost-security-audit/06-FINAL-SECURITY-REVIEW-REPORT.md)).
+Use this list for PRs that touch auth, HTTP boundaries, SQL, redirects, or outbound fetches.
 
 ## Auth, CORS, cookies, tokens
 
