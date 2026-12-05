@@ -21,7 +21,7 @@
     "lint:fix": "eslint ./src --fix",
     "type-check": "tsc --noEmit",
     "test": "vitest run",
-    "storybook": "storybook dev -p 6006 --no-open",
+    "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
   "dependencies": {
