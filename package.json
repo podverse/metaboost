@@ -27,7 +27,7 @@
     "eslint": "^10.0.2",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-simple-import-sort": "^12.1.1",
-    "eslint-plugin-storybook": "^10.2.19",
+    "eslint-plugin-storybook": "^11.0.0",
     "globals": "^17.4.0",
     "prettier": "^3.4.2",
     "tsx": "^4.19.3",
