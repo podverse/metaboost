@@ -17,7 +17,7 @@
     },
     {
       "name": "Docker",
-      "description": "One-shots: make local_infra_up (containers stay up after the target returns), make local_db_init, make local_setup, make test_deps, make local_down.",
+      "description": "One-shots: make local_clean_env_setup_infra_up, make local_management_superuser_create, make local_infra_up (containers stay up after the target returns), make local_db_init, make local_setup, make test_deps, make local_down.",
       "cwd": ".",
       "open": true,
       "command": "clear"
