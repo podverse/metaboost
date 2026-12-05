@@ -29,7 +29,7 @@ spec:
             - -c
             - until nc -z metaboost-keyvaldb 6379; do echo waiting for metaboost-keyvaldb; sleep 2; done; echo metaboost-keyvaldb ready
         - name: wait-app-migrations
-          image: postgres:18-alpine
+          image: postgres:19-alpine
           envFrom:
             - configMapRef:
                 name: metaboost-api-config

@@ -140,5 +140,5 @@ make db_verify_bootstrap_contract
 ## Staleness protection
 
 - migration scripts and SQL mount from hash-suffixed ConfigMaps;
-- jobs use `postgres:18.7` with `imagePullPolicy: Always`;
+- jobs use `postgres:19.0` with `imagePullPolicy: Always`;
 - pod templates include `MIGRATION_BUNDLE_SHA` for runtime visibility.

@@ -28,7 +28,7 @@
     "@metaboost/helpers": "*"
   },
   "devDependencies": {
-    "@types/node": "^24.10.12",
+    "@types/node": "^26.6.11",
     "typescript": "^5.9.2"
   }
 }

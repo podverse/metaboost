@@ -77,7 +77,7 @@ docker run -d --name "$CONTAINER_NAME" \
   -v "$REPO_ROOT/infra/k8s/base/db/source/bootstrap/0003_apply_linear_baselines.sh:/docker-entrypoint-initdb.d/0003_apply_linear_baselines.sh:ro" \
   -v "$REPO_ROOT/infra/k8s/base/db/source/bootstrap/0003a_app_linear_baseline.sql.gz:/linear-baseline/app.sql.gz:ro" \
   -v "$REPO_ROOT/infra/k8s/base/db/source/bootstrap/0003b_management_linear_baseline.sql.gz:/linear-baseline/management.sql.gz:ro" \
-  postgres:18.7 >/dev/null
+  postgres:19.0 >/dev/null
 
 for attempt in $(seq 1 60); do
   if docker exec "$CONTAINER_NAME" pg_isready -U "$DB_APP_OWNER_USER" -d "$DB_APP_NAME" >/dev/null 2>&1; then
@@ -184,7 +184,7 @@ docker run --rm --network "container:$CONTAINER_NAME" \
   -e DB_APP_OWNER_USER="$DB_APP_OWNER_USER" \
   -e DB_APP_OWNER_PASSWORD="$DB_APP_OWNER_PASSWORD" \
   -v "$REPO_ROOT/infra/k8s/base/ops/source/database/management-superuser:/opt/scripts/management:ro" \
-  node:24-slim \
+  node:26-slim \
   /bin/sh -ceu \
   'cp -R /opt/scripts/management /tmp/management; cd /tmp/management; npm install --silent; node create-super-admin.mjs --random-password'
 
