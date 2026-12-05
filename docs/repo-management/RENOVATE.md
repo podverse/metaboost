@@ -32,7 +32,7 @@ Podverse images (`ghcr.io/podverse/**`) are left to the publish and deploy flow.
 
 ### Node.js
 
-The minimum is Node.js 24 LTS. Node and `@types/node` move to even majors only (24, 26, 28, and so
+The minimum is Node.js 26 LTS. Node and `@types/node` move to even majors only (24, 26, 28, and so
 on). Odd majors (25, 27, 29) are Current releases that never become LTS, so Renovate does not
 propose them. See the [Node.js release schedule](https://github.com/nodejs/release#release-schedule).
 
