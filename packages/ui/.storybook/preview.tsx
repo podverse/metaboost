@@ -16,11 +16,13 @@ const themeToolbarItems = THEMES.map((value) => ({
 }));
 
 const preview: Preview = {
+  initialGlobals: {
+    theme: defaultTheme,
+  },
   globalTypes: {
     theme: {
       name: 'Theme',
       description: 'Theme for the canvas (from project THEMES)',
-      defaultValue: defaultTheme,
       toolbar: {
         icon: 'circlehollow',
         items: themeToolbarItems,
