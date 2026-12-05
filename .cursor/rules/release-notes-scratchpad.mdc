@@ -1,21 +1,22 @@
 ---
-description: Log shipped changes to the release scratchpad for later release notes
+description: Log shipped changes to a per-branch release scratchpad file for later release notes
 alwaysApply: true
 ---
 
 # Log changes to the release scratchpad
 
-When you finish a change to something that ships, append an entry to
-`release-notes/scratchpad.md` in the same working tree as the change, so the entry is committed
+When you finish a change to something that ships, append an entry to this branch's file under
+`release-notes/scratchpad/` in the same working tree as the change, so the entry is committed
 with it. Do this before your final response, without being asked.
 
+The file name is the branch name with `/` replaced by `-`, plus `.md`
+(`feature/play-start-spinner` → `release-notes/scratchpad/feature-play-start-spinner.md`).
+Later commits on the same branch append to that file. Do not edit another branch's file, and do
+not edit `release-notes/scratchpad.md` or `release-notes/scratchpad/README.md`.
+
 The scratchpad is raw material. **abcreleasenotes** later decides which entries reach the GitHub
-release notes, rewrites them for each audience, and removes the entries. Be more descriptive
-here than any release note would be, and do not decide the audience yourself.
-
-The file keeps this description line. It is not an entry. Append entries after it:
-
-`Unreleased change entries. abcreleasenotes moves them into release notes and removes them.`
+release notes, rewrites them for each audience, and deletes the entry files it consumed. Be more
+descriptive here than any release note would be, and do not decide the audience yourself.
 
 ## What gets an entry
 
@@ -27,7 +28,8 @@ change. When unsure, add the entry; abcreleasenotes can drop it.
 
 ## Entry format
 
-Append at the end of the file. One entry per change, separated by a blank line:
+Append at the end of the branch file. Create the file when it does not exist. One entry per
+change, separated by a blank line:
 
 ```markdown
 ## Short title of the change
@@ -46,13 +48,17 @@ secrets, account ids, and anything else **public-repo-no-secrets** forbids.
 
 A plan-set prompt that shares a phase with other prompts does not write the scratchpad. It puts
 its entry in its final message under "Release notes entry". The set's last prompt, which always
-runs alone, appends every such entry from `.artifacts/plan-runner/<set>/`.
+runs alone, appends every such entry from `.artifacts/plan-runner/<set>/` into this branch's
+file.
 
 ## Keeping it clean
 
-- Never edit or remove another change's entry, except during abcreleasenotes.
-- A merge conflict in the scratchpad keeps both sides.
-- The staging sync refuses while the scratchpad has entries. Run **abcreleasenotes** to clear
-  them. Do not remove entries any other way. Leave the description line.
+- Never edit or remove another branch's entry file, except during abcreleasenotes.
+- When `develop` deleted this branch's file after abcreleasenotes and the branch still has text
+  not covered by the version notes, keep the branch file on merge.
+- The staging sync refuses while any entry file remains (or a leftover
+  `release-notes/scratchpad.md` still has entries beyond the old description line). Run
+  **abcreleasenotes** to clear them; do not delete entry files any other way.
+- `release-notes/scratchpad/README.md` stays in git. Feature work does not edit it.
 
 Process: [abcreleasenotes skill](/.cursor/skills/abcreleasenotes/SKILL.md).
