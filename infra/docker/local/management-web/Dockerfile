@@ -1,4 +1,4 @@
-# Metaboost Management Web – local Docker (build from repo root). Node 24.
+# Metaboost Management Web – local Docker (build from repo root). Node 26.
 FROM node:26-slim
 
 WORKDIR /app
