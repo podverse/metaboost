@@ -106,7 +106,7 @@ test_valkey_up:
 	@docker rm -f $(TEST_VALKEY_CONTAINER) 2>/dev/null || true
 	@docker run -d --name $(TEST_VALKEY_CONTAINER) \
 		-p 127.0.0.1:$(TEST_KEYVALDB_PORT):6379 \
-		valkey/valkey:7-alpine valkey-server --requirepass test \
+		valkey/valkey:9-alpine valkey-server --requirepass test \
 	|| (echo "If bind failed: Metaboost dev uses 6479; test uses $(TEST_KEYVALDB_PORT). Check docker ps and free the port or set TEST_KEYVALDB_PORT."; exit 1)
 	@echo "Waiting for Valkey to be ready..."
 	@for i in 1 2 3 4 5 6 7 8 9 10; do \
