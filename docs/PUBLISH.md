@@ -167,9 +167,6 @@ truth for build versions on the **staging** line.
 - For exact-tag reservations via `version_override`, the workflow fails if the tag already exists (`422`).
 - `git ls-remote --tags` is only a smart-start hint to skip obvious gaps quickly.
 
-This plan set is tracked at
-[.llm/plans/completed/atomic-publish-version-reservation/00-EXECUTION-ORDER.md](/.llm/plans/completed/atomic-publish-version-reservation/00-EXECUTION-ORDER.md) as historical context.
-
 ## Deployment contract
 
 - This pipeline is **publish-first**; it does not apply Kubernetes manifests in-cluster or modify a
