@@ -19,7 +19,7 @@
 
 ## Technologies
 
-- Node.js 24+, TypeScript (strict), npm workspaces
+- Node.js 26+, TypeScript (strict), npm workspaces
 - Next.js, Express, PostgreSQL, TypeORM
 
 ## App Descriptions

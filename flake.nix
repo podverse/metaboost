@@ -1,5 +1,5 @@
 {
-  description = "Metaboost dev environment (Node 24)";
+  description = "Metaboost dev environment (Node 26)";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -11,7 +11,7 @@
       let
         pkgs = nixpkgs.legacyPackages.${system};
         buildInputs = with pkgs; [
-          nodejs_24
+          nodejs_26
           git
           kubectl
           kustomize

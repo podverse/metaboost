@@ -6,7 +6,7 @@ Authoritative AI rules: **`.cursor/`**, **`.cursorrules`**. Contributor policy a
 
 ## Stack
 
-- Node.js 24+ (see `.nvmrc`)
+- Node.js 26+ (see `.nvmrc`)
 - npm workspaces: `apps/api`, `apps/web`, `apps/web/sidecar`
 - TypeScript strict, ESM
 
