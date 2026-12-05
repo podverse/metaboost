@@ -13,7 +13,7 @@ HTTP API and Next.js app. Structure and tooling follow the repository standards 
 
 **Quick path (clone → running):** See [docs/QUICK-START.md](docs/QUICK-START.md) (Make + Docker for Postgres/Valkey, API and web on host).
 
-**With Nix (Linux / macOS):** If you use [direnv](https://direnv.net/), run `direnv allow` in the repo root once. The flake provides Node 24 and the shell loads automatically. Without direnv: `nix develop` to enter the dev shell.
+**With Nix (Linux / macOS):** If you use [direnv](https://direnv.net/), run `direnv allow` in the repo root once. The flake provides Node 26 and the shell loads automatically. Without direnv: `nix develop` to enter the dev shell.
 
 ```bash
 npm install

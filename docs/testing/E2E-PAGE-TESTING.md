@@ -16,7 +16,7 @@ outcomes via fixed seed data.
 
 ## Prerequisites
 
-- Node.js 24+, npm, Docker (Postgres, Valkey).
+- Node.js 26+, npm, Docker (Postgres, Valkey).
 - Nix users: run commands via `./scripts/nix/with-env <command>` from repo root.
 - Playwright browser binaries installed locally (e.g. `./scripts/nix/with-env npx playwright install chromium`).
 
