@@ -13,15 +13,15 @@ Podverse allowlists advisory **1117015** (`postcss` nested under `next`) in the 
 root overrides do not replace `next`'s nested `node_modules/postcss@8.4.31`. Metaboost keeps strict
 mode until an advisory is investigated and documented here.
 
-## Strict mode rationale (2026-06 review)
+## Strict mode rationale
 
 `bash scripts/lib/check-audit-gate.sh "" release` on the current lockfile:
 
-- **1117015 is not reported** — root `"postcss": "^8.5.10"` override appears sufficient for
-  Metaboost's lockfile layout (no Podverse-style nested postcss gap at review time).
-- **Release is still blocked** by other moderate+ advisories (for example `next`, `nodemailer`,
-  `typeorm`, `joi`, `qs`, `brace-expansion`, `ip-address`). Those require dependency upgrades or
-  targeted overrides — not silent allowlisting.
+- **1117015 is not reported** — parents already resolve postcss past the 8.5.10 fix.
+  `next@16.5.0` pins `postcss@8.5.23` and Vite asks for `postcss@^8.5.34`.
+- **The release gate is clear** on this lockfile. `npm audit --omit=dev` reports nothing at
+  moderate or higher. `minimatch` advisories reachable through `nodemon` are dev-only and
+  sit outside that gate.
 
 Do **not** copy Podverse's `1117015` allowlist unless investigation confirms the same nested
 `postcss` chain and documents why upgrades or overrides cannot fix it.
