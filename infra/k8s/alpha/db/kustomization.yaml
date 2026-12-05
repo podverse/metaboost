@@ -17,7 +17,7 @@ labels:
 
 images:
   - name: postgres
-    newTag: "18.3"
+    newTag: "18.7"
 
 # This patch applies the Tailscale configuration ONLY for this environment
 #patches:
