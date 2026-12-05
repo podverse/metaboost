@@ -1,4 +1,4 @@
-import webPush from 'web-push';
+import { sendNotification, setVapidDetails } from 'web-push';
 
 import type { BucketMessage, UserWebPushSubscription } from '@metaboost/orm';
 import {
@@ -18,7 +18,7 @@ function ensureVapidConfigured(): boolean {
     return false;
   }
   if (!vapidConfigured) {
-    webPush.setVapidDetails(vapid.contact, vapid.publicKey, vapid.privateKey);
+    setVapidDetails(vapid.contact, vapid.publicKey, vapid.privateKey);
     vapidConfigured = true;
   }
   return true;
@@ -71,7 +71,7 @@ export async function sendWebPushForNewBucketMessage(input: {
 
   const sendResults = await Promise.allSettled(
     subscriptions.map((sub: UserWebPushSubscription) =>
-      webPush.sendNotification(
+      sendNotification(
         {
           endpoint: sub.endpoint,
           keys: {
