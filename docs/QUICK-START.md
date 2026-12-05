@@ -7,7 +7,7 @@ Shortest path from a fresh clone to a running local instance. Two options: **API
 
 - **Docker** (required for both paths)
 - **Make**
-- **Node.js 24+** (only for “on host” path; e.g. `nvm use` or `direnv allow` if using the repo
+- **Node.js 26+** (only for “on host” path; e.g. `nvm use` or `direnv allow` if using the repo
   flake)
 
 ## LLM / editor guidance
