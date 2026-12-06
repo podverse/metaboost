@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs an abcplan request under plan-runner (sibling agent-tools checkout), one fresh Cursor
+# Runs an abcplan request under plan-runner (sibling org-shared checkout), one fresh Cursor
 # agent per step.
 #
 #   plan <slug>  Planning run. Reads .llm/plans/active/<slug>/00-REQUEST.md and writes the plan set
@@ -45,7 +45,7 @@ if ! printf '%s' "$slug" | grep -E -q '^[a-z0-9][a-z0-9-]*$'; then
 fi
 shift 2
 
-RUNNER_DIR="$(cd "$REPO_ROOT/.." && pwd)/agent-tools/plan-runner"
+RUNNER_DIR="$(cd "$REPO_ROOT/.." && pwd)/org-shared/agent-tools/plan-runner"
 RUNNER="$RUNNER_DIR/run-plan-set.mjs"
 TEMPLATE=".cursor/prompts/abcplan/plan-COPY-PASTA.md"
 ACTIVE_DIR=".llm/plans/active"
@@ -54,11 +54,11 @@ PLANNING_SET="abcplan-$slug"
 PLANNING_DIR="$ACTIVE_DIR/$PLANNING_SET"
 
 if [ ! -f "$RUNNER" ]; then
-  echo "plan-runner not found at $RUNNER. Clone agent-tools next to this repo." >&2
+  echo "plan-runner not found at $RUNNER. Clone org-shared next to this repo." >&2
   exit 1
 fi
 if [ ! -d "$RUNNER_DIR/node_modules" ]; then
-  echo "Install plan-runner first: npm --prefix ../agent-tools/plan-runner install" >&2
+  echo "Install plan-runner first: npm --prefix ../org-shared/agent-tools/plan-runner install" >&2
   exit 1
 fi
 if ! command -v node >/dev/null 2>&1; then
