@@ -18,7 +18,11 @@ div.root {
 }
 
 .rootSurface {
-  background-color: color-mix(in srgb, var(--border-color-tertiary) 15%, var(--background-color-tertiary));
+  background-color: color-mix(
+    in srgb,
+    var(--border-color-tertiary) 15%,
+    var(--background-color-tertiary)
+  );
 }
 
 // Reset first/last paragraph margins inside card content
