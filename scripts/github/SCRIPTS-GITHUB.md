@@ -2,24 +2,27 @@
 
 ## Labels
 
-Create or update all repository labels (idempotent):
+Label names, colors, and descriptions live in org-shared. Sync this repo from a checkout of that
+repo:
 
 ```bash
-gh auth login   # once, if not already authenticated
-./scripts/github/setup-all-labels.sh
+gh auth login
+../org-shared/labels/sync-labels.sh --repo podverse/metaboost
+../org-shared/labels/sync-labels.sh --apply --repo podverse/metaboost
 ```
 
-Labels include: GitHub defaults (bug, enhancement, etc.), area labels (apps, packages, docs, infra, ci, scripts, tools, i18n), workflow labels (blocked, security, dependencies, docker), and priority (priority:critical through priority:low). Running the script again updates color/description if they change; no duplicate labels are created.
+The script creates a missing label and updates a label whose color or description changed. When
+the repo has labels the org list does not define, the script prints them under "Not in the org
+list" and leaves them in place.
 
-If the repo has labels not defined in the script, the script lists them and asks whether to delete them. Deleting does not remove labels from existing issues or PRs (those keep the label); it only removes the label from the list available for new issues and PRs.
-
-Full label reference (name, color, description, usage): [docs/repo-management/GITHUB-LABELS.md](/docs/repo-management/GITHUB-LABELS.md).
+Who applies each label in this repo:
+[GITHUB-LABELS.md](/docs/repo-management/GITHUB-LABELS.md).
 
 ## Vulnerability scanner
 
-[`.github/workflows/vulnerability-scanner.yml`](/.github/workflows/vulnerability-scanner.yml) creates
-issues with `security`, `dependencies`, and `priority:*` labels when npm audit reports new
-advisories. Ensure those labels exist (`setup-all-labels.sh`) before the first scheduled run.
+[`.github/workflows/vulnerability-scanner.yml`](/.github/workflows/vulnerability-scanner.yml)
+creates issues with `security`, `dependencies`, and `priority:*` labels when npm audit reports new
+advisories. Sync labels from org-shared before the first scheduled run.
 
 ## Workflow YAML
 
@@ -28,4 +31,7 @@ When editing files under `.github/workflows/`, follow
 
 ## PR labeler
 
-If `.github/workflows/pr-labeler.yml` is present, opened/updated PRs are automatically labeled from changed paths (e.g. `apps/*` → apps, `packages/*` → packages, `scripts/*` → scripts, `tools/*` → tools; paths containing `/i18n/` get i18n). Ensure labels exist first by running `setup-all-labels.sh`.
+If `.github/workflows/pr-labeler.yml` is present, opened and updated pull requests are labeled
+from changed paths (`apps/` → `apps`, `packages/` → `packages`, `docs/` → `docs`, `infra/` →
+`infra`, `.github/` → `ci`, `scripts/` → `scripts`, `tools/` → `tools`, and a path containing
+`/i18n/` → `i18n`). Sync labels from org-shared first.

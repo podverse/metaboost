@@ -14,6 +14,9 @@ package-lock.json
 
 # Shared guidance submodule. Prettier reads only this file and the root .gitignore, so without this
 # entry `prettier --write .` rewrites that repo's files from inside this checkout.
-llm-guidance/
+org-shared/
+
+# Symlink to the installed org token CSS. Formatting it would rewrite that package.
+packages/ui/src/styles/_org-tokens-css.scss
 **/i18n/**/*.json
 packages/metaboost-signing/fixtures/**

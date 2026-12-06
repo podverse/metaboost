@@ -7,7 +7,7 @@
 .submitError {
   margin: 0;
   font-size: $font-size-sm;
-  color: var(--color-error);
+  color: var(--text-color-danger);
 }
 
 .links {
@@ -15,12 +15,12 @@
   font-size: $font-size-sm;
 
   a {
-    color: var(--color-primary);
+    color: var(--border-color-primary);
     text-decoration: none;
     transition: color $transition-fast;
 
     &:hover {
-      color: var(--color-primary-hover);
+      color: var(--text-color-link-hover);
       text-decoration: underline;
     }
   }

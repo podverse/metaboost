@@ -106,7 +106,14 @@ targets develop (on open/update) and when a maintainer comments **/test** on a P
 
 **Alpha publish:** Merging to the `alpha` branch runs the Publish Alpha workflow and pushes Docker images (api, web, web-sidecar) to GHCR. See [docs/PUBLISH.md](docs/PUBLISH.md).
 
-**GitHub labels:** Run `./scripts/github/setup-all-labels.sh` to create or update repo labels (requires `gh auth login`). See [scripts/github/SCRIPTS-GITHUB.md](scripts/github/SCRIPTS-GITHUB.md) and [docs/repo-management/GITHUB-LABELS.md](docs/repo-management/GITHUB-LABELS.md). For one-time repo setup (labels, branch protection, default branch), see [docs/repo-management/GITHUB-SETUP.md](docs/repo-management/GITHUB-SETUP.md). Dependency update policy and Renovate (npm, Docker, Kubernetes, Actions; Node LTS ≥ 24): [docs/repo-management/RENOVATE.md](docs/repo-management/RENOVATE.md).
+**GitHub labels:** Sync from a sibling org-shared checkout with
+`../org-shared/labels/sync-labels.sh --repo podverse/metaboost`. See
+[scripts/github/SCRIPTS-GITHUB.md](scripts/github/SCRIPTS-GITHUB.md) and
+[docs/repo-management/GITHUB-LABELS.md](docs/repo-management/GITHUB-LABELS.md). For one-time repo
+setup (labels, branch protection, default branch), see
+[docs/repo-management/GITHUB-SETUP.md](docs/repo-management/GITHUB-SETUP.md). Dependency update
+policy and Renovate (npm, Docker, Kubernetes, Actions; Node LTS ≥ 24):
+[docs/repo-management/RENOVATE.md](docs/repo-management/RENOVATE.md).
 
 ## LLM / Cursor
 

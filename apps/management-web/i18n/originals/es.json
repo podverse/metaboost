@@ -676,9 +676,9 @@
     "themeSelector": {
       "groupAriaLabel": "Tema",
       "useThemeAriaLabel": "Usar tema {theme}",
-      "light": "Claro",
-      "dark": "Oscuro",
-      "dracula": ""
+      "graphite": "Grafito",
+      "graphite-light": "Grafito claro",
+      "dracula": "Drácula"
     },
     "passwordStrength": {
       "hint": "Usa al menos {minLength} caracteres e incluye una mezcla de letras, números y símbolos",

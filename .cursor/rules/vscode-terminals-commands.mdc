@@ -1,20 +1,23 @@
 ---
-description: When giving operator commands, name the matching .vscode/terminals.json tab to run them in.
+description: When giving operator commands, name the matching terminals.json tab to run them in.
 alwaysApply: true
 ---
 
 # Label commands with VS Code terminal tabs
 
-When you give the operator a command, name the terminal tab it belongs in. Use the exact `name`
-string from this repo’s [`.vscode/terminals.json`](/.vscode/terminals.json) when MetaBoost is
-opened alone: **Root**, **Dev**, **Docker**, **Tools**. Do not invent a tab name that is not in
-that file. If no existing tab fits a recurring workflow, add one to `terminals.json` (same
-`name` / `description` style) rather than leaving the command unlabeled.
+When you give the operator a command, name the terminal tab it belongs in. The only terminals
+file is `org-shared/.vscode/terminals.json`. The shared workspace is
+`org-shared/org.code-workspace`. Use the exact `name` string from that file: **Metaboost Root**,
+**Metaboost Dev**, **Metaboost Docker**, **Metaboost Tools**. Do not add a `terminals.json` in
+this repo. Do not invent a tab name that is not in the org-shared file. If no existing tab fits
+a recurring workflow, add it there (same `name` / `description` style).
 
-When Podverse and MetaBoost are in the same window (`pv.code-workspace`), the shared list is
-Podverse’s `.vscode/terminals.json`. Use the prefixed names there: **Metaboost Root**,
-**Metaboost Dev**, **Metaboost Docker**, **Metaboost Tools**. Do not send MetaBoost commands to
-Podverse **Docker** or **Dev**.
+Opening this repo alone does not load those tabs. They load when
+`org-shared/org.code-workspace` is open.
+
+For a command in this repo, a shared skill that says **Root**, **Dev**, **Docker**, or **Tools**
+means **Metaboost Root**, **Metaboost Dev**, **Metaboost Docker**, or **Metaboost Tools**. Do not
+send MetaBoost commands to Podverse **Docker** or **Dev**.
 
 ## How to present
 
@@ -25,22 +28,22 @@ Podverse **Docker** or **Dev**.
 
 ## Tabs
 
-- **Root** / **Metaboost Root** — one-shots from the repo root: git, make, `npm run lint`,
+- **Metaboost Root** — one-shots from the repo root: git, make, `npm run lint`,
   `npm run test:unit`. E2E stays a `make` target (`make e2e_test_web_report_spec`,
   `make e2e_test_management_web_report_spec`, and the other `e2e_*` targets). Not a leave-running
   server.
-- **Dev** / **Metaboost Dev** — leave running: `npm run dev:all:watch` (api, management-api, web,
+- **Metaboost Dev** — leave running: `npm run dev:all:watch` (api, management-api, web,
   management-web, sidecars, package watchers, storybook). Narrower leave-running: `npm run
   dev:all` (api, web, both sidecars, storybook). Not for tests.
-- **Docker** / **Metaboost Docker** — one-shots: `make local_clean_env_setup_infra_up`, `make
+- **Metaboost Docker** — one-shots: `make local_clean_env_setup_infra_up`, `make
   local_management_superuser_create`, `make local_infra_up` (containers stay up after the target
   returns), `make local_db_init`, `make local_setup`, `make test_deps`, `make local_down`.
-- **Tools** / **Metaboost Tools** — leave running, when Dev is not already serving it: `npm run
+- **Metaboost Tools** — leave running, when Metaboost Dev is not already serving it: `npm run
   storybook`. One-shots: `npm run build -w @metaboost/generate-data`, then
   `npm run generate:both -w @metaboost/generate-data` or another `generate:*` script on that
   package.
 
-Commands run from the MetaBoost repo root. If `terminals.json` changes, match its current `name`
-and `description` values.
+Commands run from the MetaBoost repo root. If `org-shared/.vscode/terminals.json` changes, match
+its current `name` and `description` values.
 
 `autorun` stays false. Do not put a server start in a terminal's `command`.

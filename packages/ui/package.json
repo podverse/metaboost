@@ -26,6 +26,7 @@
   },
   "dependencies": {
     "@metaboost/helpers": "*",
+    "@podverse/org-tokens": "^0.1.0",
     "recharts": "^3.10.1"
   },
   "peerDependencies": {

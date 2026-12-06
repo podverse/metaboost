@@ -50,16 +50,16 @@ git checkout develop
 git worktree add ../metaboost_feature_my_feature feature/my-feature
 ```
 
-A new worktree does not populate the llm-guidance submodule. The symlinks under `.cursor/` are
+A new worktree does not populate the org-shared submodule. The symlinks under `.cursor/` are
 already committed. From the new worktree root, before agent work in that window:
 
 ```bash
 git submodule update --init --recursive
 ```
 
-`llm-guidance/MARKER` should be readable after that. Run the same command again after a later
+`org-shared/llm/MARKER` should be readable after that. Run the same command again after a later
 pull in that worktree changes the recorded commit.
-`./llm-guidance/link-into-consumer.sh` is for a shared file that was added or removed.
+`./org-shared/llm/link-into-consumer.sh` is for a shared file that was added or removed.
 
 Create a new branch at the same time:
 
@@ -108,7 +108,7 @@ cursor --new-window ../metaboost_feature_<slug_underscored>
 Leave out the `mkdir` and `mv` lines when the set is already committed on the base.
 
 **Block 2 — Root tab of the worktree's window.** A new worktree does not populate
-`llm-guidance`. Start with the submodule checkout. A set that edits product code also sets up
+`org-shared`. Start with the submodule checkout. A set that edits product code also sets up
 env and installs dependencies. A guidance-only set can stop after the submodule line.
 
 ```bash
@@ -120,12 +120,12 @@ make local_env_setup
 ```
 
 Use `run <slug>` instead of `plan <slug>` when the set is already planned. A plain plan set uses
-`node ../agent-tools/plan-runner/run-plan-set.mjs <slug>`. `npm run deps:init` reinstalls
+`node ../org-shared/agent-tools/plan-runner/run-plan-set.mjs <slug>`. `npm run deps:init` reinstalls
 workspace dependencies and builds packages.
 
-`llm-guidance/MARKER` should be readable after the submodule command. Run that command again
+`org-shared/llm/MARKER` should be readable after the submodule command. Run that command again
 after a later pull in that worktree changes the recorded commit.
-`./llm-guidance/link-into-consumer.sh` is for a shared file that was added or removed. Repo-local
+`./org-shared/llm/link-into-consumer.sh` is for a shared file that was added or removed. Repo-local
 skills that replaced a shared symlink stay in place; the linker reports them as conflicts.
 
 ### Base and scope
@@ -180,7 +180,7 @@ When the operator asks to remove worktrees, the commands run from the primary ch
 `git pull` on `develop` first when that checkout is behind `origin/develop`. Omit `develop`,
 omit any worktree the operator did not ask to remove, and omit remote deletes.
 
-Give `../llm-guidance/scripts/remove-worktree.sh`. That is the llm-guidance repo beside this
+Give `../org-shared/llm/scripts/remove-worktree.sh`. That is the org-shared repo beside this
 checkout. `git worktree remove` stops when the worktree has a submodule checked out. The
 script removes that kind of worktree and leaves the primary checkout's submodules in place.
 It stops when the worktree has uncommitted or untracked files, or a submodule commit that is
@@ -191,7 +191,7 @@ current tip.
 ```bash
 cd /Users/mitcheldowney/repos/pv/metaboost
 git pull
-../llm-guidance/scripts/remove-worktree.sh --delete-branch ../metaboost_feature_my_feature
+../org-shared/llm/scripts/remove-worktree.sh --delete-branch ../metaboost_feature_my_feature
 ```
 
 Several worktrees are extra path arguments on that same command. Do not paste

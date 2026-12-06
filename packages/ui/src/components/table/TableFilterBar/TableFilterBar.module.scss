@@ -29,14 +29,14 @@
   width: $size-lg;
   height: $size-lg;
   padding: 0;
-  color: var(--color-text);
-  background-color: var(--color-bg);
-  border: $border-width solid var(--color-border);
+  color: var(--text-color-primary);
+  background-color: var(--background-color-primary);
+  border: $border-width solid var(--border-color-tertiary);
   border-radius: $radius-sm;
   cursor: pointer;
 
   &:hover {
-    background-color: var(--color-border);
+    background-color: var(--border-color-tertiary);
   }
 
   @include focus-ring;
@@ -50,8 +50,8 @@
   min-width: $dropdown-panel-min-width-lg;
   margin-top: $space-1;
   padding: $space-3;
-  background-color: var(--color-bg);
-  border: $border-width solid var(--color-border);
+  background-color: var(--background-color-primary);
+  border: $border-width solid var(--border-color-tertiary);
   border-radius: $radius-sm;
   box-shadow: $shadow-dropdown;
 }
@@ -60,7 +60,7 @@
   margin: 0 0 $space-2;
   font-size: $font-size-sm;
   font-weight: $font-weight-semibold;
-  color: var(--color-text);
+  color: var(--text-color-primary);
 }
 
 .checkboxList {
@@ -74,7 +74,7 @@
   align-items: center;
   gap: $space-2;
   font-size: $font-size-sm;
-  color: var(--color-text);
+  color: var(--text-color-primary);
   cursor: pointer;
 
   span {
@@ -91,7 +91,7 @@
   /* Restore visible checkbox (reset strips appearance/border/background from all inputs) */
   -webkit-appearance: checkbox;
   appearance: checkbox;
-  border: $border-width solid var(--color-border);
-  background-color: var(--color-bg);
-  accent-color: var(--color-primary);
+  border: $border-width solid var(--border-color-tertiary);
+  background-color: var(--background-color-primary);
+  accent-color: var(--border-color-primary);
 }

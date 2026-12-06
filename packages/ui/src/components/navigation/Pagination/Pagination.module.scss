@@ -31,7 +31,7 @@ $pagination-gap: $space-1;
 }
 
 .iconButton {
-  color: var(--color-primary);
+  color: var(--border-color-primary);
   font: inherit;
   border: none;
   background: transparent;
@@ -40,11 +40,11 @@ $pagination-gap: $space-1;
 }
 
 .iconButton:hover {
-  background: var(--color-border);
+  background: var(--border-color-tertiary);
 }
 
 .iconButtonDisabled {
-  color: var(--color-text-muted);
+  color: var(--text-color-secondary);
   cursor: not-allowed;
 }
 
@@ -68,7 +68,7 @@ $pagination-gap: $space-1;
 }
 
 .pageLink {
-  color: var(--color-primary);
+  color: var(--border-color-primary);
   text-decoration: none;
 }
 
@@ -80,12 +80,12 @@ button.pageLink {
 }
 
 .pageLink:hover {
-  background: var(--color-border);
+  background: var(--border-color-tertiary);
 }
 
 .pageCurrent {
   font-weight: $font-weight-semibold;
-  background: var(--color-border);
+  background: var(--border-color-tertiary);
 }
 
 .goToPageWrap {
@@ -98,14 +98,14 @@ button.pageLink {
   padding: $space-2 $space-4;
   font-size: $font-size-sm;
   font-family: inherit;
-  color: var(--color-primary);
+  color: var(--border-color-primary);
   background: transparent;
   border-radius: $radius-sm;
   cursor: pointer;
 }
 
 .goToPageButton:hover {
-  background: var(--color-border);
+  background: var(--border-color-tertiary);
 }
 
 .goToPageTitle {
@@ -117,7 +117,7 @@ button.pageLink {
 .goToPageRange {
   margin: $space-2 0 $space-4;
   font-size: $font-size-sm;
-  color: var(--color-text-muted);
+  color: var(--text-color-secondary);
 }
 
 .goToPageActions {

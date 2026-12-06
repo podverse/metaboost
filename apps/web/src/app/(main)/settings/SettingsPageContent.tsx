@@ -313,8 +313,8 @@ export function SettingsPageContent({ initialUser, activeTab }: SettingsPageCont
               <ThemeSelector
                 label={tSettings('theme')}
                 labels={{
-                  light: tTheme('light'),
-                  dark: tTheme('dark'),
+                  graphite: tTheme('graphite'),
+                  'graphite-light': tTheme('graphite-light'),
                   dracula: tTheme('dracula'),
                   groupAriaLabel: tTheme('groupAriaLabel'),
                 }}

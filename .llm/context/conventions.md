@@ -68,7 +68,8 @@ See [docs/development/tooling/DOCS-DEVELOPMENT-TOOLING-IMPORT-SPECIFIERS.md](/do
 
 **Templates**: Use appropriate templates for different work types when available.
 
-**Labels**: See [docs/repo-management/GITHUB-LABELS.md](/docs/repo-management/GITHUB-LABELS.md) for the complete reference.
+**Labels**: Who applies them is [GITHUB-LABELS.md](/docs/repo-management/GITHUB-LABELS.md).
+Names and colors are in org-shared.
 
 ## Error handling
 

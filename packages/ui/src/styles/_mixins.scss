@@ -37,7 +37,7 @@
 // Focus ring for keyboard users (a11y). Use on buttons, triggers, links.
 @mixin focus-ring {
   &:focus-visible {
-    outline: $focus-outline-width solid var(--color-primary);
+    outline: $focus-outline-width solid var(--border-color-primary);
     outline-offset: $focus-outline-offset;
   }
 }
