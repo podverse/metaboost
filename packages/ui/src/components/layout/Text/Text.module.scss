@@ -2,17 +2,17 @@
 
 .muted {
   font-size: $font-size-sm;
-  color: var(--color-text-muted);
+  color: var(--text-color-secondary);
 }
 
 .error {
   font-size: $font-size-sm;
-  color: var(--color-error);
+  color: var(--text-color-danger);
 }
 
 .success {
   font-size: $font-size-sm;
-  color: var(--color-success);
+  color: var(--text-color-success);
 }
 
 .sm {

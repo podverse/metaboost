@@ -6,7 +6,7 @@
 div.root {
   min-width: 0; // allow shrinking inside flex so content doesn't overflow
   padding: $space-5 $space-5;
-  background-color: var(--color-bg-muted);
+  background-color: var(--background-color-tertiary);
   border-radius: $radius-md;
 }
 
@@ -14,11 +14,11 @@ div.root {
   margin: 0 0 $space-4;
   font-size: $font-size-lead;
   font-weight: $font-weight-semibold;
-  color: var(--color-text);
+  color: var(--text-color-primary);
 }
 
 .rootSurface {
-  background-color: color-mix(in srgb, var(--color-border) 15%, var(--color-bg-muted));
+  background-color: color-mix(in srgb, var(--border-color-tertiary) 15%, var(--background-color-tertiary));
 }
 
 // Reset first/last paragraph margins inside card content

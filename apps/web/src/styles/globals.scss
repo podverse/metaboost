@@ -1,8 +1,9 @@
 // App-specific global styles. Layout and theme SCSS from @metaboost/ui.
 // Keep to a minimum; prefer reusable components with their own module SCSS.
+// Themes load first so the org token import stays ahead of other rules.
+@use '@metaboost/ui/styles/themes';
 @use '@metaboost/ui/styles/variables' as *;
 @use '@metaboost/ui/styles/reset';
-@use '@metaboost/ui/styles/themes';
 
 html {
   box-sizing: border-box;
@@ -22,7 +23,7 @@ body {
   font-family: $font-family-base;
 }
 
-// Ensure theme wrapper (ThemeProvider’s [data-theme] div) fills viewport so
+// Ensure theme wrapper (ThemeProvider’s [data-ui-theme] div) fills viewport so
 // height: 100% chain works for AppView and center-in-viewport layouts.
 body > * {
   height: 100%;

@@ -20,10 +20,10 @@ type is exported from the component `index.ts` and from `packages/ui/src/index.t
 
 ## `labels` objects
 
-- `ThemeSelectorLabels`: `light` "Light", `dark` "Dark", `dracula` "Dracula", `groupAriaLabel`
-  "Theme", from `ui.themeSelector`. Optional `label` is the caller's own string (`settings.theme`
-  "Theme" on the settings pages), not a `ui.themeSelector` key. `aria-label` is
-  `label ?? labels.groupAriaLabel`.
+- `ThemeSelectorLabels`: `graphite` "Graphite", `graphite-light` "Graphite Light", `dracula`
+  "Dracula", `groupAriaLabel` "Theme", from `ui.themeSelector`. Optional `label` is the caller's
+  own string (`settings.theme` "Theme" on the settings pages), not a `ui.themeSelector` key.
+  `aria-label` is `label ?? labels.groupAriaLabel`.
 - `NavBarLabels`: `logout` "Logout", `logIn` "Log in", `userMenuAria` "User menu", from
   `ui.header`. `emptyUserLabel` is `ui.header.emptyUserLabel`. The value is "—" (U+2014 EM DASH).
 - `RateLimitModalLabels`: `title`, `body`, and `closeAriaLabel`, all plain strings. `title` is

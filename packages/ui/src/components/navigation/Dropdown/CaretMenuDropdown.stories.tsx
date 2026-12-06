@@ -74,7 +74,7 @@ export const VerticallyCenteredInTallRow: Story = {
       <div
         style={{
           alignItems: 'stretch',
-          border: '1px dashed var(--color-border, #555)',
+          border: '1px dashed var(--border-color-tertiary)',
           display: 'flex',
           gap: '1rem',
           minHeight: '4rem',

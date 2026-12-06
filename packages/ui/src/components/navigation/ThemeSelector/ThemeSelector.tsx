@@ -1,17 +1,12 @@
 'use client';
 
 import { useTheme } from '../../../contexts/ThemeContext/index';
-import type { Theme } from '../../../lib/settingsCookie';
-import { THEMES } from '../../../lib/settingsCookie';
+import { isTheme, THEMES } from '../../../lib/settingsCookie';
 import { Select } from '../../form/Select/index';
 
-function isTheme(value: string): value is Theme {
-  return THEMES.includes(value as Theme);
-}
-
 export type ThemeSelectorLabels = {
-  light: string;
-  dark: string;
+  graphite: string;
+  'graphite-light': string;
   dracula: string;
   groupAriaLabel: string;
 };

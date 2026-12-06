@@ -10,10 +10,10 @@
 .card {
   display: block;
   padding: $space-5;
-  border: $border-width solid var(--color-border);
+  border: $border-width solid var(--border-color-tertiary);
   border-radius: $radius-md;
-  background-color: var(--color-bg-muted);
-  color: var(--color-text);
+  background-color: var(--background-color-tertiary);
+  color: var(--text-color-primary);
   text-decoration: none;
   transition:
     background-color $transition-fast,
@@ -21,8 +21,8 @@
   @include focus-ring;
 
   &:hover {
-    background-color: var(--color-bg);
-    border-color: var(--color-primary);
+    background-color: var(--background-color-primary);
+    border-color: var(--border-color-primary);
   }
 }
 
@@ -34,5 +34,5 @@
 
 .cardDescription {
   margin: 0;
-  color: var(--color-text-muted);
+  color: var(--text-color-secondary);
 }

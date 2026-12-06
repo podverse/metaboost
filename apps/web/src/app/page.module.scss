@@ -5,12 +5,12 @@
 }
 
 .lead {
-  color: var(--color-text);
+  color: var(--text-color-primary);
   font-size: $font-size-lead;
 }
 
 .meta {
-  color: var(--color-text-muted);
+  color: var(--text-color-secondary);
   font-size: $font-size-sm;
   margin-top: $space-4;
 }

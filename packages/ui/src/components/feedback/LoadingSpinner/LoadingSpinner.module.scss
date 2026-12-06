@@ -2,7 +2,7 @@
 
 .wrapper {
   display: inline-block;
-  color: var(--color-border);
+  color: var(--border-color-tertiary);
   vertical-align: middle;
 }
 
@@ -23,5 +23,5 @@
 }
 
 .wrapperPrimary {
-  color: var(--color-primary);
+  color: var(--border-color-primary);
 }

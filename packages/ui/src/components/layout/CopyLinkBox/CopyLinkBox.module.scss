@@ -2,7 +2,7 @@
 
 .root {
   padding: $space-3;
-  background: var(--color-bg-muted);
+  background: var(--background-color-tertiary);
   border-radius: $radius-sm;
 }
 
@@ -22,8 +22,8 @@
   padding: $space-2 $space-3;
   font-size: $font-size-sm;
   font-family: inherit;
-  border: $border-width solid var(--color-border);
+  border: $border-width solid var(--border-color-tertiary);
   border-radius: $radius-sm;
-  background: var(--color-bg);
-  color: var(--color-text);
+  background: var(--background-color-primary);
+  color: var(--text-color-primary);
 }

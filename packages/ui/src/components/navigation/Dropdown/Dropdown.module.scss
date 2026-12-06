@@ -15,9 +15,9 @@
   padding: $space-3;
   font-size: $font-size-base;
   font-family: inherit;
-  color: var(--color-text);
-  background-color: var(--color-bg);
-  border: $border-width solid var(--color-border);
+  color: var(--text-color-primary);
+  background-color: var(--background-color-primary);
+  border: $border-width solid var(--border-color-tertiary);
   border-radius: $radius-sm;
   cursor: pointer;
 
@@ -33,17 +33,17 @@
   min-height: 2rem;
   padding: 0.125rem $space-1;
   font-size: $font-size-sm;
-  color: var(--color-text-muted);
-  background-color: var(--color-bg);
-  border: $border-width solid var(--color-border);
+  color: var(--text-color-secondary);
+  background-color: var(--background-color-primary);
+  border: $border-width solid var(--border-color-tertiary);
   border-radius: $radius-sm;
 
   &:hover {
-    background-color: color-mix(in srgb, var(--color-border) 35%, transparent);
+    background-color: color-mix(in srgb, var(--border-color-tertiary) 35%, transparent);
   }
 
   &:active {
-    background-color: color-mix(in srgb, var(--color-border) 55%, transparent);
+    background-color: color-mix(in srgb, var(--border-color-tertiary) 55%, transparent);
   }
 }
 
@@ -57,7 +57,7 @@
   border-bottom: 2px solid transparent;
   border-radius: 0;
   box-sizing: border-box;
-  color: var(--color-text-muted);
+  color: var(--text-color-secondary);
   cursor: pointer;
   display: inline-flex;
   font-family: inherit;
@@ -72,7 +72,7 @@
   padding: 0 0 $space-1;
 
   &:hover {
-    color: var(--color-text);
+    color: var(--text-color-primary);
   }
 
   &:active {
@@ -100,7 +100,7 @@
   border-bottom: 2px solid transparent;
   border-radius: 0;
   box-sizing: border-box;
-  color: var(--color-text-muted);
+  color: var(--text-color-secondary);
   cursor: pointer;
   display: inline-flex;
   font-family: inherit;
@@ -115,7 +115,7 @@
   padding: $space-1;
 
   &:hover {
-    color: var(--color-text);
+    color: var(--text-color-primary);
   }
 
   &:active {
@@ -139,7 +139,7 @@
   border: none;
   border-radius: $radius-sm;
   box-sizing: border-box;
-  color: var(--color-chip-text);
+  color: var(--text-color-secondary);
   cursor: pointer;
   display: inline-flex;
   font-family: inherit;
@@ -151,7 +151,7 @@
   padding: $space-2 $space-4;
 
   &:hover {
-    color: var(--color-text);
+    color: var(--text-color-primary);
   }
 
   &:active {
@@ -166,7 +166,7 @@
   i,
   svg {
     align-self: center;
-    color: var(--color-text-muted);
+    color: var(--text-color-secondary);
     display: block;
     flex-shrink: 0;
     font-size: $font-size-sm;
@@ -177,7 +177,7 @@
 }
 
 .itemSelected {
-  background-color: var(--color-border);
+  background-color: var(--border-color-tertiary);
 }
 
 .panel {
@@ -188,8 +188,8 @@
   min-width: $dropdown-panel-min-width;
   margin-top: $space-1;
   padding: $space-1 0;
-  background-color: var(--color-bg);
-  border: $border-width solid var(--color-border);
+  background-color: var(--background-color-primary);
+  border: $border-width solid var(--border-color-tertiary);
   border-radius: $radius-sm;
   box-shadow: $shadow-dropdown;
 }
@@ -209,7 +209,7 @@
 }
 
 .dropdownMenuCheckboxLabel {
-  color: var(--color-text);
+  color: var(--text-color-primary);
   font-size: $font-size-sm;
 }
 
@@ -220,14 +220,14 @@
   font-size: $font-size-sm;
   font-family: inherit;
   text-align: left;
-  color: var(--color-text);
+  color: var(--text-color-primary);
   background: none;
   border: none;
   cursor: pointer;
 
   &:hover,
   &:focus {
-    background-color: var(--color-border);
+    background-color: var(--border-color-tertiary);
   }
 
   @include focus-ring;
@@ -241,14 +241,14 @@
   font-size: $font-size-sm;
   text-align: left;
   text-decoration: none;
-  color: var(--color-text);
+  color: var(--text-color-primary);
   box-sizing: border-box;
 
   &:hover,
   &:focus {
-    color: var(--color-text);
+    color: var(--text-color-primary);
     text-decoration: none;
-    background-color: var(--color-border);
+    background-color: var(--border-color-tertiary);
   }
 
   @include focus-ring;

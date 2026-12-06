@@ -22,7 +22,7 @@ export const Default: Story = {
 
 export const InsideLink: Story = {
   render: (args) => (
-    <a href="#back" style={{ color: 'var(--color-primary)', textDecoration: 'none' }}>
+    <a href="#back" style={{ color: 'var(--border-color-primary)', textDecoration: 'none' }}>
       <BackToButton {...args} />
     </a>
   ),

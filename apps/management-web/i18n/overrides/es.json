@@ -676,8 +676,8 @@
     "themeSelector": {
       "groupAriaLabel": "",
       "useThemeAriaLabel": "",
-      "light": "",
-      "dark": "",
+      "graphite": "",
+      "graphite-light": "",
       "dracula": ""
     },
     "passwordStrength": {

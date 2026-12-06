@@ -11,7 +11,7 @@
   min-width: 32rem;
   border-collapse: collapse;
   font-size: $font-size-base;
-  color: var(--color-text);
+  color: var(--text-color-primary);
 }
 
 .body {
@@ -24,9 +24,9 @@
   padding: $space-3 $space-4;
   text-align: left;
   font-weight: $font-weight-semibold;
-  color: var(--color-text);
-  border-bottom: $border-width solid var(--color-border);
-  background-color: var(--color-bg);
+  color: var(--text-color-primary);
+  border-bottom: $border-width solid var(--border-color-tertiary);
+  background-color: var(--background-color-primary);
   white-space: nowrap;
 }
 
@@ -43,14 +43,14 @@
   text-align: left;
   font: inherit;
   font-weight: $font-weight-semibold;
-  color: var(--color-text);
+  color: var(--text-color-primary);
   background: none;
   border: none;
   cursor: pointer;
   white-space: nowrap;
 
   &:hover {
-    color: var(--color-primary);
+    color: var(--border-color-primary);
   }
 }
 
@@ -65,7 +65,7 @@
 
 .cell {
   padding: $space-3 $space-4;
-  border-bottom: $border-width solid var(--color-border);
+  border-bottom: $border-width solid var(--border-color-tertiary);
   vertical-align: middle;
   white-space: nowrap;
 }

@@ -172,9 +172,12 @@ export type {
 export { Text } from './components/layout/Text/index';
 export type { TextProps, TextSize, TextVariant } from './components/layout/Text/index';
 export {
+  DEFAULT_THEME,
+  DOCUMENT_THEME,
   getLocaleFromSettingsCookieValue,
   getSettingsFromCookieValue,
   getThemeFromSettingsCookieValue,
+  isTheme,
   THEMES,
 } from './lib/settingsCookie';
 export type { Theme } from './lib/settingsCookie';

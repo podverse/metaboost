@@ -1,7 +1,7 @@
 @use '../../../styles/variables' as *;
 
 .container {
-  border: $border-width solid var(--color-border);
+  border: $border-width solid var(--border-color-tertiary);
   border-radius: $radius-sm;
   padding: $space-3;
   width: 100%;
@@ -43,12 +43,12 @@
 }
 
 .containerError {
-  border-color: var(--color-error);
+  border-color: var(--text-color-danger);
 }
 
 .error {
   display: block;
   margin-top: $space-2;
   font-size: $font-size-sm;
-  color: var(--color-error);
+  color: var(--text-color-danger);
 }

@@ -1,0 +1,21 @@
+// Properties the org theme palette does not define. One block per MetaBoost theme.
+// Loaded after @podverse/org-tokens so these names are not replaced by that file.
+
+:root,
+[data-ui-theme='graphite-light'] {
+  --color-overlay-backdrop: rgb(0 0 0 / 0.15);
+  --color-overlay-backdrop-opaque: rgb(0 0 0 / 0.92);
+  --textarea-min-rows: 6;
+}
+
+[data-ui-theme='graphite'] {
+  --color-overlay-backdrop: rgb(0 0 0 / 0.4);
+  --color-overlay-backdrop-opaque: rgb(0 0 0 / 0.95);
+  --textarea-min-rows: 6;
+}
+
+[data-ui-theme='dracula'] {
+  --color-overlay-backdrop: rgb(0 0 0 / 0.4);
+  --color-overlay-backdrop-opaque: rgb(0 0 0 / 0.95);
+  --textarea-min-rows: 6;
+}
