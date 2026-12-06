@@ -72,10 +72,11 @@ To run with auto-rebuild on file changes:
 npm run dev:all:watch
 ```
 
-### With Podverse and shared feeds (org-dev-env)
+### With Podverse and shared feeds (org-shared/dev-env)
 
-The sibling [org-dev-env](https://github.com/podverse/org-dev-env) checkout (`../org-dev-env`) brings
-up MetaBoost and Podverse together on Path A. It serves one generated set of feeds on
+The [org-shared dev stack](https://github.com/podverse/org-shared/tree/main/dev-env)
+(`../org-shared/dev-env`) brings up MetaBoost and Podverse together on Path A. It serves one
+generated set of feeds on
 `localhost:4300`, writes the `dev-env.env` home override (`API_RSS_ALLOW_LOOPBACK`), and seeds
 MetaBoost RSS buckets whose ids match each feed's `podcast:metaBoost` tag
 (`make local_generate_data` with `--manifest`). See its README for the make targets.
