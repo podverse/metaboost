@@ -120,7 +120,7 @@ make local_env_setup
 ```
 
 Use `run <slug>` instead of `plan <slug>` when the set is already planned. A plain plan set uses
-`node ../agent-tools/plan-runner/run-plan-set.mjs <slug>`. `npm run deps:init` reinstalls
+`node ../org-shared/agent-tools/plan-runner/run-plan-set.mjs <slug>`. `npm run deps:init` reinstalls
 workspace dependencies and builds packages.
 
 `org-shared/llm/MARKER` should be readable after the submodule command. Run that command again
