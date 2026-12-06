@@ -2,7 +2,7 @@
 
 # MetaBoost start-feature worktree script.
 # Creates a branch in a sibling directory named metaboost_<branch_slug> (slashes and hyphens
-# become underscores), inits the llm-guidance submodule, links home env overrides, and
+# become underscores), inits the org-shared submodule, links home env overrides, and
 # installs dependencies so the window can start work.
 #
 # Run from the primary checkout. The new branch must not already be checked out.
@@ -98,7 +98,7 @@ fi
 WORKTREE_PATH="$WORKTREE_ABS"
 
 echo ""
-echo -e "${CYAN}Checking out llm-guidance in the work tree...${NC}"
+echo -e "${CYAN}Checking out org-shared in the work tree...${NC}"
 git -C "$WORKTREE_PATH" submodule update --init --recursive
 
 echo ""
