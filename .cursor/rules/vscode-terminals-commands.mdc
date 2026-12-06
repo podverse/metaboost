@@ -1,17 +1,19 @@
 ---
-description: When giving operator commands, name the matching .vscode/terminals.json tab to run them in.
+description: When giving operator commands, name the matching terminals.json tab to run them in.
 alwaysApply: true
 ---
 
 # Label commands with VS Code terminal tabs
 
-When you give the operator a command, name the terminal tab it belongs in. Use the exact `name`
-string from this repo's [`.vscode/terminals.json`](/.vscode/terminals.json): **Metaboost Root**,
-**Metaboost Dev**, **Metaboost Docker**, **Metaboost Tools**. Product tabs come from each repo's
-own `.vscode/terminals.json`. Cross-repo tabs come from `org-shared/.vscode/terminals.json`. The
-shared workspace is `org-shared/org.code-workspace`. Do not invent a tab name that is not in the
-file that owns it. If no existing tab fits a recurring workflow, add one to `terminals.json`
-(same `name` / `description` style) rather than leaving the command unlabeled.
+When you give the operator a command, name the terminal tab it belongs in. The only terminals
+file is `org-shared/.vscode/terminals.json`. The shared workspace is
+`org-shared/org.code-workspace`. Use the exact `name` string from that file: **Metaboost Root**,
+**Metaboost Dev**, **Metaboost Docker**, **Metaboost Tools**. Do not add a `terminals.json` in
+this repo. Do not invent a tab name that is not in the org-shared file. If no existing tab fits
+a recurring workflow, add it there (same `name` / `description` style).
+
+Opening this repo alone does not load those tabs. They load when
+`org-shared/org.code-workspace` is open.
 
 For a command in this repo, a shared skill that says **Root**, **Dev**, **Docker**, or **Tools**
 means **Metaboost Root**, **Metaboost Dev**, **Metaboost Docker**, or **Metaboost Tools**. Do not
@@ -41,7 +43,7 @@ send MetaBoost commands to Podverse **Docker** or **Dev**.
   `npm run generate:both -w @metaboost/generate-data` or another `generate:*` script on that
   package.
 
-Commands run from the MetaBoost repo root. If `terminals.json` changes, match its current `name`
-and `description` values.
+Commands run from the MetaBoost repo root. If `org-shared/.vscode/terminals.json` changes, match
+its current `name` and `description` values.
 
 `autorun` stays false. Do not put a server start in a terminal's `command`.
