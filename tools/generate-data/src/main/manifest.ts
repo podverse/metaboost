@@ -1,5 +1,5 @@
 /**
- * Reads the shared corpus manifest that pv-dev-env writes (`.data/corpus/manifest.json`). Podverse
+ * Reads the shared corpus manifest that org-dev-env writes (`.data/corpus/manifest.json`). Podverse
  * parses the same feeds, so MetaBoost buckets seeded from it use the feed's podcast GUID, item
  * GUIDs, and the bucket id the feed's `podcast:metaBoost` tag names.
  */
@@ -92,7 +92,7 @@ function readFeed(feed: unknown, index: number): CorpusManifestFeed | null {
 export function readCorpusManifest(manifestPath: string): CorpusManifest {
   if (!fs.existsSync(manifestPath)) {
     throw new Error(
-      `Corpus manifest not found at ${manifestPath}. Run \`make corpus\` in ../pv-dev-env first.`
+      `Corpus manifest not found at ${manifestPath}. Run \`make corpus\` in ../org-dev-env first.`
     );
   }
   const parsed: unknown = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));

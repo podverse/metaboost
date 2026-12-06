@@ -98,7 +98,7 @@ export async function assertSafeRssDestination(url: URL): Promise<void> {
 
   /**
    * Web E2E: Playwright serves RSS fixtures at http://localhost:<web>/e2e/rss/... . Local development:
-   * pv-dev-env serves feeds on localhost and sets API_RSS_ALLOW_LOOPBACK=true in the host API env.
+   * org-dev-env serves feeds on localhost and sets API_RSS_ALLOW_LOOPBACK=true in the host API env.
    * Production must never set either; API_RSS_ALLOW_LOOPBACK is also ignored when NODE_ENV is
    * production.
    */

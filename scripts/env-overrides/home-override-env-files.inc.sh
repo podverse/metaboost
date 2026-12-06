@@ -3,7 +3,7 @@
 # When adding a new override file, add the matching .env basename here and update
 # scripts/env-overrides/write-home-override-stubs.rb mappings.
 # Sourced by link-local-env-overrides.sh (prepare uses write-home-override-stubs.rb for the list).
-# dev-env.env has no stub: pv-dev-env (`make link` in ../pv-dev-env) writes it.
+# dev-env.env has no stub: org-dev-env (`make link` in ../org-dev-env) writes it.
 
 METABOOST_HOME_OVERRIDE_ENV_FILES=(
   dev-env.env
