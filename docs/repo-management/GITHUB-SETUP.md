@@ -8,14 +8,17 @@ When opening a new issue, GitHub shows templates from `.github/ISSUE_TEMPLATE/` 
 
 ## 2. Labels
 
-Create or update all repository labels:
+Create or update labels from a sibling org-shared checkout:
 
 ```bash
-gh auth login   # once, if not already authenticated
-./scripts/github/setup-all-labels.sh
+gh auth login
+../org-shared/labels/sync-labels.sh --repo podverse/metaboost
+../org-shared/labels/sync-labels.sh --apply --repo podverse/metaboost
 ```
 
-The script is idempotent. If the repo has labels not defined in the script, it will list them and optionally delete them (deleting does not remove labels from existing issues/PRs). See [GITHUB-LABELS.md](GITHUB-LABELS.md) for the full label reference and [scripts/github/SCRIPTS-GITHUB.md](/scripts/github/SCRIPTS-GITHUB.md) for details.
+The script creates and updates labels. It lists labels that are not in the org list and does not
+delete them. See [GITHUB-LABELS.md](GITHUB-LABELS.md) for who applies each label in this repo, and
+[scripts/github/SCRIPTS-GITHUB.md](/scripts/github/SCRIPTS-GITHUB.md) for the sync command.
 
 ## 3. Default Branch
 

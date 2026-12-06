@@ -42,9 +42,9 @@ Node moves in one pull request across `.nvmrc`, the Dockerfiles, CI, and the k8s
 ## Pull requests
 
 Minor and patch npm updates share one pull request, and so do minor and patch GitHub Actions
-updates. Container images each get their own pull request. Major updates carry the `major` label
-next to `dependencies`. Security fixes carry `security`. The PR labeler adds `ci` when a pull
-request changes `.github/`, and `infra` for `infra/`.
+updates. Container images each get their own pull request. The shared preset adds `major` on
+major updates, next to `dependencies`, and `security` on security fixes. The PR labeler adds `ci`
+when a pull request changes `.github/`, and `infra` for `infra/`.
 
 CI runs when a maintainer comments `/test` on a pull request. Comment `/test` on a Renovate pull
 request before you merge it.
@@ -94,11 +94,12 @@ npx --yes --package renovate -- renovate-config-validator --strict
 
 ## First-time setup
 
-The Dependency Dashboard needs Issues turned on for the repository. Ensure the labels exist so
-Renovate and the PR labeler can apply them:
+The Dependency Dashboard needs Issues turned on for the repository. Sync labels from a sibling
+org-shared checkout so Renovate and the PR labeler can apply them:
 
 ```bash
-./scripts/github/setup-all-labels.sh
+../org-shared/labels/sync-labels.sh --repo podverse/metaboost
+../org-shared/labels/sync-labels.sh --apply --repo podverse/metaboost
 ```
 
 See [GITHUB-SETUP.md](GITHUB-SETUP.md) for one-time repo setup.

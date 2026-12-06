@@ -1,5 +1,5 @@
 # Apply labels to PRs based on changed file paths (apps, packages, docs, infra, ci, scripts, tools, i18n).
-# Requires labels to exist; run scripts/github/setup-all-labels.sh first.
+# Requires labels to exist. Sync them from org-shared with labels/sync-labels.sh.
 
 name: PR Labeler
 
