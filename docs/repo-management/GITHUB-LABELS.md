@@ -1,96 +1,65 @@
-# GitHub Labels Reference
+# GitHub labels
 
-This document lists all labels in the Metaboost repository for consistent issue and PR management.
+Names, colors, and descriptions are the org list in
+[org-shared](https://github.com/podverse/org-shared/blob/main/docs/LABELS.md). Sync them from a
+checkout of that repo:
 
-**Labels can be created or updated** using `./scripts/github/setup-all-labels.sh`. The script can also prompt to delete repo labels that are not defined here (deleting does not remove labels from existing issues/PRs).
+```bash
+gh auth login
+../org-shared/labels/sync-labels.sh --repo podverse/metaboost
+../org-shared/labels/sync-labels.sh --apply --repo podverse/metaboost
+```
 
-## Category: Type (GitHub Defaults)
+The script creates and updates this repo's labels. It prints labels that are not in the org list
+and leaves them in place.
 
-| Label         | Color   | Description                                 |
-| ------------- | ------- | ------------------------------------------- |
-| `bug`         | #990000 | Something isn't working                     |
-| `duplicate`   | #888888 | This issue or pull request already exists   |
-| `enhancement` | #00FF99 | New feature or request                      |
-| `invalid`     | #999999 | This issue is invalid                       |
-| `question`    | #9900FF | A question for the maintainers or community |
-| `wontfix`     | #999999 | This will not be worked on                  |
+## Who applies labels
 
-## Category: Type (Custom)
+### Vulnerability scanner
 
-| Label                   | Color   | Description                                           |
-| ----------------------- | ------- | ----------------------------------------------------- |
-| `technical-improvement` | #0075ca | Code quality, refactoring, optimization, architecture |
-| `accessibility`         | #0d9488 | Accessibility (a11y) improvements                     |
-| `documentation`         | #bfd4f2 | Documentation improvements or requests                |
-| `task`                  | #7f8c8d | Task or chore                                         |
-| `more info needed`      | #fbcb04 | Needs more information from the author                |
-| `translations`          | #d4c5f9 | Translations and localization                         |
+`.github/workflows/vulnerability-scanner.yml` runs scheduled and manual `npm audit --omit=dev`
+scans. When it opens an issue for a new advisory, it applies `security` and `dependencies`, and
+one priority label from the severity: `critical` → `priority:critical`, `high` → `priority:high`,
+`moderate` → `priority:medium`, `low` → `priority:low`. Any other severity gets no priority label.
 
-## Category: Code Area (Monorepo Structure)
+Allowlist policy for release scripts:
+[NPM-AUDIT-ALLOWLIST.md](/docs/development/NPM-AUDIT-ALLOWLIST.md).
 
-| Label      | Color   | Description                                   | Origin     |
-| ---------- | ------- | --------------------------------------------- | ---------- |
-| `apps`     | #0e8a16 | Changes to apps/                              | pr-labeler |
-| `packages` | #1d76db | Changes to packages/                          | pr-labeler |
-| `docs`     | #fef2c0 | Changes to docs/                              | pr-labeler |
-| `infra`    | #d93f0b | Changes to infra/                             | pr-labeler |
-| `ci`       | #fbca04 | Changes to .github/                           | pr-labeler |
-| `scripts`  | #5319e7 | Changes to scripts/                           | pr-labeler |
-| `tools`    | #e99695 | Changes to tools/                             | pr-labeler |
-| `i18n`     | #c5def5 | Changes to internationalization / translation | pr-labeler |
+### Renovate
 
-## Category: Workflow
+The shared Renovate preset applies `dependencies` to every update, `major` on major updates, and
+`security` on security fixes. See [Renovate](RENOVATE.md).
 
-| Label     | Color   | Description                      |
-| --------- | ------- | -------------------------------- |
-| `blocked` | #990099 | Work is blocked by another issue |
+### PR labeler
 
-## Category: Security and Dependencies
+`.github/workflows/pr-labeler.yml` runs on `pull_request_target` (`opened`, `synchronize`) and
+applies:
 
-| Label          | Color   | Description                            |
-| -------------- | ------- | -------------------------------------- |
-| `security`     | #550000 | Security vulnerabilities               |
-| `dependencies` | #0366d6 | Dependency updates and security issues |
-| `docker`       | #384d54 | Docker image and container updates     |
+- `apps` for `apps/`
+- `packages` for `packages/`
+- `docs` for `docs/`
+- `infra` for `infra/`
+- `ci` for `.github/`
+- `scripts` for `scripts/`
+- `tools` for `tools/`
+- `i18n` when the path contains `/i18n/`
 
-## Category: Priority
+`llm` is applied by hand.
 
-| Label               | Color   | Description                            |
-| ------------------- | ------- | -------------------------------------- |
-| `priority:critical` | #e11d21 | Critical priority, immediate attention |
-| `priority:high`     | #eb6420 | High priority                          |
-| `priority:medium`   | #d4c5f9 | Medium priority                        |
-| `priority:low`      | #1f8b84 | Low priority                           |
+### Issue templates
 
-## Category: Alert triage
+Front matter on the template applies the label when the issue is opened:
 
-Environment labels share one indigo hue. A darker shade is closer to users. `triage-bot` is a
-separate warm gray so it stays distinct beside the environment label.
+- Bug Report → `bug`
+- Feature Request → `enhancement`
+- Technical Improvement → `technical-improvement`
+- Infrastructure → `infra`
+- Documentation → `docs`
+- Question → `question`
 
-| Label        | Color   | Description                                |
-| ------------ | ------- | ------------------------------------------ |
-| `triage-bot` | #57534E | Opened or updated by the alert triage app. |
-| `env:alpha`  | #818CF8 | Affects the alpha environment.             |
-| `env:beta`   | #4338CA | Affects the beta environment.              |
-| `env:prod`   | #1E1B4B | Affects the production environment.        |
+### By hand
 
-## Label Usage by Workflow
-
-### Vulnerability Scanner (`.github/workflows/vulnerability-scanner.yml`)
-
-Scheduled and manual `npm audit --omit=dev` scans. When new advisories are found, the workflow may
-open GitHub issues with:
-
-- `security`, `dependencies`
-- `priority:critical`, `priority:high`, `priority:medium`, `priority:low` (by severity)
-
-Allowlist policy for release scripts: [NPM-AUDIT-ALLOWLIST.md](/docs/development/NPM-AUDIT-ALLOWLIST.md).
-
-### PR Labeler (`.github/workflows/pr-labeler.yml`)
-
-- `apps`, `packages`, `docs`, `infra`, `ci`, `scripts`, `tools` – Applied when changed files match the path prefix
-- `i18n` – Applied when paths contain `/i18n/`
-
-Ensure labels exist before opening PRs by running `./scripts/github/setup-all-labels.sh` (see [scripts/github/SCRIPTS-GITHUB.md](/scripts/github/SCRIPTS-GITHUB.md)). The script creates or updates all labels used by workflows (pr-labeler, vulnerability-scanner, etc.).
-
-When editing workflow YAML, follow [.cursor/rules/github-actions-yaml.mdc](/.cursor/rules/github-actions-yaml.mdc) (double-quoted strings, heredocs for markdown in `run:` blocks).
+People apply the remaining labels, including `duplicate`, `invalid`, `wontfix`, `blocked`,
+`more info needed`, `task`, `accessibility`, `documentation`, `translations`, `docker`,
+`published: awaiting verification`, `triage-bot`, `env:alpha`, `env:beta`, and `env:prod`. Any
+label can also be applied by hand.
