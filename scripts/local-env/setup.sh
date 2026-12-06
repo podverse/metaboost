@@ -290,6 +290,12 @@ fi
 apply_override "API_USER_AGENT" "$API_APP_ENV" "$API_INFRA_ENV"
 apply_override "MANAGEMENT_API_USER_AGENT" "$MANAGEMENT_API_APP_ENV" "$MANAGEMENT_API_INFRA_ENV"
 
+# From dev-env.env (../pv-dev-env `make link` / `make unlink`): host API only, so RSS fetches reach
+# feeds pv-dev-env serves on localhost. An empty value clears it; Docker infra env never gets it.
+if [ -n "${API_RSS_ALLOW_LOOPBACK+x}" ]; then
+  upsert_var "$API_APP_ENV" "API_RSS_ALLOW_LOOPBACK" "$API_RSS_ALLOW_LOOPBACK"
+fi
+
 # From mailer.env: workload mailer values consumed by API (no defaults; devs bring their own; tests use mailpit)
 apply_override "MAILER_HOST" "$API_APP_ENV" "$API_INFRA_ENV"
 apply_override "MAILER_PORT" "$API_APP_ENV" "$API_INFRA_ENV"

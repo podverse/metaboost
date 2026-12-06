@@ -349,6 +349,7 @@ function apiValidationResults(): ValidationResult[] {
     validateRequired('API_MESSAGES_TERMS_OF_SERVICE_URL', 'API'),
     validateOptionalBooleanish('API_EXCHANGE_RATES_FETCH_ENABLED', 'API'),
     validateOptionalBooleanish('API_RSS_FEED_FETCH_ENABLED', 'API'),
+    validateOptional('API_RSS_ALLOW_LOOPBACK', 'API'),
     validateRequired('API_EXCHANGE_RATES_FIAT_BASE_CURRENCY', 'API'),
     ...validateExchangeRatesProviderUrlsWhenFetchEnabled(),
     ...validateExchangeRatesProviderHostAllowlists(),

@@ -60,6 +60,8 @@ function printUsage(): void {
       '  --append              Append mode (default)\n' +
       '  --allowTestDb         Allow seeding likely test DB names\n' +
       '  --skipValidation      Skip post-seed scenario validation checks\n' +
+      '  --manifest <path>     pv-dev-env corpus manifest.json; main also seeds its RSS buckets\n' +
+      '  --manifestOnly        With --manifest: seed only those buckets (safe to re-run)\n' +
       '  --help                Show this help\n'
   );
 }
@@ -75,6 +77,8 @@ function parseArgs(): { target: SeedTarget; options: SeedRuntimeOptions } {
   let mode: SeedMode = 'append';
   let allowTestDb = false;
   let validate = true;
+  let manifestPath: string | null = null;
+  let manifestOnly = false;
 
   for (let i = 0; i < args.length; i += 1) {
     const arg = args[i];
@@ -149,6 +153,17 @@ function parseArgs(): { target: SeedTarget; options: SeedRuntimeOptions } {
       allowTestDb = true;
     } else if (arg === '--skipValidation') {
       validate = false;
+    } else if (arg === '--manifest') {
+      const next = args[i + 1];
+      if (next === undefined || next.trim().length === 0) {
+        console.error('--manifest requires a path');
+        process.exit(1);
+      }
+      // npm runs workspace scripts from the workspace folder; INIT_CWD is where the command started.
+      manifestPath = path.resolve(process.env.INIT_CWD ?? process.cwd(), next.trim());
+      i += 1;
+    } else if (arg === '--manifestOnly') {
+      manifestOnly = true;
     } else if (arg === 'main' || arg === 'management' || arg === 'both') {
       target = arg;
     }
@@ -159,6 +174,10 @@ function parseArgs(): { target: SeedTarget; options: SeedRuntimeOptions } {
     process.exit(1);
   }
 
+  if (manifestOnly && (manifestPath === null || target !== 'main')) {
+    console.error('--manifestOnly needs target "main" and --manifest <path>.');
+    process.exit(1);
+  }
   if (target === 'main' && scenarioPack === 'management') {
     console.error('Scenario pack "management" is not valid for target "main".');
     process.exit(1);
@@ -179,6 +198,8 @@ function parseArgs(): { target: SeedTarget; options: SeedRuntimeOptions } {
       mode,
       allowTestDb,
       validate,
+      manifestPath,
+      manifestOnly,
     },
   };
 }

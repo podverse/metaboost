@@ -42,6 +42,10 @@ export type SeedRuntimeOptions = {
   mode: SeedMode;
   allowTestDb: boolean;
   validate: boolean;
+  /** pv-dev-env corpus manifest; main target also seeds one RSS bucket tree per feed in it. */
+  manifestPath: string | null;
+  /** Seed only the manifest's buckets (idempotent); skips users, faker buckets, and validation. */
+  manifestOnly: boolean;
 };
 
 export const VOLUME_MULTIPLIER: Record<VolumeProfile, number> = {

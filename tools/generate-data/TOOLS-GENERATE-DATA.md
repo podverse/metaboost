@@ -42,6 +42,16 @@ Run from repo root:
 - `--append`: append mode (default).
 - `--allowTestDb`: permit likely test DB names.
 - `--skipValidation`: skip post-seed scenario validation checks.
+- `--manifest <path>`: a [pv-dev-env](https://github.com/podverse/pv-dev-env) corpus `manifest.json`.
+  With `main`, also seeds one public `rss-channel` bucket per corpus feed that names a bucket, with
+  an `rss-item` bucket per item and messages on each. Bucket ids, feed URL, podcast GUID, and item
+  GUIDs come from the manifest, so the served feed's `podcast:metaBoost` URL and Podverse's parsed
+  copy of that feed point at these buckets. `localdev@example.com` owns them when that user exists.
+  A relative path resolves from where the command started.
+- `--manifestOnly`: with `main --manifest`, seed only those buckets. Feeds whose bucket id already
+  exists are skipped, so it is safe to re-run. pv-dev-env's `make seed` uses this.
+
+From the repo root, `make local_generate_data ARGS='<target> [options]'` runs the same CLI.
 
 ### Examples
 

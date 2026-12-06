@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   assertSafeRssDestination,
   fetchRssFeedText,
+  isRssLoopbackAllowed,
   readLimitedResponseBodyAsText,
   RSS_FETCH_MAX_REDIRECTS,
 } from '../lib/rss-safe-fetch.js';
@@ -66,6 +67,34 @@ describe('METABOOST_E2E_RSS_ALLOW_LOOPBACK=1 (Playwright E2E only)', () => {
     await expect(
       assertSafeRssDestination(new URL('http://127.0.0.1/feed.xml'))
     ).resolves.toBeUndefined();
+  });
+});
+
+describe('API_RSS_ALLOW_LOOPBACK=true (local development with pv-dev-env)', () => {
+  it('allows loopback outside production and keeps private ranges blocked', async () => {
+    expect(isRssLoopbackAllowed({ NODE_ENV: 'development', API_RSS_ALLOW_LOOPBACK: 'true' })).toBe(
+      true
+    );
+    expect(isRssLoopbackAllowed({ API_RSS_ALLOW_LOOPBACK: 'true' })).toBe(true);
+    expect(isRssLoopbackAllowed({ NODE_ENV: 'development' })).toBe(false);
+
+    vi.stubEnv('API_RSS_ALLOW_LOOPBACK', 'true');
+    try {
+      await expect(
+        assertSafeRssDestination(new URL('http://localhost:4300/feeds/a.xml'))
+      ).resolves.toBeUndefined();
+      await expect(
+        assertSafeRssDestination(new URL('http://10.0.0.1/podcast.xml'))
+      ).rejects.toThrow(/blocked network address/i);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it('is ignored in production', () => {
+    expect(isRssLoopbackAllowed({ NODE_ENV: 'production', API_RSS_ALLOW_LOOPBACK: 'true' })).toBe(
+      false
+    );
   });
 });
 
