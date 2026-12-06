@@ -60,7 +60,7 @@ function printUsage(): void {
       '  --append              Append mode (default)\n' +
       '  --allowTestDb         Allow seeding likely test DB names\n' +
       '  --skipValidation      Skip post-seed scenario validation checks\n' +
-      '  --manifest <path>     pv-dev-env corpus manifest.json; main also seeds its RSS buckets\n' +
+      '  --manifest <path>     org-dev-env corpus manifest.json; main also seeds its RSS buckets\n' +
       '  --manifestOnly        With --manifest: seed only those buckets (safe to re-run)\n' +
       '  --help                Show this help\n'
   );

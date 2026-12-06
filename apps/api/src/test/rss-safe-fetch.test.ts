@@ -70,7 +70,7 @@ describe('METABOOST_E2E_RSS_ALLOW_LOOPBACK=1 (Playwright E2E only)', () => {
   });
 });
 
-describe('API_RSS_ALLOW_LOOPBACK=true (local development with pv-dev-env)', () => {
+describe('API_RSS_ALLOW_LOOPBACK=true (local development with org-dev-env)', () => {
   it('allows loopback outside production and keeps private ranges blocked', async () => {
     expect(isRssLoopbackAllowed({ NODE_ENV: 'development', API_RSS_ALLOW_LOOPBACK: 'true' })).toBe(
       true
