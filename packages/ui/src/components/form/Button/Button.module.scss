@@ -10,7 +10,7 @@
   padding: $space-2 $space-4;
   font-size: $font-size-base;
   font-family: inherit;
-  border: $border-width solid var(--color-border);
+  border: $border-width solid var(--border-color-tertiary);
   border-radius: $radius-sm;
   cursor: pointer;
   transition:
@@ -27,44 +27,44 @@
 }
 
 .primary {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
+  background-color: var(--border-color-primary);
+  border-color: var(--border-color-primary);
   color: $color-on-primary;
 
   &:hover:not(:disabled) {
-    background-color: var(--color-primary-hover);
-    border-color: var(--color-primary-hover);
+    background-color: var(--text-color-link-hover);
+    border-color: var(--text-color-link-hover);
   }
 }
 
 .secondary {
-  background-color: var(--color-bg);
-  color: var(--color-text);
+  background-color: var(--background-color-primary);
+  color: var(--text-color-primary);
 
   &:hover:not(:disabled) {
-    background-color: var(--color-border);
+    background-color: var(--border-color-tertiary);
   }
 }
 
 .danger {
-  background-color: var(--color-error);
-  border-color: var(--color-error);
+  background-color: var(--text-color-danger);
+  border-color: var(--text-color-danger);
   color: $color-on-primary;
 
   &:hover:not(:disabled) {
-    background-color: var(--color-error);
-    border-color: var(--color-error);
+    background-color: var(--text-color-danger);
+    border-color: var(--text-color-danger);
     opacity: $opacity-hover;
   }
 }
 
 .link {
-  color: var(--color-primary);
+  color: var(--border-color-primary);
   background-color: transparent;
   border: none;
 
   &:hover:not(:disabled) {
-    background-color: var(--color-border);
+    background-color: var(--border-color-tertiary);
   }
 
   &:focus-visible {
@@ -84,7 +84,7 @@
     width: 1.25em;
     height: 1.25em;
     border: $loading-spinner-border-width solid transparent;
-    border-right-color: var(--color-text);
+    border-right-color: var(--text-color-primary);
     border-radius: $radius-full;
     animation: spin $animation-spin-duration linear infinite;
   }
@@ -99,19 +99,19 @@
 }
 
 .primary.loading::after {
-  border-right-color: var(--color-on-primary);
+  border-right-color: var(--text-color-tertiary);
 }
 
 .secondary.loading::after {
-  border-right-color: var(--color-text);
+  border-right-color: var(--text-color-primary);
 }
 
 .danger.loading::after {
-  border-right-color: var(--color-on-primary);
+  border-right-color: var(--text-color-tertiary);
 }
 
 .link.loading::after {
-  border-right-color: var(--color-primary);
+  border-right-color: var(--border-color-primary);
 }
 
 @keyframes spin {

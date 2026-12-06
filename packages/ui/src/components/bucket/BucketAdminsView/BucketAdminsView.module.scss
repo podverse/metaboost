@@ -21,20 +21,20 @@
   min-width: 32rem;
   border-collapse: collapse;
   font-size: $font-size-base;
-  color: var(--color-text);
+  color: var(--text-color-primary);
 
   th,
   td {
     padding: $space-3 $space-4;
     text-align: left;
-    border-bottom: $border-width solid var(--color-border);
+    border-bottom: $border-width solid var(--border-color-tertiary);
     vertical-align: middle;
   }
 
   th {
     font-weight: $font-weight-semibold;
-    color: var(--color-text);
-    background-color: var(--color-bg);
+    color: var(--text-color-primary);
+    background-color: var(--background-color-primary);
     white-space: nowrap;
   }
 

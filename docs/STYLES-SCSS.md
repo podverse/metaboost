@@ -8,7 +8,10 @@ app-specific SCSS lives in each app (e.g. `apps/web/src/styles/`).
 - **Variables:** `src/styles/_variables.scss` (colors, spacing, breakpoints)
 - **Mixins:** `src/styles/_mixins.scss` (clearfix, truncate, responsive breakpoints)
 - **Layout:** `src/styles/_layout.scss` (`.container`, `.layout-main`, `.stack`, `.header-bar`) — mobile-first, uses breakpoint mixins. Use `@use '@metaboost/ui/styles/layout';` in app globals.
-- **Themes:** `src/styles/_themes.scss` — CSS variables for `[data-theme="light"]` and `[data-theme="dark"]`. Use `@use '@metaboost/ui/styles/themes';` in app globals; wrap the app with `ThemeProvider` from `@metaboost/ui` so the theme wrapper has `data-theme`.
+- **Themes:** `src/styles/_themes.scss` loads `@podverse/org-tokens`. MetaBoost themes are
+  `graphite`, `graphite-light`, and `dracula` on `data-ui-theme`. Properties that are not in the
+  org palette live in `src/styles/_overrides.scss`. Use `@use '@metaboost/ui/styles/themes';` in
+  app globals. `ThemeProvider` sets `data-ui-theme` on the wrapper.
 - **Usage in app or component SCSS:**
 
   ```scss

@@ -4,9 +4,11 @@ Shared UI components, styles, and hooks for the Metaboost apps (web, management-
 
 ## Styles: design tokens and mixins
 
-**Single source of truth:** `src/styles/`
+**Single source of truth:** `src/styles/`, with color values from `@podverse/org-tokens`.
 
-- **Design tokens** (`_variables.scss`): Colors, spacing, typography, breakpoints, focus/opacity, z-index, shadows. Use in app or component SCSS via `@use '@metaboost/ui/styles/variables' as *;`
+- **Design tokens** (`_variables.scss`): Spacing, typography, breakpoints, focus/opacity, z-index, shadows. Color names are aliases of the org custom properties. Use in app or component SCSS via `@use '@metaboost/ui/styles/variables' as *;`
+- **Org themes** (`_themes.scss`): Loads `@podverse/org-tokens/css/tokens.css`. The attribute is `data-ui-theme`. MetaBoost offers `graphite` (the default), `graphite-light`, and `dracula`.
+- **MetaBoost-only properties** (`_overrides.scss`): `--color-overlay-backdrop`, `--color-overlay-backdrop-opaque`, and `--textarea-min-rows`, set on each of those themes and loaded after the org tokens.
 - **Mixins** (`_mixins.scss`): Use via `@use '@metaboost/ui/styles/mixins' as *;` (mixins depend on variables). Defined mixins:
   - `focus-ring` – keyboard focus outline (a11y); used by Button, Select, Input, NavBar, Dropdown, TableFilterBar
   - `disabled-state` – opacity + cursor; used by Button, Input, Textarea, Select

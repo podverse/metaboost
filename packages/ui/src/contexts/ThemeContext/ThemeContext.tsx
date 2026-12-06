@@ -3,7 +3,8 @@
 /// <reference lib="dom" />
 import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 
-import { type Theme, THEMES } from '../../lib/settingsCookie';
+import type { Theme } from '../../lib/settingsCookie';
+import { DEFAULT_THEME, THEMES } from '../../lib/settingsCookie';
 import { setSettingsCookie } from '../../lib/settingsCookieClient';
 
 export type { Theme };
@@ -36,7 +37,7 @@ const DEFAULT_COOKIE_MAX_AGE = 365 * 24 * 60 * 60; // 1 year
 
 export function ThemeProvider({
   children,
-  defaultTheme = 'dark',
+  defaultTheme = DEFAULT_THEME,
   persistWithCookie,
   storageKey = 'metaboost-theme',
 }: ThemeProviderProps) {
@@ -78,7 +79,7 @@ export function ThemeProvider({
 
   return (
     <ThemeContext.Provider value={value}>
-      <div data-theme={theme}>{children}</div>
+      <div data-ui-theme={theme}>{children}</div>
     </ThemeContext.Provider>
   );
 }
@@ -101,7 +102,7 @@ export function ThemeWrapper({ children, initialTheme, settingsCookieName }: The
   const defaultTheme =
     initialTheme !== null && initialTheme !== undefined && THEMES.includes(initialTheme)
       ? initialTheme
-      : 'dark';
+      : DEFAULT_THEME;
   return (
     <ThemeProvider
       defaultTheme={defaultTheme}

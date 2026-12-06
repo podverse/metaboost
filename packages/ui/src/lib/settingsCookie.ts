@@ -4,13 +4,47 @@
  * so settings do not overlap between apps.
  */
 
-/** Supported theme values. Use this array for validation and UI options; add new themes here. */
-export const THEMES = ['light', 'dark', 'dracula'] as const;
+import type { ThemeId } from '@podverse/org-tokens';
+
+/** Themes MetaBoost offers. Each id is a `ThemeId` from `@podverse/org-tokens`. */
+export const THEMES = [
+  'graphite',
+  'graphite-light',
+  'dracula',
+] as const satisfies readonly ThemeId[];
 
 export type Theme = (typeof THEMES)[number];
 
-function isTheme(value: string): value is Theme {
-  return THEMES.includes(value as Theme);
+/** Selected theme when the settings cookie does not name one. */
+export const DEFAULT_THEME: Theme = 'graphite';
+
+/**
+ * Palette on the document element. Portaled UI inherits it.
+ * The selected theme is set on the wrapper.
+ */
+export const DOCUMENT_THEME: Theme = 'graphite-light';
+
+/** `dark` and `light` are spellings of the graphite themes. */
+const SAVED_THEME_ALIASES: Readonly<Record<string, Theme>> = {
+  dark: 'graphite',
+  light: 'graphite-light',
+};
+
+export function isTheme(value: string): value is Theme {
+  for (const theme of THEMES) {
+    if (theme === value) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function themeFromSavedId(value: string): Theme | null {
+  if (isTheme(value)) {
+    return value;
+  }
+  const alias = SAVED_THEME_ALIASES[value];
+  return alias === undefined ? null : alias;
 }
 
 /**
@@ -34,7 +68,10 @@ export function getSettingsFromCookieValue(value: string | undefined): Record<st
 export function getThemeFromSettingsCookieValue(value: string | undefined): Theme | null {
   const settings = getSettingsFromCookieValue(value);
   const theme = settings.theme;
-  return theme !== undefined && typeof theme === 'string' && isTheme(theme) ? theme : null;
+  if (theme === undefined || typeof theme !== 'string') {
+    return null;
+  }
+  return themeFromSavedId(theme);
 }
 
 /**

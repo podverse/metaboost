@@ -5,6 +5,7 @@ import { getLocale, getMessages, getTranslations } from 'next-intl/server';
 
 import {
   AppView,
+  DOCUMENT_THEME,
   getThemeFromSettingsCookieValue,
   NavigationProvider,
   ThemeWrapper,
@@ -46,7 +47,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const initialUser = await getServerUser();
   const tSpinner = await getTranslations('ui.loadingSpinner');
   return (
-    <html lang={locale}>
+    <html lang={locale} data-ui-theme={DOCUMENT_THEME}>
       <head>
         <RuntimeConfigScript runtimeConfig={runtimeConfig} />
       </head>

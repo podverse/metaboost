@@ -57,7 +57,7 @@ input[type='checkbox'] {
   height: 1rem;
   cursor: pointer;
   flex-shrink: 0;
-  accent-color: var(--color-primary);
+  accent-color: var(--border-color-primary);
 }
 
 // Restore number input spinners if desired; remove to keep fully custom

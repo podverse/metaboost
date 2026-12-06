@@ -23,7 +23,7 @@
 }
 
 .chartHeading {
-  color: var(--color-text-muted);
+  color: var(--text-color-secondary);
   font-size: $font-size-sm;
   font-weight: $font-weight-medium;
   margin: 0 0 $space-2;
@@ -131,7 +131,7 @@
   border: none;
   border-bottom: 2px solid transparent;
   border-radius: 0;
-  color: var(--color-text-muted);
+  color: var(--text-color-secondary);
   cursor: pointer;
   font-size: $font-size-sm;
   font-weight: $font-weight-medium;
@@ -142,13 +142,13 @@
     border-bottom-color $transition-fast;
 
   &:hover {
-    color: var(--color-text);
+    color: var(--text-color-primary);
   }
 }
 
 .toggleButtonActive {
-  border-bottom-color: var(--color-text);
-  color: var(--color-text);
+  border-bottom-color: var(--text-color-primary);
+  color: var(--text-color-primary);
 }
 
 .metricsRow {

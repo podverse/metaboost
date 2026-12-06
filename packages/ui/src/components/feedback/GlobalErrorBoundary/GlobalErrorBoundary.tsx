@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 
 import { ThemeWrapper } from '../../../contexts/ThemeContext/index';
+import { DOCUMENT_THEME } from '../../../lib/settingsCookie';
 import { Button } from '../../form/Button/Button';
 import { CenterInViewport } from '../../layout/CenterInViewport/CenterInViewport';
 import { Text } from '../../layout/Text/Text';
@@ -50,7 +51,7 @@ export function GlobalErrorBoundary({
   };
 
   return (
-    <html lang="en">
+    <html lang="en" data-ui-theme={DOCUMENT_THEME}>
       <body>
         <ThemeWrapper settingsCookieName={settingsCookieName}>
           <CenterInViewport

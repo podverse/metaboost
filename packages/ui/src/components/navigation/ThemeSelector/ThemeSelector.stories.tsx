@@ -20,8 +20,8 @@ export default meta;
 type Story = StoryObj<typeof ThemeSelector>;
 
 const themeLabels = {
-  light: 'Light',
-  dark: 'Dark',
+  graphite: 'Graphite',
+  'graphite-light': 'Graphite Light',
   dracula: 'Dracula',
   groupAriaLabel: 'Theme',
 };

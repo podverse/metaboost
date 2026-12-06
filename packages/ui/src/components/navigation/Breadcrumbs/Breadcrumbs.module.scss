@@ -13,7 +13,7 @@
   padding: 0;
   gap: $space-1;
   font-size: $font-size-sm;
-  color: var(--color-text-muted);
+  color: var(--text-color-secondary);
 }
 
 .item {
@@ -23,26 +23,26 @@
 }
 
 .link {
-  color: var(--color-primary);
+  color: var(--border-color-primary);
   text-decoration: none;
   transition: color $transition-fast;
 
   &:hover {
-    color: var(--color-primary-hover);
+    color: var(--text-color-link-hover);
     text-decoration: underline;
   }
 }
 
 .current {
   font-weight: $font-weight-medium;
-  color: var(--color-text);
+  color: var(--text-color-primary);
 }
 
 .separator {
   &::after {
     content: '/';
     padding-left: $space-1;
-    color: var(--color-text-muted);
+    color: var(--text-color-secondary);
     font-weight: normal;
   }
 }

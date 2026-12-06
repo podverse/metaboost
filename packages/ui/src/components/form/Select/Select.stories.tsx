@@ -29,11 +29,11 @@ export const WithLabel: Story = {
   args: {
     label: 'Theme',
     options: [
-      { value: 'light', label: 'Light' },
-      { value: 'dark', label: 'Dark' },
+      { value: 'graphite', label: 'Graphite' },
+      { value: 'graphite-light', label: 'Graphite Light' },
       { value: 'dracula', label: 'Dracula' },
     ],
-    value: 'dark',
+    value: 'graphite',
     onChange: () => {},
   },
 };

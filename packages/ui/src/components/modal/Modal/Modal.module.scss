@@ -45,7 +45,7 @@
   width: fit-content;
   max-width: min(100%, $dialog-max-width);
   min-width: 0;
-  background-color: var(--color-bg);
+  background-color: var(--background-color-primary);
   border-radius: $radius-md;
   box-shadow: $shadow-modal;
 }
@@ -66,7 +66,7 @@
   align-items: center;
   justify-content: center;
   font-size: $font-size-base;
-  color: var(--color-text);
+  color: var(--text-color-primary);
   background: transparent;
   border: none;
   border-radius: $radius-full;
@@ -74,5 +74,5 @@
 }
 
 .closeButton:hover {
-  background: var(--color-border);
+  background: var(--border-color-tertiary);
 }

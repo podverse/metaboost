@@ -1,17 +1,17 @@
 // Shared design tokens — import in app SCSS or in component .module.scss via
 // @use '@metaboost/ui/styles/variables' as *;
 
-// Colors
-$color-text: #1a1a1a;
-$color-text-muted: #666;
-$color-bg: #fff;
-$color-border: #e0e0e0;
-$color-navbar-bg: #e8e8e8;
-$color-primary: #2563eb;
-$color-primary-hover: #1d4ed8;
-$color-on-primary: #fff;
-$color-error: #dc2626;
-$color-success: #16a34a;
+// Colors. Each name follows the active data-ui-theme.
+$color-text: var(--text-color-primary);
+$color-text-muted: var(--text-color-secondary);
+$color-bg: var(--background-color-primary);
+$color-border: var(--border-color-tertiary);
+$color-navbar-bg: var(--background-color-quaternary);
+$color-primary: var(--border-color-primary);
+$color-primary-hover: var(--text-color-link-hover);
+$color-on-primary: var(--text-color-tertiary);
+$color-error: var(--text-color-danger);
+$color-success: var(--text-color-success);
 
 // Password strength level colors
 $color-strength-too-short: #dc2626;

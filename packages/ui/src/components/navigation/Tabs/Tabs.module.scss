@@ -29,36 +29,36 @@ $focus-ring-space: $focus-outline-width + $focus-outline-offset;
   padding: $space-2 $space-4;
   font-size: $font-size-sm;
   font-weight: $font-weight-medium;
-  color: var(--color-chip-text);
+  color: var(--text-color-secondary);
   text-decoration: none;
   border-radius: $radius-pill;
-  background: var(--color-chip-bg);
-  border: 1px solid var(--color-border);
+  background: var(--background-color-quaternary);
+  border: 1px solid var(--border-color-tertiary);
   transition:
     color $transition-fast,
     background-color $transition-fast,
     border-color $transition-fast;
 
   &:hover {
-    color: var(--color-primary);
-    border-color: var(--color-primary);
+    color: var(--border-color-primary);
+    border-color: var(--border-color-primary);
     text-decoration: none;
   }
 
   &:focus-visible {
-    outline: $focus-outline-width solid var(--color-primary);
+    outline: $focus-outline-width solid var(--border-color-primary);
     outline-offset: $focus-outline-offset;
   }
 }
 
 .tabLink.tabLinkActive {
-  color: var(--color-on-primary);
-  background: var(--color-primary);
-  border-color: var(--color-primary);
+  color: var(--text-color-tertiary);
+  background: var(--border-color-primary);
+  border-color: var(--border-color-primary);
 
   &:hover {
-    color: var(--color-on-primary);
-    background: var(--color-primary-hover);
-    border-color: var(--color-primary-hover);
+    color: var(--text-color-tertiary);
+    background: var(--text-color-link-hover);
+    border-color: var(--text-color-link-hover);
   }
 }

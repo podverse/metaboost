@@ -527,8 +527,8 @@
     "themeSelector": {
       "groupAriaLabel": "Theme",
       "useThemeAriaLabel": "Use {theme} theme",
-      "light": "Light",
-      "dark": "Dark",
+      "graphite": "Graphite",
+      "graphite-light": "Graphite Light",
       "dracula": "Dracula"
     },
     "passwordStrength": {

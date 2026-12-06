@@ -10,7 +10,7 @@
 .label {
   font-size: $font-size-base;
   font-weight: $font-weight-medium;
-  color: var(--color-text);
+  color: var(--text-color-primary);
 }
 
 .group {
@@ -22,10 +22,10 @@
 .tile {
   flex: 1 1 50%;
   aspect-ratio: 1 / 1;
-  border: $border-width solid var(--color-border);
+  border: $border-width solid var(--border-color-tertiary);
   border-radius: $radius-sm;
-  background: var(--color-bg);
-  color: var(--color-text);
+  background: var(--background-color-primary);
+  color: var(--text-color-primary);
   cursor: pointer;
   padding: $space-4;
   display: flex;
@@ -37,7 +37,7 @@
     background-color $transition-fast;
 
   &:hover:not(:disabled) {
-    background: var(--color-surface);
+    background: var(--background-color-tertiary);
   }
 
   &:focus {
@@ -49,8 +49,8 @@
 }
 
 .tileSelected {
-  border-color: var(--color-primary);
-  background: var(--color-surface);
+  border-color: var(--border-color-primary);
+  background: var(--background-color-tertiary);
 }
 
 .tileContent {
