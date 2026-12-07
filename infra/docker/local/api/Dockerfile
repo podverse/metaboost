@@ -6,6 +6,7 @@ WORKDIR /app
 COPY package.json package-lock.json tsconfig.base.json ./
 COPY packages/ ./packages/
 COPY apps/ ./apps/
+COPY scripts/ ./scripts/
 
 # Match root `build:packages` (includes orm, rss-parser, helpers-valkey, helpers-currency, etc.).
 RUN npm ci --ignore-scripts && \
