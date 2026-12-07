@@ -17,7 +17,7 @@ Opening this repo alone does not load those tabs. They load when
 
 For a command in this repo, a shared skill that says **Root**, **Dev**, **Docker**, or **Tools**
 means **Metaboost Root**, **Metaboost Dev**, **Metaboost Docker**, or **Metaboost Tools**. Do not
-send MetaBoost commands to Podverse **Docker** or **Dev**.
+send MetaBoost commands to **Podverse Docker** or **Podverse Dev**.
 
 ## How to present
 
