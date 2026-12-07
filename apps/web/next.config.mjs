@@ -8,7 +8,7 @@ const withBundleAnalyzer = bundleAnalyzer({
 });
 
 const nextConfig = {
-  transpilePackages: ['@metaboost/ui'],
+  transpilePackages: ['@metaboost/ui', '@podverse/org-react-web'],
   async rewrites() {
     if (process.env.NODE_ENV === 'production') {
       return [];
