@@ -6,7 +6,7 @@ WORKDIR /app
 COPY package.json package-lock.json tsconfig.base.json ./
 COPY packages/ ./packages/
 COPY apps/ ./apps/
-COPY scripts/management-api/create-super-admin.mjs ./scripts/management-api/create-super-admin.mjs
+COPY scripts/ ./scripts/
 
 # Match root `build:packages` so every workspace in `package.json` (main/types in dist/) is
 # built before the app. Hand-picked subsets omit deps (e.g. helpers-currency, helpers-valkey) and
