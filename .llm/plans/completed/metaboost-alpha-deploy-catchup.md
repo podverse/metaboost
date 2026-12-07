@@ -1,5 +1,9 @@
 # MetaBoost alpha deploy catch-up
 
+Finished 2026-12-06. Phase 3 landed on `metaboost.cc` `main` `821312e`.
+`metaboost-db-0` runs `postgres:19.0` at `/var/lib/postgresql/19/docker`.
+Delete the `pg18-dump` PVC and the cold copy on or after 2026-12-13.
+
 ## Goal
 
 MetaBoost alpha (`alpha.metaboost.cc`) runs the current staging app images, then
@@ -25,11 +29,9 @@ Phases 1 and 2 are done. Do not publish again and do not re-pin for this plan.
   not copy `scripts/`). It has no images. Do not pin it.
 - All eight `metaboost-alpha-*` apps were Synced and Healthy at `f18b9cd`.
   Web and management-web returned 307. Both APIs returned 200.
-- `metaboost-db-0` is still Postgres 18. The db overlay `newTag` is `"18.3"`,
-  which overrides the base `postgres:19.0`. A 19 client in the ops CronJobs can
-  talk to that 18 server. The comment on the db kustomization says the pin
-  matches the base default. It does not. Fix that comment in the Phase 3 commit
-  that sets `"19.0"`.
+- `metaboost-db-0` was Postgres 18 with overlay `newTag` `"18.3"` when this
+  plan was written. Phase 3 set the pin to `"19.0"` and fixed the kustomization
+  comment.
 - keyvaldb moved to `valkey/valkey:9-alpine` with the pin. Valkey 9 loads the
   Valkey 7 dump, and the next save writes RDB 81, which Valkey 7 cannot read.
   Do not roll that volume back to 7.
@@ -86,7 +88,7 @@ conversation that runs it.
 - `metaboost-signing` npm publish.
 - Beta or production environments. Neither exists.
 - Podverse third-party pins that are still older than that product's base.
-  Those are `org-shared/.llm/plans/active/alpha-runtime-images.md`.
+  Those are `org-shared/.llm/plans/completed/alpha-runtime-images.md`.
 
 ## Done when
 
