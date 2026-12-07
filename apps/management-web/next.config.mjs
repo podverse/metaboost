@@ -5,6 +5,7 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 const managementApiBackend = process.env.MANAGEMENT_API_SERVER_BASE_URL ?? 'http://localhost:4100';
 
 const nextConfig = {
+  transpilePackages: ['@podverse/org-react-web'],
   async rewrites() {
     return [
       {

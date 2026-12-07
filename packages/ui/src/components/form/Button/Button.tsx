@@ -1,12 +1,12 @@
-import type { ButtonHTMLAttributes } from 'react';
-
-import styles from './Button.module.scss';
+import { Button as OrgButton } from '@podverse/org-react-web';
+import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'link' | 'danger';
 
-export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+export type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> & {
   variant?: ButtonVariant;
   loading?: boolean;
+  children?: ReactNode;
 };
 
 export function Button({
@@ -14,32 +14,20 @@ export function Button({
   type = 'button',
   disabled = false,
   loading = false,
-  className = '',
+  className,
   children,
   ...props
 }: ButtonProps) {
-  const isDisabled = disabled || loading;
-  const variantClass =
-    variant === 'primary'
-      ? styles.primary
-      : variant === 'link'
-        ? styles.link
-        : variant === 'danger'
-          ? styles.danger
-          : styles.secondary;
-  const cn = [styles.root, variantClass, loading ? styles.loading : '', className]
-    .filter(Boolean)
-    .join(' ');
-
   return (
-    <button type={type} className={cn} disabled={isDisabled} aria-busy={loading} {...props}>
-      {loading ? (
-        <span className={styles.loadingLabel} aria-hidden>
-          {children}
-        </span>
-      ) : (
-        children
-      )}
-    </button>
+    <OrgButton
+      {...props}
+      className={className}
+      disabled={disabled}
+      loading={loading}
+      type={type}
+      variant={variant}
+    >
+      {children}
+    </OrgButton>
   );
 }

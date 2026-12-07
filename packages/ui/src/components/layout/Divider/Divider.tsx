@@ -1,15 +1,8 @@
-import type { HTMLAttributes } from 'react';
+import type { DividerProps as OrgDividerProps } from '@podverse/org-react-web';
+import { Divider as OrgDivider } from '@podverse/org-react-web';
 
-import styles from './Divider.module.scss';
+export type DividerProps = OrgDividerProps;
 
-export type DividerProps = HTMLAttributes<HTMLHRElement>;
-
-export function Divider({ className = '', ...props }: DividerProps) {
-  return (
-    <hr
-      className={className ? `${styles.divider} ${className}` : styles.divider}
-      role="separator"
-      {...props}
-    />
-  );
+export function Divider({ className, ...props }: DividerProps) {
+  return <OrgDivider className={className} {...props} />;
 }
