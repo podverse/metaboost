@@ -1,5 +1,6 @@
 #!/bin/bash
-# Bump version across root and all workspace package.json files.
+# Bump version across the root package.json and workspace package.json files.
+# packages/metaboost-signing keeps its own version. This script leaves that file unchanged.
 # Does not publish (no npm publish or image push).
 # Commit and push are automatic; uses --no-verify to bypass git hooks.
 # Requires: npm, node, git.
@@ -73,6 +74,10 @@ console.log(expanded.join('\n'));
 ")
 for ws in $WORKSPACES; do
   [[ -z "$ws" ]] && continue
+  if [[ "$ws" == "packages/metaboost-signing" ]]; then
+    echo "  Leaving $ws at its own version..."
+    continue
+  fi
   echo "  Updating $ws..."
   cd "$REPO_ROOT/$ws"
   npm version "$VERSION" --no-git-tag-version --allow-same-version
@@ -84,9 +89,12 @@ cd "$REPO_ROOT"
 echo -e "${YELLOW}Regenerating package-lock.json under Linux (Docker)...${NC}"
 bash "$REPO_ROOT/scripts/development/update-lockfile-linux.sh"
 
-# Stage changes (root + all workspaces from same list used for bumping)
+# Stage the root package files and each workspace this script bumps.
 git add package.json package-lock.json
 for ws in $WORKSPACES; do
+  if [[ "$ws" == "packages/metaboost-signing" ]]; then
+    continue
+  fi
   git add "$ws/package.json"
   if [[ -f "$REPO_ROOT/$ws/package-lock.json" ]]; then
     git add "$ws/package-lock.json"
