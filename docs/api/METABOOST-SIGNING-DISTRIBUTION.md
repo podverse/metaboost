@@ -16,13 +16,29 @@ The library is released under the **MIT** license (see `LICENSE` in [`packages/m
 
 ## Publishing (maintainers)
 
-**Unscoped** package: the npm user (or automation token owner) must have permission to **publish** the name **`metaboost-signing`**. Use an **Automation** or **Granular Access Token** with **publish** for that package (or an account that is allowed to create new public packages, per npm policy).
+GitHub Actions publishes `metaboost-signing` with npm trusted publishing. The workflow file is
+`.github/workflows/publish-metaboost-signing.yml`. npm accepts that file through OpenID Connect and
+gives the job a short-lived token.
 
-If **`npm publish`** returns **404 on `PUT`**, the usual causes are a token without publish rights, 2FA requirements, or npm treating the error opaquely — verify the token and account on [npmjs.com](https://www.npmjs.com/).
+Register that file on the `metaboost-signing` package before the next publish. Leave
+**Environment name** empty, and turn on **Allow npm publish**. The workflow does not run
+`npm dist-tag`.
 
-**First publish:** `npm publish --access public` is only required for **scoped** packages; unscoped public packages use the default. This repo’s workflow passes `--access public` for consistency and does not change unscoped behavior.
+| Field                | Value                           |
+| -------------------- | ------------------------------- |
+| Publisher            | GitHub Actions                  |
+| Organization or user | `podverse`                      |
+| Repository           | `metaboost`                     |
+| Workflow filename    | `publish-metaboost-signing.yml` |
+| Environment name     | empty                           |
+| Allow npm publish    | on                              |
 
-**GitHub Actions:** Store the token as **`NPM_TOKEN`** in the Metaboost repo **Settings → Secrets and variables → Actions**. The **Publish metaboost-signing** workflow sets **`NODE_AUTH_TOKEN`**.
+A **404** on `PUT` means this workflow is not a publisher for the package, or **Allow npm publish**
+is off.
+
+**First publish:** `npm publish --access public` is only required for **scoped** packages; unscoped
+public packages use the default. This repo’s workflow passes `--access public` for consistency and
+does not change unscoped behavior.
 
 **Local publish (manual):** From the monorepo root after `npm ci` and a successful build:
 
@@ -73,7 +89,8 @@ Semantic versioning:
 3. Create an annotated git tag **`metaboost-signing-vX.Y.Z`** pointing at the commit that contains the version bump (tag must match the package version).
 4. Push the tag; the **Publish metaboost-signing** GitHub Actions workflow runs `npm publish` for that workspace.
 
-**Required secret:** `NPM_TOKEN` — an npm token with permission to publish **`metaboost-signing`** (repository **Settings → Secrets and variables → Actions**).
+The trusted publisher in the table above must already be saved on npm. The workflow does not read
+`NPM_TOKEN`.
 
 Manual runs: the workflow also supports **`workflow_dispatch`** with an optional **dry run** (`npm publish --dry-run`).
 
