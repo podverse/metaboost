@@ -74,6 +74,21 @@ test('the first publish uses the package version when npm has no release', () =>
   assert.equal(initial.reason, 'initial');
 });
 
+test('a missing tag for a version already on npm pushes that tag and does not publish again', () => {
+  const planned = planSigningRelease({
+    packageVersion: '0.2.1',
+    npmVersion: '0.2.2',
+    baseVersion: '0.2.1',
+    changed: true,
+    hasReleaseTag: false,
+  });
+  assert.equal(planned.ok, true);
+  assert.equal(planned.publish, false);
+  assert.equal(planned.version, '0.2.2');
+  assert.equal(planned.tag, 'metaboost-signing-v0.2.2');
+  assert.equal(planned.reason, 'tag');
+});
+
 test('publish paths skip markdown, tests, and the vitest config', () => {
   assert.equal(isPublishPath('src/index.ts'), true);
   assert.equal(isPublishPath('package.json'), true);

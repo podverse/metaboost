@@ -9,6 +9,26 @@ GREEN='\033[0;32m'
 CYAN='\033[0;36m'
 NC='\033[0m'
 
+# Tag updates are not branch pushes.
+pushed_refs=""
+while IFS=' ' read -r _local_ref _local_sha remote_ref _remote_sha; do
+  [ -n "$remote_ref" ] || continue
+  pushed_refs="${pushed_refs}${remote_ref}"$'\n'
+done
+if [ -n "$pushed_refs" ]; then
+  non_tag=false
+  while IFS= read -r ref; do
+    [ -z "$ref" ] && continue
+    case "$ref" in
+      refs/tags/*) ;;
+      *) non_tag=true ;;
+    esac
+  done <<< "$pushed_refs"
+  if [ "$non_tag" = false ]; then
+    exit 0
+  fi
+fi
+
 BRANCH=$(git rev-parse --abbrev-ref HEAD)
 
 # Protected branches - cannot push directly

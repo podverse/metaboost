@@ -18,6 +18,7 @@ on:
       - ".github/workflows/publish-metaboost-signing.yml"
       - "scripts/publish/plan-signing.mjs"
       - "scripts/publish/test/plan-signing.test.mjs"
+      - "scripts/git-hooks/pre-push"
 
 concurrency:
   group: metaboost-signing-publish
@@ -73,9 +74,9 @@ jobs:
           const out = process.env.GITHUB_OUTPUT;
           const line = (key, value) => appendFileSync(out, `${key}=${value}\n`);
           line("publish", plan.publish ? "true" : "false");
-          if (!plan.publish) process.exit(0);
-          line("version", plan.version);
-          line("tag", plan.tag);
+          line("tag", plan.tag ?? "");
+          if (!plan.publish && !plan.tag) process.exit(0);
+          if (plan.version) line("version", plan.version);
           ' "$RUNNER_TEMP/plan.json"
 
       - name: Set the published version
@@ -111,7 +112,7 @@ jobs:
           fi
 
       - name: Push the tag
-        if: steps.release.outputs.publish == 'true'
+        if: steps.release.outputs.tag != ''
         env:
           TAG: ${{ steps.release.outputs.tag }}
         run: |

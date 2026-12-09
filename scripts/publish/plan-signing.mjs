@@ -39,7 +39,13 @@ export function isPublishPath(relativePath) {
   return true;
 }
 
-export function planSigningRelease({ packageVersion, npmVersion, baseVersion, changed }) {
+export function planSigningRelease({
+  packageVersion,
+  npmVersion,
+  baseVersion,
+  changed,
+  hasReleaseTag = true,
+}) {
   if (!isSemver(packageVersion)) {
     return {
       ok: false,
@@ -59,6 +65,21 @@ export function planSigningRelease({ packageVersion, npmVersion, baseVersion, ch
       ok: false,
       publish: false,
       errors: [`base version must be X.Y.Z (got: ${baseVersion}).`],
+    };
+  }
+
+  if (
+    hasReleaseTag === false &&
+    npmVersion !== null &&
+    compareSemver(npmVersion, packageVersion) > 0
+  ) {
+    return {
+      ok: true,
+      publish: false,
+      version: npmVersion,
+      tag: `${tagPrefix}${npmVersion}`,
+      reason: 'tag',
+      errors: [],
     };
   }
 
@@ -177,11 +198,13 @@ function publishFilesChanged(tag) {
 export function planFromGit(base) {
   const manifest = JSON.parse(readFileSync(resolve(root, packageDir, 'package.json'), 'utf8'));
   const absent = base === null || base === '' || /^0+$/.test(base);
+  const tag = latestTag();
   return planSigningRelease({
     packageVersion: manifest.version,
     npmVersion: npmLatest(manifest.name),
     baseVersion: absent ? null : showPackageVersion(base),
-    changed: publishFilesChanged(latestTag()),
+    changed: publishFilesChanged(tag),
+    hasReleaseTag: tag !== null,
   });
 }
 
@@ -194,10 +217,10 @@ function main() {
   }
 
   const result = planFromGit(base);
-  if (result.ok && !result.publish) {
+  if (result.ok && !result.publish && !result.tag) {
     process.stderr.write('No metaboost-signing release.\n');
   }
-  if (result.publish) {
+  if (result.publish || result.tag) {
     process.stderr.write(`metaboost-signing@${result.version} (${result.reason})\n`);
   }
   for (const error of result.errors) {
