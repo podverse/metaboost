@@ -17,6 +17,8 @@ describe('safeReturnUrl', () => {
     expect(isSafeRelativeAppPath('')).toBe(false);
     expect(isSafeRelativeAppPath('   ')).toBe(false);
     expect(isSafeRelativeAppPath('dashboard')).toBe(false);
+    expect(isSafeRelativeAppPath('/\\evil.com')).toBe(false);
+    expect(isSafeRelativeAppPath(decodeURIComponent('/%5Cevil.com'))).toBe(false);
   });
 
   it('safeReturnPathOrFallback prefers fallback when unsafe', () => {

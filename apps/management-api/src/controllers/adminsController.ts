@@ -14,6 +14,7 @@ import {
 } from '@metaboost/management-orm';
 
 import { hashPassword } from '../lib/auth/hash.js';
+import { replaceManagementSession } from '../lib/auth/replaceSession.js';
 import { managementUserToJson } from '../lib/managementUserToJson.js';
 import { recordEvent } from '../lib/recordEvent.js';
 import type { ChangePasswordBody, CreateAdminBody, UpdateAdminBody } from '../schemas/admins.js';
@@ -271,7 +272,9 @@ export async function changePassword(req: Request, res: Response): Promise<void>
     return;
   }
   const hashed = await hashPassword(newPassword);
-  await ManagementUserService.updatePassword(actor.id, hashed);
+  const authGeneration = await ManagementUserService.updatePassword(actor.id, hashed);
+  actor.credentials.authGeneration = authGeneration;
+  await replaceManagementSession(res, actor);
   await recordEvent({
     actor,
     action: EVENT_ACTIONS.admin.passwordChanged,

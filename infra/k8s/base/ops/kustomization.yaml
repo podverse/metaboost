@@ -28,9 +28,11 @@ configMapGenerator:
       - source/database/linear-migrations/app/0003_user_membership.sql
       - source/database/linear-migrations/app/0004_billing_catalog_and_membership_renewal.sql
       - source/database/linear-migrations/app/0005_billing_domain_events.sql
+      - source/database/linear-migrations/app/0006_auth_generation.sql
   - name: metaboost-ops-management-migrations
     files:
       - source/database/linear-migrations/management/0001_management_schema.sql
+      - source/database/linear-migrations/management/0002_auth_generation.sql
   - name: metaboost-ops-management-superuser-scripts
     files:
       - source/database/management-superuser/package.json

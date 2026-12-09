@@ -12,11 +12,33 @@ import { UserCredentials } from '../entities/UserCredentials.js';
 import { UserMembership } from '../entities/UserMembership.js';
 import { resolveDefaultMembershipExpiresAt } from '../lib/defaultMembershipExpiresAt.js';
 import type { UserWithRelations } from '../types/UserWithRelations.js';
+import { RefreshTokenService } from './RefreshTokenService.js';
 const USER_RELATIONS = {
   credentials: true,
   bio: true,
   membership: true,
 } as const;
+
+function authGenerationFromUpdate(result: unknown): number {
+  let rows: unknown = result;
+  if (Array.isArray(result) && result.length > 0 && Array.isArray(result[0])) {
+    rows = result[0];
+  }
+  if (!Array.isArray(rows) || rows.length === 0) {
+    throw new Error('User credentials not found');
+  }
+  const row: unknown = rows[0];
+  if (typeof row !== 'object' || row === null) {
+    throw new Error('User credentials not found');
+  }
+  const value: unknown = Reflect.get(row, 'auth_generation');
+  const numeric =
+    typeof value === 'number' ? value : typeof value === 'string' ? Number(value) : Number.NaN;
+  if (!Number.isInteger(numeric) || numeric < 0) {
+    throw new Error('User credentials not found');
+  }
+  return numeric;
+}
 
 export class UserService {
   static async findById(id: string): Promise<UserWithRelations | null> {
@@ -104,6 +126,7 @@ export class UserService {
           email: data.email ?? null,
           username: data.username ?? null,
           passwordHash: data.password,
+          authGeneration: 0,
         });
         await credRepo.save(cred);
 
@@ -153,9 +176,17 @@ export class UserService {
     throw new Error('UserService.create: failed after retries');
   }
 
-  static async updatePassword(userId: string, hashedPassword: string): Promise<void> {
-    const repo = appDataSourceReadWrite.getRepository(UserCredentials);
-    await repo.update({ userId }, { passwordHash: hashedPassword });
+  static async updatePassword(userId: string, hashedPassword: string): Promise<number> {
+    const result: unknown = await appDataSourceReadWrite.query(
+      `UPDATE user_credentials
+       SET password_hash = $1, auth_generation = auth_generation + 1
+       WHERE user_id = $2
+       RETURNING auth_generation`,
+      [hashedPassword, userId]
+    );
+    const authGeneration = authGenerationFromUpdate(result);
+    await RefreshTokenService.revokeAllForUser(userId);
+    return authGeneration;
   }
 
   static async setEmailVerifiedAt(userId: string): Promise<void> {

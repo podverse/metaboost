@@ -230,4 +230,51 @@ describe('management-api users permissions', () => {
       }
     });
   });
+
+  describe('admin with users create and without bucketAdmins create', () => {
+    const ts4 = Date.now() + 3;
+    const adminUsername = `${FILE_PREFIX}-ba-${ts4}@e.com`;
+    const adminPassword = `${FILE_PREFIX}-ba-password-1`;
+    let adminId: string;
+    let adminAgent: ReturnType<typeof request.agent>;
+
+    beforeAll(async () => {
+      const adminRes = await superAdminAgent
+        .post(`${API}/admins`)
+        .send({
+          username: adminUsername,
+          password: adminPassword,
+          displayName: `Users Create ${ts4}`,
+          adminsCrud: 0,
+          usersCrud: 1,
+          bucketAdminsCrud: 0,
+          eventVisibility: 'all_admins',
+        })
+        .expect(201);
+      adminId = adminRes.body.admin.id;
+      adminAgent = await createManagementLoginAgent(app, {
+        username: adminUsername,
+        password: adminPassword,
+      });
+    });
+
+    it('POST /users with initialBucketAdminIds returns 403 and does not create the user', async () => {
+      const email = `${FILE_PREFIX}-ba-user-${ts4}@example.com`;
+      await adminAgent
+        .post(`${API}/users`)
+        .send({
+          email,
+          password: 'password-1',
+          initialBucketAdminIds: ['00000000-0000-4000-8000-000000000001'],
+        })
+        .expect(403, { message: 'Insufficient permissions' });
+      expect(await UserService.findByEmail(email)).toBeNull();
+    });
+
+    afterAll(async () => {
+      if (adminId !== undefined) {
+        await superAdminAgent.delete(`${API}/admins/${adminId}`).expect(204);
+      }
+    });
+  });
 });

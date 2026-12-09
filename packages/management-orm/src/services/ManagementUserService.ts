@@ -9,6 +9,32 @@ import { ManagementUser } from '../entities/ManagementUser.js';
 import { ManagementUserBio } from '../entities/ManagementUserBio.js';
 import { ManagementUserCredentials } from '../entities/ManagementUserCredentials.js';
 
+function authGenerationFromUpdate(result: unknown): number {
+  let rows: unknown = result;
+  if (Array.isArray(result) && result.length > 0 && Array.isArray(result[0])) {
+    rows = result[0];
+  }
+  if (!Array.isArray(rows) || rows.length === 0) {
+    throw new Error('User credentials not found');
+  }
+  const row: unknown = rows[0];
+  if (typeof row !== 'object' || row === null) {
+    throw new Error('User credentials not found');
+  }
+  const value: unknown = Reflect.get(row, 'auth_generation');
+  const numeric =
+    typeof value === 'number' ? value : typeof value === 'string' ? Number(value) : Number.NaN;
+  if (!Number.isInteger(numeric) || numeric < 0) {
+    throw new Error('User credentials not found');
+  }
+  return numeric;
+}
+
+async function revokeManagementRefreshTokens(managementUserId: string): Promise<void> {
+  const { ManagementRefreshTokenService } = await import('./ManagementRefreshTokenService.js');
+  await ManagementRefreshTokenService.revokeAllForUser(managementUserId);
+}
+
 export type CreateAdminData = {
   username: string;
   passwordHash: string;
@@ -187,6 +213,7 @@ export class ManagementUserService {
         managementUserId: id,
         username: data.username,
         passwordHash: data.passwordHash,
+        authGeneration: 0,
       });
       await credRepo.save(cred);
 
@@ -239,9 +266,12 @@ export class ManagementUserService {
           .update({ managementUserId: id }, { displayName: data.displayName.trim() });
       }
       if (data.passwordHash !== undefined) {
-        await qr.manager
-          .getRepository(ManagementUserCredentials)
-          .update({ managementUserId: id }, { passwordHash: data.passwordHash });
+        await qr.manager.query(
+          `UPDATE management_user_credentials
+           SET password_hash = $1, auth_generation = auth_generation + 1
+           WHERE management_user_id = $2`,
+          [data.passwordHash, id]
+        );
       }
       const permRepo = qr.manager.getRepository(AdminPermissions);
       const perm = existing.permissions;
@@ -270,6 +300,9 @@ export class ManagementUserService {
         }
       }
       await qr.commitTransaction();
+      if (data.passwordHash !== undefined) {
+        await revokeManagementRefreshTokens(id);
+      }
       return this.findById(id);
     } catch (e) {
       await qr.rollbackTransaction();
@@ -287,9 +320,17 @@ export class ManagementUserService {
     return (result.affected ?? 0) > 0;
   }
 
-  static async updatePassword(managementUserId: string, passwordHash: string): Promise<void> {
-    const repo = managementDataSource.getRepository(ManagementUserCredentials);
-    await repo.update({ managementUserId }, { passwordHash });
+  static async updatePassword(managementUserId: string, passwordHash: string): Promise<number> {
+    const result: unknown = await managementDataSource.query(
+      `UPDATE management_user_credentials
+       SET password_hash = $1, auth_generation = auth_generation + 1
+       WHERE management_user_id = $2
+       RETURNING auth_generation`,
+      [passwordHash, managementUserId]
+    );
+    const authGeneration = authGenerationFromUpdate(result);
+    await revokeManagementRefreshTokens(managementUserId);
+    return authGeneration;
   }
 
   /** Update the logged-in user's display name (for profile page). */

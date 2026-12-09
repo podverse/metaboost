@@ -2,7 +2,7 @@ import type { NextFunction, Request, Response } from 'express';
 
 import { UserService } from '@metaboost/orm';
 
-import { verifyToken } from '../lib/auth/jwt.js';
+import { authGenerationFromStored, verifyToken } from '../lib/auth/jwt.js';
 
 export interface RequireAuthOptions {
   jwtSecret: string;
@@ -73,6 +73,11 @@ export function requireAuth(options: RequireAuthOptions | string) {
     }
 
     if (user.idText !== payload.id_text) {
+      res.status(401).json({ message: 'Invalid or expired token' });
+      return;
+    }
+
+    if (payload.ver !== authGenerationFromStored(user.credentials.authGeneration)) {
       res.status(401).json({ message: 'Invalid or expired token' });
       return;
     }

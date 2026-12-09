@@ -2,7 +2,7 @@ import type { NextFunction, Request, Response } from 'express';
 
 import { ManagementUserService } from '@metaboost/management-orm';
 
-import { verifyManagementToken } from '../lib/auth/jwt.js';
+import { authGenerationFromStored, verifyManagementToken } from '../lib/auth/jwt.js';
 
 export interface RequireManagementAuthOptions {
   jwtSecret: string;
@@ -51,6 +51,11 @@ export function requireManagementAuth(options: RequireManagementAuthOptions | st
     }
 
     if (user.credentials.username !== payload.id_text) {
+      res.status(401).json({ message: 'Invalid or expired token' });
+      return;
+    }
+
+    if (payload.ver !== authGenerationFromStored(user.credentials.authGeneration)) {
       res.status(401).json({ message: 'Invalid or expired token' });
       return;
     }

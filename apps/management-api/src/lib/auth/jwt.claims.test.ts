@@ -16,6 +16,7 @@ function managementJwtTestUser(): ManagementUser {
       userId: '00000000-0000-4000-8000-000000000123',
       username: 'management_jwt_user',
       passwordHash: 'p'.repeat(60),
+      authGeneration: 0,
       createdAt: new Date(0),
       updatedAt: new Date(0),
     },
@@ -35,6 +36,22 @@ describe('Management JWT core sign/verify', () => {
     const payload = verifyManagementToken(token, secret);
     expect(payload?.sub).toBe(user.id);
     expect(payload?.id_text).toBe(user.credentials.username);
+    expect(payload?.ver).toBe(0);
+  });
+
+  it('treats a token without ver as generation 0', () => {
+    const user = managementJwtTestUser();
+    const token = jwt.sign({ sub: user.id, id_text: user.credentials.username }, secret, {
+      expiresIn: 60,
+    });
+    expect(verifyManagementToken(token, secret)?.ver).toBe(0);
+  });
+
+  it('includes the stored auth generation as ver', () => {
+    const user = managementJwtTestUser();
+    user.credentials.authGeneration = 4;
+    const payload = verifyManagementToken(signManagementToken(user, secret, 900), secret);
+    expect(payload?.ver).toBe(4);
   });
 
   it('signs and verifies short-lived access token', () => {

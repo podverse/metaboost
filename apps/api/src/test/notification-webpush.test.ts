@@ -268,7 +268,7 @@ describe('notification web push (API integration)', () => {
       email: ownerEmail,
       password: ownerPassword,
     });
-    const endpoint = `https://example.invalid/push/${FILE_PREFIX}-${Date.now()}`;
+    const endpoint = `https://1.1.1.1/push/${FILE_PREFIX}-${Date.now()}`;
     const upsertBody = {
       endpoint,
       keys: {
@@ -277,6 +277,14 @@ describe('notification web push (API integration)', () => {
       },
       locale: 'en-US',
     };
+    await agent
+      .post(`${API}/auth/web-push-subscriptions`)
+      .send({ ...upsertBody, endpoint: 'https://10.0.0.1/push' })
+      .expect(400);
+    await agent
+      .post(`${API}/auth/web-push-subscriptions`)
+      .send({ ...upsertBody, endpoint: 'http://1.1.1.1/push' })
+      .expect(400);
     const postRes = await agent
       .post(`${API}/auth/web-push-subscriptions`)
       .send(upsertBody)
@@ -351,7 +359,7 @@ describe('notification web push (API integration)', () => {
     for (let i = 0; i < ownerSubCount; i++) {
       await UserWebPushSubscriptionService.upsert({
         userId: ownerId,
-        endpoint: `https://example.invalid/push/${FILE_PREFIX}-multi-owner-${Date.now()}-${i}`,
+        endpoint: `https://1.1.1.1/push/${FILE_PREFIX}-multi-owner-${Date.now()}-${i}`,
         keyP256dh: 'BKxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx',
         keyAuth: 'xxxxxxxxxxxxxxxxxxxx',
         locale: null,
@@ -360,7 +368,7 @@ describe('notification web push (API integration)', () => {
     for (let j = 0; j < otherSubCount; j++) {
       await UserWebPushSubscriptionService.upsert({
         userId: otherUser.id,
-        endpoint: `https://example.invalid/push/${FILE_PREFIX}-multi-other-${Date.now()}-${j}`,
+        endpoint: `https://1.1.1.1/push/${FILE_PREFIX}-multi-other-${Date.now()}-${j}`,
         keyP256dh: 'BKxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx',
         keyAuth: 'xxxxxxxxxxxxxxxxxxxx',
         locale: null,
@@ -407,7 +415,7 @@ describe('notification web push (API integration)', () => {
     });
     await BucketService.update(bucket.id, { publicBoostDisplayMinimumMinor: 100 });
     await BucketNotificationPreferenceService.upsert(ownerId, bucket.id, true);
-    const endpoint = `https://example.invalid/push/${FILE_PREFIX}-dispatch-${Date.now()}`;
+    const endpoint = `https://1.1.1.1/push/${FILE_PREFIX}-dispatch-${Date.now()}`;
     await UserWebPushSubscriptionService.upsert({
       userId: ownerId,
       endpoint,
@@ -444,7 +452,7 @@ describe('notification web push (API integration)', () => {
     });
     await BucketService.update(bucket.id, { publicBoostDisplayMinimumMinor: 500 });
     await BucketNotificationPreferenceService.upsert(ownerId, bucket.id, true);
-    const endpoint = `https://example.invalid/push/${FILE_PREFIX}-low-${Date.now()}`;
+    const endpoint = `https://1.1.1.1/push/${FILE_PREFIX}-low-${Date.now()}`;
     await UserWebPushSubscriptionService.upsert({
       userId: ownerId,
       endpoint,

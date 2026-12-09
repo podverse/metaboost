@@ -136,6 +136,60 @@ export async function assertSafeRssDestination(url: URL): Promise<void> {
   }
 }
 
+export class PublicEndpointUrlError extends Error {
+  constructor() {
+    super('Endpoint URL is not allowed');
+    this.name = 'PublicEndpointUrlError';
+  }
+}
+
+/**
+ * Rejects a Web Push endpoint that is not HTTPS on a public address.
+ * Loopback exceptions used for RSS fixtures do not apply.
+ */
+export async function assertPublicHttpsUrl(rawUrl: string): Promise<void> {
+  if (rawUrl.includes('\\') || rawUrl.includes('\0')) {
+    throw new PublicEndpointUrlError();
+  }
+  let url: URL;
+  try {
+    url = new URL(rawUrl);
+  } catch {
+    throw new PublicEndpointUrlError();
+  }
+  if (url.username !== '' || url.password !== '') {
+    throw new PublicEndpointUrlError();
+  }
+  if (url.protocol !== 'https:') {
+    throw new PublicEndpointUrlError();
+  }
+  const hostname = url.hostname;
+  if (hostname === '') {
+    throw new PublicEndpointUrlError();
+  }
+  const literalIpKind = net.isIP(hostname);
+  if (literalIpKind !== 0) {
+    if (isBlockedIp(hostname)) {
+      throw new PublicEndpointUrlError();
+    }
+    return;
+  }
+  let ips: string[];
+  try {
+    ips = await resolveHostnameIps(hostname);
+  } catch {
+    throw new PublicEndpointUrlError();
+  }
+  if (ips.length === 0) {
+    throw new PublicEndpointUrlError();
+  }
+  for (const ip of ips) {
+    if (isBlockedIp(ip)) {
+      throw new PublicEndpointUrlError();
+    }
+  }
+}
+
 async function drainResponseBody(res: Response): Promise<void> {
   if (res.body !== null) {
     await res.body.cancel();

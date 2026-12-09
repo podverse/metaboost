@@ -10,7 +10,7 @@ import {
   validatePassword,
 } from '@metaboost/helpers';
 import { getPasswordValidationMessages, resolveLocale } from '@metaboost/helpers-i18n';
-import { EVENT_ACTIONS, EVENT_TARGET_TYPES } from '@metaboost/management-orm';
+import { EVENT_ACTIONS, EVENT_TARGET_TYPES, hasCrud } from '@metaboost/management-orm';
 import type { PremiumBillingCadence, UserWithRelations } from '@metaboost/orm';
 import {
   appDataSourceRead,
@@ -145,6 +145,15 @@ export async function createUser(req: Request, res: Response): Promise<void> {
     return;
   }
   const body = req.body as CreateUserBody;
+  const initialBucketAdminIds = body.initialBucketAdminIds ?? [];
+  if (
+    initialBucketAdminIds.length > 0 &&
+    !actor.isSuperAdmin &&
+    !hasCrud(actor.permissions?.bucketAdminsCrud ?? 0, 'create')
+  ) {
+    res.status(403).json({ message: 'Insufficient permissions' });
+    return;
+  }
 
   const email =
     body.email !== undefined && body.email !== null && body.email.trim() !== ''

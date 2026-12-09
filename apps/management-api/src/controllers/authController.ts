@@ -9,6 +9,7 @@ import { clearSessionCookies, setSessionCookies } from '../lib/auth/cookies.js';
 import { comparePassword, hashPassword } from '../lib/auth/hash.js';
 import { signManagementAccessToken } from '../lib/auth/jwt.js';
 import { generateToken, hashToken } from '../lib/auth/refresh-token.js';
+import { replaceManagementSession } from '../lib/auth/replaceSession.js';
 import { managementUserToJson } from '../lib/managementUserToJson.js';
 
 function getCookieOptions() {
@@ -118,7 +119,9 @@ export async function changePassword(req: Request, res: Response): Promise<void>
     return;
   }
   const hashed = await hashPassword(newPassword);
-  await ManagementUserService.updatePassword(user.id, hashed);
+  const authGeneration = await ManagementUserService.updatePassword(user.id, hashed);
+  user.credentials.authGeneration = authGeneration;
+  await replaceManagementSession(res, user);
   res.status(204).send();
 }
 

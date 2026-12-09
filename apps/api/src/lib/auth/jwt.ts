@@ -9,6 +9,21 @@ export interface JwtPayload {
   id_text: string;
   email?: string | null;
   username?: string | null;
+  /** Matches `user_credentials.auth_generation`. A token without this claim is generation 0. */
+  ver: number;
+}
+
+export function authGenerationFromStored(value: unknown): number {
+  if (typeof value === 'number' && Number.isInteger(value) && value >= 0) {
+    return value;
+  }
+  if (typeof value === 'string' && /^[0-9]+$/.test(value)) {
+    const parsed = Number(value);
+    if (Number.isSafeInteger(parsed)) {
+      return parsed;
+    }
+  }
+  return 0;
 }
 
 function baseClaims(user: UserWithRelations): Record<string, unknown> {
@@ -17,6 +32,7 @@ function baseClaims(user: UserWithRelations): Record<string, unknown> {
     id_text: user.idText,
     email: user.credentials.email ?? null,
     username: user.credentials.username ?? null,
+    ver: authGenerationFromStored(user.credentials.authGeneration),
   };
 }
 
@@ -47,7 +63,13 @@ export function verifyToken(token: string, secret: string): JwtPayload | null {
     ) {
       return null;
     }
-    return decoded;
+    return {
+      sub: decoded.sub,
+      id_text: decoded.id_text,
+      email: decoded.email,
+      username: decoded.username,
+      ver: authGenerationFromStored(Reflect.get(decoded, 'ver')),
+    };
   } catch {
     return null;
   }
