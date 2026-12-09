@@ -9,7 +9,11 @@ import {
 
 import { config } from '../../config/index.js';
 import { logger } from '../logger.js';
-import { assertPublicHttpsUrl, PublicEndpointUrlError } from '../rss-safe-fetch.js';
+import {
+  assertPublicHttpsUrl,
+  PublicEndpointUrlError,
+  publicOnlyHttpsAgent,
+} from '../rss-safe-fetch.js';
 
 let vapidConfigured = false;
 
@@ -102,7 +106,8 @@ export async function sendWebPushForNewBucketMessage(input: {
             auth: sub.keyAuth,
           },
         },
-        payload
+        payload,
+        { agent: publicOnlyHttpsAgent }
       )
     )
   );

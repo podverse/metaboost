@@ -52,7 +52,12 @@ export async function login(req: Request, res: Response): Promise<void> {
   const refreshRaw = generateToken();
   const refreshHash = hashToken(refreshRaw);
   const refreshExpiresAt = new Date(Date.now() + config.refreshTokenExpiration * 1000);
-  await ManagementRefreshTokenService.createToken(user.id, refreshHash, refreshExpiresAt);
+  await ManagementRefreshTokenService.createToken(
+    user.id,
+    refreshHash,
+    refreshExpiresAt,
+    user.credentials.authGeneration
+  );
 
   setSessionCookies(res, accessToken, refreshRaw, getCookieOptions());
   res.status(200).json({ user: managementUserToJson(user) });
@@ -87,7 +92,12 @@ export async function refresh(req: Request, res: Response): Promise<void> {
   const newRefreshRaw = generateToken();
   const newRefreshHash = hashToken(newRefreshRaw);
   const refreshExpiresAt = new Date(Date.now() + config.refreshTokenExpiration * 1000);
-  await ManagementRefreshTokenService.createToken(user.id, newRefreshHash, refreshExpiresAt);
+  await ManagementRefreshTokenService.createToken(
+    user.id,
+    newRefreshHash,
+    refreshExpiresAt,
+    user.credentials.authGeneration
+  );
 
   setSessionCookies(res, accessToken, newRefreshRaw, getCookieOptions());
   res.status(200).json({ user: managementUserToJson(user) });

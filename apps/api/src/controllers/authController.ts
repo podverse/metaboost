@@ -58,7 +58,12 @@ async function issueSession(res: Response, user: UserWithRelations): Promise<voi
   const refreshRaw = generateToken();
   const refreshHash = hashToken(refreshRaw);
   const refreshExpiresAt = new Date(Date.now() + config.refreshTokenExpiration * 1000);
-  await RefreshTokenService.createToken(user.id, refreshHash, refreshExpiresAt);
+  await RefreshTokenService.createToken(
+    user.id,
+    refreshHash,
+    refreshExpiresAt,
+    user.credentials.authGeneration
+  );
   setSessionCookies(res, accessToken, refreshRaw, getCookieOptions());
 }
 
@@ -145,7 +150,12 @@ export async function login(req: Request, res: Response): Promise<void> {
   const refreshRaw = generateToken();
   const refreshHash = hashToken(refreshRaw);
   const refreshExpiresAt = new Date(Date.now() + config.refreshTokenExpiration * 1000);
-  await RefreshTokenService.createToken(user.id, refreshHash, refreshExpiresAt);
+  await RefreshTokenService.createToken(
+    user.id,
+    refreshHash,
+    refreshExpiresAt,
+    user.credentials.authGeneration
+  );
 
   setSessionCookies(res, accessToken, refreshRaw, getCookieOptions());
   res.status(200).json({ user: userJson });
@@ -182,7 +192,12 @@ export async function refresh(req: Request, res: Response): Promise<void> {
   const newRefreshRaw = generateToken();
   const newRefreshHash = hashToken(newRefreshRaw);
   const refreshExpiresAt = new Date(Date.now() + config.refreshTokenExpiration * 1000);
-  await RefreshTokenService.createToken(user.id, newRefreshHash, refreshExpiresAt);
+  await RefreshTokenService.createToken(
+    user.id,
+    newRefreshHash,
+    refreshExpiresAt,
+    user.credentials.authGeneration
+  );
 
   setSessionCookies(res, accessToken, newRefreshRaw, getCookieOptions());
   res.status(200).json({ user: userJson });

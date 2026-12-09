@@ -17,6 +17,9 @@ export class RefreshToken {
   @Column({ name: 'expires_at', type: 'timestamp' })
   expiresAt!: Date;
 
+  @Column({ name: 'auth_generation', type: 'integer', default: 0 })
+  authGeneration!: number;
+
   @ManyToOne('User', { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'user_id' })
   user!: User;

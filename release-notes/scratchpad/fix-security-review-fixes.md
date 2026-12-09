@@ -25,3 +25,24 @@
 - Change: creating or updating a Web Push subscription rejects a URL that is not HTTPS, includes userinfo, or resolves to a private, link-local, or loopback address, with 400 `Endpoint URL is not allowed`. Sending a notification skips a stored endpoint that fails the same check and does not delete it. The RSS loopback exception does not apply.
 - Who notices: a signed-in member who registers a push endpoint
 - Operator steps: none
+
+## Refresh tokens issued before a password change are rejected
+
+- Surfaces: api, management-api, k8s
+- Change: `refresh_token` and `management_refresh_token` store `auth_generation`, the account's password-change counter when the token was issued. Refresh rejects a token whose counter does not match the account's current one. A refresh that ran at the same moment as a password change can no longer leave a working session behind. Existing refresh tokens default to 0 and keep working for accounts that have not changed their password since the migration.
+- Who notices: nobody in normal use
+- Operator steps: the same `0006_auth_generation.sql` and `0002_auth_generation.sql` migrations add these columns
+
+## Web Push sends connect only to the address that was checked
+
+- Surfaces: api
+- Change: Web Push sends use an HTTPS agent whose DNS lookup fails when any resolved address is blocked. A push host that changes its DNS answer to a private address between the check and the send is not reached.
+- Who notices: nobody; push services resolve to public addresses
+- Operator steps: none
+
+## Outbound address blocklist covers more reserved ranges
+
+- Surfaces: api
+- Change: RSS fetches and Web Push endpoints also reject 192.0.0.0/24, 198.18.0.0/15, 240.0.0.0/4, and `::`. An IPv4-mapped, IPv4-compatible, NAT64 (`64:ff9b::/96`), or 6to4 (`2002::/16`) address is rejected when the IPv4 address inside it is blocked. Those prefixes stay usable for public addresses, so feeds still load on IPv6-only networks that use DNS64. Bracketed IPv6 literal hosts in feed and push URLs are checked as addresses; a public one now loads, where it used to fail as unresolvable.
+- Who notices: someone pointing a feed or push URL at a reserved or private address
+- Operator steps: none

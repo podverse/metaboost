@@ -18,6 +18,9 @@ export class ManagementRefreshToken {
   @Column({ name: 'expires_at', type: 'timestamp' })
   expiresAt!: Date;
 
+  @Column({ name: 'auth_generation', type: 'integer', default: 0 })
+  authGeneration!: number;
+
   @ManyToOne('ManagementUser', { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'management_user_id' })
   managementUser!: ManagementUser;

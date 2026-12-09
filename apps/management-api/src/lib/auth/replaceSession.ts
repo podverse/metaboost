@@ -31,6 +31,11 @@ export async function replaceManagementSession(res: Response, user: ManagementUs
   const refreshRaw = generateToken();
   const refreshHash = hashToken(refreshRaw);
   const refreshExpiresAt = new Date(Date.now() + config.refreshTokenExpiration * 1000);
-  await ManagementRefreshTokenService.createToken(user.id, refreshHash, refreshExpiresAt);
+  await ManagementRefreshTokenService.createToken(
+    user.id,
+    refreshHash,
+    refreshExpiresAt,
+    user.credentials.authGeneration
+  );
   setSessionCookies(res, accessToken, refreshRaw, getCookieOptions());
 }
