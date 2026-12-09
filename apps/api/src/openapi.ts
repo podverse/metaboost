@@ -683,7 +683,7 @@ export const openApiDocument = {
             },
           },
           '400': {
-            description: 'Validation error',
+            description: 'Validation error, or the endpoint is not a public HTTPS URL',
             content: {
               'application/json': { schema: { $ref: '#/components/schemas/ErrorMessage' } },
             },
@@ -731,6 +731,12 @@ export const openApiDocument = {
                   required: ['subscription'],
                 },
               },
+            },
+          },
+          '400': {
+            description: 'Validation error, or the endpoint is not a public HTTPS URL',
+            content: {
+              'application/json': { schema: { $ref: '#/components/schemas/ErrorMessage' } },
             },
           },
           '401': {

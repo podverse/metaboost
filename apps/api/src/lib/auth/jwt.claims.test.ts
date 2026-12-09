@@ -20,6 +20,7 @@ function jwtTestUser(): UserWithRelations {
       email: 'jwt-policy-test@invalid',
       username: 'jwt_policy_test',
       passwordHash: 'p'.repeat(60),
+      authGeneration: 0,
       user: userStub,
     },
     bio: null,
@@ -35,6 +36,25 @@ describe('API JWT core sign/verify', () => {
     const payload = verifyToken(token, secret);
     expect(payload?.sub).toBe(user.id);
     expect(payload?.id_text).toBe(user.idText);
+    expect(payload?.ver).toBe(0);
+  });
+
+  it('treats a token without ver as generation 0', () => {
+    const user = jwtTestUser();
+    const token = jwt.sign({ sub: user.id, id_text: user.idText }, TEST_JWT_SECRET_API, {
+      expiresIn: 60,
+    });
+    expect(verifyToken(token, TEST_JWT_SECRET_API)?.ver).toBe(0);
+  });
+
+  it('includes the stored auth generation as ver', () => {
+    const user = jwtTestUser();
+    user.credentials.authGeneration = 4;
+    const payload = verifyToken(
+      signAccessToken(user, TEST_JWT_SECRET_API, 900),
+      TEST_JWT_SECRET_API
+    );
+    expect(payload?.ver).toBe(4);
   });
 
   it('signs and verifies generic token payloads', () => {

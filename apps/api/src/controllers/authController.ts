@@ -53,6 +53,20 @@ function getCookieOptions() {
   };
 }
 
+async function issueSession(res: Response, user: UserWithRelations): Promise<void> {
+  const accessToken = signAccessToken(user, config.jwtSecret, config.accessTokenExpiration);
+  const refreshRaw = generateToken();
+  const refreshHash = hashToken(refreshRaw);
+  const refreshExpiresAt = new Date(Date.now() + config.refreshTokenExpiration * 1000);
+  await RefreshTokenService.createToken(
+    user.id,
+    refreshHash,
+    refreshExpiresAt,
+    user.credentials.authGeneration
+  );
+  setSessionCookies(res, accessToken, refreshRaw, getCookieOptions());
+}
+
 async function buildAuthUserJson(user: UserWithRelations, locale: string) {
   const termsPolicy = await evaluateTermsPolicyForUser(user.id, new Date(), locale);
   const latestAcceptance = await UserTermsAcceptanceService.findByUserId(user.id);
@@ -136,7 +150,12 @@ export async function login(req: Request, res: Response): Promise<void> {
   const refreshRaw = generateToken();
   const refreshHash = hashToken(refreshRaw);
   const refreshExpiresAt = new Date(Date.now() + config.refreshTokenExpiration * 1000);
-  await RefreshTokenService.createToken(user.id, refreshHash, refreshExpiresAt);
+  await RefreshTokenService.createToken(
+    user.id,
+    refreshHash,
+    refreshExpiresAt,
+    user.credentials.authGeneration
+  );
 
   setSessionCookies(res, accessToken, refreshRaw, getCookieOptions());
   res.status(200).json({ user: userJson });
@@ -173,7 +192,12 @@ export async function refresh(req: Request, res: Response): Promise<void> {
   const newRefreshRaw = generateToken();
   const newRefreshHash = hashToken(newRefreshRaw);
   const refreshExpiresAt = new Date(Date.now() + config.refreshTokenExpiration * 1000);
-  await RefreshTokenService.createToken(user.id, newRefreshHash, refreshExpiresAt);
+  await RefreshTokenService.createToken(
+    user.id,
+    newRefreshHash,
+    refreshExpiresAt,
+    user.credentials.authGeneration
+  );
 
   setSessionCookies(res, accessToken, newRefreshRaw, getCookieOptions());
   res.status(200).json({ user: userJson });
@@ -202,7 +226,9 @@ export async function changePassword(req: Request, res: Response): Promise<void>
   }
 
   const hashed = await hashPassword(newPassword);
-  await UserService.updatePassword(user.id, hashed);
+  const authGeneration = await UserService.updatePassword(user.id, hashed);
+  user.credentials.authGeneration = authGeneration;
+  await issueSession(res, user);
 
   res.status(204).send();
 }

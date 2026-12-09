@@ -1,16 +1,34 @@
 /**
- * Validates same-origin navigation targets passed through query strings (open-redirect mitigation).
- * Allows only paths that begin with a single slash (same-origin relative), not scheme URLs or
- * protocol-relative (`//`) links.
+ * Validates same-origin navigation targets passed through query strings.
+ * Accepts a path that stays on a fixed origin, with no userinfo and no backslash.
  */
 
+const SAFE_RETURN_BASE = 'https://return.invalid';
+
 /**
- * Returns true if `path` looks like an app-internal absolute path (`/foo`), not `//evil` or `http(s):`.
+ * Returns true when `path` is an app-internal path (`/foo`) that stays on the fixed return origin.
  */
 export function isSafeRelativeAppPath(path: string): boolean {
   const trimmed = path.trim();
-  if (trimmed === '') return false;
-  return trimmed.startsWith('/') && !trimmed.startsWith('//');
+  if (trimmed === '' || !trimmed.startsWith('/') || trimmed.startsWith('//')) {
+    return false;
+  }
+  if (trimmed.includes('\\') || trimmed.includes('\0')) {
+    return false;
+  }
+  let parsed: URL;
+  try {
+    parsed = new URL(trimmed, SAFE_RETURN_BASE);
+  } catch {
+    return false;
+  }
+  if (parsed.origin !== SAFE_RETURN_BASE) {
+    return false;
+  }
+  if (parsed.username !== '' || parsed.password !== '') {
+    return false;
+  }
+  return true;
 }
 
 /**

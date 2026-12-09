@@ -140,6 +140,7 @@ export default tseslint.config(
       '**/.llm/**',
       '**/*.md',
       '**/*.mdc',
+      'org-shared/**',
     ],
   },
   eslintConfigPrettier,

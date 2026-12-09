@@ -9,6 +9,11 @@ import {
 
 import { config } from '../../config/index.js';
 import { logger } from '../logger.js';
+import {
+  assertPublicHttpsUrl,
+  PublicEndpointUrlError,
+  publicOnlyHttpsAgent,
+} from '../rss-safe-fetch.js';
 
 let vapidConfigured = false;
 
@@ -69,8 +74,30 @@ export async function sendWebPushForNewBucketMessage(input: {
     return;
   }
 
+  const checks = await Promise.all(
+    subscriptions.map(async (sub: UserWebPushSubscription) => {
+      try {
+        await assertPublicHttpsUrl(sub.endpoint);
+        return sub;
+      } catch (err) {
+        if (err instanceof PublicEndpointUrlError) {
+          logger.error('webPushChannel: skipped a subscription whose endpoint is not allowed', {
+            userId: sub.userId,
+            subscriptionId: sub.id,
+          });
+          return null;
+        }
+        throw err;
+      }
+    })
+  );
+  const allowedSubscriptions = checks.filter((sub): sub is UserWebPushSubscription => sub !== null);
+  if (allowedSubscriptions.length === 0) {
+    return;
+  }
+
   const sendResults = await Promise.allSettled(
-    subscriptions.map((sub: UserWebPushSubscription) =>
+    allowedSubscriptions.map((sub: UserWebPushSubscription) =>
       sendNotification(
         {
           endpoint: sub.endpoint,
@@ -79,14 +106,15 @@ export async function sendWebPushForNewBucketMessage(input: {
             auth: sub.keyAuth,
           },
         },
-        payload
+        payload,
+        { agent: publicOnlyHttpsAgent }
       )
     )
   );
 
   for (let i = 0; i < sendResults.length; i++) {
     const settled = sendResults[i];
-    const sub = subscriptions[i];
+    const sub = allowedSubscriptions[i];
     if (settled === undefined || sub === undefined) {
       continue;
     }

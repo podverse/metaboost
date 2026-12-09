@@ -2,7 +2,10 @@
  * SSRF-aware RSS feed HTTP fetch: DNS/IP allow policy, manual redirect validation,
  * response size cap, and optional structured logging on block.
  */
+import { lookup as dnsLookup } from 'node:dns';
 import dns from 'node:dns/promises';
+import https from 'node:https';
+import type { LookupFunction } from 'node:net';
 import net from 'node:net';
 
 import { MinimalRssParserError } from '@metaboost/rss-parser';
@@ -33,11 +36,66 @@ rssBlockedDestinations.addSubnet('172.16.0.0', 12, 'ipv4');
 rssBlockedDestinations.addSubnet('192.168.0.0', 16, 'ipv4');
 rssBlockedDestinations.addSubnet('100.64.0.0', 10, 'ipv4');
 rssBlockedDestinations.addSubnet('224.0.0.0', 4, 'ipv4');
+rssBlockedDestinations.addSubnet('192.0.0.0', 24, 'ipv4');
+rssBlockedDestinations.addSubnet('198.18.0.0', 15, 'ipv4');
+rssBlockedDestinations.addSubnet('240.0.0.0', 4, 'ipv4');
 
+rssBlockedDestinations.addSubnet('::', 128, 'ipv6');
 rssBlockedDestinations.addSubnet('::1', 128, 'ipv6');
 rssBlockedDestinations.addSubnet('fe80::', 10, 'ipv6');
 rssBlockedDestinations.addSubnet('fc00::', 7, 'ipv6');
 rssBlockedDestinations.addSubnet('ff00::', 8, 'ipv6');
+
+/** Expands an IPv6 literal to eight 16-bit words, or null when it does not parse. */
+function ipv6Words(ip: string): number[] | null {
+  let text = ip.split('%')[0] ?? '';
+  const lastColon = text.lastIndexOf(':');
+  const tail = text.slice(lastColon + 1);
+  if (tail.includes('.')) {
+    if (!net.isIPv4(tail)) return null;
+    const octets = tail.split('.').map(Number);
+    const [a = 0, b = 0, c = 0, d = 0] = octets;
+    text = `${text.slice(0, lastColon + 1)}${((a << 8) | b).toString(16)}:${((c << 8) | d).toString(16)}`;
+  }
+  const halves = text.split('::');
+  if (halves.length > 2) return null;
+  const parseGroup = (group: string): string[] => (group === '' ? [] : group.split(':'));
+  const head = parseGroup(halves[0] ?? '');
+  const rest = halves.length === 2 ? parseGroup(halves[1] ?? '') : [];
+  const fill = halves.length === 2 ? 8 - head.length - rest.length : 0;
+  if (fill < 0 || (halves.length === 1 && head.length !== 8)) return null;
+  const groups = [...head, ...Array<string>(fill).fill('0'), ...rest];
+  const words: number[] = [];
+  for (const group of groups) {
+    if (!/^[0-9a-f]{1,4}$/i.test(group)) return null;
+    words.push(parseInt(group, 16));
+  }
+  return words.length === 8 ? words : null;
+}
+
+function ipv4FromWords(high: number, low: number): string {
+  return [high >> 8, high & 0xff, low >> 8, low & 0xff].join('.');
+}
+
+/**
+ * IPv4 address carried inside an IPv4-mapped, IPv4-compatible, NAT64 (64:ff9b::/96), or 6to4
+ * address. The prefixes stay usable: DNS64 networks return NAT64 addresses for public hosts.
+ */
+function embeddedIpv4(ip: string): string | null {
+  const w = ipv6Words(ip);
+  if (w === null) return null;
+  const [w0, w1, w2, w3, w4, w5, w6 = 0, w7 = 0] = w;
+  if (w0 === 0 && w1 === 0 && w2 === 0 && w3 === 0 && w4 === 0 && (w5 === 0 || w5 === 0xffff)) {
+    return ipv4FromWords(w6, w7);
+  }
+  if (w0 === 0x64 && w1 === 0xff9b && w2 === 0 && w3 === 0 && w4 === 0 && w5 === 0) {
+    return ipv4FromWords(w6, w7);
+  }
+  if (w0 === 0x2002) {
+    return ipv4FromWords(w1 ?? 0, w2 ?? 0);
+  }
+  return null;
+}
 
 function isBlockedIp(ip: string): boolean {
   const kind = net.isIP(ip);
@@ -45,10 +103,23 @@ function isBlockedIp(ip: string): boolean {
     return true;
   }
   try {
-    return rssBlockedDestinations.check(ip, kind === 4 ? 'ipv4' : 'ipv6');
+    if (kind === 4) {
+      return rssBlockedDestinations.check(ip, 'ipv4');
+    }
+    if (rssBlockedDestinations.check(ip, 'ipv6')) {
+      return true;
+    }
+    const inner = embeddedIpv4(ip);
+    return inner !== null && rssBlockedDestinations.check(inner, 'ipv4');
   } catch {
     return true;
   }
+}
+
+/** URL hostnames keep IPv6 literals in brackets; net.isIP needs the bare address. */
+function urlHostWithoutBrackets(url: URL): string {
+  const host = url.hostname;
+  return host.startsWith('[') && host.endsWith(']') ? host.slice(1, -1) : host;
 }
 
 export function isRssLoopbackAllowed(env: NodeJS.ProcessEnv = process.env): boolean {
@@ -91,7 +162,7 @@ export async function assertSafeRssDestination(url: URL): Promise<void> {
     throw blockError('RSS feed URL must use http or https.');
   }
 
-  const hostname = url.hostname;
+  const hostname = urlHostWithoutBrackets(url);
   if (hostname === '') {
     throw blockError('RSS feed URL is missing a hostname.');
   }
@@ -135,6 +206,86 @@ export async function assertSafeRssDestination(url: URL): Promise<void> {
     }
   }
 }
+
+export class PublicEndpointUrlError extends Error {
+  constructor() {
+    super('Endpoint URL is not allowed');
+    this.name = 'PublicEndpointUrlError';
+  }
+}
+
+/**
+ * Rejects a Web Push endpoint that is not HTTPS on a public address.
+ * Loopback exceptions used for RSS fixtures do not apply.
+ */
+export async function assertPublicHttpsUrl(rawUrl: string): Promise<void> {
+  if (rawUrl.includes('\\') || rawUrl.includes('\0')) {
+    throw new PublicEndpointUrlError();
+  }
+  let url: URL;
+  try {
+    url = new URL(rawUrl);
+  } catch {
+    throw new PublicEndpointUrlError();
+  }
+  if (url.username !== '' || url.password !== '') {
+    throw new PublicEndpointUrlError();
+  }
+  if (url.protocol !== 'https:') {
+    throw new PublicEndpointUrlError();
+  }
+  const hostname = urlHostWithoutBrackets(url);
+  if (hostname === '') {
+    throw new PublicEndpointUrlError();
+  }
+  const literalIpKind = net.isIP(hostname);
+  if (literalIpKind !== 0) {
+    if (isBlockedIp(hostname)) {
+      throw new PublicEndpointUrlError();
+    }
+    return;
+  }
+  let ips: string[];
+  try {
+    ips = await resolveHostnameIps(hostname);
+  } catch {
+    throw new PublicEndpointUrlError();
+  }
+  if (ips.length === 0) {
+    throw new PublicEndpointUrlError();
+  }
+  for (const ip of ips) {
+    if (isBlockedIp(ip)) {
+      throw new PublicEndpointUrlError();
+    }
+  }
+}
+
+/**
+ * Socket lookup that fails when any resolved address is blocked, so the address connected to is
+ * the address that was checked. Literal IP hosts skip lookup; assertPublicHttpsUrl covers them.
+ */
+const publicOnlyLookup: LookupFunction = (hostname, options, callback) => {
+  dnsLookup(hostname, { ...options, all: true }, (err, addresses) => {
+    if (err !== null) {
+      callback(err, '', 0);
+      return;
+    }
+    const first = addresses[0];
+    if (first === undefined || addresses.some((entry) => isBlockedIp(entry.address))) {
+      callback(new PublicEndpointUrlError(), '', 0);
+      return;
+    }
+    if (options.all === true) {
+      callback(null, addresses);
+      return;
+    }
+    callback(null, first.address, first.family);
+  });
+};
+
+/** HTTPS agent for Web Push sends. Connections only reach public addresses. */
+export const publicOnlyHttpsAgent = new https.Agent({ lookup: publicOnlyLookup });
 
 async function drainResponseBody(res: Response): Promise<void> {
   if (res.body !== null) {

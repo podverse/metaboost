@@ -9,6 +9,7 @@ import { clearSessionCookies, setSessionCookies } from '../lib/auth/cookies.js';
 import { comparePassword, hashPassword } from '../lib/auth/hash.js';
 import { signManagementAccessToken } from '../lib/auth/jwt.js';
 import { generateToken, hashToken } from '../lib/auth/refresh-token.js';
+import { replaceManagementSession } from '../lib/auth/replaceSession.js';
 import { managementUserToJson } from '../lib/managementUserToJson.js';
 
 function getCookieOptions() {
@@ -51,7 +52,12 @@ export async function login(req: Request, res: Response): Promise<void> {
   const refreshRaw = generateToken();
   const refreshHash = hashToken(refreshRaw);
   const refreshExpiresAt = new Date(Date.now() + config.refreshTokenExpiration * 1000);
-  await ManagementRefreshTokenService.createToken(user.id, refreshHash, refreshExpiresAt);
+  await ManagementRefreshTokenService.createToken(
+    user.id,
+    refreshHash,
+    refreshExpiresAt,
+    user.credentials.authGeneration
+  );
 
   setSessionCookies(res, accessToken, refreshRaw, getCookieOptions());
   res.status(200).json({ user: managementUserToJson(user) });
@@ -86,7 +92,12 @@ export async function refresh(req: Request, res: Response): Promise<void> {
   const newRefreshRaw = generateToken();
   const newRefreshHash = hashToken(newRefreshRaw);
   const refreshExpiresAt = new Date(Date.now() + config.refreshTokenExpiration * 1000);
-  await ManagementRefreshTokenService.createToken(user.id, newRefreshHash, refreshExpiresAt);
+  await ManagementRefreshTokenService.createToken(
+    user.id,
+    newRefreshHash,
+    refreshExpiresAt,
+    user.credentials.authGeneration
+  );
 
   setSessionCookies(res, accessToken, newRefreshRaw, getCookieOptions());
   res.status(200).json({ user: managementUserToJson(user) });
@@ -118,7 +129,9 @@ export async function changePassword(req: Request, res: Response): Promise<void>
     return;
   }
   const hashed = await hashPassword(newPassword);
-  await ManagementUserService.updatePassword(user.id, hashed);
+  const authGeneration = await ManagementUserService.updatePassword(user.id, hashed);
+  user.credentials.authGeneration = authGeneration;
+  await replaceManagementSession(res, user);
   res.status(204).send();
 }
 

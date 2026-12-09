@@ -15,6 +15,9 @@ export class ManagementUserCredentials {
   @Column({ name: 'password_hash', type: 'varchar', length: PASSWORD_HASH_LENGTH })
   passwordHash!: string;
 
+  @Column({ name: 'auth_generation', type: 'integer', default: 0 })
+  authGeneration!: number;
+
   @OneToOne('ManagementUser', 'credentials', { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'management_user_id' })
   managementUser!: ManagementUser;

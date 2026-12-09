@@ -32,6 +32,27 @@ describe('RSS safe fetch — destination policy', () => {
     ).rejects.toThrow(/blocked network address/i);
   });
 
+  it.each([
+    'http://198.18.0.1/feed.xml',
+    'http://240.0.0.1/feed.xml',
+    'http://[::ffff:10.0.0.1]/feed.xml',
+    'http://[::ffff:127.0.0.1]/feed.xml',
+    'http://[64:ff9b::a9fe:a9fe]/feed.xml',
+    'http://[2002:c0a8:101::1]/feed.xml',
+    'http://[fd00::1]/feed.xml',
+  ])('rejects blocked literal %s', async (url) => {
+    await expect(assertSafeRssDestination(new URL(url))).rejects.toThrow(
+      /blocked network address/i
+    );
+  });
+
+  it.each(['http://[64:ff9b::101:101]/feed.xml', 'http://[::ffff:1.1.1.1]/feed.xml'])(
+    'allows an embedded public IPv4 literal %s',
+    async (url) => {
+      await expect(assertSafeRssDestination(new URL(url))).resolves.toBeUndefined();
+    }
+  );
+
   it('rejects URLs with embedded credentials', async () => {
     await expect(
       assertSafeRssDestination(new URL('http://user:pass@example.com/feed.xml'))

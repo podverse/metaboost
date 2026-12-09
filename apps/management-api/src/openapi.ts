@@ -1237,7 +1237,7 @@ export const openApiDocument = {
       post: {
         summary: 'Create main-app user',
         description:
-          'Create a new main-app user. At least one of email or username required. If password omitted, setPasswordLink is returned. Requires users create permission.',
+          'Create a new main-app user. At least one of email or username required. If password omitted, setPasswordLink is returned. Requires users create permission. When initialBucketAdminIds is non-empty, bucketAdmins create permission is also required; otherwise the response is 403 and no user is created.',
         operationId: 'createUser',
         security: [{ bearerAuth: [] }],
         requestBody: {
@@ -1273,7 +1273,8 @@ export const openApiDocument = {
             },
           },
           '403': {
-            description: 'Insufficient permissions',
+            description:
+              'Insufficient permissions. Also returned when initialBucketAdminIds is non-empty and the actor lacks bucketAdmins create permission.',
             content: {
               'application/json': { schema: { $ref: '#/components/schemas/ErrorMessage' } },
             },

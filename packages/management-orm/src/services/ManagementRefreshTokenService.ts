@@ -7,16 +7,17 @@ export class ManagementRefreshTokenService {
   static async createToken(
     managementUserId: string,
     tokenHash: string,
-    expiresAt: Date
+    expiresAt: Date,
+    authGeneration: number
   ): Promise<ManagementRefreshToken> {
     const repo = managementDataSource.getRepository(ManagementRefreshToken);
-    const token = repo.create({ managementUserId, tokenHash, expiresAt });
+    const token = repo.create({ managementUserId, tokenHash, expiresAt, authGeneration });
     return repo.save(token);
   }
 
   /**
    * Find refresh token by hash, verify not expired, delete it (rotation), return management user.
-   * Returns null if not found or expired.
+   * Returns null if not found, expired, or issued before the user's latest password change.
    */
   static async consumeToken(tokenHash: string): Promise<ManagementUser | null> {
     const repo = managementDataSource.getRepository(ManagementRefreshToken);
@@ -31,6 +32,9 @@ export class ManagementRefreshTokenService {
     if (user === null) return null;
 
     await repo.remove(token);
+    if (token.authGeneration !== user.credentials.authGeneration) {
+      return null;
+    }
     return user;
   }
 

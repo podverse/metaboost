@@ -4,11 +4,25 @@ import type { WebPushSubscriptionDto } from '@metaboost/helpers-requests';
 import type { UserWebPushSubscription } from '@metaboost/orm';
 import { UserWebPushSubscriptionService } from '@metaboost/orm';
 
+import { assertPublicHttpsUrl, PublicEndpointUrlError } from '../lib/rss-safe-fetch.js';
 import { requireUser } from '../middleware/auth.js';
 import type {
   UpdateWebPushSubscriptionBody,
   UpsertWebPushSubscriptionBody,
 } from '../schemas/webPushSubscriptions.js';
+
+async function ensureAllowedEndpoint(res: Response, endpoint: string): Promise<boolean> {
+  try {
+    await assertPublicHttpsUrl(endpoint);
+    return true;
+  } catch (err) {
+    if (err instanceof PublicEndpointUrlError) {
+      res.status(400).json({ message: 'Endpoint URL is not allowed' });
+      return false;
+    }
+    throw err;
+  }
+}
 
 function subscriptionToJson(row: UserWebPushSubscription): WebPushSubscriptionDto {
   return {
@@ -35,6 +49,9 @@ export async function upsertWebPushSubscription(req: Request, res: Response): Pr
     return;
   }
   const body = req.body as UpsertWebPushSubscriptionBody;
+  if (!(await ensureAllowedEndpoint(res, body.endpoint))) {
+    return;
+  }
   const row = await UserWebPushSubscriptionService.upsert({
     userId: user.id,
     endpoint: body.endpoint,
@@ -64,6 +81,9 @@ export async function updateWebPushSubscription(req: Request, res: Response): Pr
     locale?: string | null;
   } = {};
   if (body.endpoint !== undefined) {
+    if (!(await ensureAllowedEndpoint(res, body.endpoint))) {
+      return;
+    }
     patch.endpoint = body.endpoint;
   }
   if (body.keys !== undefined) {
