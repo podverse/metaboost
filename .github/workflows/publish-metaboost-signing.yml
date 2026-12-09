@@ -1,31 +1,40 @@
-# Publish packages/metaboost-signing to the public npm registry.
-# Versioning: bump package.json version, then tag metaboost-signing-vX.Y.Z and push.
-# npm trusted publishing: this workflow file is the publisher. The job asks npm for a
-# short-lived token through GitHub's OIDC provider.
+# Publish packages/metaboost-signing when a pull request merges into develop.
+# A version in package.json that is above npm is published as written. Otherwise
+# the next patch of the version on npm is published when shippable files changed
+# since the metaboost-signing-v* tag. The patch bump is applied in this job and
+# is not committed. This job pushes the tag.
+#
+# npm trusted publishing: this workflow file is the publisher. The job asks npm
+# for a short-lived token through GitHub's OIDC provider.
 
 name: Publish metaboost-signing
 
 on:
-  workflow_dispatch:
-    inputs:
-      dry_run:
-        description: "If true, run npm publish --dry-run only (no registry write). Set false to publish the current package version from this ref."
-        required: false
-        type: boolean
-        default: true
   push:
-    tags:
-      - "metaboost-signing-v*"
+    branches:
+      - "develop"
+    paths:
+      - "packages/metaboost-signing/**"
+      - ".github/workflows/publish-metaboost-signing.yml"
+      - "scripts/publish/plan-signing.mjs"
+      - "scripts/publish/test/plan-signing.test.mjs"
+
+concurrency:
+  group: metaboost-signing-publish
+  cancel-in-progress: false
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -51,28 +60,65 @@ jobs:
             fi
           done
 
-      - name: Verify tag matches package version
-        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
-        env:
-          REF: ${{ github.ref }}
+      - name: Plan the release
+        run: node scripts/publish/plan-signing.mjs --base "${{ github.event.before }}" > "$RUNNER_TEMP/plan.json"
+
+      - name: Read the plan
+        id: release
         run: |
-          TAG_VER="${REF#refs/tags/metaboost-signing-v}"
-          PKG_VER=$(node -p "require('./packages/metaboost-signing/package.json').version")
-          if [ "$TAG_VER" != "$PKG_VER" ]; then
-            echo "Tag version ($TAG_VER) must equal packages/metaboost-signing/package.json version ($PKG_VER)."
-            exit 1
-          fi
+          node --input-type=module -e '
+          import { appendFileSync, readFileSync } from "node:fs";
+          const plan = JSON.parse(readFileSync(process.argv[1], "utf8"));
+          if (!plan.ok) process.exit(1);
+          const out = process.env.GITHUB_OUTPUT;
+          const line = (key, value) => appendFileSync(out, `${key}=${value}\n`);
+          line("publish", plan.publish ? "true" : "false");
+          if (!plan.publish) process.exit(0);
+          line("version", plan.version);
+          line("tag", plan.tag);
+          ' "$RUNNER_TEMP/plan.json"
+
+      - name: Set the published version
+        if: steps.release.outputs.publish == 'true'
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          node --input-type=module -e '
+          import { readFileSync, writeFileSync } from "node:fs";
+          const file = "packages/metaboost-signing/package.json";
+          const manifest = JSON.parse(readFileSync(file, "utf8"));
+          manifest.version = process.env.VERSION;
+          writeFileSync(file, JSON.stringify(manifest, null, 2) + "\n");
+          '
 
       - name: Build and test package
+        if: steps.release.outputs.publish == 'true'
         run: |
           npm run build -w metaboost-signing
           npm run test -w metaboost-signing
           npm run lint -w metaboost-signing
 
-      - name: Publish to npm (dry run)
-        if: github.event_name == 'workflow_dispatch' && inputs.dry_run
-        run: npm publish -w metaboost-signing --access public --dry-run
-
       - name: Publish to npm
-        if: github.event_name != 'workflow_dispatch' || !inputs.dry_run
-        run: npm publish -w metaboost-signing --access public --provenance
+        if: steps.release.outputs.publish == 'true'
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          set -euo pipefail
+          if npm view "metaboost-signing@${VERSION}" version >/dev/null 2>&1; then
+            echo "${VERSION} is already on npm."
+          else
+            npm publish -w metaboost-signing --access public --provenance
+          fi
+
+      - name: Push the tag
+        if: steps.release.outputs.publish == 'true'
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --tags origin "refs/tags/${TAG}" >/dev/null 2>&1; then
+            echo "${TAG} is already on origin."
+          else
+            git tag "$TAG"
+            git push origin "refs/tags/${TAG}"
+          fi

@@ -10,7 +10,7 @@ npm install metaboost-signing
 
 Published to the **public npm registry** (`https://registry.npmjs.org`). Distribution, versioning, and release workflow: [docs/api/METABOOST-SIGNING-DISTRIBUTION.md](/docs/api/METABOOST-SIGNING-DISTRIBUTION.md).
 
-**Node.js:** `>= 24.0.0` (see `engines` in `package.json`).
+**Node.js:** `>= 26.0.0` (see `engines` in `package.json`).
 
 ## Security
 
@@ -71,7 +71,8 @@ From repository root: `npm run build -w metaboost-signing`, `npm run test -w met
 
 ## Version history
 
-See [GitHub releases](https://github.com/podverse/metaboost/releases) and tags matching `metaboost-signing-v*`.
+The publish workflow pushes tags matching `metaboost-signing-v*`. See
+[docs/api/METABOOST-SIGNING-DISTRIBUTION.md](/docs/api/METABOOST-SIGNING-DISTRIBUTION.md).
 
 ## License
 
