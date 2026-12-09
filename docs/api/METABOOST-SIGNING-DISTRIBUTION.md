@@ -21,8 +21,8 @@ GitHub Actions publishes `metaboost-signing` with npm trusted publishing. The wo
 gives the job a short-lived token.
 
 Register that file on the `metaboost-signing` package before the next publish. Leave
-**Environment name** empty, and turn on **Allow npm publish**. The workflow does not run
-`npm dist-tag`.
+**Environment name** empty, and turn on **Allow npm publish**. The workflow publishes on
+the `latest` dist-tag.
 
 | Field                | Value                           |
 | -------------------- | ------------------------------- |
@@ -40,14 +40,7 @@ is off.
 public packages use the default. This repo’s workflow passes `--access public` for consistency and
 does not change unscoped behavior.
 
-**Local publish (manual):** From the monorepo root after `npm ci` and a successful build:
-
-```bash
-npm run build -w metaboost-signing
-npm publish -w metaboost-signing --access public
-```
-
-Verify after release:
+Verify after a release:
 
 ```bash
 npm view metaboost-signing version
@@ -55,7 +48,7 @@ npm view metaboost-signing version
 
 ## Runtime requirements
 
-- **Node.js** `>= 24.0.0` (aligned with the Metaboost monorepo `engines` policy).
+- **Node.js** `>= 26.0.0` (aligned with the Metaboost monorepo `engines` policy).
 - **Backend-only:** signing keys must stay on trusted servers; see the package README and [STANDARD-ENDPOINT-APP-SIGNING.md](./STANDARD-ENDPOINT-APP-SIGNING.md).
 
 ## v1 API stability (semver)
@@ -82,17 +75,19 @@ For **`metaboost-signing`**, semver applies to the **documented public exports**
 
 ## Release process (maintainers)
 
-Semantic versioning:
+Leave `packages/metaboost-signing/package.json` `version` unchanged for a patch. Set it only
+for a minor or a major, and only to a version above the one on npm.
 
-1. Update **`packages/metaboost-signing/package.json`** `version` (semver).
-2. Commit and push to the default branch.
-3. Create an annotated git tag **`metaboost-signing-vX.Y.Z`** pointing at the commit that contains the version bump (tag must match the package version).
-4. Push the tag; the **Publish metaboost-signing** GitHub Actions workflow runs `npm publish` for that workspace.
+A merge into `develop` that changes a shippable file under `packages/metaboost-signing` runs
+**Publish metaboost-signing**. The job publishes the next patch of the version on npm, or the
+version in `package.json` when that version is above npm. It does not commit the patch bump.
+It pushes the tag `metaboost-signing-vX.Y.Z`.
+
+`scripts/publish/bump-version.sh` does not change this package. The monorepo version and this
+package version are separate.
 
 The trusted publisher in the table above must already be saved on npm. The workflow does not read
-`NPM_TOKEN`.
-
-Manual runs: the workflow also supports **`workflow_dispatch`** with an optional **dry run** (`npm publish --dry-run`).
+`NPM_TOKEN`. Do not tag this package by hand, and do not run `npm publish`.
 
 ## Rollback for consumers
 

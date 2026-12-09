@@ -38,7 +38,7 @@ Unit tests, API integration, and Playwright are **skipped in CI**. Before merge,
 | [i18n.yml](/.github/workflows/i18n.yml)                                                       | Pull request (i18n paths)    | Validate locale catalogs                         |
 | [publish-staging.yml](/.github/workflows/publish-staging.yml)                                 | Push to `staging`            | Build and push staging images                    |
 | [publish-main.yml](/.github/workflows/publish-main.yml)                                       | Push to `main`               | Promote staging images to RTM tags               |
-| [publish-metaboost-signing.yml](/.github/workflows/publish-metaboost-signing.yml)             | Tag / manual                 | Publish `metaboost-signing` to npm               |
+| [publish-metaboost-signing.yml](/.github/workflows/publish-metaboost-signing.yml)             | Push to `develop`            | Publish `metaboost-signing` to npm               |
 | [metaboost-infra-alpha-contracts.yml](/.github/workflows/metaboost-infra-alpha-contracts.yml) | Manual / schedule            | GitOps pin contract checks                       |
 
 Workflow authoring: [.cursor/rules/github-actions-yaml.mdc](/.cursor/rules/github-actions-yaml.mdc).
