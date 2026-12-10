@@ -12,6 +12,11 @@ they can paste. Shipping steps include a Git tag, a GitHub release, an npm publi
 Agents never run those steps. Write or point to the script, then list the commands for the
 operator in the order they run (**operator-only-git-operations**). The notes travel with that list.
 
+**abcpodversemetaboostalphadeploy** writes `release-notes/X.Y.Z.md` from the scratchpad, commits
+that on `develop`, fast-forward pushes `develop`, and runs this repo's staging sync and alpha
+pin. It does not promote `main` and it does not publish `metaboost-signing` on its own. See
+that skill.
+
 ## Where the notes come from
 
 Agents log each shipped change to `release-notes/scratchpad/<type>-<slug>.md` during normal

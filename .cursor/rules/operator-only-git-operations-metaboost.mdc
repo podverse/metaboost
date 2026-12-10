@@ -9,6 +9,11 @@ Also follow **operator-only-git-operations**.
 
 Do not run a command that triggers **Publish (main)** or Metaboost signing publish. Publish tags for this repo come from `staging`.
 
+**abcpodversemetaboostalphadeploy** may fast-forward push `develop` and run
+`./scripts/publish/sync-develop-to-staging.sh` for the alpha image. That is **Publish
+(staging)**. It does not run **Publish (main)** and it does not publish `metaboost-signing`
+on its own. See that skill.
+
 **abcwtpr**, when the plan this chat just wrote is in this repo, is the explicit request to
 implement that plan in a new sibling worktree, commit on that branch, push that branch with no
 force, and open a pull request into `develop`. It does not authorize a merge, a push of
