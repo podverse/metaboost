@@ -164,11 +164,10 @@ function npmLatest(name) {
 
 function showPackageVersion(ref) {
   try {
-    const text = execFileSync(
-      'git',
-      ['-C', root, 'show', `${ref}:${packageDir}/package.json`],
-      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
-    );
+    const text = execFileSync('git', ['-C', root, 'show', `${ref}:${packageDir}/package.json`], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
     const parsed = JSON.parse(text);
     return typeof parsed.version === 'string' ? parsed.version : null;
   } catch {
