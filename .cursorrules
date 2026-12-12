@@ -10,15 +10,11 @@ Lower tiers cannot depend on higher (see `.cursor/rules/architecture-tier-depend
 
 ## Code Quality
 
-- No `any` types
 - **Shared UI:** Prefer `@metaboost/ui` for reusable primitives in web and management-web. When both apps overlap, implement once in `packages/ui` and **prefer the web app's existing visual baseline** when merging styles unless a11y/product docs say otherwise (see `.cursor/rules/prefer-shared-ui-web-management.mdc`, **`reusable-components`**, and **`ui-component-promotion`** when adopted).
 - Follow `tsconfig.base.json`
 - Use ESM formatting: **Tier A** uses `.js` specifiers on relative TS imports (NodeNext); **Tier B** (`apps/web/src`, `apps/management-web/src`) stays extensionless until Turbopack parity — [docs/development/tooling/DOCS-DEVELOPMENT-TOOLING-IMPORT-SPECIFIERS.md](docs/development/tooling/DOCS-DEVELOPMENT-TOOLING-IMPORT-SPECIFIERS.md). Prefer `"type": "module"` where applicable.
-- Prefer `import type` for type-only imports instead of value imports
-- **Strict equality**: Use `===` and `!==` only (no `==` or `!=`). For "not null or undefined" use `x !== null && x !== undefined` (or optional chaining / truthiness where appropriate).
 - **Avoid type assertions (`as`)**: Prefer proper types, optional chaining, type guards, or narrowing so the type system enforces correctness. Use `as` only when there is no better way (e.g. necessary escape hatch); keep such use minimal and documented.
 - **Named exports**: Prefer named `export` in TypeScript modules; avoid `export default` when a named export works. Framework-required defaults (e.g. Next.js `page.tsx`) are the exception. See `.cursor/skills/prefer-named-exports/SKILL.md`.
-- **CSS `var()`:** Do not use fallback arguments in SCSS/CSS (`var(--token, …)`); see `.cursor/rules/css-custom-properties-no-var-fallbacks.mdc`.
 - **Title case:** English UI chrome (labels, titles, buttons, headers) uses title case; sentences stay sentence case. See `.cursor/rules/ui-copy-casing.mdc`.
 
 ## Commands / Terminal
@@ -55,10 +51,10 @@ Warn if drifting: "This seems outside scope. Continue?"
 Answer as briefly as conveys the point. Default to the short version; expand only when the
 operator asks for more. Brevity never drops a command the operator must run or a risk they need.
 
-### Agent/plan work: operator-only git and publish
+### Agent/plan work: git and publish
 
-- **Git operations = `git` + `gh`.** Do not run write/publish commands (`git push`, `gh pr create`, `gh pr merge`, releases, etc.) unless the user explicitly asks for a specific command in that message.
-- Implement locally; give the operator copy-pasteable `git` and `gh` commands in a fenced `bash` block. See **operator-only-git-operations** rule.
+Git and publish follow the root `AGENTS.md`. Hand the operator a protected step in a
+fish-safe `bash` block.
 
 ### Agent/plan work: do not run tests
 

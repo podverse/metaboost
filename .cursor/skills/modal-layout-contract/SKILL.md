@@ -38,5 +38,4 @@ inside modals in **apps/web**, **apps/management-web**, or **`packages/ui`** she
 
 ## Related
 
-- **css-custom-properties-no-var-fallbacks** — no `var(..., fallback)` in modal SCSS
 - **reusable-components** — prefer **`Modal`** / **`ModalDialogContent`** over app-local dialog shells
