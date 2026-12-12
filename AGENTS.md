@@ -4,6 +4,20 @@ Quick reference for AI assistants working on the Metaboost repo (HTTP API + Next
 
 Authoritative AI rules: **`.cursor/`**, **`.cursorrules`**. Contributor policy and plans: [docs/development/llm/DOCS-DEVELOPMENT-LLM.md](docs/development/llm/DOCS-DEVELOPMENT-LLM.md) and [`llm-cursor-source`](.cursor/skills/llm-cursor-source/SKILL.md).
 
+## Git and publish
+
+A change is an issue, a worktree, a `<type>/<slug>` branch, and a pull request into
+`develop`, or into `main` when that is the trunk. Agents commit, push that branch, and
+open the pull request. Name the branch in the push. The refspec is that name.
+
+Never merge, publish, or push a protected branch unless the current message or the active
+command's skill says so. The harness asks before those commands. Protected branches are
+`develop`, `staging`, and `main`, and `master` where that is the trunk.
+
+Operator commands must parse in fish. Branch types, pull request titles, and publish steps
+are skills. Read the skill before that work. Publish tags for this repo come from `staging`.
+Do not run Publish (main) or publish `metaboost-signing` unless the active skill says so.
+
 ## Stack
 
 - Node.js 26+ (see `.nvmrc`)
