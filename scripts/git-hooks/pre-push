@@ -9,30 +9,44 @@ GREEN='\033[0;32m'
 CYAN='\033[0;36m'
 NC='\033[0m'
 
-# Tag updates are not branch pushes.
-pushed_refs=""
-while IFS=' ' read -r _local_ref _local_sha remote_ref _remote_sha; do
-  [ -n "$remote_ref" ] || continue
-  pushed_refs="${pushed_refs}${remote_ref}"$'\n'
-done
-if [ -n "$pushed_refs" ]; then
-  non_tag=false
-  while IFS= read -r ref; do
-    [ -z "$ref" ] && continue
-    case "$ref" in
-      refs/tags/*) ;;
-      *) non_tag=true ;;
-    esac
-  done <<< "$pushed_refs"
-  if [ "$non_tag" = false ]; then
-    exit 0
+# Refuse a protected remote ref even when this checkout is on another branch.
+# A tag-only push is allowed. Without the helper, only the checkout name is checked.
+protected_status=0
+if [[ -f org-shared/llm/hooks/pre-push-protected.sh ]]; then
+  # shellcheck disable=SC1091
+  source org-shared/llm/hooks/pre-push-protected.sh
+  refuse_protected_push || protected_status=$?
+else
+  pushed_refs=""
+  while IFS=' ' read -r _local_ref _local_sha remote_ref _remote_sha; do
+    [ -n "$remote_ref" ] || continue
+    pushed_refs="${pushed_refs}${remote_ref}"$'\n'
+  done
+  if [ -n "$pushed_refs" ]; then
+    non_tag=false
+    while IFS= read -r ref; do
+      [ -z "$ref" ] && continue
+      case "$ref" in
+        refs/tags/*) ;;
+        *) non_tag=true ;;
+      esac
+    done <<< "$pushed_refs"
+    if [ "$non_tag" = false ]; then
+      exit 0
+    fi
   fi
 fi
-
-BRANCH=$(git rev-parse --abbrev-ref HEAD)
+if [[ "${protected_status}" -eq 10 ]]; then
+  exit 0
+fi
+if [[ "${protected_status}" -eq 11 ]]; then
+  BRANCH="${PROTECTED_PUSH_REF#refs/heads/}"
+else
+  BRANCH=$(git rev-parse --abbrev-ref HEAD)
+fi
 
 # Protected branches - cannot push directly
-PROTECTED="^(develop|main|staging)$"
+PROTECTED="^(develop|main|staging|master)$"
 if [[ "$BRANCH" =~ $PROTECTED ]]; then
   echo "" >&2
   echo -e "${RED}╔════════════════════════════════════════════════════════════╗${NC}" >&2

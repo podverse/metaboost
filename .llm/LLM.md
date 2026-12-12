@@ -20,7 +20,7 @@
 | Path | Operator doc |
 | --- | --- |
 | `.cursor/skills/` | [CURSOR-SKILLS.md](/.cursor/skills/CURSOR-SKILLS.md) |
-| `.cursor/rules/` | [CURSOR-RULES.md](/.cursor/rules/CURSOR-RULES.md) |
+| `.cursor/rules/` | [llm-cursor-source](/.cursor/skills/llm-cursor-source/SKILL.md) |
 | `.cursor/prompts/` | [CURSOR-PROMPTS.md](/.cursor/prompts/CURSOR-PROMPTS.md) |
 | `.cursor/hooks/` | [CURSOR-HOOKS.md](/.cursor/hooks/CURSOR-HOOKS.md) |
 
@@ -58,9 +58,8 @@ Empty layout directories may contain a `.gitkeep` so git tracks the folder after
 ## Plans
 
 Active work lives under `.llm/plans/active/`; completed sets move to `.llm/plans/completed/`. See
-`.cursor/skills/plan-files-convention/SKILL.md`, **plan-execution-completion-tracking** rule, and
-**plan-creation** rule for the 300-line plan limit and COPY-PASTA completion tracking. (Podverse
-also documents a **plan-completion** skill; Metaboost encodes the same lifecycle in the rule above.)
+`.cursor/skills/plan-files-convention/SKILL.md` for the plan-size check and COPY-PASTA
+completion tracking. (Podverse also documents a **plan-completion** skill.)
 
 **Import specifiers (Tier A vs Next `src`):** see [docs/development/tooling/DOCS-DEVELOPMENT-TOOLING-IMPORT-SPECIFIERS.md](/docs/development/tooling/DOCS-DEVELOPMENT-TOOLING-IMPORT-SPECIFIERS.md).
 
@@ -76,4 +75,4 @@ so Cursor does not treat it as agent instructions.
 
 Merges to `develop` leave `.llm/history/` where it is. Move a folder by hand when a team wants it
 under `.llm/history/completed/`. Plan-set moves under `.llm/plans/` stay manual per
-**plan-execution-completion-tracking**.
+**plan-files-convention**.

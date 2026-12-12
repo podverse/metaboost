@@ -119,5 +119,5 @@ logger.error('Operation failed', { error, context });
 ## Plans
 
 - Active plans: `.llm/plans/active/<name>/`
-- Keep each plan file under 300 lines
-- See **plan-files-convention** skill and **plan-execution-completion-tracking** rule
+- Past about 500 lines, check whether a plan is two changes. That is a check, not a stop.
+- See **plan-files-convention**

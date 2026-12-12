@@ -1,11 +1,14 @@
 # Metaboost Cursor skills
 
-Skills are invoked when the task matches their "when to use" scope. **For task → skill mapping, see [AGENTS.md](/AGENTS.md) § When to use which skill.**
+A skill loads when the task matches the description in its `SKILL.md`.
 
 ## Quick reference
 
 | Directory                       | When to use                                                                                                |
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| commands-from-metaboost-root    | Terminal and npm commands from the MetaBoost repo root                                                    |
+| metaboost-abc                   | abcplan, abctestall, abcdeploysteps, abcdeployrun, and abcrenovate in this repo                            |
+| release-notes                   | A shipped change, or a release or publish step                                                             |
 | api                             | Express API patterns                                                                                       |
 | api-testing                     | Adding/changing API routes, auth, or integration tests                                                     |
 | argocd-gitops-push              | Changing infra/k8s/ or k8s sync targets; add push reminder                                                 |
@@ -26,7 +29,7 @@ Skills are invoked when the task matches their "when to use" scope. **For task �
 | i18n                            | Translation keys, locales, generating translations                                                         |
 | management-post-save-navigation | Dedicated management-web create/edit one-row pages; list redirect after primary save (exceptions in skill) |
 | k8s                             | `infra/k8s/` Kustomize bases vs overlays; shared bundles only in overlays with matching `?ref=`            |
-| path-casing-imports             | Relative imports or CI module-not-found (casing)                                                           |
+| path-casing-imports             | Lowercase component directories under packages/ui/src/components                                           |
 | import-specifiers-tiered        | Tier A `.js` vs Tier B extensionless Next `src`; codemods or cross-tier import edits                       |
 
 Other skills in this directory cover forms, tables, DB/ORM, management-web CRUD, documentation, and style. Rules (`.cursor/rules/*.mdc`) apply automatically by glob or always; see AGENTS.md.
