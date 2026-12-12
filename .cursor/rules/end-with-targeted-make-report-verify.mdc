@@ -1,6 +1,6 @@
 ---
 description: Run the narrow check. The operator block lists only API integration and web E2E.
-alwaysApply: true
+alwaysApply: false
 ---
 
 # Checks and the operator block

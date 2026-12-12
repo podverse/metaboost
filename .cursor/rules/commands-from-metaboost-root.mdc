@@ -1,6 +1,6 @@
 ---
 description: Commands run from the MetaBoost repo root. The script catalog is the commands-from-metaboost-root skill.
-alwaysApply: true
+alwaysApply: false
 ---
 
 # Commands from the repo root
