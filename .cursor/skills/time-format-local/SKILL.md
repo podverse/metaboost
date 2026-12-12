@@ -1,7 +1,8 @@
 ---
 name: time-format-local
-description: Ensures client-side time displays use formatDateTimeReadable for localized, readable timestamps. Use when rendering dates/times in the UI or when the user mentions time formatting or local timezone display.
+description: Use when rendering a date or time in the UI. Use formatDateTimeReadable.
 ---
+
 
 # Local Time Formatting
 

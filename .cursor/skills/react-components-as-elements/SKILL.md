@@ -1,11 +1,8 @@
 ---
-description: Render a capitalized React component as an element. A direct call runs its hooks on the parent.
-globs:
-  - "apps/web/src/**/*.tsx"
-  - "apps/management-web/src/**/*.tsx"
-  - "packages/ui/src/**/*.tsx"
-alwaysApply: false
+name: react-components-as-elements
+description: Use when rendering a capitalized React component. Render it as an element. A direct call runs its hooks on the parent.
 ---
+
 
 # Render components as elements
 

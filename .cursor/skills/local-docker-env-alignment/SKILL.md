@@ -1,7 +1,8 @@
 ---
 name: local-docker-env-alignment
-description: When adding or changing preconditions, cleanup steps, or env usage for local Docker Compose, keep behavior aligned with shared infra/config/local/*.env and documented teardown flows.
+description: Use when changing local Docker Compose setup or teardown. Match the shared infra/config/local env files.
 ---
+
 
 # Local Docker Compose env alignment
 

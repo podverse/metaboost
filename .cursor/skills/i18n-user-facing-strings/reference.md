@@ -1,16 +1,3 @@
----
-description: User-facing web, management-web, and API email strings resolve through i18n originals
-globs:
-  - "apps/web/src/**/*.tsx"
-  - "apps/web/src/**/*.ts"
-  - "apps/management-web/src/**/*.tsx"
-  - "apps/management-web/src/**/*.ts"
-  - "packages/ui/src/**/*.tsx"
-  - "packages/ui/src/**/*.ts"
-  - "packages/helpers-i18n/**"
-  - "apps/api/src/lib/mailer/**"
-alwaysApply: false
----
 
 # User-facing strings must use i18n
 

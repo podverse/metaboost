@@ -1,8 +1,9 @@
 ---
 name: metaboost-k8s-kustomize
-description: Kustomize bases vs overlays under infra/k8s — no sibling ../ bases in component kustomizations; shared bundles (e.g. product-membership) composed in alpha/common with matching remote ?ref=. Use when editing infra/k8s kustomization.yaml, alpha overlays, or GitOps remote resources.
+description: Use when editing infra/k8s. A component kustomization does not reach a sibling base with ../.
 version: 1.0.1
 ---
+
 
 # Metaboost Kubernetes / Kustomize
 

@@ -1,7 +1,8 @@
 ---
 name: avoid-unused-props-vars
-description: Do not keep unused props or variables. Remove them from types and call sites (or delete the variable) instead of using _unused or "intentionally unused" patterns. Use when adding or refactoring component props, function parameters, or local variables.
+description: Remove unused props and variables. Do not keep them under an unused name.
 ---
+
 
 # Avoid Unused Props and Variables
 

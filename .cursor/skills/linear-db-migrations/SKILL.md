@@ -1,8 +1,9 @@
 ---
 name: linear-db-migrations
-description: Canonical linear DB migrations under infra/k8s/base/ops/source/database/linear-migrations, ops bundles, env keys, and runners. Use when adding or changing SQL migrations, K8s DB bootstrap, or scripts/database in this repo.
+description: Use when adding or changing a linear SQL migration or the database bootstrap.
 version: 1.0.0
 ---
+
 
 # Linear database migrations (Metaboost)
 

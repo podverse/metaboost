@@ -1,8 +1,9 @@
 ---
 name: startup-validation-env-order
-description: Keep apps/*/lib/startup/validation.ts push order aligned with apps/*/.env.example section order when practical. Use when adding env vars, startup validation entries, or editing validation.ts.
+description: Use when adding an env var to startup validation. Match the .env.example section order.
 version: 1.0.0
 ---
+
 
 # Startup validation order vs env files
 

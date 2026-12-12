@@ -1,9 +1,8 @@
 ---
 name: env-expiration-naming
-description: >-
-  Naming for env keys and TypeScript symbols that represent time-until-expiration or duration until
-  expiry. Use when adding or renaming MEMBERSHIP_FREE_TRIAL_EXPIRATION, JWT expiration env, or similar.
+description: Use when naming an env key or symbol for a duration until expiry.
 ---
+
 
 # Env and code: `*_EXPIRATION` naming
 

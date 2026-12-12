@@ -1,7 +1,8 @@
 ---
 name: helpers-requests-req-pattern
-description: Use @metaboost/helpers-requests and the "req..." function pattern for all API calls from apps. Use when adding or changing HTTP requests to the API, or when you see raw fetch() or axios in app code.
+description: Use when calling the API from an app. Use helpers-requests, not fetch or axios.
 ---
+
 
 # Helpers-requests and the req... pattern
 

@@ -1,29 +1,32 @@
 ---
 name: response-ending-make-verify
-description: End implementation responses with scoped make-based screenshot report commands for web and management-web verification.
-version: 1.5.0
+description: Read when an implementation response needs the operator's API or web E2E commands. The agent already ran lint, type-check, and the narrow unit test.
+version: 1.6.0
 ---
 
-# Response-Ending Make Verification
+# Response-ending verification commands
 
-The Cursor rule `end-with-targeted-make-report-verify` enforces this behavior; this skill is the extended reference (command tree, API gate, multi-spec).
+Use this skill when the reply needs a command the agent did not run.
 
-Use this skill when answering implementation requests in this repo.
+## What the agent runs
 
-## Do not run tests during agent or plan work
+Run lint, type-check, and the narrow unit test for the code this turn touched. API integration
+and E2E stay with the operator. The last **abcplan** prompt and every **abcrenovate** step run
+lint, type-check, build, and `npm run test:unit`.
 
-- **Never run test or verification commands** (e.g. `make e2e_test_web`, `npm run test`, `make e2e_test_web_signup_enabled`) as part of your agent or plan implementation work.
-- **Exceptions:** the last **abcplan** prompt and every **abcrenovate** step run lint, type-check, build, and `npm run test:unit` themselves (**abcplan**, **abcrenovate**).
-- **Only instruct the user** to run those commands after your work is done. Provide the exact command(s) in a fenced `bash` block so the user can copy and run them.
-- For **UI changes** (`apps/web/src`, `apps/management-web/src`, or `packages/ui/src` consumed by those apps), follow **ui-e2e-screenshot-report** to pick the narrowest `make e2e_test_*_report_spec` command and tell the operator where reports appear (`.artifacts/e2e-reports/latest/.../index.html`).
-- This keeps agent sessions fast, avoids flaky runs in automation, and leaves verification to the user in their environment.
+The operator block lists only API integration and web E2E. Omit lint, type-check, and unit
+tests already run. Put those commands in a fenced `bash` block.
+
+For UI changes (`apps/web/src`, `apps/management-web/src`, or `packages/ui` consumed by those
+apps), follow **ui-e2e-screenshot-report** for the narrowest `make e2e_test_*_report_spec`
+command. Reports are under `.artifacts/e2e-reports/latest/`.
 
 ## Required response behavior
 
-1. Give the user a runnable make command they can copy and run to verify the change; include it in a fenced `bash` code block at the end of the response.
-2. End every implementation response with one or more runnable `make` commands.
+1. End with a fenced `bash` block only for API integration and web E2E the agent did not run.
+2. Omit lint, type-check, and unit tests already run. A plan-set prompt that is not the last omits the block.
 3. Do not suggest direct Playwright execution (`npx playwright test ...` or `npm run test:e2e -w ...`) for standard E2E verification; use the `make` wrappers so seed/setup is included.
-4. **E2E-affected changes (mandatory):** If the change affects E2E tests in any way (e.g. you modified UI in apps/web or apps/management-web, or you added/edited files under `apps/web/e2e/` or `apps/management-web/e2e/`), you **MUST** end the response with a fenced `bash` block containing the **EXACT** command(s) the user needs to run to E2E-verify that change. No exception. Use the specific spec path(s) that cover the changed behavior (e.g. `make e2e_test_web_report_spec SPEC=e2e/settings-bucket-owner.spec.ts`). This is non-negotiable.
+4. **E2E-affected changes:** If the change affects web or management-web UI or an E2E spec, the operator block includes the exact `make` command for that spec (for example `make e2e_test_web_report_spec SPEC=e2e/settings-bucket-owner.spec.ts`). An intermediate plan-set prompt still omits the block.
 5. Prefer feature-scoped screenshot report commands over full-suite commands.
 6. Choose the smallest command set that verifies the changed behavior.
 7. Only recommend full-suite report mode when scope is broad or cross-cutting.
@@ -74,16 +77,14 @@ Multi-spec input:
 
 When you complete the **last** step in a plan set (`COPY-PASTA.md` / `00-EXECUTION-ORDER.md`):
 
-1. Assume the operator ran every COPY-PASTA prompt back-to-back **without** running tests until this final step.
+1. The operator does not run API or E2E between COPY-PASTA prompts.
 2. An **abcplan** last prompt already ran lint, type-check, build, and `npm run test:unit`. Collect
    **Verification** sections from each numbered plan file in the set.
-3. Merge into one fenced `bash` block for the operator. After an abcplan gate, omit lint, build,
-   and unit; list API and E2E only. Otherwise include `npm run build`, `npm run lint`,
-   `npm run test:unit`, `npm run test:e2e:api`, scoped `make e2e_test_*_report_spec`, etc., as
-   applicable to the set.
-4. Deduplicate commands; order: build/lint → unit → API → E2E (scoped before full suite).
-5. Default E2E commands **without** `E2E_API_GATE_MODE` unless API/integration code changed across the set.
-6. For intermediate COPY-PASTA steps (not the last), end with verification commands for **that step only**.
+3. Merge the operator-run checks into one fenced `bash` block: API integration and web E2E,
+   scoped to the set. Omit lint, type-check, and unit tests already run.
+4. Deduplicate commands. Order API, then web E2E. Scoped before a full suite.
+5. Default E2E commands **without** `E2E_API_GATE_MODE` unless API or integration code changed across the set.
+6. An intermediate COPY-PASTA prompt omits the block.
 
 ## Notes
 

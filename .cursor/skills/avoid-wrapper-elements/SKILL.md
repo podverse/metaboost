@@ -1,7 +1,8 @@
 ---
 name: avoid-wrapper-elements
-description: Avoid div and other element wrappers within pages that exist only to apply styles. Use when adding or reviewing page layout, spacing, or wrapper markup in apps (e.g. Next.js pages, React components).
+description: Use when adding page layout. Do not wrap elements only to apply styles.
 ---
+
 
 # Avoid Wrapper Elements for Styling Only
 

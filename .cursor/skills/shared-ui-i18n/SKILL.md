@@ -1,12 +1,8 @@
 ---
-description: Shared UI (@metaboost/ui) — no embedded user-facing copy; apps localize via next-intl
-globs:
-  - "packages/ui/src/**/*.tsx"
-  - "packages/ui/src/**/*.ts"
-  - "apps/web/src/**/*.tsx"
-  - "apps/management-web/src/**/*.tsx"
-alwaysApply: false
+name: shared-ui-i18n
+description: Use when adding copy to @metaboost/ui. The package takes strings as props. Apps localize them.
 ---
+
 
 # Shared UI and i18n
 

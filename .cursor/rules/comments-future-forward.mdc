@@ -31,52 +31,13 @@ commit message and the PR, which is where someone goes when they actually want i
 
 ## Never cite a plan, detail, or step number
 
-Plans and proposal docs are working material. They get renumbered, archived, and deleted.
-Plan sets are removed outright once their work lands. A comment pointing at `detail 711`,
-`master step 2.11`, `P2.4.3`, or a path under `.llm/plans/` is a reference that will
-outlive what it points to, leaving the next reader with a number that means nothing.
+Plans and proposal docs are working material. They get renumbered, archived, and deleted. Plan sets
+are removed outright once their work lands. A comment pointing at a detail number, a master step, or
+a path under `.llm/plans/` is a reference that will outlive what it points to.
 
-Write the reasoning agnostically, or leave it out. If the point is worth keeping, it is worth
-stating in the file; if it is only a breadcrumb back to a plan, it is not worth keeping at all.
-
-```typescript
-// BAD — the number means nothing once the plan is archived
-// Suppression is deferred until payment functionality exists — see detail 711.
-
-// GOOD — the same constraint, legible on its own
-// Suppression waits on payment functionality. Every reminder surface calls this, so enabling it
-// later is a change here and nowhere else.
-```
-
-```typescript
-// BAD — a path into working material
-// Detail: .llm/plans/active/example-set/03-step.md
-
-// GOOD — omit it; the comment above already states the constraint.
-```
-
-This applies to test names, E2E flow comments, and SQL migration headers as much as to source
-comments. Commit messages and PR descriptions are the right place for "which plan asked for this".
-
-## Examples
-
-```typescript
-// BAD — only meaningful to someone who saw the previous version
-// The reason→copy mapping lives here rather than at call sites, which is the difference between one
-// consistent affordance and the previous per-screen strings.
-
-// GOOD — same point, true on its own
-// The reason→copy mapping lives here rather than at call sites so every gated control explains
-// itself the same way.
-```
-
-```typescript
-// BAD — documents a hole left by an edit
-// No expiry row here: that state is shown on the profile page.
-
-// GOOD — omit it. If the absence constrains future work, put that constraint in a rule under
-// `.cursor/rules/`.
-```
+Write the reasoning in the file, or leave it out. A comment that only points at a plan is not
+worth keeping. This applies to test names, end-to-end flow comments, and SQL migration headers.
+Commit messages and pull request descriptions are where "which plan asked for this" belongs.
 
 ## Cleaning up
 

@@ -1,8 +1,9 @@
 ---
 name: e2e-permission-actor-matrix
-description: Apply the thorough CRUD permission permutation test process to E2E specs. Use when adding or aligning tests for permission-gated pages (edit/detail/settings) so all actor × outcome permutations and key flows are covered.
+description: Use when testing a permission-gated page. Cover each actor and outcome.
 version: 1.0.0
 ---
+
 
 # E2E Permission Actor Matrix
 

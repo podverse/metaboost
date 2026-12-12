@@ -1,6 +1,6 @@
 ---
 name: parallel-plan-execution
-description: Create decomposed, parallelizable execution plans with copy-pasta prompts for multi-agent workflows. Use when planning large migrations, refactoring tasks, or any work that can benefit from parallel execution across multiple agents.
+description: Use when a plan set splits into phases. Simultaneous agents each get a worktree. Same-tree parallel is an error.
 ---
 
 # Parallel Plan Execution Strategy
@@ -33,11 +33,9 @@ Before creating plans, identify:
 **Critical distinction**:
 
 - **Phases**: Run sequentially (Phase 1 completes → Phase 2 starts → Phase 3 starts).
-- **Within a phase, order matters.** If the "How to use" says "run A, then B, then C and D in
-  parallel", that means: run A → **wait for A to finish** → run B → **wait for B to finish** →
-  then run C and D in parallel; **wait for all agents in the parallel group** before the next phase.
-- **Agents marked "in parallel"** in the same step run simultaneously; do not start them until any
-  "then" steps before them in that phase are done.
+- **Within a phase,** finish each step before the next.
+- **Simultaneous agents** each get a worktree. Same-tree parallel is an error. Do not start the
+  next phase until those worktrees are done.
 
 ### 2. Plan Hierarchy
 
@@ -97,7 +95,7 @@ File: `COPY-PASTA.md`
 **CRITICAL**: Make execution rules clear at the top:
 
 - Phases are **SEQUENTIAL** (must wait for each to complete)
-- Agents **WITHIN** phases run in **PARALLEL** when marked
+- Simultaneous agents each get a worktree. Same-tree parallel is an error.
 
 ## Naming Conventions
 
@@ -124,14 +122,12 @@ When a copy-pasta prompt from `COPY-PASTA.md` is pasted:
 
 When the pasted prompt is the **last** step in the plan set:
 
-- Assume the operator ran all prior COPY-PASTA prompts without running tests.
-- After implementation and plan archiving, end the response with **all** cumulative verification
-  commands for the entire set in one fenced `bash` block (see **response-ending-make-verify** and
-  **plan-completion** skills).
+- The operator does not run API or E2E between prompts.
+- After implementation and plan archiving, end the response with the cumulative operator
+  checks for the set (**response-ending-make-verify**).
 
 ## Related Skills
 
-- **plan-files-convention** — directory layout and when to stop at plan creation
+- **plan-files-convention** — directory layout, COPY-PASTA progress, and archiving
 - **plan-completion** — move finished plans to `completed/`
-- **plan-execution-completion-tracking** rule — mark COPY-PASTA progress during execution
 - **response-ending-make-verify** — operator verification commands

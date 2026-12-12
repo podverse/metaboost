@@ -1,7 +1,8 @@
 ---
 name: sort-prefs-cookie-by-path
-description: Persist list and sort preferences in cookies keyed by path/list id; server reads cookies when URL has no query params; in-app list actions strip the query string and refetch list data via the API with the global async loading overlay (never router.refresh for sort/filter metadata).
+description: Use when a list remembers sort or filters. Store them in a cookie keyed by path.
 ---
+
 
 # Sort and list state cookies (Metaboost)
 

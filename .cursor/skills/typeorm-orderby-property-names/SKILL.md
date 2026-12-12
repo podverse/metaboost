@@ -1,7 +1,8 @@
 ---
 name: typeorm-orderby-property-names
-description: In TypeORM query builder use entity property names (camelCase) for orderBy, not database column names (snake_case). Use when writing or editing createQueryBuilder().orderBy() in packages/orm or apps that use TypeORM.
+description: Use when calling TypeORM orderBy. Pass the entity property name, not the column name.
 ---
+
 
 # TypeORM orderBy: use property names
 

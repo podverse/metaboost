@@ -1,7 +1,8 @@
 ---
 name: nested-resource-prefix-naming
-description: Use parent-prefix naming for nested resources so the schema and API make hierarchy explicit (e.g. bucket_messages_crud). Use when adding or naming DB columns, tables, permission fields, API/ORM types, or request/response fields for resources that are children of another resource.
+description: Use when naming a nested resource. The name starts with the parent.
 ---
+
 
 # Nested resource prefix naming
 

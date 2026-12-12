@@ -1,8 +1,9 @@
 ---
 name: feature-implementation-testing
-description: When creating or implementing plans for features that touch api, management-api, web, or management-web, include the corresponding tests—integration tests for api/management-api and E2E tests for web/management-web.
+description: Use when a change touches api, management-api, web, or management-web. Include the matching test.
 version: 1.0.0
 ---
+
 
 # Feature Implementation Testing Requirement
 

@@ -1,7 +1,8 @@
 ---
 name: routing-url-params
-description: Enforces URL query param handling across pages. Use when adding or updating list/detail filters, pagination, or sorting. Keep URLs clean by not auto-inserting params; only preserve params when the user navigates with them, and remove defaults from the URL.
+description: Use when adding filters, pagination, or sorting. Leave default params out of the URL.
 ---
+
 
 # Routing URL Params
 

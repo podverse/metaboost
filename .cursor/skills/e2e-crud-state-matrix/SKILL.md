@@ -1,8 +1,9 @@
 ---
 name: e2e-crud-state-matrix
-description: Enforces a strict CRUD and UI-state matrix for Playwright tests in apps/web and apps/management-web. Use when adding or reviewing E2E specs for create/read/update/delete, validation, show/hide, enable/disable, and empty/loading/error branches.
+description: Use when adding a Playwright spec for create, read, update, delete, or empty, loading, and error states.
 version: 1.0.0
 ---
+
 
 # E2E CRUD State Matrix
 

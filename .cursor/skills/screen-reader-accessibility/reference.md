@@ -1,11 +1,3 @@
----
-description: Every screen and component must be usable with a screen reader; improve coverage as you touch code
-globs:
-  - "apps/web/src/**/*.tsx"
-  - "apps/management-web/src/**/*.tsx"
-  - "packages/ui/src/**/*.tsx"
-alwaysApply: false
----
 
 # Screen reader support is required
 

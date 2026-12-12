@@ -1,8 +1,9 @@
 ---
 name: unit-tests-risk-first
-description: Prioritizes unit tests by risk and regression impact in Metaboost. Use when adding or expanding unit tests so coverage is focused on auth, authorization, security boundaries, and high-reuse helpers before lower-risk code.
+description: Use when choosing which unit tests to add. Auth and shared helpers come first.
 version: 1.0.0
 ---
+
 
 # Unit Tests - Risk First
 

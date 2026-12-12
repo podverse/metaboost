@@ -1,12 +1,3 @@
----
-description: Stacked headings, paragraphs, and other blocks share one parent gap. A divider has the same space above and below. Matching gaps stay equal. Leave a flush edge flush.
-globs:
-  - "**/*.scss"
-  - "apps/web/src/**"
-  - "apps/management-web/src/**"
-  - "packages/ui/src/**"
-alwaysApply: false
----
 
 # Even content spacing
 

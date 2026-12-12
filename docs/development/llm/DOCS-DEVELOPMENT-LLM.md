@@ -112,8 +112,7 @@ The local pre-push hook accepts these types. See
 - **Plans:** active work under `.llm/plans/active/`; completed sets under `.llm/plans/completed/`.
   Past about 500 lines, check whether a plan is two changes. That is a check, not a stop. Do not
   trim a plan to hit a length. `00-*` index files have no length limit. When you finish a plan
-  set, move files per
-  **plan-execution-completion-tracking** rule and `.cursor/skills/plan-files-convention/SKILL.md`
+  set, move files per `.cursor/skills/plan-files-convention/SKILL.md`
   (Podverse documents the same lifecycle in **plan-completion** skill).
 - **History (optional):** some teams keep notes under `.llm/history/active/<feature>/`. That is not
   required for contributing. A retired human-only workflow description is in
@@ -122,7 +121,7 @@ The local pre-push hook accepts these types. See
 - **Layout overview:** [.llm/LLM.md](/.llm/LLM.md).
 
 Merges to `develop` leave `.llm/history/` where it is. Plan-set moves under `.llm/plans/` remain
-manual per **plan-execution-completion-tracking** rule.
+manual per **plan-files-convention**.
 
 ## What we removed
 

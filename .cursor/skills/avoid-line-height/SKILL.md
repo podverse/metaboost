@@ -1,7 +1,8 @@
 ---
 name: avoid-line-height
-description: Do not change line-height; use normal line height for text. Control spacing with gap, margin, padding, and layout components. Use when adding or editing styles, typography, or vertical rhythm in SCSS/CSS or UI components.
+description: Do not set line-height. Space text with gap, margin, padding, or a layout component.
 ---
+
 
 # Avoid Changing Line Height
 

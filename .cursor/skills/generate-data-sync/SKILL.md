@@ -1,7 +1,8 @@
 ---
 name: generate-data-sync
-description: Keeps tools/generate-data seeders and docs in sync when main or management DB schema or ORM entities change. Use when adding or changing tables/entities in packages/orm, packages/management-orm, or infra database migrations.
+description: Use when a table or ORM entity changes. Update the generate-data seeders.
 ---
+
 
 # Generate-data sync
 

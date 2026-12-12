@@ -1,15 +1,3 @@
----
-description: English UI chrome is title case; sentences stay sentence case
-globs:
-  - "apps/web/src/**"
-  - "apps/web/e2e/**"
-  - "apps/management-web/src/**"
-  - "apps/management-web/e2e/**"
-  - "packages/ui/src/**"
-  - "packages/helpers-i18n/**"
-  - "apps/api/src/lib/mailer/**"
-alwaysApply: false
----
 
 # UI copy casing
 
