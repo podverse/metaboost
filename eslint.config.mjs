@@ -8,6 +8,7 @@ import { dirname } from 'path';
 import tseslint from 'typescript-eslint';
 import { fileURLToPath } from 'url';
 
+import noConfigEnvDefault from './eslint-rules/no-config-env-default.mjs';
 import requireRelativeJsExtension from './eslint-rules/require-relative-js-extension.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -143,6 +144,129 @@ export default tseslint.config(
       'org-shared/**',
     ],
   },
+  // Type assertions: MetaBoost API.
+  // A source scan on Dec 12, 2026 found about 142 `as Type` hits here, including tests.
+  // `as const` stays allowed. Uncomment this block in its own pull request.
+  // {
+  //   files: [
+  //     'apps/api/**/*.{ts,tsx}',
+  //   ],
+  //   rules: {
+  //     '@typescript-eslint/consistent-type-assertions': ['error', { assertionStyle: 'never' }],
+  //   },
+  // },
+
+  // Type assertions: MetaBoost management API.
+  // A source scan on Dec 12, 2026 found about 95 `as Type` hits here, including tests.
+  // `as const` stays allowed. Uncomment this block in its own pull request.
+  // {
+  //   files: [
+  //     'apps/management-api/**/*.{ts,tsx}',
+  //   ],
+  //   rules: {
+  //     '@typescript-eslint/consistent-type-assertions': ['error', { assertionStyle: 'never' }],
+  //   },
+  // },
+
+  // Type assertions: MetaBoost web.
+  // A source scan on Dec 12, 2026 found about 38 `as Type` hits here, including tests.
+  // `as const` stays allowed. Uncomment this block in its own pull request.
+  // {
+  //   files: [
+  //     'apps/web/**/*.{ts,tsx}',
+  //   ],
+  //   rules: {
+  //     '@typescript-eslint/consistent-type-assertions': ['error', { assertionStyle: 'never' }],
+  //   },
+  // },
+
+  // Type assertions: MetaBoost management web.
+  // A source scan on Dec 12, 2026 found about 53 `as Type` hits here, including tests.
+  // `as const` stays allowed. Uncomment this block in its own pull request.
+  // {
+  //   files: [
+  //     'apps/management-web/**/*.{ts,tsx}',
+  //   ],
+  //   rules: {
+  //     '@typescript-eslint/consistent-type-assertions': ['error', { assertionStyle: 'never' }],
+  //   },
+  // },
+
+  // Type assertions: MetaBoost packages.
+  // A source scan on Dec 12, 2026 found about 62 `as Type` hits here, including tests.
+  // `as const` stays allowed. Uncomment this block in its own pull request.
+  // {
+  //   files: [
+  //     'packages/**/*.{ts,tsx}',
+  //   ],
+  //   rules: {
+  //     '@typescript-eslint/consistent-type-assertions': ['error', { assertionStyle: 'never' }],
+  //   },
+  // },
+
+
+  // Named exports. eslint-rules/no-default-export.mjs is not registered.
+  // Uncomment in its own pull request. Add this import beside the other local rules:
+  // import noDefaultExport from './eslint-rules/no-default-export.mjs';
+  // Do not put this on no-restricted-syntax. That key is already used for other checks,
+  // and a later block would replace those selectors.
+  // {
+  //   files: ['**/*.{ts,tsx,mjs,cjs}'],
+  //   ignores: [
+  //     '**/{page,layout,template,default,error,loading,not-found,global-error,forbidden,unauthorized,robots,sitemap,manifest}.{ts,tsx}',
+  //     '**/{icon,opengraph-image,twitter-image}.{ts,tsx,js}',
+  //     '**/*.stories.{ts,tsx}',
+  //     '**/.storybook/**',
+  //     '**/*.config.{ts,tsx,js,mjs,cjs}',
+  //     '**/middleware.ts',
+  //     '**/i18n/request.ts',
+  //     '**/global-setup.mjs',
+  //     'eslint-rules/**',
+  //   ],
+  //   plugins: {
+  //     localExports: {
+  //       rules: {
+  //         'no-default-export': noDefaultExport,
+  //       },
+  //     },
+  //   },
+  //   rules: {
+  //     'localExports/no-default-export': 'error',
+  //   },
+  // },
+
+  // Raw fetch(). Uncomment in its own pull request.
+  // Ignored: the shared request helper. Other wrappers are classified in the follow-up.
+  // {
+  //   files: ['**/*.{ts,tsx,mjs,cjs}'],
+  //   ignores: [
+  //     'packages/helpers-requests/src/request.ts',
+  //   ],
+  //   rules: {
+  //     'no-restricted-globals': [
+  //       'error',
+  //       {
+  //         name: 'fetch',
+  //         message:
+  //           'Use the shared request helper. The ignored files are the helper itself or an allowed caller.',
+  //       },
+  //     ],
+  //   },
+  // },
+  {
+    files: ['**/config/index.ts'],
+    plugins: {
+      configEnv: {
+        rules: {
+          'no-config-env-default': noConfigEnvDefault,
+        },
+      },
+    },
+    rules: {
+      'configEnv/no-config-env-default': 'error',
+    },
+  },
+
   eslintConfigPrettier,
   {
     rules: {

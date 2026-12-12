@@ -44,9 +44,6 @@ Use CSS variables in module SCSS:
 
 ## Rules
 
-- **No `var()` fallbacks:** Do not use `var(--token, fallback)` in SCSS/CSS (see
-  **css-custom-properties-no-var-fallbacks** rule). Missing tokens belong in the org package or
-  in `_overrides.scss`, not masked with a second `var()` argument.
 - **Buttons and controls:** Never rely on the browser default `<button>` background. Always set
   `background-color` and `color` using theme tokens so variants stay readable on **every**
   `[data-ui-theme]` (`graphite`, `graphite-light`, `dracula`).

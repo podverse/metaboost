@@ -35,6 +35,8 @@ const filterPrettierOutput = (output) =>
     .join('\n');
 
 const steps = [
+  { name: 'css-var-fallback', cmd: 'node', args: ['scripts/ci/check-css-var-fallback.mjs'] },
+  { name: 'prettier-submodules', cmd: 'node', args: ['scripts/ci/check-prettier-submodules.mjs'] },
   {
     name: 'type-check',
     cmd: 'npm',
@@ -228,6 +230,8 @@ if (packageBuildReport.warning !== null) {
 const lintFailed = resultByName('lint')?.code !== 0;
 const securityFailed = resultByName('security:check')?.code !== 0;
 const prettierFailed = resultByName('prettier')?.code !== 0;
+const cssVarFailed = resultByName('css-var-fallback')?.code !== 0;
+const prettierSubmodulesFailed = resultByName('prettier-submodules')?.code !== 0;
 
 const lintCounts =
   summary.eslintErrors || summary.eslintWarnings
@@ -244,6 +248,8 @@ console.log(`Type-check:    ${typeCheckStatus}${typeCheckCounts}`);
 console.log(`Lint:          ${lintFailed ? 'failed' : 'passed'}${lintCounts}`);
 console.log(`Security:      ${securityFailed ? 'failed' : 'passed'}`);
 console.log(`Prettier:      ${prettierFailed ? 'failed' : 'passed'}${prettierCounts}`);
+console.log(`CSS var():     ${cssVarFailed ? 'failed' : 'passed'}`);
+console.log(`Submodules:    ${prettierSubmodulesFailed ? 'failed' : 'passed'}`);
 
 if (prettierFailed && summary.prettierFiles > 0) {
   const prettierOutput = resultByName('prettier')?.output ?? '';
@@ -260,5 +266,11 @@ if (prettierFailed && summary.prettierFiles > 0) {
   }
 }
 
-const anyFailed = typeCheckFailed || lintFailed || securityFailed || prettierFailed;
+const anyFailed =
+  typeCheckFailed ||
+  lintFailed ||
+  securityFailed ||
+  prettierFailed ||
+  cssVarFailed ||
+  prettierSubmodulesFailed;
 process.exit(anyFailed ? 1 : 0);

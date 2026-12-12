@@ -58,7 +58,7 @@ Avoid **bare** `export { X } from '@metaboost/ui'` re-exports with no behavior.
 
 ## Module SCSS tokens
 
-Use only canonical CSS variables from `packages/ui/src/styles/`; do not add `var(--name, fallback)` — see **css-custom-properties-no-var-fallbacks** rule.
+Use only canonical CSS variables from `packages/ui/src/styles/`.
 
 ## management-web notes (Metaboost)
 
