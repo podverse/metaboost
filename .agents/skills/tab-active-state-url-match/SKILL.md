@@ -1,6 +1,6 @@
 ---
 name: tab-active-state-url-match
-description: Ensure Tabs active state works with and without URL params by passing the canonical tab href as activeHref, not a URL with extra query params.
+description: Use when a tab active state depends on the URL.
 version: 1.0.0
 ---
 

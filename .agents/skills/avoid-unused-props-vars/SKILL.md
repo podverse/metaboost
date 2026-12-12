@@ -1,6 +1,6 @@
 ---
 name: avoid-unused-props-vars
-description: Remove unused props and variables. Do not keep them under an unused name.
+description: Use when removing an unused prop or variable.
 ---
 
 

@@ -1,5 +1,5 @@
 ---
-name: swagger-openapi-sync
+name: swagger-openapi
 description: Keep the OpenAPI spec in sync with API endpoints. Use when adding, changing, or removing API routes, request/response bodies, or auth requirements.
 ---
 

@@ -49,7 +49,6 @@ When adding an env var:
 
 ## References
 
-- **startup-validation-env-order** rule (`.cursor/rules/startup-validation-env-order.mdc`)
-- **config-type-safety** rule — no silent defaults in app `config/index.ts`
+- **config-type-safety** skill — no silent defaults in app `config/index.ts`
 - [env-file-formatting](/.agents/skills/env-file-formatting/SKILL.md) — env value formatting
 - [api](/.agents/skills/api/SKILL.md) — API startup validation patterns

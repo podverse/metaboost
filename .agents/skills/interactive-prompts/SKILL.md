@@ -1,6 +1,6 @@
 ---
 name: interactive-prompts
-description: Do not complete steps that require interactive prompts (inquirer, CLI input). Tell the user their input is needed and provide exact instructions.
+description: Use when a step would ask for interactive input.
 version: 1.0.0
 ---
 

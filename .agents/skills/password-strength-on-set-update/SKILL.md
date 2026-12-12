@@ -1,6 +1,6 @@
 ---
 name: password-strength-on-set-update
-description: On every page where a password can be set or updated, include the PasswordStrengthMeter component.
+description: Use when a page sets or updates a password.
 ---
 
 # Password strength on set/update

@@ -1,6 +1,6 @@
 ---
 name: styles-source-of-truth
-description: Design tokens, themes, mixins, and reset live in @metaboost/ui. Apps consume them via @metaboost/ui/styles/* — do not duplicate tokens in app SCSS.
+description: Use when adding or changing design tokens, themes, or app CSS.
 ---
 
 # styles-source-of-truth

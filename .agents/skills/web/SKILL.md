@@ -1,6 +1,6 @@
 ---
-name: metaboost-web-patterns
-description: Common patterns for the Metaboost Next.js app
+name: web
+description: Use when editing the MetaBoost web app.
 version: 1.0.0
 ---
 

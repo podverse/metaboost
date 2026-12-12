@@ -6,7 +6,7 @@ version: 1.0.0
 
 # Single README (Metaboost)
 
-Full-path documentation names and plan index names are **documentation-conventions**. This file keeps two Metaboost checks: one `README.md`, at the repo root, and one `INDEX.md`, at `.agents/skills/INDEX.md`.
+Full-path documentation names and plan index names are **documentation-conventions**. This file keeps two Metaboost checks: one `README.md`, at the repo root, and no `INDEX.md` under `.agents/skills`.
 
 The **Metaboost monorepo must have exactly one README.md**, at the **repository root** (`README.md`).
 
@@ -14,7 +14,7 @@ The **Metaboost monorepo must have exactly one README.md**, at the **repository 
 
 - Keep the single project README at the repo root.
 - For directory docs use **full-path names** (e.g. `INFRA-K8S.md`, `PACKAGES-UI.md`) per the documentation-conventions skill.
-- The only `INDEX.md` in the repo is `.agents/skills/INDEX.md`. Plan-set indexes under `.llm/plans/` use `00-overview.md` or `00-master-plan.md`.
+- Do not add an `INDEX.md` under `.agents/skills`. Plan-set indexes under `.llm/plans/` use `00-overview.md` or `00-master-plan.md`.
 
 ## Don't
 

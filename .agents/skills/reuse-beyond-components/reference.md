@@ -45,7 +45,7 @@ Split along the line where the surfaces genuinely differ, and share the rest:
 | Stateful React, one app                | `apps/<app>/src/hooks/**`                          |
 
 Which package may depend on which is
-[`architecture-tier-dependencies`](/.cursor/rules/architecture-tier-dependencies.mdc). The tier
+[`architecture-tier-dependencies`](/.agents/skills/architecture-tier-dependencies/SKILL.md). The tier
 table is in [`.llm/context/architecture.md`](/.llm/context/architecture.md).
 
 ## Don't
@@ -58,7 +58,7 @@ table is in [`.llm/context/architecture.md`](/.llm/context/architecture.md).
 - Don't add a file that only re-exports a package symbol — see
   [`avoid-reexport-wrappers`](/.cursor/rules/avoid-reexport-wrappers.mdc).
 - Don't move a helper up a tier without checking the direction of the dependency
-  ([`architecture-tier-dependencies`](/.cursor/rules/architecture-tier-dependencies.mdc)).
+  ([`architecture-tier-dependencies`](/.agents/skills/architecture-tier-dependencies/SKILL.md)).
 
 ## Related
 

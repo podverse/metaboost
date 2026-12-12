@@ -1,5 +1,5 @@
 ---
-name: database-schema-snake-case
+name: database-schema-naming
 description: Table and column names in this repo use snake_case. Use when adding or changing ORM entities, migrations, or init SQL.
 ---
 

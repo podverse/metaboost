@@ -1,6 +1,6 @@
 ---
 name: crud-tables-resources
-description: How CRUD (Create, Read, Update, Delete) is handled for resource tables and detail pages in the Metaboost management-web app.
+description: Use when building a management-web resource table or detail page.
 ---
 
 # CRUD Tables and Resources (Metaboost)

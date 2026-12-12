@@ -1,5 +1,5 @@
 ---
-name: metaboost-k8s-kustomize
+name: k8s
 description: Use when editing infra/k8s. A component kustomization does not reach a sibling base with ../.
 version: 1.0.1
 ---

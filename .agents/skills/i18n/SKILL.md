@@ -1,5 +1,5 @@
 ---
-name: i18n-translations
+name: i18n
 description: Use when adding or editing translation keys, locales, or generated translations.
 ---
 

@@ -1,5 +1,5 @@
 ---
-name: metaboost-global-patterns
+name: global
 description: Use when writing TypeScript exports, catch blocks, component props, or inline styles, or when a test would assert rate limits.
 version: 1.2.0
 ---

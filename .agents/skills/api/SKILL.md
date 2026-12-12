@@ -1,6 +1,6 @@
 ---
-name: metaboost-api-patterns
-description: Common patterns for the Metaboost HTTP API (Express)
+name: api
+description: Use when editing the MetaBoost API.
 version: 1.0.0
 ---
 

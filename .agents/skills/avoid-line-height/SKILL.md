@@ -1,6 +1,6 @@
 ---
 name: avoid-line-height
-description: Do not set line-height. Space text with gap, margin, padding, or a layout component.
+description: Use when spacing text in the UI.
 ---
 
 

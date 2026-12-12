@@ -1,6 +1,6 @@
 ---
 name: tables-support-sorting
-description: Ensure tables that display list data support sortable columns; use TableWithSort or Table.SortableHeaderCell and follow table-sort-defaults.
+description: Use when a table lists rows that should sort.
 ---
 
 # Tables Support Sorting (Metaboost)

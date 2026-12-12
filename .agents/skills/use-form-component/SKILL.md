@@ -1,6 +1,6 @@
 ---
 name: use-form-component
-description: Never use raw `<form>` in app code. Use Form or FormContainer from @metaboost/ui.
+description: Use when adding a form.
 version: 1.0.0
 ---
 

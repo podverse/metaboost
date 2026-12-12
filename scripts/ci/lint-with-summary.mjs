@@ -10,6 +10,8 @@
  * stale root deps, runs that build, then this script in fix mode. ESLint,
  * security:check, and Prettier still run, and the run exits 1.
  *
+ * The guidance check reads always-on text and skills against the org-shared budget file.
+ *
  * Usage: node scripts/ci/lint-with-summary.mjs [lint|lint:fix]
  * Default: lint (use lint:fix for fix mode)
  */
@@ -35,6 +37,7 @@ const filterPrettierOutput = (output) =>
     .join('\n');
 
 const steps = [
+  { name: 'guidance', cmd: 'node', args: ['org-shared/agent-tools/guidance-inventory/check.mjs'] },
   { name: 'css-var-fallback', cmd: 'node', args: ['scripts/ci/check-css-var-fallback.mjs'] },
   { name: 'prettier-submodules', cmd: 'node', args: ['scripts/ci/check-prettier-submodules.mjs'] },
   {
@@ -230,6 +233,7 @@ if (packageBuildReport.warning !== null) {
 const lintFailed = resultByName('lint')?.code !== 0;
 const securityFailed = resultByName('security:check')?.code !== 0;
 const prettierFailed = resultByName('prettier')?.code !== 0;
+const guidanceFailed = resultByName('guidance')?.code !== 0;
 const cssVarFailed = resultByName('css-var-fallback')?.code !== 0;
 const prettierSubmodulesFailed = resultByName('prettier-submodules')?.code !== 0;
 
@@ -248,6 +252,7 @@ console.log(`Type-check:    ${typeCheckStatus}${typeCheckCounts}`);
 console.log(`Lint:          ${lintFailed ? 'failed' : 'passed'}${lintCounts}`);
 console.log(`Security:      ${securityFailed ? 'failed' : 'passed'}`);
 console.log(`Prettier:      ${prettierFailed ? 'failed' : 'passed'}${prettierCounts}`);
+console.log(`Guidance:      ${guidanceFailed ? 'failed' : 'passed'}`);
 console.log(`CSS var():     ${cssVarFailed ? 'failed' : 'passed'}`);
 console.log(`Submodules:    ${prettierSubmodulesFailed ? 'failed' : 'passed'}`);
 
@@ -267,6 +272,7 @@ if (prettierFailed && summary.prettierFiles > 0) {
 }
 
 const anyFailed =
+  guidanceFailed ||
   typeCheckFailed ||
   lintFailed ||
   securityFailed ||

@@ -1,6 +1,6 @@
 ---
 name: modal-layout-contract
-description: Modal overflow, ModalDialogContent actions row, right-aligned wrapping footers (web + management-web).
+description: Use when editing a modal layout or its actions.
 version: 1.0.0
 ---
 

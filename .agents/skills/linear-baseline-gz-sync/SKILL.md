@@ -1,6 +1,6 @@
 ---
 name: linear-baseline-gz-sync
-description: Regenerate committed linear baseline .sql.gz artifacts whenever app/management linear SQL migrations change.
+description: Use when an app or management linear SQL migration changes.
 ---
 
 # Linear Baseline GZ Sync (Metaboost)

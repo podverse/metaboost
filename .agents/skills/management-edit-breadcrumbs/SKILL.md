@@ -1,6 +1,6 @@
 ---
 name: management-edit-breadcrumbs
-description: New and Edit pages in management-web should use breadcrumbs so users can see where they are and navigate back.
+description: Use when adding a management-web New or Edit page.
 ---
 
 # Management-web New/Edit page breadcrumbs
