@@ -1,4 +1,3 @@
-
 # Even content spacing
 
 When a layout puts space around content, the spaces that belong together are equal. This applies

@@ -3,7 +3,6 @@ name: time-format-local
 description: Use when rendering a date or time in the UI. Use formatDateTimeReadable.
 ---
 
-
 # Local Time Formatting
 
 ## Instructions

@@ -6,7 +6,7 @@ A skill loads when the task matches the description in its `SKILL.md`.
 
 | Directory                       | When to use                                                                                                |
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| commands-from-metaboost-root    | Terminal and npm commands from the MetaBoost repo root                                                    |
+| commands-from-metaboost-root    | Terminal and npm commands from the MetaBoost repo root                                                     |
 | metaboost-abc                   | abcplan, abctestall, abcdeploysteps, abcdeployrun, and abcrenovate in this repo                            |
 | release-notes                   | A shipped change, or a release or publish step                                                             |
 | api                             | Express API patterns                                                                                       |

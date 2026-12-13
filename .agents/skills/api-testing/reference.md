@@ -1,4 +1,3 @@
-
 # API Integration Testing (Metaboost)
 
 Testing requirement policy lives in **feature-implementation-testing**. This skill focuses on **how** to add or update API integration tests. If an API change affects behavior in `apps/web` or `apps/management-web`, also update the corresponding E2E specs (see e2e-page-tests).

@@ -1,4 +1,3 @@
-
 # Screen reader support is required
 
 Every screen and component we ship must be usable with desktop screen readers, including
@@ -21,17 +20,17 @@ test id and no accessible name is **unlabeled**.
 
 ## Web — `apps/web`, `apps/management-web`, `packages/ui`
 
-| Requirement          | How                                                                          |
-| -------------------- | ---------------------------------------------------------------------------- |
-| Accessible name      | Visible text, or `aria-label` / `aria-labelledby` when there is none         |
-| Icon-only buttons    | **Always** `aria-label`; the icon itself gets `aria-hidden`                  |
-| Images               | Meaningful `alt`, or `alt=""` when purely decorative                         |
+| Requirement          | How                                                                              |
+| -------------------- | -------------------------------------------------------------------------------- |
+| Accessible name      | Visible text, or `aria-label` / `aria-labelledby` when there is none             |
+| Icon-only buttons    | **Always** `aria-label`; the icon itself gets `aria-hidden`                      |
+| Images               | Meaningful `alt`, or `alt=""` when purely decorative                             |
 | State                | `aria-expanded`, `aria-current`, `aria-pressed`, `aria-checked`, `aria-selected` |
-| Async updates        | `aria-live` for notices and results that appear later                        |
-| Forms                | Associated `<label>`, plus `aria-invalid` and `aria-describedby` on error    |
-| Interactive elements | Real `<button>` / `<a>`; never a `div` with `onClick`                        |
-| Keyboard             | Everything reachable and operable by keyboard, with a visible focus ring     |
-| Dialogs              | `role="dialog"`, `aria-modal`, an accessible name, and focus moved into it   |
+| Async updates        | `aria-live` for notices and results that appear later                            |
+| Forms                | Associated `<label>`, plus `aria-invalid` and `aria-describedby` on error        |
+| Interactive elements | Real `<button>` / `<a>`; never a `div` with `onClick`                            |
+| Keyboard             | Everything reachable and operable by keyboard, with a visible focus ring         |
+| Dialogs              | `role="dialog"`, `aria-modal`, an accessible name, and focus moved into it       |
 
 ## i18n
 

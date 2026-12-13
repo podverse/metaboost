@@ -3,7 +3,6 @@ name: docker-runtime-workspace-parity
 description: Use when editing a Dockerfile or a workspace dependency. The runtime stage copies every app dependency.
 ---
 
-
 # Docker Runtime Workspace Parity (Metaboost)
 
 Use this skill when editing Metaboost Dockerfiles or workspace dependencies.

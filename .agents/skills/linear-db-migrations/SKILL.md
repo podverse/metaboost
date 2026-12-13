@@ -4,7 +4,6 @@ description: Use when adding or changing a linear SQL migration or the database 
 version: 1.0.0
 ---
 
-
 # Linear database migrations (Metaboost)
 
 ## When to use

@@ -3,7 +3,6 @@ name: generate-data-sync
 description: Use when a table or ORM entity changes. Update the generate-data seeders.
 ---
 
-
 # Generate-data sync
 
 When the main or management database schema or ORM entities change, update the generate-data tool so

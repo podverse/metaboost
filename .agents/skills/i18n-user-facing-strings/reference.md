@@ -1,4 +1,3 @@
-
 # User-facing strings must use i18n
 
 Every string a user (or assistive technology) can see or hear on a **user-facing surface** must
@@ -6,11 +5,11 @@ resolve through i18n — not a hardcoded single-locale literal in component or s
 
 ## Surfaces
 
-| Surface | Runtime | Where the string lives |
-| --- | --- | --- |
-| `apps/web` | next-intl | `apps/web/i18n/originals/` via `useTranslations()` / `t()` |
-| `apps/management-web` | next-intl | `apps/management-web/i18n/originals/` via `useTranslations()` / `t()` |
-| API email and password validation | `@metaboost/helpers-i18n` | `packages/helpers-i18n/i18n/originals/` |
+| Surface                           | Runtime                   | Where the string lives                                                |
+| --------------------------------- | ------------------------- | --------------------------------------------------------------------- |
+| `apps/web`                        | next-intl                 | `apps/web/i18n/originals/` via `useTranslations()` / `t()`            |
+| `apps/management-web`             | next-intl                 | `apps/management-web/i18n/originals/` via `useTranslations()` / `t()` |
+| API email and password validation | `@metaboost/helpers-i18n` | `packages/helpers-i18n/i18n/originals/`                               |
 
 Each app has its own originals. There is no shared catalog package. **shared-ui-i18n** stays the
 rule for `packages/ui`.

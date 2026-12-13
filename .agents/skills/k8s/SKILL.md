@@ -4,7 +4,6 @@ description: Use when editing infra/k8s. A component kustomization does not reac
 version: 1.0.1
 ---
 
-
 # Metaboost Kubernetes / Kustomize
 
 ## When to use

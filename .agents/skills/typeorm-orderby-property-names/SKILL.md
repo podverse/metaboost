@@ -3,7 +3,6 @@ name: typeorm-orderby-property-names
 description: Use when calling TypeORM orderBy. Pass the entity property name, not the column name.
 ---
 
-
 # TypeORM orderBy: use property names
 
 ## Rule

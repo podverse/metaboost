@@ -3,7 +3,6 @@ name: helpers-requests-req-pattern
 description: Use when calling the API from an app. Use helpers-requests, not fetch or axios.
 ---
 
-
 # Helpers-requests and the req... pattern
 
 All outbound API requests from apps (web, management-web) must go through **@metaboost/helpers-requests**, using the **req...** function pattern. Do not use raw `fetch()` or direct HTTP clients in app code for API calls.

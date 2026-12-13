@@ -1,4 +1,3 @@
-
 # i18n in Metaboost
 
 Use this skill whenever you add or change user-facing strings, add a locale, or generate translations. It ensures key parity, correct file layout, and the right commands.

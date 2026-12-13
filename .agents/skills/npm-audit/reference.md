@@ -1,4 +1,3 @@
-
 # Handling NPM Audit Vulnerabilities
 
 ## When to Use This Skill

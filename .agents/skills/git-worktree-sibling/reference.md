@@ -1,4 +1,3 @@
-
 # Git worktree — sibling directories
 
 ## When to use
@@ -9,11 +8,11 @@
 
 ## Layout
 
-| Role                                 | Path                                                     |
-| ------------------------------------ | -------------------------------------------------------- |
-| Primary checkout (stay on `develop`) | the `metaboost` directory |
-| Parent of all worktrees | the directory that holds the checkouts |
-| Feature worktree | `metaboost_<branch_slug>`, next to the primary checkout |
+| Role                                 | Path                                                    |
+| ------------------------------------ | ------------------------------------------------------- |
+| Primary checkout (stay on `develop`) | the `metaboost` directory                               |
+| Parent of all worktrees              | the directory that holds the checkouts                  |
+| Feature worktree                     | `metaboost_<branch_slug>`, next to the primary checkout |
 
 Worktrees are **siblings** of `metaboost`, not subdirectories inside it.
 

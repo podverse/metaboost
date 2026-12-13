@@ -1,4 +1,3 @@
-
 # E2E Readability and Report Behavior
 
 Use this skill when adding or editing E2E specs in `apps/web/e2e/` or `apps/management-web/e2e/`. Test titles and step labels use complete sentences; the only exception is the **suite-level describe**, which uses a concise title-like phrase (see Describe blocks).

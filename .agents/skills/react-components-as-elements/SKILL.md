@@ -3,7 +3,6 @@ name: react-components-as-elements
 description: Use when rendering a capitalized React component. Render it as an element. A direct call runs its hooks on the parent.
 ---
 
-
 # Render components as elements
 
 A function whose name starts with a capital letter and returns React nodes is a component. Render

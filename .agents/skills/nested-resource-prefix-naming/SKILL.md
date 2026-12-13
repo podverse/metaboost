@@ -3,7 +3,6 @@ name: nested-resource-prefix-naming
 description: Use when naming a nested resource. The name starts with the parent.
 ---
 
-
 # Nested resource prefix naming
 
 ## Rule

@@ -1,4 +1,3 @@
-
 # Reuse is not only about components
 
 Shared **components** already have skills pushing work toward them (**reusable-components**,
@@ -38,11 +37,11 @@ Split along the line where the surfaces genuinely differ, and share the rest:
 
 ## Where it goes
 
-| The logic is…                          | Put it in                                          |
-| -------------------------------------- | -------------------------------------------------- |
-| Pure, and useful to more than one app  | `@metaboost/helpers` (or the fitting `helpers-*`)  |
-| Stateful React, shared across web apps | `packages/ui/src/hooks/**`                         |
-| Stateful React, one app                | `apps/<app>/src/hooks/**`                          |
+| The logic is…                          | Put it in                                         |
+| -------------------------------------- | ------------------------------------------------- |
+| Pure, and useful to more than one app  | `@metaboost/helpers` (or the fitting `helpers-*`) |
+| Stateful React, shared across web apps | `packages/ui/src/hooks/**`                        |
+| Stateful React, one app                | `apps/<app>/src/hooks/**`                         |
 
 Which package may depend on which is
 [`architecture-tier-dependencies`](/.agents/skills/architecture-tier-dependencies/SKILL.md). The tier

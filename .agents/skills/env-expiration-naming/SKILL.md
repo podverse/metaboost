@@ -3,7 +3,6 @@ name: env-expiration-naming
 description: Use when naming an env key or symbol for a duration until expiry.
 ---
 
-
 # Env and code: `*_EXPIRATION` naming
 
 ## Rule

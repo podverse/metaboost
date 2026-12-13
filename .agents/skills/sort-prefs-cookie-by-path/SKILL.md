@@ -3,7 +3,6 @@ name: sort-prefs-cookie-by-path
 description: Use when a list remembers sort or filters. Store them in a cookie keyed by path.
 ---
 
-
 # Sort and list state cookies (Metaboost)
 
 Use this skill when adding or changing sort UI (messages recent/oldest, table sortBy/sortOrder), search, filters, pagination, bucket detail tabs, or other list metadata.

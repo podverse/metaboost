@@ -3,7 +3,6 @@ name: routing-url-params
 description: Use when adding filters, pagination, or sorting. Leave default params out of the URL.
 ---
 
-
 # Routing URL Params
 
 ## Instructions

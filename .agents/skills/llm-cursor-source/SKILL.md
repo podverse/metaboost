@@ -3,7 +3,6 @@ name: llm-cursor-source
 description: Use when adding or editing skills, rules, .cursorrules, or .cursorignore.
 ---
 
-
 # LLM / Cursor source of truth
 
 ## What to commit

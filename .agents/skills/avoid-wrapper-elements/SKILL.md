@@ -3,7 +3,6 @@ name: avoid-wrapper-elements
 description: Use when adding page layout. Do not wrap elements only to apply styles.
 ---
 
-
 # Avoid Wrapper Elements for Styling Only
 
 **When to use:** When adding or editing page layout, spacing, or when you see a `<div>`, `<span>`, or similar wrapper that exists only to hold a `className` (e.g. for margin, padding, or flex).

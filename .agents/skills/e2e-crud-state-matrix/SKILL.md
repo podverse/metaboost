@@ -4,7 +4,6 @@ description: Use when adding a Playwright spec for create, read, update, delete,
 version: 1.0.0
 ---
 
-
 # E2E CRUD State Matrix
 
 Use this skill before marking E2E work complete.

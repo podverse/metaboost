@@ -1,4 +1,3 @@
-
 # UI copy casing
 
 English labels, headers, titles, buttons, and similar chrome use **title case**. Running prose

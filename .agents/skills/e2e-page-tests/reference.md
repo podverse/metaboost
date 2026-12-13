@@ -1,4 +1,3 @@
-
 # E2E Page Tests (Web and Management-Web)
 
 Testing requirement policy lives in **feature-implementation-testing**. This skill focuses on **how** to add or update E2E coverage for web and management-web changes.

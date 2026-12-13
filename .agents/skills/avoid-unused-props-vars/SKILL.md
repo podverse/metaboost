@@ -3,7 +3,6 @@ name: avoid-unused-props-vars
 description: Use when removing an unused prop or variable.
 ---
 
-
 # Avoid Unused Props and Variables
 
 Do not add or keep props or variables that are never used. Prefer removing them over using underscore or "intentionally unused" patterns.

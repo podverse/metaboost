@@ -4,7 +4,6 @@ description: Use when testing a permission-gated page. Cover each actor and outc
 version: 1.0.0
 ---
 
-
 # E2E Permission Actor Matrix
 
 Current E2E bar: **Confident**. Use this skill when implementing or reviewing E2E tests for any permission-gated surface (bucket admin edit, role edit, message edit, settings, management resource edit/detail, etc.). The goal is to bring every such spec into alignment with the same thorough, CRUD-permutation approach used in the web bucket-admin-edit specs.

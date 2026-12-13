@@ -3,7 +3,6 @@ name: avoid-line-height
 description: Use when spacing text in the UI.
 ---
 
-
 # Avoid Changing Line Height
 
 **When to use:** When adding or editing styles (SCSS/CSS), typography, layout components, or when the user mentions line-height, vertical spacing, or text spacing.

@@ -3,7 +3,6 @@ name: shared-ui-i18n
 description: Use when adding copy to @metaboost/ui. The package takes strings as props. Apps localize them.
 ---
 
-
 # Shared UI and i18n
 
 ## Do
