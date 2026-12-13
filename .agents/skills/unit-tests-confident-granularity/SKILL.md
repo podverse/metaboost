@@ -1,6 +1,6 @@
 ---
 name: unit-tests-confident-granularity
-description: Enforces Metaboost unit-test scope at a confident-not-bulletproof level. Use when writing unit tests to avoid both under-testing and excessive combinatorial test complexity.
+description: Use when adding unit tests for a new page or flow. Stay at confident coverage, and skip combinatorial cases.
 version: 1.0.0
 ---
 

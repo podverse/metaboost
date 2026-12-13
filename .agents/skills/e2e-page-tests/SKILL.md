@@ -1,6 +1,6 @@
 ---
 name: e2e-page-tests
-description: Use when layout or behavior changes in web or management-web. Add or update the Playwright spec.
+description: Use when adding a page or flow in web or management-web. Add or update the Playwright spec.
 ---
 
 # E2E page tests

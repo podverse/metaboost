@@ -1,6 +1,6 @@
 ---
 name: e2e-readability
-description: Use when writing an E2E spec. Titles and steps are complete sentences, and the suite title stays short.
+description: Use when writing an end-to-end spec for a new page or flow. Titles and steps are complete sentences, and the suite title stays short.
 ---
 
 # E2E readability

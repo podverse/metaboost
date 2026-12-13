@@ -1,6 +1,6 @@
 ---
 name: storybook-component-docs
-description: Add or update Storybook stories when adding or changing UI components in packages/ui. Use when creating or modifying components in @metaboost/ui.
+description: Use when adding a component in @metaboost/ui. Add or update the Storybook story.
 version: 1.0.0
 ---
 
