@@ -1,6 +1,6 @@
 ---
 name: screen-reader-accessibility
-description: Use when building or changing a screen or component. A screen reader user gets the same information as a sighted user.
+description: Use when adding a page, screen, or component. A screen reader user gets the same information as a sighted user.
 ---
 
 # Screen reader support

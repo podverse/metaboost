@@ -1,6 +1,6 @@
 ---
 name: styles-source-of-truth
-description: Use when adding or changing design tokens, themes, or app CSS.
+description: Use when adding a page, design token, or theme. Tokens live in packages/ui. Do not copy them into an app.
 ---
 
 # styles-source-of-truth

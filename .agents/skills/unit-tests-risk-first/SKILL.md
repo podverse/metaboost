@@ -1,6 +1,6 @@
 ---
 name: unit-tests-risk-first
-description: Use when choosing which unit tests to add. Auth and shared helpers come first.
+description: Use when adding a page or flow and choosing which unit tests to add. Auth and shared helpers come first.
 version: 1.0.0
 ---
 

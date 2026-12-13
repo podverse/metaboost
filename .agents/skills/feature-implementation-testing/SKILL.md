@@ -1,6 +1,6 @@
 ---
 name: feature-implementation-testing
-description: Use when a change touches api, management-api, web, or management-web. Include the matching test.
+description: Use when adding a page or flow in api, management-api, web, or management-web. Include the matching test.
 version: 1.0.0
 ---
 

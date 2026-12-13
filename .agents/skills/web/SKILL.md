@@ -1,6 +1,6 @@
 ---
 name: web
-description: Use when editing the MetaBoost web app.
+description: Use when adding a page or client component in the MetaBoost web app.
 version: 1.0.0
 ---
 
