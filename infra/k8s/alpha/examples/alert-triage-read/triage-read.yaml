@@ -1,0 +1,34 @@
+# Read-only access for the MetaBoost alpha alert triage group.
+# Copy into the environment's GitOps manifests. This folder is not applied from this repository.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: triage-read
+  namespace: metaboost-alpha
+rules:
+  - apiGroups: [""]
+    resources: [pods, pods/log, events, services, endpoints, persistentvolumeclaims]
+    verbs: [get, list, watch]
+  - apiGroups: [apps]
+    resources: [deployments, replicasets, statefulsets, daemonsets]
+    verbs: [get, list, watch]
+  - apiGroups: [batch]
+    resources: [jobs, cronjobs]
+    verbs: [get, list, watch]
+  - apiGroups: [events.k8s.io]
+    resources: [events]
+    verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: triage-read
+  namespace: metaboost-alpha
+subjects:
+  - kind: Group
+    name: metaboost-alpha-triage
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: triage-read
+  apiGroup: rbac.authorization.k8s.io

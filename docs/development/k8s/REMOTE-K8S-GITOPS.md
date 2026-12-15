@@ -303,6 +303,7 @@ alerts; it is not product Web Push / FCM and needs no Metaboost app code change.
 - [GITOPS-CUTOVER-STAGING-CHECKLIST.md](GITOPS-CUTOVER-STAGING-CHECKLIST.md)
 - [K8S-ENV-RENDER.md](K8S-ENV-RENDER.md)
 - [infra/k8s/INFRA-K8S.md](/infra/k8s/INFRA-K8S.md)
+- [AGENT-ALERT-TRIAGE.md](/docs/operations/observability/AGENT-ALERT-TRIAGE.md)
 
 Environment-specific alpha details (example GitOps layout, hostnames, and scripts) are documented in
 `metaboost.cc/docs/k8s/metaboost-alpha/README.md`.

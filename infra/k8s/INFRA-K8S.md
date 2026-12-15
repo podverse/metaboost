@@ -44,6 +44,7 @@ Remote deployment uses **your** GitOps repository (Kustomize overlays, Argo CD `
 - **`alpha-application.yaml`** — root alpha app-of-apps `Application`.
 - **`alpha/apps/`** — child alpha `Application` manifests (api, web, management-api, management-web, db, keyvaldb, common, ops).
 - **`alpha/<component>/`** — in-repo alpha child app source paths referencing remote `base/<component>` URLs (`resources:` with `?ref=`), pinned to immutable revisions (commit SHA or tag) in committed manifests.
+- **`alpha/examples/`** — copy-and-adapt files. The alert-triage read role is [alert-triage-read](alpha/examples/alert-triage-read/README.md). Argo CD applies the GitOps copy, not this folder.
 - Non-local SOPS-encrypted Secret manifests are **not** stored under this repo; they live in your GitOps repository and are maintained there.
 - **Secret generator scripts** (JWT, DB, Valkey, mailer, GHCR): **[`infra/k8s/scripts/secret-generators/INFRA-K8S-SCRIPTS-SECRET-GENERATORS.md`](scripts/secret-generators/INFRA-K8S-SCRIPTS-SECRET-GENERATORS.md)**.
 
