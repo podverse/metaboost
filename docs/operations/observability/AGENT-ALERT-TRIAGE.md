@@ -6,10 +6,11 @@ repository describes the job. This file is this deployment's site. A clone of th
 bots repository fills its own site file and does not use these hosts.
 
 Hermes Agent runs the job on a computer the operator provides. The room is a
-Matrix room in Element, in the MetaBoost bots space. The room title is Triage.
-Security notices for this app, and setup problems broader than this job, go to
-the General room in that space. An error while this job is handling an alert
-stays in the Triage room. Those notices are not copied into another app's space.
+Matrix room in Element, in the MetaBoost bots space. The room title is
+Alpha - Triage. Security notices for this app, and setup problems broader than
+this job, go to the General room in that space. An error while this job is
+handling an alert stays in the Alpha - Triage room. Those notices are not
+copied into another app's space.
 
 The operator copies this table into the site file on the computer that runs the
 bot. The alert topic URL is not in the table. It stays in that agent's environment.
@@ -20,14 +21,11 @@ bot. The alert topic URL is not in the table. It stays in that agent's environme
 | env | alpha |
 | issue_repo | podverse/metaboost |
 | namespace | metaboost-alpha |
+| role_path | infra/k8s/alpha/examples/alert-triage-read/ |
 | web_origin | https://alpha.metaboost.cc |
 | api_origin | https://api.alpha.metaboost.cc |
 | management_origin | https://management.alpha.metaboost.cc |
 | management_api_origin | https://management-api.alpha.metaboost.cc |
-
-`role_path` in the site file stays empty until the GitOps copy of the read-only
-Role is in the cluster. The example path is
-`infra/k8s/alpha/examples/alert-triage-read/`.
 
 Public GitHub issues are alpha only, in `podverse/metaboost`. The labels
 `triage-bot` and `env:alpha` are already on this repository. They are opened by
@@ -37,8 +35,8 @@ write `podverse/podverse` cannot write this repository. Beta and production
 never get a GitHub issue. A finding there stays in `private-findings.md` on the
 operator's computer.
 
-A would-file line is filed by that app. Until the GitOps Role is in the cluster,
-the issue says the cluster was not read.
+A would-file line is filed by that app. The issue says the cluster was not
+read only when the namespace check does not succeed.
 
 The read-only Role example is
 `infra/k8s/alpha/examples/alert-triage-read/`. It grants get, list, and watch
