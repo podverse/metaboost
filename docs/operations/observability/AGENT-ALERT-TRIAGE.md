@@ -5,12 +5,14 @@ MetaBoost alpha uses the triage job in
 repository describes the job. This file is this deployment's site. A clone of the
 bots repository fills its own site file and does not use these hosts.
 
+Hermes Agent runs the job on a computer the operator provides. The room is a
+Matrix room in Element, in the MetaBoost bots space. The room title is Triage.
+Security notices for this app, and setup problems broader than this job, go to
+the General room in that space. An error while this job is handling an alert
+stays in the Triage room. Those notices are not copied into another app's space.
+
 The operator copies this table into the site file on the computer that runs the
 bot. The alert topic URL is not in the table. It stays in that agent's environment.
-
-Security notices for this app, and setup problems broader than this job, go to the
-General room in the MetaBoost bots space. An error while this job is handling an alert
-stays in the Triage room. Those notices are not copied into another app's space.
 
 | Field | Value |
 | --- | --- |
@@ -23,22 +25,24 @@ stays in the Triage room. Those notices are not copied into another app's space.
 | management_origin | https://management.alpha.metaboost.cc |
 | management_api_origin | https://management-api.alpha.metaboost.cc |
 
+`role_path` in the site file stays empty until the GitOps copy of the read-only
+Role is in the cluster. The example path is
+`infra/k8s/alpha/examples/alert-triage-read/`.
+
 Public GitHub issues are alpha only, in `podverse/metaboost`. The labels
-`triage-bot` and `env:alpha` are already on this repository. Beta and production
+`triage-bot` and `env:alpha` are already on this repository. They are opened by
+the MetaBoost alpha triage GitHub App, with issues read and write on that
+repository only. A personal GitHub account does not open them. One app that can
+write `podverse/podverse` cannot write this repository. Beta and production
 never get a GitHub issue. A finding there stays in `private-findings.md` on the
 operator's computer.
 
-The token is issues read and write on `podverse/metaboost` and nothing else.
-Create that token when issue filing starts. The title digest does not need it.
-
-There is no second writer for this product yet. The Hermes digest is the first
-reader of the alpha topic. It posts alert titles. It does not file issues.
+A would-file line is filed by that app. Until the GitOps Role is in the cluster,
+the issue says the cluster was not read.
 
 The read-only Role example is
 `infra/k8s/alpha/examples/alert-triage-read/`. It grants get, list, and watch
 in namespace `metaboost-alpha` to group `metaboost-alpha-triage`. It does not
 grant secrets, configmaps, pod exec, or any write verb. The tailnet tag
 `tag:metaboost-alpha-triage-air` impersonates that group. Argo CD applies the
-GitOps copy of that example. This repository's copy is not applied. Until that
-applied Role is in the cluster, an alert in this namespace is a title. It is
-not a log read and not a handoff.
+GitOps copy of that example. This repository's copy is not applied.
