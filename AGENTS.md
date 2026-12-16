@@ -68,15 +68,6 @@ Do not put a password, token, or key in a command the operator pastes, or in cha
 repo's secret script or the secret card. The script reads the value with `read -r -s` and
 does not echo it. After a pasted secret, tell the operator to delete that history entry.
 
-## Alert triage
-
-Job behavior is in podverse/bots. This repository is the MetaBoost alpha site:
-`docs/operations/observability/AGENT-ALERT-TRIAGE.md`. Public issues for that job go
-to `podverse/metaboost`, alpha only. A token that can write issues on
-`podverse/podverse` cannot write them here. Security notices and setup problems
-for this app go to the General room in the MetaBoost bots space. An error while
-triage is handling an alert stays in the Triage room.
-
 ## Checks
 
 Before other work, run `./org-shared/llm/scripts/check-submodule.sh`. Stop if it fails.
