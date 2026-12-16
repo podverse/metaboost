@@ -12,7 +12,7 @@
 | `.llm/history/active/` | [LLM-HISTORY-ACTIVE.md](history/active/LLM-HISTORY-ACTIVE.md) |
 | `.llm/history/completed/` | [LLM-HISTORY-COMPLETED.md](history/completed/LLM-HISTORY-COMPLETED.md) |
 | `.llm/plans/active/` | [LLM-PLANS-ACTIVE.md](plans/active/LLM-PLANS-ACTIVE.md) |
-| `.llm/plans/completed/` | [LLM-PLANS-COMPLETED.md](plans/completed/LLM-PLANS-COMPLETED.md) |
+| `.llm/plans/completed/` | Finished plan sets |
 | `.llm/templates/` | [LLM-TEMPLATES.md](templates/LLM-TEMPLATES.md) |
 
 ## Directory index — abcmemory (`.cursor/`)
