@@ -79,7 +79,7 @@
     "management:superuser:update": "node scripts/management-api/update-super-admin.mjs",
     "management:superuser:create:k8s": "bash scripts/management-api/run-superuser-k8s-job.sh create",
     "management:superuser:update:k8s": "bash scripts/management-api/run-superuser-k8s-job.sh update",
-    "test:unit": "node --test scripts/i18n/weblate && node scripts/ci/run-workspaces.mjs --script test --all --exclude apps/api --exclude apps/management-api",
+    "test:unit": "node --test scripts/i18n/*.test.mjs scripts/i18n/weblate && node scripts/ci/run-workspaces.mjs --script test --all --exclude apps/api --exclude apps/management-api",
     "test:e2e:api": "node scripts/check-test-requirements.mjs && npm run test -w apps/api && npm run test -w apps/management-api",
     "test:e2e:web": "make e2e_test_playwright",
     "test:e2e:web:reports": "make e2e_test_report",

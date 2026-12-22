@@ -1,6 +1,6 @@
 /**
  * i18n validate: originals key parity and key order against en-US; no empty original values;
- * sparse overrides; placeholder and ICU parity.
+ * sparse overrides; placeholder, ICU, and markup parity.
  * Run from repo root: node scripts/i18n/validate.mjs [appName]
  * If appName omitted, validates both web and management-web and helpers-i18n.
  */
@@ -22,6 +22,7 @@ import {
   SOURCE_LOCALE,
   valueAtPath,
 } from './lib.mjs';
+import { describeMarkupMismatch } from './markup.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '../..');
@@ -74,6 +75,10 @@ function checkMessageSyntaxAndParity(source, candidate, fileLabel, locale, error
       errors.push(
         fileLabel + ' ' + describeSignatureMismatch(entry.key, sourceSignature, candidateSignature)
       );
+    }
+    const markupMismatch = describeMarkupMismatch(entry.key, sourceValue, entry.value);
+    if (markupMismatch !== null) {
+      errors.push(fileLabel + ' ' + markupMismatch);
     }
   }
 }
