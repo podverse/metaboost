@@ -31,11 +31,11 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
           .find((row) => row.startsWith('NEXT_LOCALE='))
           ?.split('=')[1] || 'en-US';
 
-      const messages = await import(`../../i18n/originals/${localeCookie}.json`);
+      const messages = await import(`../../i18n/compiled/${localeCookie}.json`);
       return extractErrorsStringsFromMessagesDefault(messages.default);
     } catch {
       try {
-        const messages = await import('../../i18n/originals/en-US.json');
+        const messages = await import('../../i18n/compiled/en-US.json');
         return extractErrorsStringsFromMessagesDefault(messages.default);
       } catch {
         return {};

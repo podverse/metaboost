@@ -5,14 +5,14 @@ resolve through i18n — not a hardcoded single-locale literal in component or s
 
 ## Surfaces
 
-| Surface                           | Runtime                   | Where the string lives                                                |
-| --------------------------------- | ------------------------- | --------------------------------------------------------------------- |
-| `apps/web`                        | next-intl                 | `apps/web/i18n/originals/` via `useTranslations()` / `t()`            |
-| `apps/management-web`             | next-intl                 | `apps/management-web/i18n/originals/` via `useTranslations()` / `t()` |
-| API email and password validation | `@metaboost/helpers-i18n` | `packages/helpers-i18n/i18n/originals/`                               |
+| Surface                           | Runtime                   | Where the string lives                                                            |
+| --------------------------------- | ------------------------- | --------------------------------------------------------------------------------- |
+| `apps/web`                        | next-intl                 | `packages/i18n-catalog` (`shared` + `consumer`) via `useTranslations()` / `t()`   |
+| `apps/management-web`             | next-intl                 | `packages/i18n-catalog` (`shared` + `management`) via `useTranslations()` / `t()` |
+| API email and password validation | `@metaboost/helpers-i18n` | `packages/helpers-i18n/i18n/originals/`                                           |
 
-Each app has its own originals. There is no shared catalog package. **shared-ui-i18n** stays the
-rule for `packages/ui`.
+UI strings are authored in `packages/i18n-catalog`. **shared-ui-i18n** stays the rule for
+`packages/ui`.
 
 ## Do
 
@@ -20,8 +20,9 @@ rule for `packages/ui`.
   navigation titles and tab labels, `aria-label`, and button text via `t()`.
 - Write English chrome in **title case** and sentences in **sentence case** — see
   **ui-copy-casing**.
-- Add a new app string to that app's `i18n/originals/en-US.json`. Add a new password-validation
-  or email subject/body string to `packages/helpers-i18n/i18n/originals/en-US.json`.
+- Add a new app string to the correct `packages/i18n-catalog/<layer>/originals/en-US.json`. Add a
+  new password-validation or email subject/body string to
+  `packages/helpers-i18n/i18n/originals/en-US.json`.
 - Keep `es.json` in the same tree in the same key order. Spanish values stay Spanish. Agents
   write `originals/` only. Follow the **i18n** skill (`i18n:sync`, `i18n:compile`,
   `i18n:validate`, `i18n:status`) and **i18n-locale-language**. Do not edit `overrides/`.
@@ -58,9 +59,8 @@ union:
 
 ## Review checklist
 
-- New or edited user-visible string in `apps/web` or `apps/management-web` → that app's originals
-  plus `t()`.
+- New or edited user-visible string in `apps/web` or `apps/management-web` → the correct catalog
+  layer plus `t()`.
 - New password-validation or email copy → `packages/helpers-i18n` originals, not a literal in
   `apps/api/src/lib/mailer/`.
-- Same words in both apps → the same key shape in each app's originals. Do not invent a catalog
-  package for it.
+- Same words in both apps → one key in `packages/i18n-catalog/shared`.

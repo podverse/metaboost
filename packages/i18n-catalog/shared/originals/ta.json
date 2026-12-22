@@ -1,0 +1,240 @@
+{
+  "buckets": {
+    "publicLabel": "பொது",
+    "privateLabel": "தனிப்பட்ட",
+    "messages": "செய்திகள்",
+    "noMessagesYet": "இன்னும் செய்திகள் இல்லை.",
+    "messageDetails": {
+      "show": "விவரங்களைக் காட்டு",
+      "hide": "விவரங்களை மறை"
+    },
+    "editAdminTitle": "நிர்வாகியைத் திருத்து",
+    "cannotEditBucketOwnerAdmin": "ஒரு பக்கெட்டின் உரிமையாளரின் நிர்வாக அமைப்புகளை நீங்கள் திருத்த முடியாது.",
+    "blockedAppsTab": "தடுக்கப்பட்ட செயலிகள்",
+    "blockedAppsControllableAllSiteWide": "பதிவேட்டில் உள்ள ஒவ்வொரு செயலியும் தளம் முழுவதும் தடுக்கப்பட்டுள்ளது. தளம் முழுவதும் தடுக்கப்பட்ட செயலிகள் என்பதன் கீழ் பட்டியலை நீங்கள் மதிப்பாய்வு செய்யலாம். தளம் முழுவதும் உள்ள தடை அகற்றப்படும் வரை பக்கெட் வாரியான அனுமதி விதிகள் பொருந்தாது.",
+    "blockedAppsEmpty": "பதிவேட்டு செயலிகள் எதுவும் கிடைக்கவில்லை.",
+    "blockedAppsNameColumn": "செயலி",
+    "blockedAppsStatusColumn": "பதிவேட்டு நிலை",
+    "blockedAppsAllowedColumn": "அனுமதிக்கப்பட்டது",
+    "blockedAppsGlobalDisabledTooltip": "இந்தச் செயலி இந்தச் சேவையகத்தில் எல்லா இடங்களிலும் தடுக்கப்பட்டுள்ளது.",
+    "blockedAppsGlobalBlockedLabel": "தளம் முழுவதும் தடுக்கப்பட்டது",
+    "blockedAppsRegistryDisabledTooltip": "இந்தச் செயலி செயலிப் பதிவேட்டில் இடைநிறுத்தப்பட்டது அல்லது ரத்து செய்யப்பட்டது, மேலும் இந்தச் சேவையகத்தில் எல்லா இடங்களிலும் தடுக்கப்பட்டுள்ளது.",
+    "blockedAppsSiteWidePolicyColumn": "சேவையகக் கொள்கை",
+    "blockedAppsSiteWideSectionSummary": "தளம் முழுவதும் தடுக்கப்பட்ட செயலிகள் ({count})",
+    "blockedAppsSiteWideTableAria": "சேவையக நிர்வாகிகளால் தளம் முழுவதும் தடுக்கப்பட்ட செயலிகள்",
+    "blockSender": "அனுப்புநரைத் தடு",
+    "messageMenuAriaLabel": "செய்தி செயல்கள் பட்டியைத் திற",
+    "anonymous": "அநாமதேயர்",
+    "general": "பொது",
+    "currency": "நாணயம்",
+    "crudCreate": "உருவாக்கு",
+    "crudRead": "படி",
+    "crudUpdate": "புதுப்பி",
+    "crudDelete": "நீக்கு",
+    "adminPermissionsLabel": "நிர்வாக அனுமதிகள்",
+    "bucketPermissions": "பக்கெட் அனுமதிகள்",
+    "bucketPermissionsInfo": "பக்கெட் அனுமதிகள் இந்தப் பக்கெட்டிற்கும் உள்ளடக்கிய பக்கெட்டுகளுக்கும் பொருந்தும்.",
+    "bucketMessagesPermissions": "செய்தி அனுமதிகள்",
+    "invitationLink": "அழைப்பு இணைப்பு",
+    "expires": "காலாவதியாகும்",
+    "copy": "நகலெடு",
+    "copied": "நகலெடுக்கப்பட்டது",
+    "roles": "பங்குகள்",
+    "roleName": "பங்கு பெயர்",
+    "createRole": "பங்கை உருவாக்கு",
+    "editRole": "பங்கைத் திருத்து",
+    "deleteConfirmRole": "இந்தப் பங்கை நீக்கவா?",
+    "predefinedRoles": "முன்வரையறுக்கப்பட்ட பங்குகள்",
+    "customRoles": "தனிப்பயன் பங்குகள்",
+    "customRole": "தனிப்பயன் பங்கு"
+  },
+  "roles": {
+    "adminFull": "நிர்வாகி முழுமை",
+    "adminRead": "நிர்வாகி படிப்பு",
+    "bucketFull": "பக்கெட் முழுமை",
+    "bucketRead": "பக்கெட் படிப்பு",
+    "everything": "அனைத்தும்",
+    "readEverything": "அனைத்தையும் படி",
+    "descriptionCustomRole": "முன்வரையறுக்கப்பட்ட விருப்பத்துடன் பொருந்தாத அனுமதிகள் தேவைப்படும்போது தனிப்பயன் பங்கைப் பயன்படுத்தவும்."
+  },
+  "common": {
+    "loading": "ஏற்றுகிறது…",
+    "dashboard": "முகப்புப்பலகை",
+    "profile": "சுயவிவரம்",
+    "settings": "அமைப்புகள்",
+    "buckets": "பக்கெட்டுகள்",
+    "logout": "வெளியேறு",
+    "logIn": "உள்நுழை",
+    "signUp": "பதிவு செய்",
+    "backToLogin": "உள்நுழைவுக்குத் திரும்பு",
+    "cancel": "ரத்துசெய்",
+    "delete": "நீக்கு",
+    "edit": "திருத்து",
+    "view": "பார்",
+    "actions": "செயல்கள்",
+    "save": "சேமி",
+    "email": "மின்னஞ்சல்",
+    "password": "கடவுச்சொல்",
+    "username": "பயனர்பெயர்",
+    "changePassword": "கடவுச்சொல்லை மாற்று",
+    "resetPassword": "கடவுச்சொல்லை மீட்டமை",
+    "newPassword": "புதிய கடவுச்சொல்",
+    "confirmNewPassword": "புதிய கடவுச்சொல்லை உறுதிப்படுத்து",
+    "placeholderEmail": "you@example.com",
+    "placeholderPassword": "••••••••",
+    "placeholderDisplayName": "உங்கள் பெயர்"
+  },
+  "dashboard": {
+    "hello": "வணக்கம், {name}.",
+    "signedInAs": "{email} ஆக உள்நுழைந்துள்ளீர்கள்"
+  },
+  "profile": {
+    "currentPassword": "தற்போதைய கடவுச்சொல்",
+    "updateProfile": "சுயவிவரத்தைப் புதுப்பி",
+    "profileUpdated": "சுயவிவரம் புதுப்பிக்கப்பட்டது",
+    "passwordChanged": "கடவுச்சொல் மாற்றப்பட்டது"
+  },
+  "settings": {
+    "generalTab": "பொது",
+    "preferences": "விருப்பங்கள்",
+    "theme": "தீம்",
+    "currentTheme": "தற்போதைய தீம்: {theme}",
+    "languages": {
+      "language": "மொழி",
+      "languagePlaceholder": "மொழித் தேர்வி எதிர்காலப் புதுப்பிப்பில் கிடைக்கும்.",
+      "en-US": "ஆங்கிலம்",
+      "es": "ஸ்பானிஷ்",
+      "fr": "பிரெஞ்சு",
+      "el-GR": "கிரேக்கம்",
+      "da": "டேனிஷ்",
+      "de": "ஜெர்மன்",
+      "ia": "இன்டர்லிங்குவா",
+      "it": "இத்தாலியன்",
+      "ja": "ஜப்பானியம்",
+      "lt": "லித்துவேனியன்",
+      "nb": "நார்வேஜியன் பொக்மால்",
+      "nl": "டச்சு",
+      "oc": "ஆக்சிடன்",
+      "pt": "போர்த்துகீசியம்",
+      "pt-BR": "பிரேசிலிய போர்த்துகீசியம்",
+      "ru": "ரஷ்யன்",
+      "sv": "ஸ்வீடிஷ்",
+      "ta": "தமிழ்",
+      "tr": "துருக்கியம்"
+    }
+  },
+  "errors": {
+    "signupFailed": "பதிவு தோல்வியடைந்தது",
+    "requestFailed": "கோரிக்கை தோல்வியடைந்தது",
+    "resetFailed": "மீட்டமைப்பு தோல்வியடைந்தது",
+    "passwordsDoNotMatch": "கடவுச்சொற்கள் பொருந்தவில்லை",
+    "resetTokenRequired": "மீட்டமைப்பு டோக்கன் தேவை",
+    "loginFailed": "உள்நுழைவு தோல்வியடைந்தது",
+    "deleteFailed": "நீக்கம் தோல்வியடைந்தது",
+    "boundary_title": "ஏதோ தவறு நடந்தது",
+    "boundary_message": "எதிர்பாராத பிழை ஏற்பட்டது. மீண்டும் முயலவும்.",
+    "global_title": "பயன்பாட்டுப் பிழை",
+    "global_message": "முக்கியமான பிழை ஏற்பட்டது. பக்கத்தைப் புதுப்பிக்கவும்.",
+    "details_development_only": "பிழை விவரங்கள் (உருவாக்கத்திற்கு மட்டும்)",
+    "try_again": "மீண்டும் முயலவும்",
+    "reload_page": "பக்கத்தை மீண்டும் ஏற்று",
+    "return_to_home_page": "முகப்புக்குச் செல்"
+  },
+  "ui": {
+    "auth": {
+      "login": {
+        "forgotPassword": "கடவுச்சொல் மறந்துவிட்டதா?"
+      },
+      "signup": {
+        "displayName": "காட்சிப் பெயர் (விருப்பம்)",
+        "confirmPassword": "கடவுச்சொல்லை உறுதிப்படுத்து",
+        "prefix": "ஏற்கனவே கணக்கு உள்ளதா? "
+      },
+      "forgotPassword": {
+        "title": "கடவுச்சொல் மறந்துவிட்டது",
+        "submit": "மீட்டமைப்பு இணைப்பை அனுப்பு",
+        "successTitle": "உங்கள் மின்னஞ்சலைப் பார்க்கவும்",
+        "successMessage": "அந்த மின்னஞ்சலுக்கு ஒரு கணக்கு இருந்தால், நாங்கள் மீட்டமைப்பு இணைப்பை அனுப்பியுள்ளோம்."
+      },
+      "resetPassword": {
+        "token": "மீட்டமைப்பு டோக்கன்",
+        "tokenPlaceholder": "உங்கள் மின்னஞ்சலில் உள்ள டோக்கனை ஒட்டவும்"
+      }
+    },
+    "header": {
+      "userMenuAria": "பயனர் பட்டி",
+      "emptyUserLabel": "—"
+    },
+    "themeSelector": {
+      "groupAriaLabel": "தீம்",
+      "useThemeAriaLabel": "{theme} தீமைப் பயன்படுத்து",
+      "graphite": "Graphite",
+      "graphite-light": "Graphite Light",
+      "dracula": "Dracula"
+    },
+    "passwordStrength": {
+      "hint": "குறைந்தது {minLength} எழுத்துகளைப் பயன்படுத்தி, எழுத்துகள், எண்கள் மற்றும் குறியீடுகளின் கலவையைச் சேர்க்கவும்",
+      "requireLength": "குறைந்தது {count} எழுத்துகள்",
+      "requireMix": "எழுத்துகள், எண்கள் மற்றும் குறியீடுகளின் கலவை",
+      "tooShort": "மிகக் குறுகியது",
+      "weak": "பலவீனமானது",
+      "fair": "நடுத்தரம்",
+      "good": "நல்லது",
+      "strong": "வலுவானது"
+    },
+    "loadingSpinner": {
+      "ariaLabel": "ஏற்றுகிறது"
+    },
+    "modal": {
+      "ariaClose": "மூடு"
+    },
+    "rateLimitModal": {
+      "title": "அதிக முயற்சிகள்",
+      "bodyWithTime": "{time}-இல் மீண்டும் முயலலாம்.",
+      "bodyFallback": "சில நிமிடங்களில் மீண்டும் முயலலாம்.",
+      "timeMinutes": "{count, plural, one {# நிமிடம்} other {# நிமிடங்கள்}}",
+      "timeSeconds": "{count, plural, one {# வினாடி} other {# வினாடிகள்}}"
+    },
+    "tableFilterBar": {
+      "placeholder": "வடிகட்டு…",
+      "filterColumnsLabel": "நெடுவரிசைகளில் தேடு",
+      "funnelButtonLabel": "தேட வேண்டிய நெடுவரிசைகளைத் தேர்ந்தெடு"
+    },
+    "table": {
+      "emptyCell": "—"
+    },
+    "tabs": {
+      "navAriaLabel": "பிரிவு வழிசெலுத்தல்"
+    },
+    "formLinks": {
+      "separator": " • "
+    },
+    "validation": {
+      "emailRequired": "மின்னஞ்சல் தேவை",
+      "invalidEmail": "செல்லுபடியாகும் மின்னஞ்சல் முகவரியை உள்ளிடவும்",
+      "fieldRequired": "{field} தேவை",
+      "passwordMinLength": "கடவுச்சொல் குறைந்தது {count} எழுத்துகளாக இருக்க வேண்டும்",
+      "passwordMaxLength": "கடவுச்சொல் {count} எழுத்துகளுக்கு மேல் இருக்கக்கூடாது"
+    },
+    "pagination": {
+      "previous": "முந்தையது",
+      "next": "அடுத்தது",
+      "goToPage": "பக்கத்திற்குச் செல்",
+      "ariaPagination": "பக்கமிடல்",
+      "ariaFirstPage": "முதல் பக்கம்",
+      "ariaPreviousPage": "முந்தைய பக்கம்",
+      "ariaNextPage": "அடுத்த பக்கம்",
+      "ariaLastPage": "கடைசி பக்கம்",
+      "pagesRangeOf": "பக்கங்கள் 1 முதல் {max} வரை, 500+",
+      "goToPageModal": {
+        "pageLabel": "பக்கம்",
+        "submitLabel": "செல்",
+        "closeLabel": "மூடு",
+        "pagesRange": "பக்கங்கள் 1 முதல் {totalPages} வரை",
+        "pagesRangeSingle": "பக்கங்கள் 1 முதல் 1 வரை",
+        "pageBetween": "1 முதல் {totalPages} வரையிலான ஒரு பக்கத்தை உள்ளிடவும்",
+        "placeholder": "1–{max}"
+      }
+    }
+  }
+}

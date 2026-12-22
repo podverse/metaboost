@@ -8,6 +8,35 @@ import { pathToFileURL } from 'node:url';
 
 export const SOURCE_LOCALE = 'en-US';
 
+export const LAYERS = ['shared', 'consumer', 'management', 'mobile'];
+
+export const REQUIRED_LOCALES = [
+  'en-US',
+  'es',
+  'fr',
+  'el-GR',
+  'da',
+  'de',
+  'ia',
+  'it',
+  'ja',
+  'lt',
+  'nb',
+  'nl',
+  'oc',
+  'pt',
+  'pt-BR',
+  'ru',
+  'sv',
+  'ta',
+  'tr',
+];
+
+export const APP_LAYER_MERGES = {
+  web: ['shared', 'consumer'],
+  'management-web': ['shared', 'management'],
+};
+
 export function isCliEntry(metaUrl) {
   const entry = process.argv[1];
   if (!entry) {
@@ -63,6 +92,30 @@ export function valueAtPath(obj, keyPath) {
   return current;
 }
 
+export function deepMerge(base, incoming) {
+  if (!isJsonObject(base)) {
+    return incoming;
+  }
+  if (!isJsonObject(incoming)) {
+    return incoming;
+  }
+  const result = { ...base };
+  for (const key of Object.keys(incoming)) {
+    const baseValue = result[key];
+    const incomingValue = incoming[key];
+    if (isJsonObject(baseValue) && isJsonObject(incomingValue)) {
+      result[key] = deepMerge(baseValue, incomingValue);
+    } else {
+      result[key] = incomingValue;
+    }
+  }
+  return result;
+}
+
+export function catalogLayerDir(repoRoot, layer) {
+  return path.join(repoRoot, 'packages', 'i18n-catalog', layer);
+}
+
 export function mergeForCompiled(originals, overrides) {
   if (!isJsonObject(originals)) {
     if (typeof overrides === 'string' && overrides !== '') {
@@ -84,6 +137,21 @@ export function readOverrides(overridesPath) {
     return {};
   }
   return parseJsonObject(overridesPath);
+}
+
+export function compileLocaleTree(originalsDir, overridesDir, locale) {
+  const originals = parseJsonObject(path.join(originalsDir, locale + '.json'));
+  if (locale === SOURCE_LOCALE) {
+    return originals;
+  }
+  const compiled = mergeForCompiled(
+    originals,
+    readOverrides(path.join(overridesDir, locale + '.json'))
+  );
+  if (!isJsonObject(compiled)) {
+    throw new Error('Unexpected non-object compile result for ' + locale);
+  }
+  return compiled;
 }
 
 /**

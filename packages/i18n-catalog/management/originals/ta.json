@@ -1,0 +1,355 @@
+{
+  "buckets": {
+    "blockedAppsTreeDescription": "பதிவு செய்யப்பட்டதும் செயலிகள் இயல்பாக அனுமதிக்கப்படுகின்றன. இந்தப் பக்கெட் மற்றும் அனைத்து உள்ளடக்கிய பக்கெட்டுகளுக்கும் ஒரு செயலியைத் தடுக்க தேர்வை நீக்கவும். உலகளாவிய தடுக்கப்பட்ட செயலிகள் பக்கத்தில் தளம் முழுவதும் உள்ள தடைகளை நீங்கள் சேர்க்கலாம்; எந்த தளம் முழுவதும் உள்ள தடையும் குறிப்புக்காக இந்தப் பிரிவின் கீழே பட்டியலிடப்படும்.",
+    "blockedAppsGlobalPageDescription": "இந்தச் சேவையகத்திற்கு செயலிகளைத் தளம் முழுவதும் தடுக்கவும். பதிவேட்டில் இடைநிறுத்தப்பட்ட அல்லது ரத்து செய்யப்பட்ட செயலிகள் எப்போதும் தடுக்கப்படும், மேலும் இங்கு மாற்ற முடியாது.",
+    "blockedAppsGlobalBlockedColumn": "உலகளவில் தடுக்கப்பட்டது",
+    "blockedAppsSiteWideSectionDescription": "இந்தச் செயலிகள் இந்தச் சேவையகத்தில் உள்ள ஒவ்வொரு பக்கெட்டிற்கும் தடுக்கப்பட்டுள்ளன. இந்தப் பட்டியல் தகவலுக்கானது; தளம் முழுவதும் உள்ள கொள்கையை உலகளாவிய தடுக்கப்பட்ட செயலிகள் பக்கத்தில் மாற்றவும்.",
+    "addAdminDescription": "ஒரு அழைப்பு இணைப்பை உருவாக்கிப் பகிரவும். பெறுநர் ஏற்றுக்கொண்டால், கீழே உள்ள அனுமதிகளுடன் பக்கெட் நிர்வாகியாக ஆகலாம்.",
+    "noAdminsYet": "இன்னும் பக்கெட் நிர்வாகிகள் இல்லை.",
+    "pendingInvitations": "நிலுவையில் உள்ள அழைப்புகள்",
+    "inviteLinkCopy": "அழைப்பு இணைப்பை நகலெடு",
+    "noCustomRolesYet": "இன்னும் தனிப்பயன் பங்குகள் இல்லை. நிர்வாகிகளுக்கு ஒதுக்க ஒன்றை உருவாக்கவும்.",
+    "customRoleLabel": "தனிப்பயன் (பொருந்தும் பங்கு இல்லை)"
+  },
+  "roles": {
+    "usersFull": "பயனர்கள் முழுமை",
+    "descriptionEverything": "நிர்வாகிகள், பயனர்கள், பக்கெட்டுகள், செய்திகள் மற்றும் பக்கெட் நிர்வாகிகளுக்கான முழு உருவாக்கம், படிப்பு, புதுப்பிப்பு மற்றும் நீக்க அனுமதிகளை வழங்குகிறது.",
+    "descriptionBucketFull": "பக்கெட்டுகள், செய்திகள் மற்றும் பக்கெட் நிர்வாகிகளுக்கான முழு உருவாக்கம், படிப்பு, புதுப்பிப்பு மற்றும் நீக்க அனுமதிகளை வழங்குகிறது.",
+    "descriptionUsersFull": "பயனர்கள், பக்கெட்டுகள், செய்திகள் மற்றும் பக்கெட் நிர்வாகிகளுக்கான முழு உருவாக்கம், படிப்பு, புதுப்பிப்பு மற்றும் நீக்க அனுமதிகளை வழங்குகிறது. நிர்வாக மேலாண்மை இல்லை.",
+    "descriptionReadEverything": "நிர்வாகிகள், பயனர்கள், பக்கெட்டுகள், செய்திகள் மற்றும் பக்கெட் நிர்வாகிகளுக்கான படிப்பு மட்டும் அனுமதிகளை வழங்குகிறது.",
+    "descriptionBucketRead": "பக்கெட்டுகள், செய்திகள் மற்றும் பக்கெட் நிர்வாகிகளுக்கான படிப்பு மட்டும் அனுமதிகளை வழங்குகிறது."
+  },
+  "common": {
+    "globalBlockedApps": "உலகளாவிய தடுக்கப்பட்ட செயலிகள்",
+    "productsMembership": "உறுப்பினர் கட்டணம்",
+    "displayName": "காட்சிப் பெயர்",
+    "saveChanges": "மாற்றங்களைச் சேமி",
+    "name": "பெயர்",
+    "owner": "உரிமையாளர்",
+    "status": "நிலை",
+    "passwordRequired": "கடவுச்சொல் தேவை",
+    "usernameRequired": "பயனர்பெயர் தேவை",
+    "passwordInsecure": "கடவுச்சொல்லில் எழுத்துகள், எண்கள் மற்றும் குறியீடுகளின் கலவை இருக்க வேண்டும்",
+    "admins": "நிர்வாகிகள்",
+    "events": "நிகழ்வுகள்",
+    "loadingAdmins": "நிர்வாகிகளை ஏற்றுகிறது…",
+    "noAdmins": "நிர்வாகிகள் எவரும் கிடைக்கவில்லை.",
+    "loadingEvents": "நிகழ்வுகளை ஏற்றுகிறது…",
+    "noEvents": "நிகழ்வுகள் எதுவும் கிடைக்கவில்லை.",
+    "eventsTable": {
+      "timestamp": "நேர முத்திரை",
+      "actorType": "செயல்படுத்துநர் வகை",
+      "actor": "செயல்படுத்துநர்",
+      "action": "செயல்",
+      "target": "இலக்கு",
+      "details": "விவரங்கள்"
+    },
+    "eventsSort": {
+      "label": "வரிசைப்படுத்து"
+    },
+    "eventsSortOptions": {
+      "recent": "சமீபத்தியவை",
+      "oldest": "பழமையானவை"
+    },
+    "eventsLimit": {
+      "label": "ஒரு பக்கத்திற்கான உருப்படிகள்"
+    },
+    "tableFilter": {
+      "placeholder": "அட்டவணையை வடிகட்டு…",
+      "columnsLabel": "நெடுவரிசைகளில் தேடு",
+      "funnelButtonLabel": "தேட வேண்டிய நெடுவரிசைகளைத் தேர்ந்தெடு"
+    },
+    "termsVersions": "விதிமுறை பதிப்புகள்",
+    "termsVersionsTable": {
+      "contentHash": "உள்ளடக்க ஹாஷ்",
+      "contentHashAutoNote": "சேமிக்கும்போது கணக்கிடப்படுகிறது: en-US உடலின் SHA-256 பதினாறுமம், ஒரு புதிய வரி, \"---\", ஒரு புதிய வரி, பின்னர் es உடல்.",
+      "announcementStartsAt": "அறிவிப்பு தொடங்குகிறது",
+      "enforcementStartsAt": "அமலாக்கம் தொடங்குகிறது"
+    },
+    "addTermsVersion": "விதிமுறை பதிப்பைச் சேர்",
+    "viewTermsVersionTitle": "விதிமுறை பதிப்பைப் பார்: {name}",
+    "editTermsVersionTitle": "விதிமுறை பதிப்பைத் திருத்து: {name}",
+    "failedToLoadTermsVersions": "விதிமுறை பதிப்புகளை ஏற்ற முடியவில்லை",
+    "noTermsVersions": "விதிமுறை பதிப்புகள் எதுவும் கிடைக்கவில்லை.",
+    "termsVersionReadOnlyNotice": "தற்போதைய மற்றும் காலாவதியான விதிமுறை பதிப்புகள் படிக்க மட்டுமே.",
+    "termsVersionStatus": {
+      "draft": "வரைவு",
+      "upcoming": "வரவிருக்கும்",
+      "current": "தற்போதைய",
+      "deprecated": "காலாவதியானது"
+    },
+    "termsVersionActions": {
+      "scheduleUpcoming": "வரவிருப்பதாக திட்டமிடு",
+      "promoteToCurrent": "தற்போதையதாக உயர்த்து",
+      "scheduleFailed": "விதிமுறை பதிப்பைத் திட்டமிட முடியவில்லை",
+      "promoteFailed": "விதிமுறை பதிப்பை உயர்த்த முடியவில்லை",
+      "immutableStatusHelp": "இந்த விதிமுறை பதிப்பின் வாழ்க்கைச் சுழற்சி மாற்ற முடியாததால் இதைத் திருத்த முடியாது.",
+      "promoteHelp": "இந்த வரவிருக்கும் பதிப்பை உயர்த்துவது ஏற்கனவே உள்ள தற்போதைய பதிப்பை காலாவதியானதாக அமைக்கும்."
+    },
+    "termsVersionForm": {
+      "versionKey": "பதிப்பு விசை",
+      "title": "தலைப்பு",
+      "contentTextEnUs": "விதிமுறை உள்ளடக்கம் (en-US)",
+      "contentTextEs": "விதிமுறை உள்ளடக்கம் (es)",
+      "formattingHint": "வடிவமைப்பு தொடரியல்: வரி முறிவுகளுக்கு வெற்று வரியைப் பயன்படுத்தவும், பிரிவுத் தலைப்புகளை இரட்டை நட்சத்திரங்களில் மூடவும், எடுத்துக்காட்டாக **பிரிவு 1: நோக்கம்**.",
+      "scheduleDateTimeTimezoneNote": "அறிவிப்பு மற்றும் அமலாக்க நேரங்கள் உங்கள் உலாவியின் உள்ளூர் நேர மண்டலத்தைப் பயன்படுத்துகின்றன: {timeZoneLong} ({timeZone}). அவை சேவையகத்தில் UTC-இல் சேமிக்கப்படுகின்றன.",
+      "scheduleDateTimeTimezoneNoteShort": "அறிவிப்பு மற்றும் அமலாக்க நேரங்கள் உங்கள் உலாவியின் உள்ளூர் நேர மண்டலத்தைப் பயன்படுத்துகின்றன ({timeZone}). அவை சேவையகத்தில் UTC-இல் சேமிக்கப்படுகின்றன.",
+      "announcementStartsAt": "அறிவிப்பு தொடங்கும் நேரம்",
+      "enforcementStartsAt": "அமலாக்கம் தொடங்கும் நேரம்",
+      "dateTimePlaceholder": "YYYY-MM-DDTHH:mm",
+      "createTermsVersion": "விதிமுறை பதிப்பை உருவாக்கு",
+      "createFailed": "விதிமுறை பதிப்பை உருவாக்க முடியவில்லை",
+      "updateFailed": "விதிமுறை பதிப்பைப் புதுப்பிக்க முடியவில்லை",
+      "titleRequired": "தலைப்பு தேவை",
+      "versionKeyRequired": "பதிப்பு விசை தேவை",
+      "contentTextEnUsRequired": "விதிமுறை உள்ளடக்கம் (en-US) தேவை",
+      "contentTextEsRequired": "விதிமுறை உள்ளடக்கம் (es) தேவை",
+      "enforcementStartsAtRequired": "அமலாக்கம் தொடங்கும் நேரம் தேவை",
+      "invalidDateTime": "செல்லுபடியாகும் தேதி மற்றும் நேரத்தை உள்ளிடவும்"
+    },
+    "confirmDeleteTermsVersion": {
+      "message": "விதிமுறை பதிப்புகளை நீக்குவது ஆதரிக்கப்படவில்லை.",
+      "fallbackName": "இந்த விதிமுறை பதிப்பு"
+    },
+    "addAdmin": "நிர்வாகியைச் சேர்",
+    "addRoleTitle": "பங்கைச் சேர்",
+    "viewAdminTitle": "நிர்வாகியைப் பார்: {name}",
+    "viewAdminSuperAdminNote": "இது சூப்பர் நிர்வாகக் கணக்கு. அனுமதிகளை மாற்ற முடியாது.",
+    "editAdminTitle": "நிர்வாகியைத் திருத்து: {name}",
+    "adminForm": {
+      "loadingRoles": "பங்குகளை ஏற்றுகிறது…",
+      "roleSelectLabel": "பங்கு",
+      "passwordEditHint": "கடவுச்சொல் (தற்போதையதை வைத்திருக்க காலியாக விடவும்)",
+      "permissions": "அனுமதிகள்",
+      "adminsCrud": "நிர்வாகிகள் CRUD",
+      "usersCrud": "பயனர்கள் CRUD",
+      "bucketsCrud": "பக்கெட்டுகள் CRUD",
+      "bucketMessagesCrud": "பக்கெட் செய்திகள் CRUD",
+      "bucketAdminsCrud": "பக்கெட் நிர்வாகிகள் CRUD",
+      "billingPricesCrud": "கட்டண விலைகள் CRUD",
+      "eventVisibility": "நிகழ்வு தெரிவுநிலை",
+      "eventVisibilityOwn": "சொந்த நிகழ்வுகள் மட்டும்",
+      "eventVisibilityAllAdmins": "அனைத்து நிர்வாக நிகழ்வுகள்",
+      "eventVisibilityAll": "அனைத்து நிகழ்வுகள் (சூப்பர் நிர்வாகி உட்பட)",
+      "crudCreate": "உருவாக்கு",
+      "crudRead": "படி",
+      "crudUpdate": "புதுப்பி",
+      "crudDelete": "நீக்கு",
+      "createAdmin": "நிர்வாகியை உருவாக்கு",
+      "createFailed": "நிர்வாகியை உருவாக்க முடியவில்லை",
+      "updateFailed": "நிர்வாகியைப் புதுப்பிக்க முடியவில்லை",
+      "displayNameRequired": "காட்சிப் பெயர் தேவை",
+      "usernameInvalid": "பயனர்பெயர் 1–50 எழுத்துகளாக இருக்க வேண்டும்"
+    },
+    "confirmDeleteAdmin": {
+      "message": "{name}-ஐ நீக்க விரும்புகிறீர்களா? இதை செயல்தவிர்க்க முடியாது.",
+      "fallbackName": "இந்த நிர்வாகி"
+    },
+    "users": "பயனர்கள்",
+    "loadingBuckets": "பக்கெட்டுகளை ஏற்றுகிறது…",
+    "noBuckets": "பக்கெட்டுகள் எதுவும் கிடைக்கவில்லை.",
+    "failedToLoadBuckets": "பக்கெட்டுகளை ஏற்ற முடியவில்லை",
+    "bucketsTable": {
+      "isPublic": "பொது"
+    },
+    "addBucket": "பக்கெட்டைச் சேர்",
+    "confirmDeleteBucket": {
+      "message": "{name}-ஐ நீக்க விரும்புகிறீர்களா? இந்தப் பக்கெட்டில் உள்ள அனைத்து செய்திகளும் நீக்கப்படும். இதை செயல்தவிர்க்க முடியாது.",
+      "fallbackName": "இந்தப் பக்கெட்"
+    },
+    "bucketDetail": {
+      "isPublic": "பொது",
+      "publicYes": "ஆம்",
+      "publicNo": "இல்லை",
+      "publicPage": "பொதுப் பக்கம்",
+      "editBucket": "பக்கெட்டைத் திருத்து",
+      "lastMessage": "கடைசி செய்தி",
+      "created": "உருவாக்கப்பட்டது",
+      "addBucket": "பக்கெட்டைச் சேர்",
+      "noBucketsYet": "இன்னும் பக்கெட்டுகள் இல்லை.",
+      "valueDetails": {
+        "heading": "மதிப்பு விவரங்கள்"
+      },
+      "messageMeta": {
+        "amount": "தொகை",
+        "currency": "நாணயம்",
+        "amountUnit": "தொகை அலகு",
+        "appName": "செயலி பெயர்",
+        "senderGuid": "அனுப்புநர் GUID",
+        "bitcoin": "Bitcoin",
+        "satoshis": "சடோஷிகள்"
+      }
+    },
+    "bucketForm": {
+      "nameRequired": "பெயர் தேவை",
+      "ownerRequired": "உரிமையாளர் தேவை",
+      "noUsersAvailable": "பயனர்கள் எவரும் இல்லை. முதலில் ஒரு பயனரை உருவாக்கவும்.",
+      "messageBodyMaxLengthInvalid": "140 முதல் 2500 வரையிலான முழு எண்ணை உள்ளிடவும்",
+      "publicBoostDisplayMinimumMinorInvalid": "0 முதல் 2147483647 வரையிலான முழு எண்ணை உள்ளிடவும்",
+      "isPublic": "பொது",
+      "publicTooltip": "பொது பக்கெட்டுகள்: அனைத்து செய்திகளும் அனைவருக்கும் தெரியும். பொது அல்லாதவை: உரிமையாளரும் பக்கெட் நிர்வாகிகளும் மட்டுமே செய்திகளைப் பார்க்க முடியும்.",
+      "messageBodyMaxLength": "செய்தி உடலின் அதிகபட்ச நீளம்",
+      "messageBodyMaxLengthPlaceholder": "140 முதல் 2500",
+      "baselineCurrencyLabel": "அடிப்படை நாணயம்",
+      "publicBoostDisplayMinimumMinor": "பொது செய்திப் பட்டியல் தளம் ({currency} {unit})",
+      "publicBoostDisplayMinimumMinorPlaceholder": "0 முதல் 2147483647",
+      "publicBoostDisplayMinimumMinorHelp": "சேமிக்கப்பட்ட மதிப்புப் படப்பிடிப்பு வேர் நாணயத்தில் இந்தத் தொகைக்குக் கீழே இருக்கும்போது, பொதுப் பட்டியல்களில் பூஸ்ட் செய்திகளை மறைக்கவும் (0 அனைத்தையும் காட்டும்). விருப்ப URL minimumAmountMinor இந்த மதிப்புடன் அதிகபட்சத்தைப் பயன்படுத்தும்.",
+      "currencyMinorUnits": {
+        "cents": "சென்ட்கள்",
+        "satoshis": "சடோஷிகள்",
+        "pence": "பென்ஸ்",
+        "yen": "யென்",
+        "rappen": "ராப்பன்",
+        "ore": "ஓர்",
+        "paise": "பைசா",
+        "centavos": "சென்டாவோஸ்",
+        "won": "வோன்"
+      },
+      "derivedBucketNameNotice": "சேனல் மற்றும் உருப்படி பக்கெட்டுகளுக்கான பெயர் RSS மெட்டாடேட்டாவிலிருந்து பெறப்படுகிறது.",
+      "applySettingsScopePrompt": "இந்த அமைப்பு மாற்றங்களை இந்தப் பக்கெட்டிற்கு மட்டும் பயன்படுத்தவா, அல்லது அனைத்து துணைப் பக்கெட்டுகளுக்கும் பயன்படுத்தவா?",
+      "applySettingsScopeThisBucketOnly": "இந்தப் பக்கெட் மட்டும்",
+      "applySettingsScopeAllSubBuckets": "அனைத்து துணைப் பக்கெட்டுகளுக்கும் பயன்படுத்து",
+      "createBucket": "பக்கெட்டை உருவாக்கு",
+      "createFailed": "பக்கெட்டை உருவாக்க முடியவில்லை",
+      "updateFailed": "பக்கெட்டைப் புதுப்பிக்க முடியவில்லை"
+    },
+    "editBucketTitle": "பக்கெட்டைத் திருத்து: {name}",
+    "bucketMessages": {
+      "addMessage": "செய்தியைச் சேர்",
+      "body": "செய்தி உடல்",
+      "isPublic": "பொது",
+      "createMessage": "செய்தியை உருவாக்கு",
+      "senderNameRequired": "அனுப்புநர் பெயர் தேவை",
+      "bodyRequired": "செய்தி உடல் தேவை",
+      "createFailed": "செய்தியை உருவாக்க முடியவில்லை",
+      "deleteFailed": "செய்தியை நீக்க முடியவில்லை"
+    },
+    "loadingUsers": "பயனர்களை ஏற்றுகிறது…",
+    "noUsers": "பயனர்கள் எவரும் கிடைக்கவில்லை.",
+    "failedToLoadUsers": "பயனர்களை ஏற்ற முடியவில்லை",
+    "usersTable": {
+      "visibilityYes": "ஆம்",
+      "visibilityNo": "இல்லை"
+    },
+    "addUser": "பயனரைச் சேர்",
+    "viewUserTitle": "பயனரைப் பார்: {name}",
+    "editUserTitle": "பயனரைத் திருத்து: {name}",
+    "userForm": {
+      "displayNameOptional": "காட்சிப் பெயர் (விருப்பம்)",
+      "createUser": "பயனரை உருவாக்கு",
+      "createFailed": "பயனரை உருவாக்க முடியவில்லை",
+      "updateFailed": "பயனரைப் புதுப்பிக்க முடியவில்லை",
+      "changePasswordFailed": "கடவுச்சொல்லை மாற்ற முடியவில்லை",
+      "createUserWith": "பயனரை இதனுடன் உருவாக்கு",
+      "createModeEmailPassword": "மின்னஞ்சல் மற்றும் கடவுச்சொல்",
+      "createModeUsernameOnly": "பயனர்பெயர் மட்டும் (கடவுச்சொல் அமைப்பு இணைப்பு)",
+      "emailOptional": "மின்னஞ்சல் (விருப்பம்)",
+      "usernameOptional": "பயனர்பெயர் (விருப்பம்)",
+      "emailOrUsernameRequired": "குறைந்தது ஒன்றை உள்ளிடவும்: மின்னஞ்சல் அல்லது பயனர்பெயர்",
+      "emailOrUsernameHint": "மின்னஞ்சல் அல்லது பயனர்பெயரில் குறைந்தது ஒன்று தேவை.",
+      "passwordOptional": "கடவுச்சொல் (விருப்பம்)",
+      "passwordInviteHint": "கடவுச்சொல்லை காலியாக விட்டால், பயனர் தங்கள் கடவுச்சொல்லை அமைக்க நீங்கள் பகிரக்கூடிய அழைப்பு இணைப்பைப் பெறுவார்.",
+      "initialBucketAdmins": "பக்கெட்டுகளுக்கு நிர்வாகியாகச் சேர் (விருப்பம்)",
+      "setPasswordLinkLabel": "அழைப்பு இணைப்பு (பயனருடன் பகிரவும்)",
+      "copyLink": "இணைப்பை நகலெடு",
+      "linkCopied": "இணைப்பு நகலெடுக்கப்பட்டது",
+      "backToList": "பயனர்களுக்குத் திரும்பு",
+      "userCreatedWithLink": "பயனர் உருவாக்கப்பட்டார். அழைப்பு இணைப்பை அவர்களுடன் பகிரவும்.",
+      "membershipTierLabel": "உறுப்பினர் நிலை",
+      "membershipTierTrial": "சோதனை",
+      "membershipTierPremium": "பிரீமியம்",
+      "membershipTierTrialHelp": "சோதனை, பயனர்களை மேம்படுத்தப்படும் வரை நம்பகமற்றவர்களாகவும் இறுக்கமான வரம்புகளுடனும் இயல்பாக அமைக்கிறது.",
+      "membershipTierPremiumHelp": "பிரீமியம், பயனர்களை நம்பகமானவர்களாகவும் பரந்த அணுகல் மற்றும் உறுப்பினர் கையாளுதலுடனும் இயல்பாக அமைக்கிறது.",
+      "membershipStatusMembership": "உறுப்பினர்",
+      "membershipStatusLabel": "பயனருக்குக் காட்டப்படும் நிலை",
+      "membershipTrialLimitations": "கணக்கு மேம்படுத்தப்படும் வரை சோதனைக்கு குறைந்த அம்ச அணுகல் உள்ளது.",
+      "premiumBillingCadenceLabel": "பிரீமியம் கட்டண சுழற்சி",
+      "premiumBillingCadenceMonthly": "மாதாந்திர",
+      "premiumBillingCadenceAnnual": "ஆண்டு",
+      "premiumBillingCadenceHint": "உறுப்பினர் முடிவுத் தேதியை பரிந்துரைக்க பிரீமியத்துடன் பயன்படுத்தப்படுகிறது (இன்றிலிருந்து +1 மாதம் அல்லது +12 மாதங்கள்).",
+      "membershipExpiresAtLabel": "உறுப்பினர் காலாவதியாகும் நேரம்",
+      "autoRenewLabel": "தானியங்கி புதுப்பிப்பு",
+      "trustTierLabel": "நம்பிக்கை நிலை",
+      "trustTierUntrusted": "நம்பகமற்றவர்",
+      "trustTierTrusted": "நம்பகமானவர்"
+    },
+    "confirmDeleteUser": {
+      "message": "{name}-ஐ நீக்க விரும்புகிறீர்களா? இதை செயல்தவிர்க்க முடியாது.",
+      "fallbackName": "இந்தப் பயனர்"
+    }
+  },
+  "dashboard": {
+    "links": {
+      "admins": {
+        "description": "மேலாண்மை நிர்வாகிகளையும் அனுமதிகளையும் நிர்வகிக்கவும்."
+      },
+      "globalBlockedApps": {
+        "description": "உலகளவில் தடுக்கப்பட்ட செயலி அடையாளங்களை மதிப்பாய்வு செய்து நிர்வகிக்கவும்."
+      },
+      "events": {
+        "description": "மேலாண்மை செயல்பாடு மற்றும் நிகழ்வுப் பதிவுகளை மதிப்பாய்வு செய்யவும்."
+      },
+      "termsVersions": {
+        "description": "வெளியிடப்பட்ட விதிமுறைகளையும் பதிப்பு வரலாற்றையும் நிர்வகிக்கவும்."
+      },
+      "users": {
+        "description": "பயனர்களை உலாவி கணக்கு விவரங்களை ஆய்வு செய்யவும்."
+      },
+      "buckets": {
+        "description": "பக்கெட்டுகள், நிர்வாகிகள், பங்குகள் மற்றும் செய்திகளை நிர்வகிக்கவும்."
+      },
+      "productsMembership": {
+        "description": "உறுப்பினர் இயல்புநிலைகள், விலை சாளரங்கள், திட்டமிடப்பட்ட மாற்றங்கள் மற்றும் தணிக்கை வரலாற்றை மதிப்பாய்வு செய்யவும்."
+      }
+    }
+  },
+  "billingGovernance": {
+    "resolvedMembership": "தீர்க்கப்பட்ட உறுப்பினர் விலை",
+    "freeTrialSeconds": "இலவச சோதனை காலம் (வினாடிகள்)",
+    "premiumMonthly": "பிரீமியம் மாதாந்திர (பட்டியல் நாணயம்)",
+    "premiumAnnual": "பிரீமியம் ஆண்டு (பட்டியல் நாணயம்)",
+    "priceWindows": "விலை சாளரங்கள்",
+    "auditLog": "விலை மாற்றத் தணிக்கை",
+    "columnCurrency": "நாணயம்",
+    "columnCadence": "சுழற்சி",
+    "columnAmount": "தொகை",
+    "columnEffectiveFrom": "நடைமுறைக்கு வரும் தேதி",
+    "columnEffectiveTo": "நடைமுறை முடியும் தேதி",
+    "columnSource": "மூலம்",
+    "columnWhen": "எப்போது",
+    "columnReason": "காரணம்",
+    "columnActor": "செயல்படுத்துநர்",
+    "statusActive": "செயலில்",
+    "statusScheduled": "திட்டமிடப்பட்டது",
+    "statusHistorical": "வரலாற்று",
+    "scheduleHeading": "விலை மாற்றத்தைத் திட்டமிடு அல்லது பயன்படுத்து",
+    "currencyCode": "நாணயக் குறியீடு",
+    "billingCadence": "கட்டண சுழற்சி",
+    "amountDollars": "தொகை (முக்கிய அலகுகள்)",
+    "effectiveFrom": "நடைமுறைக்கு வரும் தேதி (உள்ளூர்)",
+    "changeReasonOptional": "காரணம் (விருப்பம்)",
+    "scheduleSubmit": "மாற்றத்தைத் திட்டமிடு",
+    "deprecate": "சாளரத்தை இப்போது மூடு",
+    "deprecateReasonOptional": "முடிவு காரணம் (விருப்பம்)",
+    "loadError": "கட்டணத் தரவை ஏற்ற முடியவில்லை.",
+    "validationAmount": "செல்லுபடியாகும் எதிர்மறை அல்லாத தொகையை உள்ளிடவும்.",
+    "validationEffective": "நடைமுறைத் தேதி மற்றும் நேரத்தைத் தேர்ந்தெடுக்கவும்.",
+    "scheduleSuccess": "விலை மாற்றம் பதிவு செய்யப்பட்டது.",
+    "deprecateSuccess": "விலை சாளரம் மூடப்பட்டது.",
+    "unknownCurrency": "—"
+  },
+  "profile": {
+    "profileInformation": "தகவல்"
+  },
+  "errors": {
+    "failedToLoadAdmins": "நிர்வாகிகளை ஏற்ற முடியவில்லை",
+    "failedToLoadEvents": "நிகழ்வுகளை ஏற்ற முடியவில்லை"
+  },
+  "ui": {
+    "auth": {
+      "login": {
+        "placeholderUsername": "பயனர்பெயர்"
+      }
+    }
+  }
+}

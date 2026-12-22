@@ -1,0 +1,240 @@
+{
+  "buckets": {
+    "publicLabel": "Offentlig",
+    "privateLabel": "Privat",
+    "messages": "Meldinger",
+    "noMessagesYet": "Ingen meldinger ennå.",
+    "messageDetails": {
+      "show": "Vis detaljer",
+      "hide": "Skjul detaljer"
+    },
+    "editAdminTitle": "Rediger administrator",
+    "cannotEditBucketOwnerAdmin": "Du kan ikke redigere administratorinnstillingene for eieren av en bucket.",
+    "blockedAppsTab": "Blokkerte apper",
+    "blockedAppsControllableAllSiteWide": "Hver registrerte app er blokkert på hele nettstedet. Du kan se gjennom listen under Apper blokkert på hele nettstedet. Tillatelsesregler per bucket gjelder først når en blokkering for hele nettstedet fjernes.",
+    "blockedAppsEmpty": "Ingen registrerte apper funnet.",
+    "blockedAppsNameColumn": "App",
+    "blockedAppsStatusColumn": "Registerstatus",
+    "blockedAppsAllowedColumn": "Tillatt",
+    "blockedAppsGlobalDisabledTooltip": "Denne appen er blokkert overalt på denne serveren.",
+    "blockedAppsGlobalBlockedLabel": "Blokkert på hele nettstedet",
+    "blockedAppsRegistryDisabledTooltip": "Denne appen er suspendert eller tilbakekalt i appregisteret og er blokkert overalt på denne serveren.",
+    "blockedAppsSiteWidePolicyColumn": "Serverpolicy",
+    "blockedAppsSiteWideSectionSummary": "Apper blokkert på hele nettstedet ({count})",
+    "blockedAppsSiteWideTableAria": "Apper blokkert på hele nettstedet av serveradministratorer",
+    "blockSender": "Blokker avsender",
+    "messageMenuAriaLabel": "Åpne menyen for meldingshandlinger",
+    "anonymous": "Anonym",
+    "general": "Generelt",
+    "currency": "Valuta",
+    "crudCreate": "Opprett",
+    "crudRead": "Les",
+    "crudUpdate": "Oppdater",
+    "crudDelete": "Slett",
+    "adminPermissionsLabel": "Administratortillatelser",
+    "bucketPermissions": "Bucket-tillatelser",
+    "bucketPermissionsInfo": "Bucket-tillatelser gjelder for denne bucketen og nestede buckets.",
+    "bucketMessagesPermissions": "Meldingstillatelser",
+    "invitationLink": "Invitasjonslenke",
+    "expires": "Utløper",
+    "copy": "Kopier",
+    "copied": "Kopiert",
+    "roles": "Roller",
+    "roleName": "Rollenavn",
+    "createRole": "Opprett rolle",
+    "editRole": "Rediger rolle",
+    "deleteConfirmRole": "Slette denne rollen?",
+    "predefinedRoles": "Forhåndsdefinerte roller",
+    "customRoles": "Tilpassede roller",
+    "customRole": "Tilpasset rolle"
+  },
+  "roles": {
+    "adminFull": "Administrator full",
+    "adminRead": "Administrator les",
+    "bucketFull": "Bucket full",
+    "bucketRead": "Bucket les",
+    "everything": "Alt",
+    "readEverything": "Les alt",
+    "descriptionCustomRole": "Bruk en tilpasset rolle når du trenger tillatelser som ikke matcher et forhåndsdefinert alternativ."
+  },
+  "common": {
+    "loading": "Laster…",
+    "dashboard": "Dashbord",
+    "profile": "Profil",
+    "settings": "Innstillinger",
+    "buckets": "Buckets",
+    "logout": "Logg ut",
+    "logIn": "Logg inn",
+    "signUp": "Registrer deg",
+    "backToLogin": "Tilbake til innlogging",
+    "cancel": "Avbryt",
+    "delete": "Slett",
+    "edit": "Rediger",
+    "view": "Vis",
+    "actions": "Handlinger",
+    "save": "Lagre",
+    "email": "E-post",
+    "password": "Passord",
+    "username": "Brukernavn",
+    "changePassword": "Endre passord",
+    "resetPassword": "Tilbakestill passord",
+    "newPassword": "Nytt passord",
+    "confirmNewPassword": "Bekreft nytt passord",
+    "placeholderEmail": "deg@example.com",
+    "placeholderPassword": "••••••••",
+    "placeholderDisplayName": "Navnet ditt"
+  },
+  "dashboard": {
+    "hello": "Hei, {name}.",
+    "signedInAs": "Logget inn som {email}"
+  },
+  "profile": {
+    "currentPassword": "Nåværende passord",
+    "updateProfile": "Oppdater profil",
+    "profileUpdated": "Profil oppdatert",
+    "passwordChanged": "Passord endret"
+  },
+  "settings": {
+    "generalTab": "Generelt",
+    "preferences": "Preferanser",
+    "theme": "Tema",
+    "currentTheme": "Nåværende tema: {theme}",
+    "languages": {
+      "language": "Språk",
+      "languagePlaceholder": "Språkvelgeren blir tilgjengelig i en senere oppdatering.",
+      "en-US": "Engelsk",
+      "es": "Spansk",
+      "fr": "Fransk",
+      "el-GR": "Gresk",
+      "da": "Dansk",
+      "de": "Tysk",
+      "ia": "Interlingua",
+      "it": "Italiensk",
+      "ja": "Japansk",
+      "lt": "Litauisk",
+      "nb": "Norsk bokmål",
+      "nl": "Nederlandsk",
+      "oc": "Oksitansk",
+      "pt": "Portugisisk",
+      "pt-BR": "Brasiliansk portugisisk",
+      "ru": "Russisk",
+      "sv": "Svensk",
+      "ta": "Tamil",
+      "tr": "Tyrkisk"
+    }
+  },
+  "errors": {
+    "signupFailed": "Registrering mislyktes",
+    "requestFailed": "Forespørselen mislyktes",
+    "resetFailed": "Tilbakestilling mislyktes",
+    "passwordsDoNotMatch": "Passordene stemmer ikke overens",
+    "resetTokenRequired": "Tilbakestillingstoken er påkrevd",
+    "loginFailed": "Innlogging mislyktes",
+    "deleteFailed": "Sletting mislyktes",
+    "boundary_title": "Noe gikk galt",
+    "boundary_message": "Det oppstod en uventet feil. Prøv igjen.",
+    "global_title": "Programfeil",
+    "global_message": "Det oppstod en kritisk feil. Last inn siden på nytt.",
+    "details_development_only": "Feildetaljer (bare utvikling)",
+    "try_again": "Prøv igjen",
+    "reload_page": "Last inn siden på nytt",
+    "return_to_home_page": "Gå til forsiden"
+  },
+  "ui": {
+    "auth": {
+      "login": {
+        "forgotPassword": "Glemt passord?"
+      },
+      "signup": {
+        "displayName": "Visningsnavn (valgfritt)",
+        "confirmPassword": "Bekreft passord",
+        "prefix": "Har du allerede en konto? "
+      },
+      "forgotPassword": {
+        "title": "Glemt passord",
+        "submit": "Send tilbakestillingslenke",
+        "successTitle": "Sjekk e-posten din",
+        "successMessage": "Hvis det finnes en konto med den e-posten, har vi sendt en tilbakestillingslenke."
+      },
+      "resetPassword": {
+        "token": "Tilbakestillingstoken",
+        "tokenPlaceholder": "Lim inn tokenet fra e-posten din"
+      }
+    },
+    "header": {
+      "userMenuAria": "Brukermeny",
+      "emptyUserLabel": "—"
+    },
+    "themeSelector": {
+      "groupAriaLabel": "Tema",
+      "useThemeAriaLabel": "Bruk temaet {theme}",
+      "graphite": "Grafitt",
+      "graphite-light": "Grafitt lys",
+      "dracula": "Dracula"
+    },
+    "passwordStrength": {
+      "hint": "Bruk minst {minLength} tegn, og bland bokstaver, tall og symboler",
+      "requireLength": "Minst {count} tegn",
+      "requireMix": "Blanding av bokstaver, tall og symboler",
+      "tooShort": "For kort",
+      "weak": "Svakt",
+      "fair": "Middels",
+      "good": "Bra",
+      "strong": "Sterkt"
+    },
+    "loadingSpinner": {
+      "ariaLabel": "Laster"
+    },
+    "modal": {
+      "ariaClose": "Lukk"
+    },
+    "rateLimitModal": {
+      "title": "For mange forsøk",
+      "bodyWithTime": "Du kan prøve igjen om {time}.",
+      "bodyFallback": "Du kan prøve igjen om noen minutter.",
+      "timeMinutes": "{count, plural, one {# minutt} other {# minutter}}",
+      "timeSeconds": "{count, plural, one {# sekund} other {# sekunder}}"
+    },
+    "tableFilterBar": {
+      "placeholder": "Filtrer…",
+      "filterColumnsLabel": "Søk i kolonner",
+      "funnelButtonLabel": "Velg kolonner å søke i"
+    },
+    "table": {
+      "emptyCell": "—"
+    },
+    "tabs": {
+      "navAriaLabel": "Seksjonsnavigasjon"
+    },
+    "formLinks": {
+      "separator": " • "
+    },
+    "validation": {
+      "emailRequired": "E-post er påkrevd",
+      "invalidEmail": "Skriv inn en gyldig e-postadresse",
+      "fieldRequired": "{field} er påkrevd",
+      "passwordMinLength": "Passordet må være minst {count} tegn",
+      "passwordMaxLength": "Passordet kan være høyst {count} tegn"
+    },
+    "pagination": {
+      "previous": "Forrige",
+      "next": "Neste",
+      "goToPage": "Gå til side",
+      "ariaPagination": "Paginering",
+      "ariaFirstPage": "Første side",
+      "ariaPreviousPage": "Forrige side",
+      "ariaNextPage": "Neste side",
+      "ariaLastPage": "Siste side",
+      "pagesRangeOf": "Sider 1 til {max} av 500+",
+      "goToPageModal": {
+        "pageLabel": "Side",
+        "submitLabel": "Gå",
+        "closeLabel": "Lukk",
+        "pagesRange": "Sider 1 til {totalPages}",
+        "pagesRangeSingle": "Sider 1 til 1",
+        "pageBetween": "Skriv inn en side mellom 1 og {totalPages}",
+        "placeholder": "1–{max}"
+      }
+    }
+  }
+}

@@ -4,7 +4,7 @@
 
 | Tier | Packages | Depends On |
 | ---- | -------- | ---------- |
-| 1 | helpers, helpers-currency, rss-parser, metaboost-signing | (none / external only) |
+| 1 | helpers, helpers-currency, rss-parser, metaboost-signing, i18n-catalog | (none / external only) |
 | 2 | helpers-backend-api, helpers-valkey, helpers-i18n, helpers-requests | helpers |
 | 3 | orm, management-orm | helpers (+ helpers-requests for orm) |
 | 4 | ui | helpers |
@@ -64,6 +64,7 @@ Use `@metaboost/helpers-requests` (`req...` pattern); do not use raw `fetch()` i
 | Database entities (management) | `packages/management-orm/src/entities/` |
 | Database services | `packages/orm/src/services/`, `packages/management-orm/src/services/` |
 | Shared helpers | `packages/helpers/src/` |
+| UI translation catalogs | `packages/i18n-catalog/` |
 | Web pages | `apps/web/src/app/` |
 | Management pages | `apps/management-web/src/app/` |
 | Shared UI | `packages/ui/src/components/` |

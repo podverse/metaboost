@@ -1,0 +1,355 @@
+{
+  "buckets": {
+    "blockedAppsTreeDescription": "Οι εφαρμογές επιτρέπονται από προεπιλογή όταν καταχωρίζονται. Καταργήστε την επιλογή για να αποκλείσετε μια εφαρμογή για αυτό το bucket και όλα τα ένθετα buckets. Μπορείτε να προσθέσετε αποκλεισμούς σε όλο τον ιστότοπο στη σελίδα Καθολικά αποκλεισμένες εφαρμογές· κάθε αποκλεισμός σε όλο τον ιστότοπο εμφανίζεται στο κάτω μέρος αυτής της ενότητας για αναφορά.",
+    "blockedAppsGlobalPageDescription": "Αποκλείστε εφαρμογές σε όλο τον ιστότοπο για αυτόν τον διακομιστή. Εφαρμογές σε αναστολή ή ανακλημένες στο μητρώο είναι πάντα αποκλεισμένες και δεν μπορούν να αλλάξουν εδώ.",
+    "blockedAppsGlobalBlockedColumn": "Καθολικά αποκλεισμένη",
+    "blockedAppsSiteWideSectionDescription": "Αυτές οι εφαρμογές είναι αποκλεισμένες για κάθε bucket σε αυτόν τον διακομιστή. Η λίστα είναι ενημερωτική· αλλάξτε την πολιτική σε όλο τον ιστότοπο στη σελίδα Καθολικά αποκλεισμένες εφαρμογές.",
+    "addAdminDescription": "Δημιουργήστε έναν σύνδεσμο πρόσκλησης και μοιραστείτε τον. Ο παραλήπτης μπορεί να αποδεχτεί για να γίνει διαχειριστής bucket με τα παρακάτω δικαιώματα.",
+    "noAdminsYet": "Δεν υπάρχουν ακόμη διαχειριστές bucket.",
+    "pendingInvitations": "Εκκρεμείς προσκλήσεις",
+    "inviteLinkCopy": "Αντιγραφή συνδέσμου πρόσκλησης",
+    "noCustomRolesYet": "Δεν υπάρχουν ακόμη προσαρμοσμένοι ρόλοι. Δημιουργήστε έναν για να τον αναθέσετε σε διαχειριστές.",
+    "customRoleLabel": "Προσαρμοσμένος (κανένας αντίστοιχος ρόλος)"
+  },
+  "roles": {
+    "usersFull": "Πλήρεις χρήστες",
+    "descriptionEverything": "Παρέχει πλήρη δικαιώματα δημιουργίας, ανάγνωσης, ενημέρωσης και διαγραφής για διαχειριστές, χρήστες, buckets, μηνύματα και διαχειριστές bucket.",
+    "descriptionBucketFull": "Παρέχει πλήρη δικαιώματα δημιουργίας, ανάγνωσης, ενημέρωσης και διαγραφής για buckets, μηνύματα και διαχειριστές bucket.",
+    "descriptionUsersFull": "Παρέχει πλήρη δικαιώματα δημιουργίας, ανάγνωσης, ενημέρωσης και διαγραφής για χρήστες, buckets, μηνύματα και διαχειριστές bucket. Χωρίς διαχείριση διαχειριστών.",
+    "descriptionReadEverything": "Παρέχει δικαιώματα μόνο ανάγνωσης για διαχειριστές, χρήστες, buckets, μηνύματα και διαχειριστές bucket.",
+    "descriptionBucketRead": "Παρέχει δικαιώματα μόνο ανάγνωσης για buckets, μηνύματα και διαχειριστές bucket."
+  },
+  "common": {
+    "globalBlockedApps": "Καθολικά αποκλεισμένες εφαρμογές",
+    "productsMembership": "Χρέωση συνδρομής",
+    "displayName": "Εμφανιζόμενο όνομα",
+    "saveChanges": "Αποθήκευση αλλαγών",
+    "name": "Όνομα",
+    "owner": "Ιδιοκτήτης",
+    "status": "Κατάσταση",
+    "passwordRequired": "Ο κωδικός πρόσβασης είναι υποχρεωτικός",
+    "usernameRequired": "Το όνομα χρήστη είναι υποχρεωτικό",
+    "passwordInsecure": "Ο κωδικός πρόσβασης πρέπει να περιλαμβάνει συνδυασμό γραμμάτων, αριθμών και συμβόλων",
+    "admins": "Διαχειριστές",
+    "events": "Συμβάντα",
+    "loadingAdmins": "Φόρτωση διαχειριστών…",
+    "noAdmins": "Δεν βρέθηκαν διαχειριστές.",
+    "loadingEvents": "Φόρτωση συμβάντων…",
+    "noEvents": "Δεν βρέθηκαν συμβάντα.",
+    "eventsTable": {
+      "timestamp": "Χρονοσφραγίδα",
+      "actorType": "Τύπος ενεργούντος",
+      "actor": "Ενεργών",
+      "action": "Ενέργεια",
+      "target": "Στόχος",
+      "details": "Λεπτομέρειες"
+    },
+    "eventsSort": {
+      "label": "Ταξινόμηση"
+    },
+    "eventsSortOptions": {
+      "recent": "Πρόσφατα",
+      "oldest": "Παλαιότερα"
+    },
+    "eventsLimit": {
+      "label": "Στοιχεία ανά σελίδα"
+    },
+    "tableFilter": {
+      "placeholder": "Φίλτρο πίνακα…",
+      "columnsLabel": "Αναζήτηση στις στήλες",
+      "funnelButtonLabel": "Επιλογή των στηλών προς αναζήτηση"
+    },
+    "termsVersions": "Εκδόσεις όρων",
+    "termsVersionsTable": {
+      "contentHash": "Κατακερματισμός περιεχομένου",
+      "contentHashAutoNote": "Υπολογίζεται κατά την αποθήκευση: δεκαεξαδικό SHA-256 του σώματος en-US, μια αλλαγή γραμμής, \"---\", μια αλλαγή γραμμής και μετά το σώμα es.",
+      "announcementStartsAt": "Έναρξη ανακοίνωσης",
+      "enforcementStartsAt": "Έναρξη επιβολής"
+    },
+    "addTermsVersion": "Προσθήκη έκδοσης όρων",
+    "viewTermsVersionTitle": "Προβολή έκδοσης όρων: {name}",
+    "editTermsVersionTitle": "Επεξεργασία έκδοσης όρων: {name}",
+    "failedToLoadTermsVersions": "Αποτυχία φόρτωσης των εκδόσεων όρων",
+    "noTermsVersions": "Δεν βρέθηκαν εκδόσεις όρων.",
+    "termsVersionReadOnlyNotice": "Οι τρέχουσες και οι καταργημένες εκδόσεις όρων είναι μόνο για ανάγνωση.",
+    "termsVersionStatus": {
+      "draft": "Πρόχειρο",
+      "upcoming": "Επερχόμενη",
+      "current": "Τρέχουσα",
+      "deprecated": "Καταργημένη"
+    },
+    "termsVersionActions": {
+      "scheduleUpcoming": "Προγραμματισμός ως επερχόμενη",
+      "promoteToCurrent": "Προαγωγή σε τρέχουσα",
+      "scheduleFailed": "Αποτυχία προγραμματισμού της έκδοσης όρων",
+      "promoteFailed": "Αποτυχία προαγωγής της έκδοσης όρων",
+      "immutableStatusHelp": "Αυτή η έκδοση όρων δεν μπορεί να επεξεργαστεί επειδή ο κύκλος ζωής της είναι αμετάβλητος.",
+      "promoteHelp": "Η προαγωγή αυτής της επερχόμενης έκδοσης ορίζει την υπάρχουσα τρέχουσα έκδοση ως καταργημένη."
+    },
+    "termsVersionForm": {
+      "versionKey": "Κλειδί έκδοσης",
+      "title": "Τίτλος",
+      "contentTextEnUs": "Περιεχόμενο όρων (en-US)",
+      "contentTextEs": "Περιεχόμενο όρων (es)",
+      "formattingHint": "Σύνταξη μορφοποίησης: χρησιμοποιήστε κενή γραμμή για αλλαγές γραμμής και περικλείστε τις επικεφαλίδες ενοτήτων σε διπλούς αστερίσκους, για παράδειγμα **Ενότητα 1: Πεδίο εφαρμογής**.",
+      "scheduleDateTimeTimezoneNote": "Οι χρόνοι ανακοίνωσης και επιβολής χρησιμοποιούν την τοπική ζώνη ώρας του προγράμματος περιήγησής σας: {timeZoneLong} ({timeZone}). Αποθηκεύονται σε UTC στον διακομιστή.",
+      "scheduleDateTimeTimezoneNoteShort": "Οι χρόνοι ανακοίνωσης και επιβολής χρησιμοποιούν την τοπική ζώνη ώρας του προγράμματος περιήγησής σας ({timeZone}). Αποθηκεύονται σε UTC στον διακομιστή.",
+      "announcementStartsAt": "Η ανακοίνωση ξεκινά στις",
+      "enforcementStartsAt": "Η επιβολή ξεκινά στις",
+      "dateTimePlaceholder": "ΕΕΕΕ-ΜΜ-ΗΗΤΩΩ:λλ",
+      "createTermsVersion": "Δημιουργία έκδοσης όρων",
+      "createFailed": "Αποτυχία δημιουργίας της έκδοσης όρων",
+      "updateFailed": "Αποτυχία ενημέρωσης της έκδοσης όρων",
+      "titleRequired": "Ο τίτλος είναι υποχρεωτικός",
+      "versionKeyRequired": "Το κλειδί έκδοσης είναι υποχρεωτικό",
+      "contentTextEnUsRequired": "Το περιεχόμενο όρων (en-US) είναι υποχρεωτικό",
+      "contentTextEsRequired": "Το περιεχόμενο όρων (es) είναι υποχρεωτικό",
+      "enforcementStartsAtRequired": "Η έναρξη επιβολής είναι υποχρεωτική",
+      "invalidDateTime": "Εισαγάγετε έγκυρη ημερομηνία και ώρα"
+    },
+    "confirmDeleteTermsVersion": {
+      "message": "Η διαγραφή εκδόσεων όρων δεν υποστηρίζεται.",
+      "fallbackName": "αυτή την έκδοση όρων"
+    },
+    "addAdmin": "Προσθήκη διαχειριστή",
+    "addRoleTitle": "Προσθήκη ρόλου",
+    "viewAdminTitle": "Προβολή διαχειριστή: {name}",
+    "viewAdminSuperAdminNote": "Αυτός είναι ο λογαριασμός υπερχρήστη. Τα δικαιώματα δεν μπορούν να αλλάξουν.",
+    "editAdminTitle": "Επεξεργασία διαχειριστή: {name}",
+    "adminForm": {
+      "loadingRoles": "Φόρτωση ρόλων…",
+      "roleSelectLabel": "Ρόλος",
+      "passwordEditHint": "Κωδικός πρόσβασης (αφήστε κενό για διατήρηση του τρέχοντος)",
+      "permissions": "Δικαιώματα",
+      "adminsCrud": "CRUD διαχειριστών",
+      "usersCrud": "CRUD χρηστών",
+      "bucketsCrud": "CRUD buckets",
+      "bucketMessagesCrud": "CRUD μηνυμάτων bucket",
+      "bucketAdminsCrud": "CRUD διαχειριστών bucket",
+      "billingPricesCrud": "CRUD τιμών χρέωσης",
+      "eventVisibility": "Ορατότητα συμβάντων",
+      "eventVisibilityOwn": "Μόνο δικά μου συμβάντα",
+      "eventVisibilityAllAdmins": "Όλα τα συμβάντα διαχειριστών",
+      "eventVisibilityAll": "Όλα τα συμβάντα (συμπεριλαμβανομένου του υπερχρήστη)",
+      "crudCreate": "Δημιουργία",
+      "crudRead": "Ανάγνωση",
+      "crudUpdate": "Ενημέρωση",
+      "crudDelete": "Διαγραφή",
+      "createAdmin": "Δημιουργία διαχειριστή",
+      "createFailed": "Αποτυχία δημιουργίας διαχειριστή",
+      "updateFailed": "Αποτυχία ενημέρωσης διαχειριστή",
+      "displayNameRequired": "Το εμφανιζόμενο όνομα είναι υποχρεωτικό",
+      "usernameInvalid": "Το όνομα χρήστη πρέπει να έχει 1–50 χαρακτήρες"
+    },
+    "confirmDeleteAdmin": {
+      "message": "Είστε βέβαιοι ότι θέλετε να διαγράψετε το {name}; Αυτό δεν μπορεί να αναιρεθεί.",
+      "fallbackName": "αυτόν τον διαχειριστή"
+    },
+    "users": "Χρήστες",
+    "loadingBuckets": "Φόρτωση buckets…",
+    "noBuckets": "Δεν βρέθηκαν buckets.",
+    "failedToLoadBuckets": "Αποτυχία φόρτωσης των buckets",
+    "bucketsTable": {
+      "isPublic": "Δημόσιο"
+    },
+    "addBucket": "Προσθήκη bucket",
+    "confirmDeleteBucket": {
+      "message": "Είστε βέβαιοι ότι θέλετε να διαγράψετε το {name}; Θα διαγραφούν επίσης όλα τα μηνύματα σε αυτό το bucket. Αυτό δεν μπορεί να αναιρεθεί.",
+      "fallbackName": "αυτό το bucket"
+    },
+    "bucketDetail": {
+      "isPublic": "Δημόσιο",
+      "publicYes": "Ναι",
+      "publicNo": "Όχι",
+      "publicPage": "Δημόσια σελίδα",
+      "editBucket": "Επεξεργασία bucket",
+      "lastMessage": "Τελευταίο μήνυμα",
+      "created": "Δημιουργήθηκε",
+      "addBucket": "Προσθήκη bucket",
+      "noBucketsYet": "Δεν υπάρχουν ακόμη buckets.",
+      "valueDetails": {
+        "heading": "Λεπτομέρειες αξίας"
+      },
+      "messageMeta": {
+        "amount": "Ποσό",
+        "currency": "Νόμισμα",
+        "amountUnit": "Μονάδα ποσού",
+        "appName": "Όνομα εφαρμογής",
+        "senderGuid": "GUID αποστολέα",
+        "bitcoin": "Bitcoin",
+        "satoshis": "satoshis"
+      }
+    },
+    "bucketForm": {
+      "nameRequired": "Το όνομα είναι υποχρεωτικό",
+      "ownerRequired": "Ο ιδιοκτήτης είναι υποχρεωτικός",
+      "noUsersAvailable": "Δεν υπάρχουν διαθέσιμοι χρήστες. Δημιουργήστε πρώτα έναν χρήστη.",
+      "messageBodyMaxLengthInvalid": "Εισαγάγετε έναν ακέραιο αριθμό μεταξύ 140 και 2500",
+      "publicBoostDisplayMinimumMinorInvalid": "Εισαγάγετε έναν ακέραιο αριθμό μεταξύ 0 και 2147483647",
+      "isPublic": "Δημόσιο",
+      "publicTooltip": "Δημόσια buckets: όλα τα μηνύματα είναι ορατά σε όλους. Μη δημόσια: μόνο ο ιδιοκτήτης και οι διαχειριστές του bucket μπορούν να δουν τα μηνύματα.",
+      "messageBodyMaxLength": "Μέγιστο μήκος σώματος μηνύματος",
+      "messageBodyMaxLengthPlaceholder": "140 έως 2500",
+      "baselineCurrencyLabel": "Νόμισμα αναφοράς",
+      "publicBoostDisplayMinimumMinor": "Κατώτατο όριο δημόσιας λίστας μηνυμάτων ({currency} {unit})",
+      "publicBoostDisplayMinimumMinorPlaceholder": "0 έως 2147483647",
+      "publicBoostDisplayMinimumMinorHelp": "Αποκρύπτει μηνύματα boost στις δημόσιες λίστες όταν το αποθηκευμένο στιγμιότυπο αξίας είναι κάτω από αυτό το ποσό στο νόμισμα ρίζας (το 0 εμφανίζει όλα). Το προαιρετικό minimumAmountMinor στο URL χρησιμοποιεί το μεγαλύτερο από τις δύο τιμές.",
+      "currencyMinorUnits": {
+        "cents": "λεπτά",
+        "satoshis": "satoshis",
+        "pence": "πένες",
+        "yen": "γεν",
+        "rappen": "ράπεν",
+        "ore": "όρε",
+        "paise": "πάισε",
+        "centavos": "σεντάβος",
+        "won": "γουόν"
+      },
+      "derivedBucketNameNotice": "Το όνομα προκύπτει από τα μεταδεδομένα RSS για buckets καναλιού και στοιχείου.",
+      "applySettingsScopePrompt": "Να εφαρμοστούν αυτές οι αλλαγές ρυθμίσεων μόνο σε αυτό το bucket ή και σε όλα τα υπο-buckets;",
+      "applySettingsScopeThisBucketOnly": "Μόνο αυτό το bucket",
+      "applySettingsScopeAllSubBuckets": "Εφαρμογή σε όλα τα υπο-buckets",
+      "createBucket": "Δημιουργία bucket",
+      "createFailed": "Αποτυχία δημιουργίας bucket",
+      "updateFailed": "Αποτυχία ενημέρωσης bucket"
+    },
+    "editBucketTitle": "Επεξεργασία bucket: {name}",
+    "bucketMessages": {
+      "addMessage": "Προσθήκη μηνύματος",
+      "body": "Σώμα μηνύματος",
+      "isPublic": "Δημόσιο",
+      "createMessage": "Δημιουργία μηνύματος",
+      "senderNameRequired": "Το όνομα αποστολέα είναι υποχρεωτικό",
+      "bodyRequired": "Το σώμα μηνύματος είναι υποχρεωτικό",
+      "createFailed": "Αποτυχία δημιουργίας μηνύματος",
+      "deleteFailed": "Αποτυχία διαγραφής μηνύματος"
+    },
+    "loadingUsers": "Φόρτωση χρηστών…",
+    "noUsers": "Δεν βρέθηκαν χρήστες.",
+    "failedToLoadUsers": "Αποτυχία φόρτωσης των χρηστών",
+    "usersTable": {
+      "visibilityYes": "Ναι",
+      "visibilityNo": "Όχι"
+    },
+    "addUser": "Προσθήκη χρήστη",
+    "viewUserTitle": "Προβολή χρήστη: {name}",
+    "editUserTitle": "Επεξεργασία χρήστη: {name}",
+    "userForm": {
+      "displayNameOptional": "Εμφανιζόμενο όνομα (προαιρετικό)",
+      "createUser": "Δημιουργία χρήστη",
+      "createFailed": "Αποτυχία δημιουργίας χρήστη",
+      "updateFailed": "Αποτυχία ενημέρωσης χρήστη",
+      "changePasswordFailed": "Αποτυχία αλλαγής κωδικού πρόσβασης",
+      "createUserWith": "Δημιουργία χρήστη με",
+      "createModeEmailPassword": "Email και κωδικός πρόσβασης",
+      "createModeUsernameOnly": "Μόνο όνομα χρήστη (σύνδεσμος ορισμού κωδικού)",
+      "emailOptional": "Email (προαιρετικό)",
+      "usernameOptional": "Όνομα χρήστη (προαιρετικό)",
+      "emailOrUsernameRequired": "Εισαγάγετε τουλάχιστον ένα: email ή όνομα χρήστη",
+      "emailOrUsernameHint": "Απαιτείται τουλάχιστον email ή όνομα χρήστη.",
+      "passwordOptional": "Κωδικός πρόσβασης (προαιρετικός)",
+      "passwordInviteHint": "Αν αφήσετε τον κωδικό πρόσβασης κενό, ο χρήστης λαμβάνει έναν σύνδεσμο πρόσκλησης που μπορείτε να μοιραστείτε ώστε να ορίσει τον κωδικό του.",
+      "initialBucketAdmins": "Προσθήκη ως διαχειριστής σε buckets (προαιρετικό)",
+      "setPasswordLinkLabel": "Σύνδεσμος πρόσκλησης (μοιραστείτε με τον χρήστη)",
+      "copyLink": "Αντιγραφή συνδέσμου",
+      "linkCopied": "Ο σύνδεσμος αντιγράφηκε",
+      "backToList": "Επιστροφή στους χρήστες",
+      "userCreatedWithLink": "Ο χρήστης δημιουργήθηκε. Μοιραστείτε μαζί του τον σύνδεσμο πρόσκλησης.",
+      "membershipTierLabel": "Κατάσταση συνδρομής",
+      "membershipTierTrial": "Δοκιμή",
+      "membershipTierPremium": "Premium",
+      "membershipTierTrialHelp": "Η δοκιμή ορίζει τους χρήστες ως μη αξιόπιστους με στενότερα όρια μέχρι να αναβαθμιστούν.",
+      "membershipTierPremiumHelp": "Το Premium ορίζει τους χρήστες ως αξιόπιστους με ευρύτερη πρόσβαση και διαχείριση συνδρομής.",
+      "membershipStatusMembership": "Συνδρομή",
+      "membershipStatusLabel": "Κατάσταση που εμφανίζεται στον χρήστη",
+      "membershipTrialLimitations": "Η δοκιμή έχει μειωμένη πρόσβαση σε λειτουργίες μέχρι να αναβαθμιστεί ο λογαριασμός.",
+      "premiumBillingCadenceLabel": "Περιοδικότητα χρέωσης Premium",
+      "premiumBillingCadenceMonthly": "Μηνιαία",
+      "premiumBillingCadenceAnnual": "Ετήσια",
+      "premiumBillingCadenceHint": "Χρησιμοποιείται μαζί με το Premium για να προτείνει την ημερομηνία λήξης της συνδρομής (+1 μήνας ή +12 μήνες από σήμερα).",
+      "membershipExpiresAtLabel": "Η συνδρομή λήγει στις",
+      "autoRenewLabel": "Αυτόματη ανανέωση",
+      "trustTierLabel": "Επίπεδο εμπιστοσύνης",
+      "trustTierUntrusted": "Μη αξιόπιστος",
+      "trustTierTrusted": "Αξιόπιστος"
+    },
+    "confirmDeleteUser": {
+      "message": "Είστε βέβαιοι ότι θέλετε να διαγράψετε το {name}; Αυτό δεν μπορεί να αναιρεθεί.",
+      "fallbackName": "αυτόν τον χρήστη"
+    }
+  },
+  "dashboard": {
+    "links": {
+      "admins": {
+        "description": "Διαχείριση διαχειριστών διαχείρισης και δικαιωμάτων."
+      },
+      "globalBlockedApps": {
+        "description": "Έλεγχος και διαχείριση καθολικά αποκλεισμένων αναγνωριστικών εφαρμογών."
+      },
+      "events": {
+        "description": "Έλεγχος δραστηριότητας διαχείρισης και αρχείων συμβάντων."
+      },
+      "termsVersions": {
+        "description": "Διαχείριση δημοσιευμένων όρων και ιστορικού εκδόσεων."
+      },
+      "users": {
+        "description": "Περιήγηση χρηστών και έλεγχος στοιχείων λογαριασμού."
+      },
+      "buckets": {
+        "description": "Διαχείριση buckets, διαχειριστών, ρόλων και μηνυμάτων."
+      },
+      "productsMembership": {
+        "description": "Έλεγχος προεπιλογών συνδρομής, παραθύρων τιμών, προγραμματισμένων αλλαγών και ιστορικού ελέγχου."
+      }
+    }
+  },
+  "billingGovernance": {
+    "resolvedMembership": "Επιλυμένες τιμές συνδρομής",
+    "freeTrialSeconds": "Διάρκεια δωρεάν δοκιμής (δευτερόλεπτα)",
+    "premiumMonthly": "Premium μηνιαία (νόμισμα καταλόγου)",
+    "premiumAnnual": "Premium ετήσια (νόμισμα καταλόγου)",
+    "priceWindows": "Παράθυρα τιμών",
+    "auditLog": "Έλεγχος αλλαγών τιμών",
+    "columnCurrency": "Νόμισμα",
+    "columnCadence": "Περιοδικότητα",
+    "columnAmount": "Ποσό",
+    "columnEffectiveFrom": "Ισχύει από",
+    "columnEffectiveTo": "Ισχύει έως",
+    "columnSource": "Πηγή",
+    "columnWhen": "Πότε",
+    "columnReason": "Αιτία",
+    "columnActor": "Ενεργών",
+    "statusActive": "Ενεργό",
+    "statusScheduled": "Προγραμματισμένο",
+    "statusHistorical": "Ιστορικό",
+    "scheduleHeading": "Προγραμματισμός ή εφαρμογή αλλαγής τιμής",
+    "currencyCode": "Κωδικός νομίσματος",
+    "billingCadence": "Περιοδικότητα χρέωσης",
+    "amountDollars": "Ποσό (κύριες μονάδες)",
+    "effectiveFrom": "Ισχύει από (τοπικά)",
+    "changeReasonOptional": "Αιτία (προαιρετική)",
+    "scheduleSubmit": "Προγραμματισμός αλλαγής",
+    "deprecate": "Κλείσιμο παραθύρου τώρα",
+    "deprecateReasonOptional": "Αιτία κατάργησης (προαιρετική)",
+    "loadError": "Αποτυχία φόρτωσης δεδομένων χρέωσης.",
+    "validationAmount": "Εισαγάγετε ένα έγκυρο μη αρνητικό ποσό.",
+    "validationEffective": "Επιλέξτε ημερομηνία και ώρα έναρξης ισχύος.",
+    "scheduleSuccess": "Η αλλαγή τιμής καταγράφηκε.",
+    "deprecateSuccess": "Το παράθυρο τιμής έκλεισε.",
+    "unknownCurrency": "—"
+  },
+  "profile": {
+    "profileInformation": "Πληροφορίες"
+  },
+  "errors": {
+    "failedToLoadAdmins": "Αποτυχία φόρτωσης των διαχειριστών",
+    "failedToLoadEvents": "Αποτυχία φόρτωσης των συμβάντων"
+  },
+  "ui": {
+    "auth": {
+      "login": {
+        "placeholderUsername": "όνομα χρήστη"
+      }
+    }
+  }
+}

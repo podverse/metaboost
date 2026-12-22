@@ -1,0 +1,240 @@
+{
+  "buckets": {
+    "publicLabel": "Pubblico",
+    "privateLabel": "Privato",
+    "messages": "Messaggi",
+    "noMessagesYet": "Nessun messaggio ancora.",
+    "messageDetails": {
+      "show": "Mostra dettagli",
+      "hide": "Nascondi dettagli"
+    },
+    "editAdminTitle": "Modifica amministratore",
+    "cannotEditBucketOwnerAdmin": "Non puoi modificare le impostazioni di amministratore del proprietario di un bucket.",
+    "blockedAppsTab": "App bloccate",
+    "blockedAppsControllableAllSiteWide": "Ogni app del registro è bloccata a livello di sito. Puoi consultare l'elenco in App bloccate a livello di sito. Le regole di consenso per bucket non si applicano finché un blocco a livello di sito non viene rimosso.",
+    "blockedAppsEmpty": "Nessuna app del registro trovata.",
+    "blockedAppsNameColumn": "App",
+    "blockedAppsStatusColumn": "Stato del registro",
+    "blockedAppsAllowedColumn": "Consentita",
+    "blockedAppsGlobalDisabledTooltip": "Questa app è bloccata ovunque su questo server.",
+    "blockedAppsGlobalBlockedLabel": "Bloccata a livello di sito",
+    "blockedAppsRegistryDisabledTooltip": "Questa app è sospesa o revocata nel registro delle app ed è bloccata ovunque su questo server.",
+    "blockedAppsSiteWidePolicyColumn": "Politica del server",
+    "blockedAppsSiteWideSectionSummary": "App bloccate a livello di sito ({count})",
+    "blockedAppsSiteWideTableAria": "App bloccate a livello di sito dagli amministratori del server",
+    "blockSender": "Blocca mittente",
+    "messageMenuAriaLabel": "Apri il menu delle azioni del messaggio",
+    "anonymous": "Anonimo",
+    "general": "Generale",
+    "currency": "Valuta",
+    "crudCreate": "Crea",
+    "crudRead": "Leggi",
+    "crudUpdate": "Aggiorna",
+    "crudDelete": "Elimina",
+    "adminPermissionsLabel": "Permessi amministratore",
+    "bucketPermissions": "Permessi bucket",
+    "bucketPermissionsInfo": "I permessi del bucket si applicano a questo bucket e ai bucket annidati.",
+    "bucketMessagesPermissions": "Permessi messaggi",
+    "invitationLink": "Link di invito",
+    "expires": "Scade",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "roles": "Ruoli",
+    "roleName": "Nome del ruolo",
+    "createRole": "Crea ruolo",
+    "editRole": "Modifica ruolo",
+    "deleteConfirmRole": "Eliminare questo ruolo?",
+    "predefinedRoles": "Ruoli predefiniti",
+    "customRoles": "Ruoli personalizzati",
+    "customRole": "Ruolo personalizzato"
+  },
+  "roles": {
+    "adminFull": "Amministratore completo",
+    "adminRead": "Amministratore in lettura",
+    "bucketFull": "Bucket completo",
+    "bucketRead": "Bucket in lettura",
+    "everything": "Tutto",
+    "readEverything": "Leggi tutto",
+    "descriptionCustomRole": "Usa un ruolo personalizzato quando ti servono permessi che non corrispondono a un'opzione predefinita."
+  },
+  "common": {
+    "loading": "Caricamento…",
+    "dashboard": "Pannello",
+    "profile": "Profilo",
+    "settings": "Impostazioni",
+    "buckets": "Bucket",
+    "logout": "Esci",
+    "logIn": "Accedi",
+    "signUp": "Registrati",
+    "backToLogin": "Torna all'accesso",
+    "cancel": "Annulla",
+    "delete": "Elimina",
+    "edit": "Modifica",
+    "view": "Visualizza",
+    "actions": "Azioni",
+    "save": "Salva",
+    "email": "Email",
+    "password": "Password",
+    "username": "Nome utente",
+    "changePassword": "Cambia password",
+    "resetPassword": "Reimposta password",
+    "newPassword": "Nuova password",
+    "confirmNewPassword": "Conferma nuova password",
+    "placeholderEmail": "tu@esempio.com",
+    "placeholderPassword": "••••••••",
+    "placeholderDisplayName": "Il tuo nome"
+  },
+  "dashboard": {
+    "hello": "Ciao, {name}.",
+    "signedInAs": "Accesso effettuato come {email}"
+  },
+  "profile": {
+    "currentPassword": "Password attuale",
+    "updateProfile": "Aggiorna profilo",
+    "profileUpdated": "Profilo aggiornato",
+    "passwordChanged": "Password modificata"
+  },
+  "settings": {
+    "generalTab": "Generale",
+    "preferences": "Preferenze",
+    "theme": "Tema",
+    "currentTheme": "Tema attuale: {theme}",
+    "languages": {
+      "language": "Lingua",
+      "languagePlaceholder": "Il selettore della lingua sarà disponibile in un aggiornamento futuro.",
+      "en-US": "Inglese",
+      "es": "Spagnolo",
+      "fr": "Francese",
+      "el-GR": "Greco",
+      "da": "Danese",
+      "de": "Tedesco",
+      "ia": "Interlingua",
+      "it": "Italiano",
+      "ja": "Giapponese",
+      "lt": "Lituano",
+      "nb": "Norvegese bokmål",
+      "nl": "Olandese",
+      "oc": "Occitano",
+      "pt": "Portoghese",
+      "pt-BR": "Portoghese brasiliano",
+      "ru": "Russo",
+      "sv": "Svedese",
+      "ta": "Tamil",
+      "tr": "Turco"
+    }
+  },
+  "errors": {
+    "signupFailed": "Registrazione non riuscita",
+    "requestFailed": "Richiesta non riuscita",
+    "resetFailed": "Reimpostazione non riuscita",
+    "passwordsDoNotMatch": "Le password non coincidono",
+    "resetTokenRequired": "Il token di reimpostazione è obbligatorio",
+    "loginFailed": "Accesso non riuscito",
+    "deleteFailed": "Eliminazione non riuscita",
+    "boundary_title": "Qualcosa è andato storto",
+    "boundary_message": "Si è verificato un errore imprevisto. Riprova.",
+    "global_title": "Errore dell'applicazione",
+    "global_message": "Si è verificato un errore critico. Aggiorna la pagina.",
+    "details_development_only": "Dettagli dell'errore (solo sviluppo)",
+    "try_again": "Riprova",
+    "reload_page": "Ricarica pagina",
+    "return_to_home_page": "Vai alla home"
+  },
+  "ui": {
+    "auth": {
+      "login": {
+        "forgotPassword": "Password dimenticata?"
+      },
+      "signup": {
+        "displayName": "Nome visualizzato (facoltativo)",
+        "confirmPassword": "Conferma password",
+        "prefix": "Hai già un account? "
+      },
+      "forgotPassword": {
+        "title": "Password dimenticata",
+        "submit": "Invia link di reimpostazione",
+        "successTitle": "Controlla la tua email",
+        "successMessage": "Se esiste un account per quell'email, abbiamo inviato un link di reimpostazione."
+      },
+      "resetPassword": {
+        "token": "Token di reimpostazione",
+        "tokenPlaceholder": "Incolla il token ricevuto via email"
+      }
+    },
+    "header": {
+      "userMenuAria": "Menu utente",
+      "emptyUserLabel": "—"
+    },
+    "themeSelector": {
+      "groupAriaLabel": "Tema",
+      "useThemeAriaLabel": "Usa il tema {theme}",
+      "graphite": "Graphite",
+      "graphite-light": "Graphite chiaro",
+      "dracula": "Dracula"
+    },
+    "passwordStrength": {
+      "hint": "Usa almeno {minLength} caratteri e includi un mix di lettere, numeri e simboli",
+      "requireLength": "Almeno {count} caratteri",
+      "requireMix": "Mix di lettere, numeri e simboli",
+      "tooShort": "Troppo corta",
+      "weak": "Debole",
+      "fair": "Discreta",
+      "good": "Buona",
+      "strong": "Forte"
+    },
+    "loadingSpinner": {
+      "ariaLabel": "Caricamento"
+    },
+    "modal": {
+      "ariaClose": "Chiudi"
+    },
+    "rateLimitModal": {
+      "title": "Troppi tentativi",
+      "bodyWithTime": "Puoi riprovare tra {time}.",
+      "bodyFallback": "Puoi riprovare tra qualche minuto.",
+      "timeMinutes": "{count, plural, one {# minuto} other {# minuti}}",
+      "timeSeconds": "{count, plural, one {# secondo} other {# secondi}}"
+    },
+    "tableFilterBar": {
+      "placeholder": "Filtra…",
+      "filterColumnsLabel": "Cerca nelle colonne",
+      "funnelButtonLabel": "Scegli le colonne in cui cercare"
+    },
+    "table": {
+      "emptyCell": "—"
+    },
+    "tabs": {
+      "navAriaLabel": "Navigazione delle sezioni"
+    },
+    "formLinks": {
+      "separator": " • "
+    },
+    "validation": {
+      "emailRequired": "L'email è obbligatoria",
+      "invalidEmail": "Inserisci un indirizzo email valido",
+      "fieldRequired": "{field} è obbligatorio",
+      "passwordMinLength": "La password deve contenere almeno {count} caratteri",
+      "passwordMaxLength": "La password non deve superare {count} caratteri"
+    },
+    "pagination": {
+      "previous": "Precedente",
+      "next": "Successivo",
+      "goToPage": "Vai alla pagina",
+      "ariaPagination": "Paginazione",
+      "ariaFirstPage": "Prima pagina",
+      "ariaPreviousPage": "Pagina precedente",
+      "ariaNextPage": "Pagina successiva",
+      "ariaLastPage": "Ultima pagina",
+      "pagesRangeOf": "Pagine da 1 a {max} di 500+",
+      "goToPageModal": {
+        "pageLabel": "Pagina",
+        "submitLabel": "Vai",
+        "closeLabel": "Chiudi",
+        "pagesRange": "Pagine da 1 a {totalPages}",
+        "pagesRangeSingle": "Pagine da 1 a 1",
+        "pageBetween": "Inserisci una pagina tra 1 e {totalPages}",
+        "placeholder": "1–{max}"
+      }
+    }
+  }
+}

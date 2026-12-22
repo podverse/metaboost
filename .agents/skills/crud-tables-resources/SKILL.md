@@ -56,7 +56,7 @@ View is always before Edit and Delete. Pass `viewRoute`, `viewLabelKey`, and `ca
 4. **Edit page**: `app/(main)/resources/[id]/edit/page.tsx` — fetch one, require update (or self), render form.
 5. **Create page**: `app/(main)/resources/new/page.tsx` — require create, render form.
 6. **Table component**: e.g. `ResourcesTableWithFilter` — pass `viewRoute`, `viewLabelKey`, `canView`, `editRoute`, `canUpdate`, `canDelete`, `getRowActions` if needed.
-7. **i18n**: Add `resourcesTable.view`, `resourcesTable.edit`, `resourcesTable.delete`, `viewResourceTitle`, etc., in `i18n/originals/en-US.json` (and es).
+7. **i18n**: Add `resourcesTable.view`, `resourcesTable.edit`, `resourcesTable.delete`, `viewResourceTitle`, etc., in the correct `packages/i18n-catalog/<layer>/originals/en-US.json` (and other locales).
 
 ## References
 

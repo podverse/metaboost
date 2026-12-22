@@ -1,7 +1,7 @@
 # UI package i18n keys
 
 `@metaboost/ui` does not import `next-intl`. Apps pass strings as props. Keys stay on their
-current paths in `apps/web` and `apps/management-web` `i18n/originals`.
+current paths in `packages/i18n-catalog` layers.
 
 Glosses below are the en-US values. When the two apps differ, the row says so. Each `Labels`
 type is exported from the component `index.ts` and from `packages/ui/src/index.ts`.

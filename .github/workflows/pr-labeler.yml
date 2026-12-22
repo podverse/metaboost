@@ -35,7 +35,7 @@ jobs:
               if (file.startsWith('.github/')) labels.add('ci');
               if (file.startsWith('scripts/')) labels.add('scripts');
               if (file.startsWith('tools/')) labels.add('tools');
-              if (file.includes('/i18n/')) labels.add('i18n');
+              if (file.includes('/i18n/') || file.startsWith('packages/i18n-catalog/')) labels.add('i18n');
             }
             if (labels.size > 0) {
               await github.rest.issues.addLabels({

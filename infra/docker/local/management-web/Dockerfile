@@ -9,7 +9,7 @@ COPY apps/ ./apps/
 COPY scripts/ ./scripts/
 
 RUN npm ci --ignore-scripts && \
-  npm run i18n:compile -w @metaboost/helpers-i18n && \
+  npm run i18n:compile && \
   npm run build:packages && \
   npm run build -w @metaboost/management-web
 

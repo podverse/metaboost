@@ -1,0 +1,355 @@
+{
+  "buckets": {
+    "blockedAppsTreeDescription": "Os aplicativos são permitidos por padrão quando estão registrados. Desmarque para bloquear um aplicativo neste bucket e em todos os buckets aninhados. Você pode adicionar bloqueios em todo o site na página Aplicativos bloqueados globais; qualquer bloqueio em todo o site é listado no final desta seção para referência.",
+    "blockedAppsGlobalPageDescription": "Bloqueie aplicativos em todo o site neste servidor. Os aplicativos suspensos ou revogados no registro estão sempre bloqueados e não podem ser alterados aqui.",
+    "blockedAppsGlobalBlockedColumn": "Bloqueado globalmente",
+    "blockedAppsSiteWideSectionDescription": "Estes aplicativos estão bloqueados para todos os buckets neste servidor. Esta lista é informativa; altere a política em todo o site na página Aplicativos bloqueados globais.",
+    "addAdminDescription": "Crie um link de convite e compartilhe-o. O destinatário pode aceitar para se tornar administrador do bucket com as permissões abaixo.",
+    "noAdminsYet": "Ainda não há administradores de bucket.",
+    "pendingInvitations": "Convites pendentes",
+    "inviteLinkCopy": "Copiar link de convite",
+    "noCustomRolesYet": "Ainda não há funções personalizadas. Crie uma para atribuir aos administradores.",
+    "customRoleLabel": "Personalizada (nenhuma função correspondente)"
+  },
+  "roles": {
+    "usersFull": "Usuários completos",
+    "descriptionEverything": "Concede permissões completas de criação, leitura, atualização e exclusão para administradores, usuários, buckets, mensagens e administradores de bucket.",
+    "descriptionBucketFull": "Concede permissões completas de criação, leitura, atualização e exclusão para buckets, mensagens e administradores de bucket.",
+    "descriptionUsersFull": "Concede permissões completas de criação, leitura, atualização e exclusão para usuários, buckets, mensagens e administradores de bucket. Sem gestão de administradores.",
+    "descriptionReadEverything": "Concede permissões somente leitura para administradores, usuários, buckets, mensagens e administradores de bucket.",
+    "descriptionBucketRead": "Concede permissões somente leitura para buckets, mensagens e administradores de bucket."
+  },
+  "common": {
+    "globalBlockedApps": "Aplicativos bloqueados globais",
+    "productsMembership": "Cobrança de assinaturas",
+    "displayName": "Nome de exibição",
+    "saveChanges": "Salvar alterações",
+    "name": "Nome",
+    "owner": "Proprietário",
+    "status": "Status",
+    "passwordRequired": "A senha é obrigatória",
+    "usernameRequired": "O nome de usuário é obrigatório",
+    "passwordInsecure": "A senha deve incluir uma mistura de letras, números e símbolos",
+    "admins": "Administradores",
+    "events": "Eventos",
+    "loadingAdmins": "Carregando administradores…",
+    "noAdmins": "Nenhum administrador encontrado.",
+    "loadingEvents": "Carregando eventos…",
+    "noEvents": "Nenhum evento encontrado.",
+    "eventsTable": {
+      "timestamp": "Data/hora",
+      "actorType": "Tipo de ator",
+      "actor": "Ator",
+      "action": "Ação",
+      "target": "Alvo",
+      "details": "Detalhes"
+    },
+    "eventsSort": {
+      "label": "Ordenar"
+    },
+    "eventsSortOptions": {
+      "recent": "Recentes",
+      "oldest": "Mais antigos"
+    },
+    "eventsLimit": {
+      "label": "Itens por página"
+    },
+    "tableFilter": {
+      "placeholder": "Filtrar tabela…",
+      "columnsLabel": "Pesquisar nas colunas",
+      "funnelButtonLabel": "Escolher as colunas para pesquisar"
+    },
+    "termsVersions": "Versões dos termos",
+    "termsVersionsTable": {
+      "contentHash": "Hash do conteúdo",
+      "contentHashAutoNote": "Calculado ao salvar: hexadecimal SHA-256 do texto en-US, uma nova linha, \"---\", uma nova linha e depois o texto es.",
+      "announcementStartsAt": "Início do anúncio",
+      "enforcementStartsAt": "Início da aplicação"
+    },
+    "addTermsVersion": "Adicionar versão dos termos",
+    "viewTermsVersionTitle": "Ver versão dos termos: {name}",
+    "editTermsVersionTitle": "Editar versão dos termos: {name}",
+    "failedToLoadTermsVersions": "Falha ao carregar as versões dos termos",
+    "noTermsVersions": "Nenhuma versão dos termos encontrada.",
+    "termsVersionReadOnlyNotice": "As versões atuais e descontinuadas dos termos são somente leitura.",
+    "termsVersionStatus": {
+      "draft": "Rascunho",
+      "upcoming": "Próxima",
+      "current": "Atual",
+      "deprecated": "Descontinuada"
+    },
+    "termsVersionActions": {
+      "scheduleUpcoming": "Agendar como próxima",
+      "promoteToCurrent": "Promover a atual",
+      "scheduleFailed": "Falha ao agendar a versão dos termos",
+      "promoteFailed": "Falha ao promover a versão dos termos",
+      "immutableStatusHelp": "Esta versão dos termos não pode ser editada porque o respectivo ciclo de vida é imutável.",
+      "promoteHelp": "Promover esta versão próxima define a versão atual existente como descontinuada."
+    },
+    "termsVersionForm": {
+      "versionKey": "Chave da versão",
+      "title": "Título",
+      "contentTextEnUs": "Conteúdo dos termos (en-US)",
+      "contentTextEs": "Conteúdo dos termos (es)",
+      "formattingHint": "Sintaxe de formatação: use uma linha em branco para quebras de linha e envolva os títulos de seção em asteriscos duplos, por exemplo **Seção 1: Escopo**.",
+      "scheduleDateTimeTimezoneNote": "Os horários de anúncio e de aplicação usam o fuso horário local do seu navegador: {timeZoneLong} ({timeZone}). São armazenados em UTC no servidor.",
+      "scheduleDateTimeTimezoneNoteShort": "Os horários de anúncio e de aplicação usam o fuso horário local do seu navegador ({timeZone}). São armazenados em UTC no servidor.",
+      "announcementStartsAt": "O anúncio começa em",
+      "enforcementStartsAt": "A aplicação começa em",
+      "dateTimePlaceholder": "AAAA-MM-DDTHH:mm",
+      "createTermsVersion": "Criar versão dos termos",
+      "createFailed": "Falha ao criar a versão dos termos",
+      "updateFailed": "Falha ao atualizar a versão dos termos",
+      "titleRequired": "O título é obrigatório",
+      "versionKeyRequired": "A chave da versão é obrigatória",
+      "contentTextEnUsRequired": "O conteúdo dos termos (en-US) é obrigatório",
+      "contentTextEsRequired": "O conteúdo dos termos (es) é obrigatório",
+      "enforcementStartsAtRequired": "O início da aplicação é obrigatório",
+      "invalidDateTime": "Digite uma data e hora válidas"
+    },
+    "confirmDeleteTermsVersion": {
+      "message": "A exclusão de versões dos termos não é suportada.",
+      "fallbackName": "esta versão dos termos"
+    },
+    "addAdmin": "Adicionar administrador",
+    "addRoleTitle": "Adicionar função",
+    "viewAdminTitle": "Ver administrador: {name}",
+    "viewAdminSuperAdminNote": "Esta é a conta de superadministrador. As permissões não podem ser alteradas.",
+    "editAdminTitle": "Editar administrador: {name}",
+    "adminForm": {
+      "loadingRoles": "Carregando funções…",
+      "roleSelectLabel": "Função",
+      "passwordEditHint": "Senha (deixe em branco para manter a atual)",
+      "permissions": "Permissões",
+      "adminsCrud": "CRUD de administradores",
+      "usersCrud": "CRUD de usuários",
+      "bucketsCrud": "CRUD de buckets",
+      "bucketMessagesCrud": "CRUD de mensagens de bucket",
+      "bucketAdminsCrud": "CRUD de administradores de bucket",
+      "billingPricesCrud": "CRUD de preços de cobrança",
+      "eventVisibility": "Visibilidade dos eventos",
+      "eventVisibilityOwn": "Apenas eventos próprios",
+      "eventVisibilityAllAdmins": "Todos os eventos de administradores",
+      "eventVisibilityAll": "Todos os eventos (incluindo superadministrador)",
+      "crudCreate": "Criar",
+      "crudRead": "Ler",
+      "crudUpdate": "Atualizar",
+      "crudDelete": "Excluir",
+      "createAdmin": "Criar administrador",
+      "createFailed": "Falha ao criar o administrador",
+      "updateFailed": "Falha ao atualizar o administrador",
+      "displayNameRequired": "O nome de exibição é obrigatório",
+      "usernameInvalid": "O nome de usuário deve ter entre 1 e 50 caracteres"
+    },
+    "confirmDeleteAdmin": {
+      "message": "Tem certeza de que deseja excluir {name}? Esta ação não pode ser desfeita.",
+      "fallbackName": "este administrador"
+    },
+    "users": "Usuários",
+    "loadingBuckets": "Carregando buckets…",
+    "noBuckets": "Nenhum bucket encontrado.",
+    "failedToLoadBuckets": "Falha ao carregar os buckets",
+    "bucketsTable": {
+      "isPublic": "Público"
+    },
+    "addBucket": "Adicionar bucket",
+    "confirmDeleteBucket": {
+      "message": "Tem certeza de que deseja excluir {name}? Todas as mensagens deste bucket também serão excluídas. Esta ação não pode ser desfeita.",
+      "fallbackName": "este bucket"
+    },
+    "bucketDetail": {
+      "isPublic": "Público",
+      "publicYes": "Sim",
+      "publicNo": "Não",
+      "publicPage": "Página pública",
+      "editBucket": "Editar bucket",
+      "lastMessage": "Última mensagem",
+      "created": "Criado",
+      "addBucket": "Adicionar bucket",
+      "noBucketsYet": "Ainda não há buckets.",
+      "valueDetails": {
+        "heading": "Detalhes do valor"
+      },
+      "messageMeta": {
+        "amount": "Valor",
+        "currency": "Moeda",
+        "amountUnit": "Unidade do valor",
+        "appName": "Nome do aplicativo",
+        "senderGuid": "GUID do remetente",
+        "bitcoin": "Bitcoin",
+        "satoshis": "satoshis"
+      }
+    },
+    "bucketForm": {
+      "nameRequired": "O nome é obrigatório",
+      "ownerRequired": "O proprietário é obrigatório",
+      "noUsersAvailable": "Não há usuários disponíveis. Crie um usuário primeiro.",
+      "messageBodyMaxLengthInvalid": "Digite um número inteiro entre 140 e 2500",
+      "publicBoostDisplayMinimumMinorInvalid": "Digite um número inteiro entre 0 e 2147483647",
+      "isPublic": "Público",
+      "publicTooltip": "Buckets públicos: todas as mensagens visíveis para todos. Não públicos: só o proprietário e os administradores do bucket podem ver as mensagens.",
+      "messageBodyMaxLength": "Comprimento máximo do corpo da mensagem",
+      "messageBodyMaxLengthPlaceholder": "140 a 2500",
+      "baselineCurrencyLabel": "Moeda de referência",
+      "publicBoostDisplayMinimumMinor": "Piso da lista pública de mensagens ({currency} {unit})",
+      "publicBoostDisplayMinimumMinorPlaceholder": "0 a 2147483647",
+      "publicBoostDisplayMinimumMinorHelp": "Oculta mensagens de boost nas listas públicas quando o instantâneo de valor armazenado está abaixo deste valor na moeda raiz (0 mostra todas). O parâmetro de URL opcional minimumAmountMinor usa o máximo com este valor.",
+      "currencyMinorUnits": {
+        "cents": "centavos",
+        "satoshis": "satoshis",
+        "pence": "pence",
+        "yen": "ienes",
+        "rappen": "rappen",
+        "ore": "öre",
+        "paise": "paise",
+        "centavos": "centavos",
+        "won": "wons"
+      },
+      "derivedBucketNameNotice": "O nome é derivado dos metadados RSS para buckets de canal e de item.",
+      "applySettingsScopePrompt": "Aplicar estas alterações de configuração apenas a este bucket, ou também a todos os sub-buckets?",
+      "applySettingsScopeThisBucketOnly": "Apenas este bucket",
+      "applySettingsScopeAllSubBuckets": "Aplicar a todos os sub-buckets",
+      "createBucket": "Criar bucket",
+      "createFailed": "Falha ao criar o bucket",
+      "updateFailed": "Falha ao atualizar o bucket"
+    },
+    "editBucketTitle": "Editar bucket: {name}",
+    "bucketMessages": {
+      "addMessage": "Adicionar mensagem",
+      "body": "Corpo da mensagem",
+      "isPublic": "Público",
+      "createMessage": "Criar mensagem",
+      "senderNameRequired": "O nome do remetente é obrigatório",
+      "bodyRequired": "O corpo da mensagem é obrigatório",
+      "createFailed": "Falha ao criar a mensagem",
+      "deleteFailed": "Falha ao excluir a mensagem"
+    },
+    "loadingUsers": "Carregando usuários…",
+    "noUsers": "Nenhum usuário encontrado.",
+    "failedToLoadUsers": "Falha ao carregar os usuários",
+    "usersTable": {
+      "visibilityYes": "Sim",
+      "visibilityNo": "Não"
+    },
+    "addUser": "Adicionar usuário",
+    "viewUserTitle": "Ver usuário: {name}",
+    "editUserTitle": "Editar usuário: {name}",
+    "userForm": {
+      "displayNameOptional": "Nome de exibição (opcional)",
+      "createUser": "Criar usuário",
+      "createFailed": "Falha ao criar o usuário",
+      "updateFailed": "Falha ao atualizar o usuário",
+      "changePasswordFailed": "Falha ao alterar a senha",
+      "createUserWith": "Criar usuário com",
+      "createModeEmailPassword": "E-mail e senha",
+      "createModeUsernameOnly": "Apenas nome de usuário (link para definir a senha)",
+      "emailOptional": "E-mail (opcional)",
+      "usernameOptional": "Nome de usuário (opcional)",
+      "emailOrUsernameRequired": "Digite pelo menos um: e-mail ou nome de usuário",
+      "emailOrUsernameHint": "É obrigatório pelo menos um e-mail ou um nome de usuário.",
+      "passwordOptional": "Senha (opcional)",
+      "passwordInviteHint": "Se você deixar a senha em branco, o usuário recebe um link de convite que você pode compartilhar para definir a senha.",
+      "initialBucketAdmins": "Adicionar como administrador a buckets (opcional)",
+      "setPasswordLinkLabel": "Link de convite (compartilhar com o usuário)",
+      "copyLink": "Copiar link",
+      "linkCopied": "Link copiado",
+      "backToList": "Voltar aos usuários",
+      "userCreatedWithLink": "Usuário criado. Compartilhe o link de convite com essa pessoa.",
+      "membershipTierLabel": "Status da assinatura",
+      "membershipTierTrial": "Teste",
+      "membershipTierPremium": "Premium",
+      "membershipTierTrialHelp": "O período de teste coloca os usuários por padrão como não confiáveis, com limites mais apertados até serem atualizados.",
+      "membershipTierPremiumHelp": "Premium coloca os usuários por padrão como confiáveis, com acesso mais amplo e gestão da assinatura.",
+      "membershipStatusMembership": "Assinatura",
+      "membershipStatusLabel": "Status mostrado ao usuário",
+      "membershipTrialLimitations": "O período de teste tem acesso reduzido aos recursos até a conta ser atualizada.",
+      "premiumBillingCadenceLabel": "Periodicidade de cobrança Premium",
+      "premiumBillingCadenceMonthly": "Mensal",
+      "premiumBillingCadenceAnnual": "Anual",
+      "premiumBillingCadenceHint": "Usada com Premium para sugerir a data de fim da assinatura (+1 mês vs +12 meses a partir de hoje).",
+      "membershipExpiresAtLabel": "A assinatura expira em",
+      "autoRenewLabel": "Renovação automática",
+      "trustTierLabel": "Nível de confiança",
+      "trustTierUntrusted": "Não confiável",
+      "trustTierTrusted": "Confiável"
+    },
+    "confirmDeleteUser": {
+      "message": "Tem certeza de que deseja excluir {name}? Esta ação não pode ser desfeita.",
+      "fallbackName": "este usuário"
+    }
+  },
+  "dashboard": {
+    "links": {
+      "admins": {
+        "description": "Gerenciar administradores de gestão e permissões."
+      },
+      "globalBlockedApps": {
+        "description": "Revisar e gerenciar IDs de aplicativos bloqueados globalmente."
+      },
+      "events": {
+        "description": "Revisar a atividade de gestão e os registros de eventos."
+      },
+      "termsVersions": {
+        "description": "Gerenciar os termos publicados e o histórico de versões."
+      },
+      "users": {
+        "description": "Navegar pelos usuários e inspecionar detalhes das contas."
+      },
+      "buckets": {
+        "description": "Gerenciar buckets, administradores, funções e mensagens."
+      },
+      "productsMembership": {
+        "description": "Revisar padrões de assinatura, janelas de preço, alterações agendadas e histórico de auditoria."
+      }
+    }
+  },
+  "billingGovernance": {
+    "resolvedMembership": "Preços de assinatura resolvidos",
+    "freeTrialSeconds": "Duração do período de teste gratuito (segundos)",
+    "premiumMonthly": "Premium mensal (moeda de lista)",
+    "premiumAnnual": "Premium anual (moeda de lista)",
+    "priceWindows": "Janelas de preço",
+    "auditLog": "Auditoria de alterações de preço",
+    "columnCurrency": "Moeda",
+    "columnCadence": "Periodicidade",
+    "columnAmount": "Valor",
+    "columnEffectiveFrom": "Em vigor a partir de",
+    "columnEffectiveTo": "Em vigor até",
+    "columnSource": "Origem",
+    "columnWhen": "Quando",
+    "columnReason": "Motivo",
+    "columnActor": "Ator",
+    "statusActive": "Ativo",
+    "statusScheduled": "Agendado",
+    "statusHistorical": "Histórico",
+    "scheduleHeading": "Agendar ou aplicar uma alteração de preço",
+    "currencyCode": "Código da moeda",
+    "billingCadence": "Periodicidade de cobrança",
+    "amountDollars": "Valor (unidades principais)",
+    "effectiveFrom": "Em vigor a partir de (local)",
+    "changeReasonOptional": "Motivo (opcional)",
+    "scheduleSubmit": "Agendar alteração",
+    "deprecate": "Fechar janela agora",
+    "deprecateReasonOptional": "Motivo do encerramento (opcional)",
+    "loadError": "Falha ao carregar os dados de cobrança.",
+    "validationAmount": "Digite um valor não negativo válido.",
+    "validationEffective": "Escolha uma data e hora de entrada em vigor.",
+    "scheduleSuccess": "Alteração de preço registrada.",
+    "deprecateSuccess": "Janela de preço fechada.",
+    "unknownCurrency": "—"
+  },
+  "profile": {
+    "profileInformation": "Informações"
+  },
+  "errors": {
+    "failedToLoadAdmins": "Falha ao carregar os administradores",
+    "failedToLoadEvents": "Falha ao carregar os eventos"
+  },
+  "ui": {
+    "auth": {
+      "login": {
+        "placeholderUsername": "nomeusuario"
+      }
+    }
+  }
+}

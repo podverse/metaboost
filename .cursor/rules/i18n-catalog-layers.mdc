@@ -1,0 +1,47 @@
+---
+description: Layered i18n catalog merge order for packages/i18n-catalog and app i18n paths
+globs:
+  - "packages/i18n-catalog/**"
+  - "apps/web/i18n/**"
+  - "apps/management-web/i18n/**"
+alwaysApply: false
+---
+
+# i18n catalog layers
+
+When editing translation sources or the shared catalog package, follow the **layered merge** model.
+
+## Layout
+
+```
+packages/i18n-catalog/
+├── shared/{originals,overrides}/
+├── consumer/{originals,overrides}/
+├── management/{originals,overrides}/
+└── mobile/{originals,overrides}/
+```
+
+## Merge order (compile time)
+
+| App | Layers (later keys win) |
+| --- | ----------------------- |
+| `apps/web` | `shared` → `consumer` |
+| `apps/management-web` | `shared` → `management` |
+| mobile later | `shared` → `consumer` → `mobile` |
+
+Do **not** duplicate the same key path in more than one layer that merges into the same app.
+`consumer` and `management` never merge together.
+
+## Runtime
+
+- **Web / management-web:** next-intl — load **compiled** merge output from `apps/*/i18n/compiled/`.
+- Do **not** keep `originals/` or `overrides/` under `apps/*/i18n/`.
+
+Share **JSON data**, not i18n libraries. `@metaboost/ui` stays string-free (**shared-ui-i18n**).
+
+`packages/helpers-i18n` stays a separate catalog for backend email and password strings.
+
+## Related
+
+- [docs/localization/I18N.md](/docs/localization/I18N.md)
+- **i18n-locale-language** rule (agents write all locale originals; operators own `overrides/`)

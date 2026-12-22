@@ -6,7 +6,7 @@ import {
   linkedCreatePayload,
   plannedConfigure,
   projectCreatePayload,
-  webCreatePayload,
+  sharedCreatePayload,
 } from './configure.mjs';
 import { LIBRE_WORKSPACE_NEEDED, PODVERSE_WORKSPACE_UUID } from './env.mjs';
 
@@ -48,11 +48,7 @@ function componentPayload(slug) {
   const flags =
     slug === 'helpers-i18n' ? 'icu-message-format' : 'icu-message-format, icu-flags:xml';
   const catalogPath =
-    slug === 'web'
-      ? 'apps/web/i18n'
-      : slug === 'management-web'
-        ? 'apps/management-web/i18n'
-        : 'packages/helpers-i18n/i18n';
+    slug === 'helpers-i18n' ? 'packages/helpers-i18n/i18n' : `packages/i18n-catalog/${slug}`;
   return {
     slug,
     file_format: 'json-nested',
@@ -70,10 +66,13 @@ function componentPayload(slug) {
     check_flags: flags,
     language_code_style: 'bcp_long',
     inherit_language_code_style: false,
-    repo: slug === 'web' ? 'https://github.com/podverse/metaboost.git' : `weblate://${PROJECT}/web`,
+    repo:
+      slug === 'shared'
+        ? 'https://github.com/podverse/metaboost.git'
+        : `weblate://${PROJECT}/shared`,
     vcs: 'github',
     linked_component:
-      slug === 'web' ? '' : `https://hosted.weblate.org/api/components/${PROJECT}/web/`,
+      slug === 'shared' ? '' : `https://hosted.weblate.org/api/components/${PROJECT}/shared/`,
     addons: [],
   };
 }
@@ -240,11 +239,11 @@ test('dry-run configure prints payloads without a token', async () => {
   assert.equal(plan.projectSettings.access_control, 0);
   assert.deepEqual(
     plan.components.map((component) => component.slug),
-    ['web', 'management-web', 'helpers-i18n']
+    ['shared', 'consumer', 'management', 'helpers-i18n']
   );
-  assert.deepEqual(plan.components[0]?.create, webCreatePayload());
-  assert.deepEqual(plan.components[1]?.create, linkedCreatePayload('management-web', PROJECT));
-  assert.equal(plan.components[2]?.create.check_flags, 'icu-message-format');
+  assert.deepEqual(plan.components[0]?.create, sharedCreatePayload());
+  assert.deepEqual(plan.components[1]?.create, linkedCreatePayload('consumer', PROJECT));
+  assert.equal(plan.components[3]?.create.check_flags, 'icu-message-format');
   assert.equal('branch' in (plan.components[1]?.create ?? {}), false);
   assert.equal('push_on_commit' in (plan.components[1]?.create ?? {}), false);
 });
@@ -293,7 +292,7 @@ test('live configure creates project metaboost in the MetaBoost workspace', asyn
   );
 });
 
-test('live configure creates web first, then linked components', async () => {
+test('live configure creates shared first, then linked components', async () => {
   const mockFetch = createMockFetch({ projectExists: false, componentsExist: false });
   await configureWeblate({
     env: { WEBLATE_API_TOKEN: TOKEN, WEBLATE_WORKSPACE: WORKSPACE },
@@ -305,14 +304,14 @@ test('live configure creates web first, then linked components', async () => {
   );
   assert.deepEqual(
     componentCreates.map((call) => call.body.slug),
-    ['web', 'management-web', 'helpers-i18n']
+    ['shared', 'consumer', 'management', 'helpers-i18n']
   );
   assert.equal(componentCreates[0]?.body.vcs, 'github');
   assert.deepEqual(componentCreates[0]?.body.vcs_params, { create_merge_request: true });
   assert.equal(componentCreates[0]?.body.repo, 'https://github.com/podverse/metaboost.git');
-  assert.equal(componentCreates[1]?.body.repo, 'weblate://metaboost/web');
+  assert.equal(componentCreates[1]?.body.repo, 'weblate://metaboost/shared');
   assert.equal('branch' in (componentCreates[1]?.body ?? {}), false);
-  assert.equal('push_on_commit' in (componentCreates[2]?.body ?? {}), false);
+  assert.equal('push_on_commit' in (componentCreates[3]?.body ?? {}), false);
   assert.equal(
     componentCreates.some((call) => call.body.vcs === 'github-app'),
     false

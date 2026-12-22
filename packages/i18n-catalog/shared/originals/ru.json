@@ -1,0 +1,240 @@
+{
+  "buckets": {
+    "publicLabel": "Публичный",
+    "privateLabel": "Частный",
+    "messages": "Сообщения",
+    "noMessagesYet": "Сообщений пока нет.",
+    "messageDetails": {
+      "show": "Показать подробности",
+      "hide": "Скрыть подробности"
+    },
+    "editAdminTitle": "Изменить администратора",
+    "cannotEditBucketOwnerAdmin": "Нельзя изменить настройки администратора для владельца бакета.",
+    "blockedAppsTab": "Заблокированные приложения",
+    "blockedAppsControllableAllSiteWide": "Все приложения реестра заблокированы на всём сайте. Список можно просмотреть в разделе «Приложения, заблокированные на всём сайте». Правила разрешения для отдельного бакета не действуют, пока общая блокировка не снята.",
+    "blockedAppsEmpty": "Приложения реестра не найдены.",
+    "blockedAppsNameColumn": "Приложение",
+    "blockedAppsStatusColumn": "Статус в реестре",
+    "blockedAppsAllowedColumn": "Разрешено",
+    "blockedAppsGlobalDisabledTooltip": "Это приложение заблокировано везде на этом сервере.",
+    "blockedAppsGlobalBlockedLabel": "Заблокировано на всём сайте",
+    "blockedAppsRegistryDisabledTooltip": "Это приложение приостановлено или отозвано в реестре приложений и заблокировано везде на этом сервере.",
+    "blockedAppsSiteWidePolicyColumn": "Политика сервера",
+    "blockedAppsSiteWideSectionSummary": "Приложения, заблокированные на всём сайте ({count})",
+    "blockedAppsSiteWideTableAria": "Приложения, заблокированные на всём сайте администраторами сервера",
+    "blockSender": "Заблокировать отправителя",
+    "messageMenuAriaLabel": "Открыть меню действий с сообщением",
+    "anonymous": "Аноним",
+    "general": "Общие",
+    "currency": "Валюта",
+    "crudCreate": "Создание",
+    "crudRead": "Чтение",
+    "crudUpdate": "Изменение",
+    "crudDelete": "Удаление",
+    "adminPermissionsLabel": "Права администратора",
+    "bucketPermissions": "Права бакета",
+    "bucketPermissionsInfo": "Права бакета действуют для этого бакета и вложенных бакетов.",
+    "bucketMessagesPermissions": "Права на сообщения",
+    "invitationLink": "Ссылка-приглашение",
+    "expires": "Истекает",
+    "copy": "Копировать",
+    "copied": "Скопировано",
+    "roles": "Роли",
+    "roleName": "Название роли",
+    "createRole": "Создать роль",
+    "editRole": "Изменить роль",
+    "deleteConfirmRole": "Удалить эту роль?",
+    "predefinedRoles": "Предопределённые роли",
+    "customRoles": "Пользовательские роли",
+    "customRole": "Пользовательская роль"
+  },
+  "roles": {
+    "adminFull": "Администратор: полный доступ",
+    "adminRead": "Администратор: чтение",
+    "bucketFull": "Бакет: полный доступ",
+    "bucketRead": "Бакет: чтение",
+    "everything": "Всё",
+    "readEverything": "Чтение всего",
+    "descriptionCustomRole": "Используйте пользовательскую роль, если нужны права, которые не совпадают с предопределённым вариантом."
+  },
+  "common": {
+    "loading": "Загрузка…",
+    "dashboard": "Панель",
+    "profile": "Профиль",
+    "settings": "Настройки",
+    "buckets": "Бакеты",
+    "logout": "Выйти",
+    "logIn": "Войти",
+    "signUp": "Зарегистрироваться",
+    "backToLogin": "Назад ко входу",
+    "cancel": "Отмена",
+    "delete": "Удалить",
+    "edit": "Изменить",
+    "view": "Просмотр",
+    "actions": "Действия",
+    "save": "Сохранить",
+    "email": "Эл. почта",
+    "password": "Пароль",
+    "username": "Имя пользователя",
+    "changePassword": "Сменить пароль",
+    "resetPassword": "Сбросить пароль",
+    "newPassword": "Новый пароль",
+    "confirmNewPassword": "Подтвердите новый пароль",
+    "placeholderEmail": "vy@example.com",
+    "placeholderPassword": "••••••••",
+    "placeholderDisplayName": "Ваше имя"
+  },
+  "dashboard": {
+    "hello": "Здравствуйте, {name}.",
+    "signedInAs": "Вы вошли как {email}"
+  },
+  "profile": {
+    "currentPassword": "Текущий пароль",
+    "updateProfile": "Обновить профиль",
+    "profileUpdated": "Профиль обновлён",
+    "passwordChanged": "Пароль изменён"
+  },
+  "settings": {
+    "generalTab": "Общие",
+    "preferences": "Предпочтения",
+    "theme": "Тема",
+    "currentTheme": "Текущая тема: {theme}",
+    "languages": {
+      "language": "Язык",
+      "languagePlaceholder": "Выбор языка появится в будущем обновлении.",
+      "en-US": "Английский",
+      "es": "Испанский",
+      "fr": "Французский",
+      "el-GR": "Греческий",
+      "da": "Датский",
+      "de": "Немецкий",
+      "ia": "Интерлингва",
+      "it": "Итальянский",
+      "ja": "Японский",
+      "lt": "Литовский",
+      "nb": "Норвежский букмол",
+      "nl": "Нидерландский",
+      "oc": "Окситанский",
+      "pt": "Португальский",
+      "pt-BR": "Бразильский португальский",
+      "ru": "Русский",
+      "sv": "Шведский",
+      "ta": "Тамильский",
+      "tr": "Турецкий"
+    }
+  },
+  "errors": {
+    "signupFailed": "Регистрация не удалась",
+    "requestFailed": "Запрос не удался",
+    "resetFailed": "Сброс не удался",
+    "passwordsDoNotMatch": "Пароли не совпадают",
+    "resetTokenRequired": "Требуется токен сброса",
+    "loginFailed": "Вход не удался",
+    "deleteFailed": "Удаление не удалось",
+    "boundary_title": "Что-то пошло не так",
+    "boundary_message": "Произошла непредвиденная ошибка. Попробуйте снова.",
+    "global_title": "Ошибка приложения",
+    "global_message": "Произошла критическая ошибка. Обновите страницу.",
+    "details_development_only": "Сведения об ошибке (только для разработки)",
+    "try_again": "Попробовать снова",
+    "reload_page": "Обновить страницу",
+    "return_to_home_page": "На главную"
+  },
+  "ui": {
+    "auth": {
+      "login": {
+        "forgotPassword": "Забыли пароль?"
+      },
+      "signup": {
+        "displayName": "Отображаемое имя (необязательно)",
+        "confirmPassword": "Подтвердите пароль",
+        "prefix": "Уже есть учётная запись? "
+      },
+      "forgotPassword": {
+        "title": "Забыли пароль",
+        "submit": "Отправить ссылку для сброса",
+        "successTitle": "Проверьте почту",
+        "successMessage": "Если учётная запись с этой эл. почтой существует, мы отправили ссылку для сброса."
+      },
+      "resetPassword": {
+        "token": "Токен сброса",
+        "tokenPlaceholder": "Вставьте токен из письма"
+      }
+    },
+    "header": {
+      "userMenuAria": "Меню пользователя",
+      "emptyUserLabel": "—"
+    },
+    "themeSelector": {
+      "groupAriaLabel": "Тема",
+      "useThemeAriaLabel": "Использовать тему {theme}",
+      "graphite": "Графит",
+      "graphite-light": "Графит светлый",
+      "dracula": "Dracula"
+    },
+    "passwordStrength": {
+      "hint": "Используйте не менее {minLength} символов и сочетайте буквы, цифры и знаки",
+      "requireLength": "Не менее {count} символов",
+      "requireMix": "Сочетание букв, цифр и знаков",
+      "tooShort": "Слишком короткий",
+      "weak": "Слабый",
+      "fair": "Средний",
+      "good": "Хороший",
+      "strong": "Надёжный"
+    },
+    "loadingSpinner": {
+      "ariaLabel": "Загрузка"
+    },
+    "modal": {
+      "ariaClose": "Закрыть"
+    },
+    "rateLimitModal": {
+      "title": "Слишком много попыток",
+      "bodyWithTime": "Повторить попытку можно через {time}.",
+      "bodyFallback": "Повторить попытку можно через несколько минут.",
+      "timeMinutes": "{count, plural, one {# минута} few {# минуты} many {# минут} other {# минуты}}",
+      "timeSeconds": "{count, plural, one {# секунда} few {# секунды} many {# секунд} other {# секунды}}"
+    },
+    "tableFilterBar": {
+      "placeholder": "Фильтр…",
+      "filterColumnsLabel": "Искать в столбцах",
+      "funnelButtonLabel": "Выбрать столбцы для поиска"
+    },
+    "table": {
+      "emptyCell": "—"
+    },
+    "tabs": {
+      "navAriaLabel": "Навигация по разделам"
+    },
+    "formLinks": {
+      "separator": " • "
+    },
+    "validation": {
+      "emailRequired": "Эл. почта обязательна",
+      "invalidEmail": "Введите действительный адрес эл. почты",
+      "fieldRequired": "Поле «{field}» обязательно",
+      "passwordMinLength": "Пароль должен содержать не менее {count} символов",
+      "passwordMaxLength": "Пароль должен содержать не более {count} символов"
+    },
+    "pagination": {
+      "previous": "Назад",
+      "next": "Далее",
+      "goToPage": "Перейти к странице",
+      "ariaPagination": "Постраничная навигация",
+      "ariaFirstPage": "Первая страница",
+      "ariaPreviousPage": "Предыдущая страница",
+      "ariaNextPage": "Следующая страница",
+      "ariaLastPage": "Последняя страница",
+      "pagesRangeOf": "Страницы с 1 по {max} из 500+",
+      "goToPageModal": {
+        "pageLabel": "Страница",
+        "submitLabel": "Перейти",
+        "closeLabel": "Закрыть",
+        "pagesRange": "Страницы с 1 по {totalPages}",
+        "pagesRangeSingle": "Страницы с 1 по 1",
+        "pageBetween": "Введите номер страницы от 1 до {totalPages}",
+        "placeholder": "1–{max}"
+      }
+    }
+  }
+}

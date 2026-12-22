@@ -1,5 +1,5 @@
 /**
- * Create or update Hosted Weblate project metaboost and the three catalog components.
+ * Create or update Hosted Weblate project metaboost and the catalog components.
  * Run from repo root: node scripts/i18n/weblate/configure.mjs [--dry-run]
  */
 
@@ -40,7 +40,7 @@ const XML_CHECK_FLAGS = 'icu-message-format, icu-flags:xml';
 const ICU_CHECK_FLAGS = 'icu-message-format';
 
 const PROJECT_INSTRUCTIONS = [
-  'Translate Web, Management Web, and Backend i18n.',
+  'Translate Shared, Consumer, Management, and Backend i18n.',
   'Yellow Needs editing strings are drafts.',
   'Confirming or editing a yellow string writes it to overrides/.',
   'Keep {placeholders} and XML tags intact.',
@@ -49,16 +49,23 @@ const PROJECT_INSTRUCTIONS = [
 
 export const COMPONENTS = [
   {
-    slug: 'web',
-    name: 'Web',
-    catalogPath: 'apps/web/i18n',
+    slug: 'shared',
+    name: 'Shared',
+    catalogPath: 'packages/i18n-catalog/shared',
     checkFlags: XML_CHECK_FLAGS,
     linked: false,
   },
   {
-    slug: 'management-web',
-    name: 'Management Web',
-    catalogPath: 'apps/management-web/i18n',
+    slug: 'consumer',
+    name: 'Consumer',
+    catalogPath: 'packages/i18n-catalog/consumer',
+    checkFlags: XML_CHECK_FLAGS,
+    linked: true,
+  },
+  {
+    slug: 'management',
+    name: 'Management',
+    catalogPath: 'packages/i18n-catalog/management',
     checkFlags: XML_CHECK_FLAGS,
     linked: true,
   },
@@ -151,8 +158,8 @@ function sharedComponentFields(component) {
   };
 }
 
-export function webCreatePayload() {
-  const component = componentBySlug('web');
+export function sharedCreatePayload() {
+  const component = componentBySlug('shared');
   return {
     ...sharedComponentFields(component),
     vcs: 'github',
@@ -168,7 +175,7 @@ export function linkedCreatePayload(slug, project) {
   const component = componentBySlug(slug);
   return {
     ...sharedComponentFields(component),
-    repo: `weblate://${project}/web`,
+    repo: `weblate://${project}/shared`,
   };
 }
 
@@ -473,13 +480,13 @@ function verifyComponent(payload, component, project) {
   } else {
     const repo = emptyToString(payload.repo);
     const linked = emptyToString(payload.linked_component).replace(/\/+$/, '');
-    const expectedRepo = `weblate://${project}/web`;
-    const linkedToWeb =
+    const expectedRepo = `weblate://${project}/shared`;
+    const linkedToShared =
       repo === expectedRepo ||
-      linked === `${project}/web` ||
-      linked === 'web' ||
-      linked.endsWith('/web');
-    if (!linkedToWeb) {
+      linked === `${project}/shared` ||
+      linked === 'shared' ||
+      linked.endsWith('/shared');
+    if (!linkedToShared) {
       throw new Error(`${component.slug} is not linked to ${expectedRepo}`);
     }
   }
@@ -539,24 +546,24 @@ async function unlockCatalogComponent(componentUrl, config, fetchImpl, log) {
   await setLock(joinUrl(componentUrl, '/lock/'), false, config, fetchImpl, log);
 }
 
-async function createWebComponent(config, fetchImpl, componentUrl, log) {
+async function createSharedComponent(config, fetchImpl, componentUrl, log) {
   const createUrl = joinUrl(
     config.url,
     `/api/projects/${encodeURIComponent(config.project)}/components/`
   );
   try {
-    log('Creating component web from GitHub');
+    log('Creating component shared from GitHub');
     const created = await weblateJson(createUrl, {
       ...apiOptions(config, fetchImpl, log),
       method: 'POST',
-      json: webCreatePayload(),
+      json: sharedCreatePayload(),
     });
-    await waitForCreatedComponent(created.payload, componentUrl, 'web', config, fetchImpl, log);
+    await waitForCreatedComponent(created.payload, componentUrl, 'shared', config, fetchImpl, log);
   } catch (error) {
     if (!alreadyPresent(error)) {
       throw error;
     }
-    log('Component web already exists');
+    log('Component shared already exists');
   }
 }
 
@@ -569,10 +576,10 @@ async function ensureComponent(config, fetchImpl, component, log) {
   const existing = await getComponentAllow404(componentUrl, config, fetchImpl, log);
   if (existing === undefined) {
     if (component.linked !== true) {
-      await createWebComponent(config, fetchImpl, componentUrl, log);
+      await createSharedComponent(config, fetchImpl, componentUrl, log);
     } else {
       try {
-        log(`Creating component ${component.slug} linked to web`);
+        log(`Creating component ${component.slug} linked to shared`);
         const created = await weblateJson(
           joinUrl(config.url, `/api/projects/${encodeURIComponent(config.project)}/components/`),
           {
@@ -677,7 +684,7 @@ export function plannedConfigure(options = {}) {
       create:
         component.linked === true
           ? linkedCreatePayload(component.slug, connection.project)
-          : webCreatePayload(),
+          : sharedCreatePayload(),
     })),
   };
 }

@@ -6,7 +6,8 @@ on:
     branches:
       - develop
     paths:
-      - "**/i18n/originals/*.json"
+      - "packages/i18n-catalog/**/originals/*.json"
+      - "packages/helpers-i18n/i18n/originals/*.json"
 
 jobs:
   seed:

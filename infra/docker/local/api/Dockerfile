@@ -10,7 +10,7 @@ COPY scripts/ ./scripts/
 
 # Match root `build:packages` (includes orm, rss-parser, helpers-valkey, helpers-currency, etc.).
 RUN npm ci --ignore-scripts && \
-  npm run i18n:compile -w @metaboost/helpers-i18n && \
+  npm run i18n:compile && \
   npm run build:packages && \
   npm run build -w @metaboost/api
 

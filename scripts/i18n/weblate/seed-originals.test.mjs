@@ -15,25 +15,25 @@ test('weblateLanguageCode maps catalog locales onto Hosted Weblate language code
 test('seedUploadUrl uses the mapped Weblate language code', () => {
   const config = { url: 'https://hosted.weblate.org', project: 'metaboost' };
   assert.equal(
-    seedUploadUrl(config, 'web', 'el-GR'),
-    'https://hosted.weblate.org/api/translations/metaboost/web/el/file/'
+    seedUploadUrl(config, 'shared', 'el-GR'),
+    'https://hosted.weblate.org/api/translations/metaboost/shared/el/file/'
   );
   assert.equal(
-    seedUploadUrl(config, 'management-web', 'pt-BR'),
-    'https://hosted.weblate.org/api/translations/metaboost/management-web/pt_BR/file/'
+    seedUploadUrl(config, 'management', 'pt-BR'),
+    'https://hosted.weblate.org/api/translations/metaboost/management/pt_BR/file/'
   );
 });
 
 test('seed dry-run lists targets without a token and skips en-US', async () => {
   const targets = await seedOriginals({
     dryRun: true,
-    component: 'web',
+    component: 'shared',
     locale: 'es',
     env: {},
     stdinIsTTY: false,
   });
   assert.equal(targets.length, 1);
-  assert.equal(targets[0]?.component, 'web');
+  assert.equal(targets[0]?.component, 'shared');
   assert.equal(targets[0]?.locale, 'es');
 
   const skipped = await seedOriginals({
@@ -50,7 +50,7 @@ test('live seed refuses a missing token when stdin is not a TTY', async () => {
   await assert.rejects(
     () =>
       seedOriginals({
-        component: 'web',
+        component: 'shared',
         locale: 'es',
         env: {},
         stdinIsTTY: false,
@@ -88,14 +88,14 @@ test('seed uploads fuzzy drafts with conflicts=ignore', async () => {
     );
   };
   await seedOriginals({
-    component: 'web',
+    component: 'shared',
     locale: 'el-GR',
     env: { WEBLATE_API_TOKEN: TOKEN },
     fetchImpl,
   });
   assert.equal(method, 'fuzzy');
   assert.equal(conflicts, 'ignore');
-  assert.equal(uploadUrl, 'https://hosted.weblate.org/api/translations/metaboost/web/el/file/');
+  assert.equal(uploadUrl, 'https://hosted.weblate.org/api/translations/metaboost/shared/el/file/');
 });
 
 test('seed redacts the token from upload failures', async () => {
@@ -103,7 +103,7 @@ test('seed redacts the token from upload failures', async () => {
   await assert.rejects(
     () =>
       seedOriginals({
-        component: 'web',
+        component: 'shared',
         locale: 'es',
         env: { WEBLATE_API_TOKEN: TOKEN },
         fetchImpl,

@@ -1,0 +1,355 @@
+{
+  "buckets": {
+    "blockedAppsTreeDescription": "Apper er tillatt som standard når de er registrert. Fjern avmerkingen for å blokkere en app for denne bucketen og alle nestede buckets. Du kan legge til blokkeringer for hele nettstedet på siden Globalt blokkerte apper; enhver blokkering for hele nettstedet vises nederst i denne seksjonen til referanse.",
+    "blockedAppsGlobalPageDescription": "Blokker apper for hele denne serveren. Apper som er suspendert eller tilbakekalt i registeret, er alltid blokkert og kan ikke endres her.",
+    "blockedAppsGlobalBlockedColumn": "Globalt blokkert",
+    "blockedAppsSiteWideSectionDescription": "Disse appene er blokkert for hver bucket på denne serveren. Listen er bare til informasjon; endre policyen for hele nettstedet på siden Globalt blokkerte apper.",
+    "addAdminDescription": "Opprett en invitasjonslenke og del den. Mottakeren kan godta og bli bucket-administrator med tillatelsene nedenfor.",
+    "noAdminsYet": "Ingen bucket-administratorer ennå.",
+    "pendingInvitations": "Ventende invitasjoner",
+    "inviteLinkCopy": "Kopier invitasjonslenke",
+    "noCustomRolesYet": "Ingen tilpassede roller ennå. Opprett en for å tildele den til administratorer.",
+    "customRoleLabel": "Tilpasset (ingen matchende rolle)"
+  },
+  "roles": {
+    "usersFull": "Brukere full",
+    "descriptionEverything": "Gir fulle tillatelser til å opprette, lese, oppdatere og slette administratorer, brukere, buckets, meldinger og bucket-administratorer.",
+    "descriptionBucketFull": "Gir fulle tillatelser til å opprette, lese, oppdatere og slette buckets, meldinger og bucket-administratorer.",
+    "descriptionUsersFull": "Gir fulle tillatelser til å opprette, lese, oppdatere og slette brukere, buckets, meldinger og bucket-administratorer. Ingen administratorstyring.",
+    "descriptionReadEverything": "Gir bare lesetillatelser for administratorer, brukere, buckets, meldinger og bucket-administratorer.",
+    "descriptionBucketRead": "Gir bare lesetillatelser for buckets, meldinger og bucket-administratorer."
+  },
+  "common": {
+    "globalBlockedApps": "Globalt blokkerte apper",
+    "productsMembership": "Medlemskapsfakturering",
+    "displayName": "Visningsnavn",
+    "saveChanges": "Lagre endringer",
+    "name": "Navn",
+    "owner": "Eier",
+    "status": "Status",
+    "passwordRequired": "Passord er påkrevd",
+    "usernameRequired": "Brukernavn er påkrevd",
+    "passwordInsecure": "Passordet må inneholde en blanding av bokstaver, tall og symboler",
+    "admins": "Administratorer",
+    "events": "Hendelser",
+    "loadingAdmins": "Laster administratorer…",
+    "noAdmins": "Ingen administratorer funnet.",
+    "loadingEvents": "Laster hendelser…",
+    "noEvents": "Ingen hendelser funnet.",
+    "eventsTable": {
+      "timestamp": "Tidsstempel",
+      "actorType": "Aktørtype",
+      "actor": "Aktør",
+      "action": "Handling",
+      "target": "Mål",
+      "details": "Detaljer"
+    },
+    "eventsSort": {
+      "label": "Sorter"
+    },
+    "eventsSortOptions": {
+      "recent": "Nyeste",
+      "oldest": "Eldste"
+    },
+    "eventsLimit": {
+      "label": "Elementer per side"
+    },
+    "tableFilter": {
+      "placeholder": "Filtrer tabell…",
+      "columnsLabel": "Søk i kolonner",
+      "funnelButtonLabel": "Velg hvilke kolonner det skal søkes i"
+    },
+    "termsVersions": "Vilkårsversjoner",
+    "termsVersionsTable": {
+      "contentHash": "Innholdshash",
+      "contentHashAutoNote": "Beregnes ved lagring: SHA-256 hex av en-US-teksten, et linjeskift, \"---\", et linjeskift og deretter es-teksten.",
+      "announcementStartsAt": "Kunngjøring starter",
+      "enforcementStartsAt": "Håndheving starter"
+    },
+    "addTermsVersion": "Legg til vilkårsversjon",
+    "viewTermsVersionTitle": "Vis vilkårsversjon: {name}",
+    "editTermsVersionTitle": "Rediger vilkårsversjon: {name}",
+    "failedToLoadTermsVersions": "Kunne ikke laste vilkårsversjoner",
+    "noTermsVersions": "Ingen vilkårsversjoner funnet.",
+    "termsVersionReadOnlyNotice": "Gjeldende og utgåtte vilkårsversjoner er skrivebeskyttet.",
+    "termsVersionStatus": {
+      "draft": "Utkast",
+      "upcoming": "Kommende",
+      "current": "Gjeldende",
+      "deprecated": "Utgått"
+    },
+    "termsVersionActions": {
+      "scheduleUpcoming": "Planlegg som kommende",
+      "promoteToCurrent": "Gjør til gjeldende",
+      "scheduleFailed": "Kunne ikke planlegge vilkårsversjon",
+      "promoteFailed": "Kunne ikke gjøre vilkårsversjon gjeldende",
+      "immutableStatusHelp": "Denne vilkårsversjonen kan ikke redigeres fordi livssyklusen er uforanderlig.",
+      "promoteHelp": "Når denne kommende versjonen gjøres gjeldende, settes den eksisterende gjeldende versjonen til utgått."
+    },
+    "termsVersionForm": {
+      "versionKey": "Versjonsnøkkel",
+      "title": "Tittel",
+      "contentTextEnUs": "Vilkårstekst (en-US)",
+      "contentTextEs": "Vilkårstekst (es)",
+      "formattingHint": "Formatering: bruk en tom linje for linjeskift, og sett seksjonsoverskrifter i doble stjerner, for eksempel **Seksjon 1: Omfang**.",
+      "scheduleDateTimeTimezoneNote": "Kunngjørings- og håndhevingstider bruker nettleserens lokale tidssone: {timeZoneLong} ({timeZone}). De lagres i UTC på serveren.",
+      "scheduleDateTimeTimezoneNoteShort": "Kunngjørings- og håndhevingstider bruker nettleserens lokale tidssone ({timeZone}). De lagres i UTC på serveren.",
+      "announcementStartsAt": "Kunngjøring starter",
+      "enforcementStartsAt": "Håndheving starter",
+      "dateTimePlaceholder": "ÅÅÅÅ-MM-DDTHH:mm",
+      "createTermsVersion": "Opprett vilkårsversjon",
+      "createFailed": "Kunne ikke opprette vilkårsversjon",
+      "updateFailed": "Kunne ikke oppdatere vilkårsversjon",
+      "titleRequired": "Tittel er påkrevd",
+      "versionKeyRequired": "Versjonsnøkkel er påkrevd",
+      "contentTextEnUsRequired": "Vilkårstekst (en-US) er påkrevd",
+      "contentTextEsRequired": "Vilkårstekst (es) er påkrevd",
+      "enforcementStartsAtRequired": "Starttidspunkt for håndheving er påkrevd",
+      "invalidDateTime": "Skriv inn en gyldig dato og et gyldig klokkeslett"
+    },
+    "confirmDeleteTermsVersion": {
+      "message": "Sletting av vilkårsversjoner støttes ikke.",
+      "fallbackName": "denne vilkårsversjonen"
+    },
+    "addAdmin": "Legg til administrator",
+    "addRoleTitle": "Legg til rolle",
+    "viewAdminTitle": "Vis administrator: {name}",
+    "viewAdminSuperAdminNote": "Dette er superadministratorkontoen. Tillatelser kan ikke endres.",
+    "editAdminTitle": "Rediger administrator: {name}",
+    "adminForm": {
+      "loadingRoles": "Laster roller…",
+      "roleSelectLabel": "Rolle",
+      "passwordEditHint": "Passord (la feltet stå tomt for å beholde det nåværende)",
+      "permissions": "Tillatelser",
+      "adminsCrud": "Administrator-CRUD",
+      "usersCrud": "Bruker-CRUD",
+      "bucketsCrud": "Bucket-CRUD",
+      "bucketMessagesCrud": "Bucket-melding-CRUD",
+      "bucketAdminsCrud": "Bucket-administrator-CRUD",
+      "billingPricesCrud": "Faktureringspris-CRUD",
+      "eventVisibility": "Hendelsessynlighet",
+      "eventVisibilityOwn": "Bare egne hendelser",
+      "eventVisibilityAllAdmins": "Alle administratorhendelser",
+      "eventVisibilityAll": "Alle hendelser (inkludert superadministrator)",
+      "crudCreate": "Opprett",
+      "crudRead": "Les",
+      "crudUpdate": "Oppdater",
+      "crudDelete": "Slett",
+      "createAdmin": "Opprett administrator",
+      "createFailed": "Kunne ikke opprette administrator",
+      "updateFailed": "Kunne ikke oppdatere administrator",
+      "displayNameRequired": "Visningsnavn er påkrevd",
+      "usernameInvalid": "Brukernavnet må være 1–50 tegn"
+    },
+    "confirmDeleteAdmin": {
+      "message": "Er du sikker på at du vil slette {name}? Dette kan ikke angres.",
+      "fallbackName": "denne administratoren"
+    },
+    "users": "Brukere",
+    "loadingBuckets": "Laster buckets…",
+    "noBuckets": "Ingen buckets funnet.",
+    "failedToLoadBuckets": "Kunne ikke laste buckets",
+    "bucketsTable": {
+      "isPublic": "Offentlig"
+    },
+    "addBucket": "Legg til bucket",
+    "confirmDeleteBucket": {
+      "message": "Er du sikker på at du vil slette {name}? Alle meldinger i denne bucketen slettes også. Dette kan ikke angres.",
+      "fallbackName": "denne bucketen"
+    },
+    "bucketDetail": {
+      "isPublic": "Offentlig",
+      "publicYes": "Ja",
+      "publicNo": "Nei",
+      "publicPage": "Offentlig side",
+      "editBucket": "Rediger bucket",
+      "lastMessage": "Siste melding",
+      "created": "Opprettet",
+      "addBucket": "Legg til bucket",
+      "noBucketsYet": "Ingen buckets ennå.",
+      "valueDetails": {
+        "heading": "Verdidetaljer"
+      },
+      "messageMeta": {
+        "amount": "Beløp",
+        "currency": "Valuta",
+        "amountUnit": "Beløpsenhet",
+        "appName": "Appnavn",
+        "senderGuid": "Avsender-GUID",
+        "bitcoin": "Bitcoin",
+        "satoshis": "satoshis"
+      }
+    },
+    "bucketForm": {
+      "nameRequired": "Navn er påkrevd",
+      "ownerRequired": "Eier er påkrevd",
+      "noUsersAvailable": "Ingen brukere tilgjengelig. Opprett først en bruker.",
+      "messageBodyMaxLengthInvalid": "Skriv inn et heltall mellom 140 og 2500",
+      "publicBoostDisplayMinimumMinorInvalid": "Skriv inn et heltall mellom 0 og 2147483647",
+      "isPublic": "Offentlig",
+      "publicTooltip": "Offentlige buckets: alle meldinger er synlige for alle. Ikke-offentlige: bare eieren og bucket-administratorer kan se meldinger.",
+      "messageBodyMaxLength": "Maksimal lengde på meldingstekst",
+      "messageBodyMaxLengthPlaceholder": "140 til 2500",
+      "baselineCurrencyLabel": "Basisvaluta",
+      "publicBoostDisplayMinimumMinor": "Gulv for offentlig meldingsliste ({currency} {unit})",
+      "publicBoostDisplayMinimumMinorPlaceholder": "0 til 2147483647",
+      "publicBoostDisplayMinimumMinorHelp": "Skjul boost-meldinger i offentlige lister når det lagrede verdiøyeblikksbildet er under dette beløpet i rotvalutaen (0 viser alle). Valgfri URL-parameter minimumAmountMinor bruker den høyeste av de to verdiene.",
+      "currencyMinorUnits": {
+        "cents": "cent",
+        "satoshis": "satoshis",
+        "pence": "pence",
+        "yen": "yen",
+        "rappen": "rappen",
+        "ore": "øre",
+        "paise": "paise",
+        "centavos": "centavos",
+        "won": "won"
+      },
+      "derivedBucketNameNotice": "Navnet utledes fra RSS-metadata for kanal- og element-buckets.",
+      "applySettingsScopePrompt": "Bruke disse innstillingsendringene bare på denne bucketen, eller også på alle under-buckets?",
+      "applySettingsScopeThisBucketOnly": "Bare denne bucketen",
+      "applySettingsScopeAllSubBuckets": "Bruk på alle under-buckets",
+      "createBucket": "Opprett bucket",
+      "createFailed": "Kunne ikke opprette bucket",
+      "updateFailed": "Kunne ikke oppdatere bucket"
+    },
+    "editBucketTitle": "Rediger bucket: {name}",
+    "bucketMessages": {
+      "addMessage": "Legg til melding",
+      "body": "Meldingstekst",
+      "isPublic": "Offentlig",
+      "createMessage": "Opprett melding",
+      "senderNameRequired": "Avsendernavn er påkrevd",
+      "bodyRequired": "Meldingstekst er påkrevd",
+      "createFailed": "Kunne ikke opprette melding",
+      "deleteFailed": "Kunne ikke slette melding"
+    },
+    "loadingUsers": "Laster brukere…",
+    "noUsers": "Ingen brukere funnet.",
+    "failedToLoadUsers": "Kunne ikke laste brukere",
+    "usersTable": {
+      "visibilityYes": "Ja",
+      "visibilityNo": "Nei"
+    },
+    "addUser": "Legg til bruker",
+    "viewUserTitle": "Vis bruker: {name}",
+    "editUserTitle": "Rediger bruker: {name}",
+    "userForm": {
+      "displayNameOptional": "Visningsnavn (valgfritt)",
+      "createUser": "Opprett bruker",
+      "createFailed": "Kunne ikke opprette bruker",
+      "updateFailed": "Kunne ikke oppdatere bruker",
+      "changePasswordFailed": "Kunne ikke endre passord",
+      "createUserWith": "Opprett bruker med",
+      "createModeEmailPassword": "E-post og passord",
+      "createModeUsernameOnly": "Bare brukernavn (lenke for å angi passord)",
+      "emailOptional": "E-post (valgfritt)",
+      "usernameOptional": "Brukernavn (valgfritt)",
+      "emailOrUsernameRequired": "Oppgi minst ett: e-post eller brukernavn",
+      "emailOrUsernameHint": "Minst ett av e-post eller brukernavn er påkrevd.",
+      "passwordOptional": "Passord (valgfritt)",
+      "passwordInviteHint": "Hvis du lar passordet stå tomt, mottar brukeren en invitasjonslenke du kan dele, slik at de kan angi passordet sitt.",
+      "initialBucketAdmins": "Legg til som administrator i buckets (valgfritt)",
+      "setPasswordLinkLabel": "Invitasjonslenke (del med brukeren)",
+      "copyLink": "Kopier lenke",
+      "linkCopied": "Lenke kopiert",
+      "backToList": "Tilbake til brukere",
+      "userCreatedWithLink": "Bruker opprettet. Del invitasjonslenken med dem.",
+      "membershipTierLabel": "Medlemskapsstatus",
+      "membershipTierTrial": "Prøveperiode",
+      "membershipTierPremium": "Premium",
+      "membershipTierTrialHelp": "Prøveperiode setter som standard brukere til ikke-klarert med strammere grenser til de oppgraderes.",
+      "membershipTierPremiumHelp": "Premium setter som standard brukere til klarert med bredere tilgang og medlemskapshåndtering.",
+      "membershipStatusMembership": "Medlemskap",
+      "membershipStatusLabel": "Status vist for brukeren",
+      "membershipTrialLimitations": "Prøveperiode har begrenset funksjonstilgang til kontoen oppgraderes.",
+      "premiumBillingCadenceLabel": "Premium-faktureringskadens",
+      "premiumBillingCadenceMonthly": "Månedlig",
+      "premiumBillingCadenceAnnual": "Årlig",
+      "premiumBillingCadenceHint": "Brukes sammen med Premium for å foreslå medlemskapets sluttdato (+1 måned eller +12 måneder fra i dag).",
+      "membershipExpiresAtLabel": "Medlemskap utløper",
+      "autoRenewLabel": "Automatisk fornyelse",
+      "trustTierLabel": "Tillitsnivå",
+      "trustTierUntrusted": "Ikke klarert",
+      "trustTierTrusted": "Klarert"
+    },
+    "confirmDeleteUser": {
+      "message": "Er du sikker på at du vil slette {name}? Dette kan ikke angres.",
+      "fallbackName": "denne brukeren"
+    }
+  },
+  "dashboard": {
+    "links": {
+      "admins": {
+        "description": "Administrer administrasjonsadministratorer og tillatelser."
+      },
+      "globalBlockedApps": {
+        "description": "Gjennomgå og administrer globalt blokkerte app-ID-er."
+      },
+      "events": {
+        "description": "Gjennomgå administrasjonsaktivitet og hendelseslogger."
+      },
+      "termsVersions": {
+        "description": "Administrer publiserte vilkår og versjonshistorikk."
+      },
+      "users": {
+        "description": "Bla gjennom brukere og inspiser kontodetaljer."
+      },
+      "buckets": {
+        "description": "Administrer buckets, administratorer, roller og meldinger."
+      },
+      "productsMembership": {
+        "description": "Gjennomgå medlemskapsstandarder, prisvinduer, planlagte endringer og revisjonshistorikk."
+      }
+    }
+  },
+  "billingGovernance": {
+    "resolvedMembership": "Avklart medlemskapspris",
+    "freeTrialSeconds": "Gratis prøveperiode (sekunder)",
+    "premiumMonthly": "Premium månedlig (listevaluta)",
+    "premiumAnnual": "Premium årlig (listevaluta)",
+    "priceWindows": "Prisvinduer",
+    "auditLog": "Revisjon av prisendringer",
+    "columnCurrency": "Valuta",
+    "columnCadence": "Kadens",
+    "columnAmount": "Beløp",
+    "columnEffectiveFrom": "Gjelder fra",
+    "columnEffectiveTo": "Gjelder til",
+    "columnSource": "Kilde",
+    "columnWhen": "Når",
+    "columnReason": "Årsak",
+    "columnActor": "Aktør",
+    "statusActive": "Aktiv",
+    "statusScheduled": "Planlagt",
+    "statusHistorical": "Historisk",
+    "scheduleHeading": "Planlegg eller bruk en prisendring",
+    "currencyCode": "Valutakode",
+    "billingCadence": "Faktureringskadens",
+    "amountDollars": "Beløp (større enheter)",
+    "effectiveFrom": "Gjelder fra (lokal)",
+    "changeReasonOptional": "Årsak (valgfritt)",
+    "scheduleSubmit": "Planlegg endring",
+    "deprecate": "Lukk vindu nå",
+    "deprecateReasonOptional": "Årsak til lukking (valgfritt)",
+    "loadError": "Kunne ikke laste faktureringsdata.",
+    "validationAmount": "Skriv inn et gyldig ikke-negativt beløp.",
+    "validationEffective": "Velg en gyldig dato og et gyldig klokkeslett.",
+    "scheduleSuccess": "Prisendring registrert.",
+    "deprecateSuccess": "Prisvindu lukket.",
+    "unknownCurrency": "—"
+  },
+  "profile": {
+    "profileInformation": "Informasjon"
+  },
+  "errors": {
+    "failedToLoadAdmins": "Kunne ikke laste administratorer",
+    "failedToLoadEvents": "Kunne ikke laste hendelser"
+  },
+  "ui": {
+    "auth": {
+      "login": {
+        "placeholderUsername": "brukernavn"
+      }
+    }
+  }
+}

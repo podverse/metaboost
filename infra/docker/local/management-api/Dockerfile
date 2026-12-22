@@ -12,7 +12,7 @@ COPY scripts/ ./scripts/
 # built before the app. Hand-picked subsets omit deps (e.g. helpers-currency, helpers-valkey) and
 # `tsc` for the app fails in CI.
 RUN npm ci --ignore-scripts && \
-  npm run i18n:compile -w @metaboost/helpers-i18n && \
+  npm run i18n:compile && \
   npm run build:packages && \
   npm run build -w @metaboost/management-api
 

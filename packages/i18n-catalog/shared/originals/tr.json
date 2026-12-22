@@ -1,0 +1,240 @@
+{
+  "buckets": {
+    "publicLabel": "Herkese açık",
+    "privateLabel": "Özel",
+    "messages": "İletiler",
+    "noMessagesYet": "Henüz ileti yok.",
+    "messageDetails": {
+      "show": "Ayrıntıları göster",
+      "hide": "Ayrıntıları gizle"
+    },
+    "editAdminTitle": "Yöneticiyi düzenle",
+    "cannotEditBucketOwnerAdmin": "Bir bucket sahibinin yönetici ayarlarını düzenleyemezsin.",
+    "blockedAppsTab": "Engellenen uygulamalar",
+    "blockedAppsControllableAllSiteWide": "Kayıt defterindeki her uygulama site genelinde engellenmiş. Listeyi Site genelinde engellenen uygulamalar altında inceleyebilirsin. Bucket başına izin kuralları, site genelindeki bir engel kaldırılana kadar uygulanmaz.",
+    "blockedAppsEmpty": "Kayıt defteri uygulaması bulunamadı.",
+    "blockedAppsNameColumn": "Uygulama",
+    "blockedAppsStatusColumn": "Kayıt defteri durumu",
+    "blockedAppsAllowedColumn": "İzinli",
+    "blockedAppsGlobalDisabledTooltip": "Bu uygulama bu sunucuda her yerde engellenmiş.",
+    "blockedAppsGlobalBlockedLabel": "Site genelinde engelli",
+    "blockedAppsRegistryDisabledTooltip": "Bu uygulama, uygulama kayıt defterinde askıya alınmış veya iptal edilmiş ve bu sunucuda her yerde engellenmiş.",
+    "blockedAppsSiteWidePolicyColumn": "Sunucu ilkesi",
+    "blockedAppsSiteWideSectionSummary": "Site genelinde engellenen uygulamalar ({count})",
+    "blockedAppsSiteWideTableAria": "Sunucu yöneticileri tarafından site genelinde engellenen uygulamalar",
+    "blockSender": "Göndereni engelle",
+    "messageMenuAriaLabel": "İleti işlemleri menüsünü aç",
+    "anonymous": "Anonim",
+    "general": "Genel",
+    "currency": "Para birimi",
+    "crudCreate": "Oluştur",
+    "crudRead": "Oku",
+    "crudUpdate": "Güncelle",
+    "crudDelete": "Sil",
+    "adminPermissionsLabel": "Yönetici izinleri",
+    "bucketPermissions": "Bucket izinleri",
+    "bucketPermissionsInfo": "Bucket izinleri bu bucket ve iç içe bucket’lar için geçerlidir.",
+    "bucketMessagesPermissions": "İleti izinleri",
+    "invitationLink": "Davet bağlantısı",
+    "expires": "Sona erme",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "roles": "Roller",
+    "roleName": "Rol adı",
+    "createRole": "Rol oluştur",
+    "editRole": "Rolü düzenle",
+    "deleteConfirmRole": "Bu rol silinsin mi?",
+    "predefinedRoles": "Önceden tanımlı roller",
+    "customRoles": "Özel roller",
+    "customRole": "Özel rol"
+  },
+  "roles": {
+    "adminFull": "Yönetici tam",
+    "adminRead": "Yönetici okuma",
+    "bucketFull": "Bucket tam",
+    "bucketRead": "Bucket okuma",
+    "everything": "Her şey",
+    "readEverything": "Her şeyi oku",
+    "descriptionCustomRole": "Önceden tanımlı bir seçenekle eşleşmeyen izinlere ihtiyaç duyduğunda özel bir rol kullan."
+  },
+  "common": {
+    "loading": "Yükleniyor…",
+    "dashboard": "Pano",
+    "profile": "Profil",
+    "settings": "Ayarlar",
+    "buckets": "Bucket’lar",
+    "logout": "Çıkış yap",
+    "logIn": "Giriş yap",
+    "signUp": "Kaydol",
+    "backToLogin": "Girişe dön",
+    "cancel": "İptal",
+    "delete": "Sil",
+    "edit": "Düzenle",
+    "view": "Görüntüle",
+    "actions": "İşlemler",
+    "save": "Kaydet",
+    "email": "E-posta",
+    "password": "Parola",
+    "username": "Kullanıcı adı",
+    "changePassword": "Parolayı değiştir",
+    "resetPassword": "Parolayı sıfırla",
+    "newPassword": "Yeni parola",
+    "confirmNewPassword": "Yeni parolayı onayla",
+    "placeholderEmail": "sen@example.com",
+    "placeholderPassword": "••••••••",
+    "placeholderDisplayName": "Adın"
+  },
+  "dashboard": {
+    "hello": "Merhaba, {name}.",
+    "signedInAs": "{email} olarak oturum açıldı"
+  },
+  "profile": {
+    "currentPassword": "Geçerli parola",
+    "updateProfile": "Profili güncelle",
+    "profileUpdated": "Profil güncellendi",
+    "passwordChanged": "Parola değiştirildi"
+  },
+  "settings": {
+    "generalTab": "Genel",
+    "preferences": "Tercihler",
+    "theme": "Tema",
+    "currentTheme": "Geçerli tema: {theme}",
+    "languages": {
+      "language": "Dil",
+      "languagePlaceholder": "Dil seçici ilerideki bir güncellemede kullanılabilir olacak.",
+      "en-US": "İngilizce",
+      "es": "İspanyolca",
+      "fr": "Fransızca",
+      "el-GR": "Yunanca",
+      "da": "Danca",
+      "de": "Almanca",
+      "ia": "Interlingua",
+      "it": "İtalyanca",
+      "ja": "Japonca",
+      "lt": "Litvanca",
+      "nb": "Norveççe Bokmål",
+      "nl": "Felemenkçe",
+      "oc": "Oksitanca",
+      "pt": "Portekizce",
+      "pt-BR": "Brezilya Portekizcesi",
+      "ru": "Rusça",
+      "sv": "İsveççe",
+      "ta": "Tamilce",
+      "tr": "Türkçe"
+    }
+  },
+  "errors": {
+    "signupFailed": "Kayıt başarısız",
+    "requestFailed": "İstek başarısız",
+    "resetFailed": "Sıfırlama başarısız",
+    "passwordsDoNotMatch": "Parolalar eşleşmiyor",
+    "resetTokenRequired": "Sıfırlama jetonu gerekli",
+    "loginFailed": "Giriş başarısız",
+    "deleteFailed": "Silme başarısız",
+    "boundary_title": "Bir şeyler ters gitti",
+    "boundary_message": "Beklenmeyen bir hata oluştu. Lütfen yeniden dene.",
+    "global_title": "Uygulama hatası",
+    "global_message": "Kritik bir hata oluştu. Lütfen sayfayı yenile.",
+    "details_development_only": "Hata ayrıntıları (yalnızca geliştirme)",
+    "try_again": "Yeniden dene",
+    "reload_page": "Sayfayı yeniden yükle",
+    "return_to_home_page": "Ana sayfaya git"
+  },
+  "ui": {
+    "auth": {
+      "login": {
+        "forgotPassword": "Parolanı mı unuttun?"
+      },
+      "signup": {
+        "displayName": "Görünen ad (isteğe bağlı)",
+        "confirmPassword": "Parolayı onayla",
+        "prefix": "Zaten bir hesabın var mı? "
+      },
+      "forgotPassword": {
+        "title": "Parolamı unuttum",
+        "submit": "Sıfırlama bağlantısı gönder",
+        "successTitle": "E-postanı kontrol et",
+        "successMessage": "Bu e-posta için bir hesap varsa sıfırlama bağlantısı gönderdik."
+      },
+      "resetPassword": {
+        "token": "Sıfırlama jetonu",
+        "tokenPlaceholder": "E-postandaki jetonu yapıştır"
+      }
+    },
+    "header": {
+      "userMenuAria": "Kullanıcı menüsü",
+      "emptyUserLabel": "—"
+    },
+    "themeSelector": {
+      "groupAriaLabel": "Tema",
+      "useThemeAriaLabel": "{theme} temasını kullan",
+      "graphite": "Grafit",
+      "graphite-light": "Grafit açık",
+      "dracula": "Dracula"
+    },
+    "passwordStrength": {
+      "hint": "En az {minLength} karakter kullan ve harf, rakam ve simge karışımı ekle",
+      "requireLength": "En az {count} karakter",
+      "requireMix": "Harf, rakam ve simge karışımı",
+      "tooShort": "Çok kısa",
+      "weak": "Zayıf",
+      "fair": "Orta",
+      "good": "İyi",
+      "strong": "Güçlü"
+    },
+    "loadingSpinner": {
+      "ariaLabel": "Yükleniyor"
+    },
+    "modal": {
+      "ariaClose": "Kapat"
+    },
+    "rateLimitModal": {
+      "title": "Çok fazla deneme",
+      "bodyWithTime": "{time} sonra yeniden deneyebilirsin.",
+      "bodyFallback": "Birkaç dakika sonra yeniden deneyebilirsin.",
+      "timeMinutes": "{count, plural, one {# dakika} other {# dakika}}",
+      "timeSeconds": "{count, plural, one {# saniye} other {# saniye}}"
+    },
+    "tableFilterBar": {
+      "placeholder": "Filtrele…",
+      "filterColumnsLabel": "Sütunlarda ara",
+      "funnelButtonLabel": "Aranacak sütunları seç"
+    },
+    "table": {
+      "emptyCell": "—"
+    },
+    "tabs": {
+      "navAriaLabel": "Bölüm gezintisi"
+    },
+    "formLinks": {
+      "separator": " • "
+    },
+    "validation": {
+      "emailRequired": "E-posta gerekli",
+      "invalidEmail": "Geçerli bir e-posta adresi gir",
+      "fieldRequired": "{field} gerekli",
+      "passwordMinLength": "Parola en az {count} karakter olmalı",
+      "passwordMaxLength": "Parola en fazla {count} karakter olabilir"
+    },
+    "pagination": {
+      "previous": "Önceki",
+      "next": "Sonraki",
+      "goToPage": "Sayfaya git",
+      "ariaPagination": "Sayfalama",
+      "ariaFirstPage": "İlk sayfa",
+      "ariaPreviousPage": "Önceki sayfa",
+      "ariaNextPage": "Sonraki sayfa",
+      "ariaLastPage": "Son sayfa",
+      "pagesRangeOf": "Sayfalar 1–{max} / 500+",
+      "goToPageModal": {
+        "pageLabel": "Sayfa",
+        "submitLabel": "Git",
+        "closeLabel": "Kapat",
+        "pagesRange": "Sayfalar 1–{totalPages}",
+        "pagesRangeSingle": "Sayfalar 1–1",
+        "pageBetween": "1 ile {totalPages} arasında bir sayfa gir",
+        "placeholder": "1–{max}"
+      }
+    }
+  }
+}

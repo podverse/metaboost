@@ -3,11 +3,9 @@ name: i18n
 on:
   pull_request:
     paths:
-      - "apps/web/i18n/originals/**"
-      - "apps/management-web/i18n/originals/**"
-      - "packages/helpers-i18n/i18n/originals/**"
-      - "**/i18n/overrides/**"
-      - "scripts/i18n/validate.mjs"
+      - "packages/i18n-catalog/**"
+      - "packages/helpers-i18n/i18n/**"
+      - "scripts/i18n/**"
       - "package.json"
 
 jobs:

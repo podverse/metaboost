@@ -1,0 +1,240 @@
+{
+  "buckets": {
+    "publicLabel": "Offentlig",
+    "privateLabel": "Privat",
+    "messages": "Beskeder",
+    "noMessagesYet": "Ingen beskeder endnu.",
+    "messageDetails": {
+      "show": "Vis detaljer",
+      "hide": "Skjul detaljer"
+    },
+    "editAdminTitle": "Rediger administrator",
+    "cannotEditBucketOwnerAdmin": "Du kan ikke redigere administratorindstillingerne for ejeren af en bucket.",
+    "blockedAppsTab": "Blokerede apps",
+    "blockedAppsControllableAllSiteWide": "Hver registreret app er blokeret på hele sitet. Du kan gennemse listen under Apps blokeret på hele sitet. Tilladelsesregler pr. bucket gælder først, når en blokering for hele sitet fjernes.",
+    "blockedAppsEmpty": "Ingen registrerede apps fundet.",
+    "blockedAppsNameColumn": "App",
+    "blockedAppsStatusColumn": "Registerstatus",
+    "blockedAppsAllowedColumn": "Tilladt",
+    "blockedAppsGlobalDisabledTooltip": "Denne app er blokeret overalt på denne server.",
+    "blockedAppsGlobalBlockedLabel": "Blokeret på hele sitet",
+    "blockedAppsRegistryDisabledTooltip": "Denne app er suspenderet eller tilbagekaldt i app-registret og er blokeret overalt på denne server.",
+    "blockedAppsSiteWidePolicyColumn": "Serverpolitik",
+    "blockedAppsSiteWideSectionSummary": "Apps blokeret på hele sitet ({count})",
+    "blockedAppsSiteWideTableAria": "Apps blokeret på hele sitet af serveradministratorer",
+    "blockSender": "Bloker afsender",
+    "messageMenuAriaLabel": "Åbn menuen med beskedhandlinger",
+    "anonymous": "Anonym",
+    "general": "Generelt",
+    "currency": "Valuta",
+    "crudCreate": "Opret",
+    "crudRead": "Læs",
+    "crudUpdate": "Opdater",
+    "crudDelete": "Slet",
+    "adminPermissionsLabel": "Administratorrettigheder",
+    "bucketPermissions": "Bucket-rettigheder",
+    "bucketPermissionsInfo": "Bucket-rettigheder gælder for denne bucket og indlejrede buckets.",
+    "bucketMessagesPermissions": "Beskedrettigheder",
+    "invitationLink": "Invitationslink",
+    "expires": "Udløber",
+    "copy": "Kopiér",
+    "copied": "Kopieret",
+    "roles": "Roller",
+    "roleName": "Rollenavn",
+    "createRole": "Opret rolle",
+    "editRole": "Rediger rolle",
+    "deleteConfirmRole": "Slet denne rolle?",
+    "predefinedRoles": "Foruddefinerede roller",
+    "customRoles": "Tilpassede roller",
+    "customRole": "Tilpasset rolle"
+  },
+  "roles": {
+    "adminFull": "Administrator fuld",
+    "adminRead": "Administrator læs",
+    "bucketFull": "Bucket fuld",
+    "bucketRead": "Bucket læs",
+    "everything": "Alt",
+    "readEverything": "Læs alt",
+    "descriptionCustomRole": "Brug en tilpasset rolle, når du har brug for rettigheder, der ikke matcher en foruddefineret mulighed."
+  },
+  "common": {
+    "loading": "Indlæser…",
+    "dashboard": "Dashboard",
+    "profile": "Profil",
+    "settings": "Indstillinger",
+    "buckets": "Buckets",
+    "logout": "Log ud",
+    "logIn": "Log ind",
+    "signUp": "Opret konto",
+    "backToLogin": "Tilbage til log ind",
+    "cancel": "Annuller",
+    "delete": "Slet",
+    "edit": "Rediger",
+    "view": "Vis",
+    "actions": "Handlinger",
+    "save": "Gem",
+    "email": "E-mail",
+    "password": "Adgangskode",
+    "username": "Brugernavn",
+    "changePassword": "Skift adgangskode",
+    "resetPassword": "Nulstil adgangskode",
+    "newPassword": "Ny adgangskode",
+    "confirmNewPassword": "Bekræft ny adgangskode",
+    "placeholderEmail": "dig@example.com",
+    "placeholderPassword": "••••••••",
+    "placeholderDisplayName": "Dit navn"
+  },
+  "dashboard": {
+    "hello": "Hej, {name}.",
+    "signedInAs": "Logget ind som {email}"
+  },
+  "profile": {
+    "currentPassword": "Nuværende adgangskode",
+    "updateProfile": "Opdater profil",
+    "profileUpdated": "Profil opdateret",
+    "passwordChanged": "Adgangskode ændret"
+  },
+  "settings": {
+    "generalTab": "Generelt",
+    "preferences": "Præferencer",
+    "theme": "Tema",
+    "currentTheme": "Nuværende tema: {theme}",
+    "languages": {
+      "language": "Sprog",
+      "languagePlaceholder": "Sprogvælgeren bliver tilgængelig i en senere opdatering.",
+      "en-US": "Engelsk",
+      "es": "Spansk",
+      "fr": "Fransk",
+      "el-GR": "Græsk",
+      "da": "Dansk",
+      "de": "Tysk",
+      "ia": "Interlingua",
+      "it": "Italiensk",
+      "ja": "Japansk",
+      "lt": "Litauisk",
+      "nb": "Norsk bokmål",
+      "nl": "Nederlandsk",
+      "oc": "Occitansk",
+      "pt": "Portugisisk",
+      "pt-BR": "Brasiliansk portugisisk",
+      "ru": "Russisk",
+      "sv": "Svensk",
+      "ta": "Tamil",
+      "tr": "Tyrkisk"
+    }
+  },
+  "errors": {
+    "signupFailed": "Oprettelse af konto mislykkedes",
+    "requestFailed": "Anmodningen mislykkedes",
+    "resetFailed": "Nulstilling mislykkedes",
+    "passwordsDoNotMatch": "Adgangskoderne matcher ikke",
+    "resetTokenRequired": "Nulstillingstoken er påkrævet",
+    "loginFailed": "Login mislykkedes",
+    "deleteFailed": "Sletning mislykkedes",
+    "boundary_title": "Noget gik galt",
+    "boundary_message": "Der opstod en uventet fejl. Prøv igen.",
+    "global_title": "Programfejl",
+    "global_message": "Der opstod en kritisk fejl. Genindlæs siden.",
+    "details_development_only": "Fejldetaljer (kun udvikling)",
+    "try_again": "Prøv igen",
+    "reload_page": "Genindlæs side",
+    "return_to_home_page": "Gå til forsiden"
+  },
+  "ui": {
+    "auth": {
+      "login": {
+        "forgotPassword": "Glemt adgangskode?"
+      },
+      "signup": {
+        "displayName": "Visningsnavn (valgfrit)",
+        "confirmPassword": "Bekræft adgangskode",
+        "prefix": "Har du allerede en konto? "
+      },
+      "forgotPassword": {
+        "title": "Glemt adgangskode",
+        "submit": "Send nulstillingslink",
+        "successTitle": "Tjek din e-mail",
+        "successMessage": "Hvis der findes en konto med den e-mail, har vi sendt et nulstillingslink."
+      },
+      "resetPassword": {
+        "token": "Nulstillingstoken",
+        "tokenPlaceholder": "Indsæt tokenet fra din e-mail"
+      }
+    },
+    "header": {
+      "userMenuAria": "Brugermenu",
+      "emptyUserLabel": "—"
+    },
+    "themeSelector": {
+      "groupAriaLabel": "Tema",
+      "useThemeAriaLabel": "Brug temaet {theme}",
+      "graphite": "Grafit",
+      "graphite-light": "Grafit lys",
+      "dracula": "Dracula"
+    },
+    "passwordStrength": {
+      "hint": "Brug mindst {minLength} tegn, og bland bogstaver, tal og symboler",
+      "requireLength": "Mindst {count} tegn",
+      "requireMix": "Blanding af bogstaver, tal og symboler",
+      "tooShort": "For kort",
+      "weak": "Svag",
+      "fair": "Rimelig",
+      "good": "God",
+      "strong": "Stærk"
+    },
+    "loadingSpinner": {
+      "ariaLabel": "Indlæser"
+    },
+    "modal": {
+      "ariaClose": "Luk"
+    },
+    "rateLimitModal": {
+      "title": "For mange forsøg",
+      "bodyWithTime": "Du kan prøve igen om {time}.",
+      "bodyFallback": "Du kan prøve igen om et par minutter.",
+      "timeMinutes": "{count, plural, one {# minut} other {# minutter}}",
+      "timeSeconds": "{count, plural, one {# sekund} other {# sekunder}}"
+    },
+    "tableFilterBar": {
+      "placeholder": "Filtrer…",
+      "filterColumnsLabel": "Søg i kolonner",
+      "funnelButtonLabel": "Vælg kolonner at søge i"
+    },
+    "table": {
+      "emptyCell": "—"
+    },
+    "tabs": {
+      "navAriaLabel": "Sektionsnavigation"
+    },
+    "formLinks": {
+      "separator": " • "
+    },
+    "validation": {
+      "emailRequired": "E-mail er påkrævet",
+      "invalidEmail": "Indtast en gyldig e-mailadresse",
+      "fieldRequired": "{field} er påkrævet",
+      "passwordMinLength": "Adgangskoden skal være mindst {count} tegn",
+      "passwordMaxLength": "Adgangskoden må højst være {count} tegn"
+    },
+    "pagination": {
+      "previous": "Forrige",
+      "next": "Næste",
+      "goToPage": "Gå til side",
+      "ariaPagination": "Paginering",
+      "ariaFirstPage": "Første side",
+      "ariaPreviousPage": "Forrige side",
+      "ariaNextPage": "Næste side",
+      "ariaLastPage": "Sidste side",
+      "pagesRangeOf": "Sider 1 til {max} af 500+",
+      "goToPageModal": {
+        "pageLabel": "Side",
+        "submitLabel": "Gå",
+        "closeLabel": "Luk",
+        "pagesRange": "Sider 1 til {totalPages}",
+        "pagesRangeSingle": "Sider 1 til 1",
+        "pageBetween": "Indtast en side mellem 1 og {totalPages}",
+        "placeholder": "1–{max}"
+      }
+    }
+  }
+}

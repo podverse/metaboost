@@ -34,8 +34,8 @@ test id and no accessible name is **unlabeled**.
 
 ## i18n
 
-All accessible names are user-facing strings. App screens resolve them through that app's
-`i18n/originals`. `packages/ui` receives the already-localized string as a prop. See
+All accessible names are user-facing strings. App screens resolve them through
+`packages/i18n-catalog`. `packages/ui` receives the already-localized string as a prop. See
 **i18n-user-facing-strings** and **shared-ui-i18n**.
 
 ## New work has no excuse
