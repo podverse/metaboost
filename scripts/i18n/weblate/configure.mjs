@@ -26,10 +26,10 @@ import {
 } from './env.mjs';
 
 const PROJECT_NAME = 'MetaBoost';
-const PROJECT_WEB = 'https://metaboost.cc';
+const PROJECT_WEB = 'https://github.com/podverse/metaboost';
 const REPO_URL = 'https://github.com/podverse/metaboost.git';
 const REPO_BRANCH = 'develop';
-const ADDON_NAME = 'weblate.cleanup.blank';
+const ADDON_NAMES = ['weblate.cleanup.blank', 'weblate.cleanup.generic'];
 const COMMIT_POLICY_SKIP_NEEDS_EDITING = 20;
 const LANGUAGE_CODE_STYLE = 'bcp_long';
 const SOURCE_LANGUAGE = 'en_US';
@@ -40,7 +40,7 @@ const FILE_FORMAT_PARAMS = {
   json_indent_style: 'spaces',
 };
 const XML_CHECK_FLAGS = 'icu-message-format, icu-flags:xml';
-const ICU_CHECK_FLAGS = 'icu-message-format';
+const ICU_CHECK_FLAGS = 'icu-message-format, auto-safe-html';
 
 const PROJECT_INSTRUCTIONS = [
   'Translate Shared, Consumer, Management, and Backend i18n.',
@@ -271,8 +271,8 @@ function addonComponentUrl(addon) {
   return addon.component.replace(/\/$/, '');
 }
 
-function addonMatches(addon, componentUrl) {
-  if (!isRecord(addon) || addon.name !== ADDON_NAME) {
+function addonMatches(addon, componentUrl, addonName) {
+  if (!isRecord(addon) || addon.name !== addonName) {
     return false;
   }
   const listedComponent = addonComponentUrl(addon);
@@ -282,11 +282,18 @@ function addonMatches(addon, componentUrl) {
   return listedComponent === componentUrl.replace(/\/$/, '');
 }
 
-async function componentHasCleanupAddon(componentUrl, componentPayload, config, fetchImpl, log) {
+async function componentHasAddon(
+  componentUrl,
+  componentPayload,
+  addonName,
+  config,
+  fetchImpl,
+  log
+) {
   if (
     isRecord(componentPayload) &&
     Array.isArray(componentPayload.addons) &&
-    componentPayload.addons.some((addon) => addonMatches(addon, componentUrl))
+    componentPayload.addons.some((addon) => addonMatches(addon, componentUrl, addonName))
   ) {
     return true;
   }
@@ -295,7 +302,7 @@ async function componentHasCleanupAddon(componentUrl, componentPayload, config, 
     joinUrl(config.url, '/api/addons/'),
     apiOptions(config, fetchImpl, log)
   );
-  return listed.some((addon) => addonMatches(addon, componentUrl));
+  return listed.some((addon) => addonMatches(addon, componentUrl, addonName));
 }
 
 function apiOptions(config, fetchImpl, log) {
@@ -801,37 +808,40 @@ async function ensureComponent(config, fetchImpl, component, log) {
   }
 
   const addonsUrl = joinUrl(componentUrl, '/addons/');
-  let hasAddon = false;
-  try {
-    hasAddon = await componentHasCleanupAddon(
-      componentUrl,
-      componentPayload,
-      config,
-      fetchImpl,
-      log
-    );
-  } catch (error) {
-    log(`Could not list addons for ${component.slug}; will try installing ${ADDON_NAME}`);
-    if (!(error instanceof Error)) {
-      throw error;
-    }
-  }
-  if (!hasAddon) {
+  for (const addonName of ADDON_NAMES) {
+    let hasAddon = false;
     try {
-      log(`Installing addon ${ADDON_NAME} on ${component.slug}`);
-      await weblateJson(addonsUrl, {
-        ...apiOptions(config, fetchImpl, log),
-        method: 'POST',
-        json: { name: ADDON_NAME },
-      });
+      hasAddon = await componentHasAddon(
+        componentUrl,
+        componentPayload,
+        addonName,
+        config,
+        fetchImpl,
+        log
+      );
     } catch (error) {
-      if (!alreadyPresent(error)) {
+      log(`Could not list addons for ${component.slug}; will try installing ${addonName}`);
+      if (!(error instanceof Error)) {
         throw error;
       }
-      log(`Addon ${ADDON_NAME} already installed on ${component.slug}`);
     }
-  } else {
-    log(`Addon ${ADDON_NAME} already installed on ${component.slug}`);
+    if (!hasAddon) {
+      try {
+        log(`Installing addon ${addonName} on ${component.slug}`);
+        await weblateJson(addonsUrl, {
+          ...apiOptions(config, fetchImpl, log),
+          method: 'POST',
+          json: { name: addonName },
+        });
+      } catch (error) {
+        if (!alreadyPresent(error)) {
+          throw error;
+        }
+        log(`Addon ${addonName} already installed on ${component.slug}`);
+      }
+    } else {
+      log(`Addon ${addonName} already installed on ${component.slug}`);
+    }
   }
 
   const verified = await weblateJson(componentUrl, apiOptions(config, fetchImpl, log));

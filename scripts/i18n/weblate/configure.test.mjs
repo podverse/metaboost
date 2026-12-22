@@ -29,7 +29,7 @@ function projectPayload(overrides = {}) {
   return {
     slug: PROJECT,
     name: 'MetaBoost',
-    web: 'https://metaboost.cc',
+    web: 'https://github.com/podverse/metaboost',
     instructions:
       'Yellow Needs editing strings are drafts. Confirming or editing a yellow string writes it to overrides/. Keep {placeholders} and XML tags intact. This project is MetaBoost only.',
     translation_review: false,
@@ -50,7 +50,9 @@ function projectPayload(overrides = {}) {
 
 function componentPayload(slug) {
   const flags =
-    slug === 'helpers-i18n' ? 'icu-message-format' : 'icu-message-format, icu-flags:xml';
+    slug === 'helpers-i18n'
+      ? 'icu-message-format, auto-safe-html'
+      : 'icu-message-format, icu-flags:xml';
   const catalogPath =
     slug === 'helpers-i18n' ? 'packages/helpers-i18n/i18n' : `packages/i18n-catalog/${slug}`;
   return {
@@ -105,7 +107,7 @@ function createMockFetch(options) {
   const calls = [];
   const created = new Set();
   const deleted = new Set();
-  const installedAddons = new Set();
+  const installedAddons = new Map();
   const patchedRepos = new Map();
   let projectExists = options.projectExists === true;
   const legacySlugs = new Set(
@@ -202,10 +204,15 @@ function createMockFetch(options) {
     }
 
     if (url.endsWith('/api/addons/') && method === 'GET') {
-      const results = [...installedAddons].map((slug) => ({
-        name: 'weblate.cleanup.blank',
-        component: `https://hosted.weblate.org/api/components/metaboost/${slug}/`,
-      }));
+      const results = [];
+      for (const [slug, names] of installedAddons) {
+        for (const name of names) {
+          results.push({
+            name,
+            component: `https://hosted.weblate.org/api/components/metaboost/${slug}/`,
+          });
+        }
+      }
       return jsonResponse(200, { results, next: null });
     }
 
@@ -219,11 +226,14 @@ function createMockFetch(options) {
         });
       }
       if (method === 'POST') {
-        if (installedAddons.has(slug)) {
-          return jsonResponse(400, { name: ['Add-on already installed: weblate.cleanup.blank'] });
+        const addonName = typeof body?.name === 'string' ? body.name : '';
+        const names = installedAddons.get(slug) ?? new Set();
+        if (names.has(addonName)) {
+          return jsonResponse(400, { name: [`Add-on already installed: ${addonName}`] });
         }
-        installedAddons.add(slug);
-        return jsonResponse(201, { name: 'weblate.cleanup.blank' });
+        names.add(addonName);
+        installedAddons.set(slug, names);
+        return jsonResponse(201, { name: addonName });
       }
     }
 
@@ -285,7 +295,7 @@ function createMockFetch(options) {
           created.add('component:shared');
           return jsonResponse(200, {
             ...componentPayload('shared'),
-            addons: installedAddons.has('web') ? [{ name: 'weblate.cleanup.blank' }] : [],
+            addons: [...(installedAddons.get('web') ?? [])].map((name) => ({ name })),
           });
         }
         const payload =
@@ -310,7 +320,7 @@ function createMockFetch(options) {
                     : payload.linked_component,
               }
             : {}),
-          addons: installedAddons.has(slug) ? [{ name: 'weblate.cleanup.blank' }] : [],
+          addons: [...(installedAddons.get(slug) ?? [])].map((name) => ({ name })),
         });
       }
     }
@@ -356,7 +366,8 @@ test('dry-run configure prints payloads without a token', async () => {
   );
   assert.deepEqual(plan.components[0]?.create, sharedCreatePayload());
   assert.deepEqual(plan.components[1]?.create, linkedCreatePayload('consumer', PROJECT));
-  assert.equal(plan.components[3]?.create.check_flags, 'icu-message-format');
+  assert.equal(plan.projectSettings.web, 'https://github.com/podverse/metaboost');
+  assert.equal(plan.components[3]?.create.check_flags, 'icu-message-format, auto-safe-html');
   assert.equal('branch' in (plan.components[1]?.create ?? {}), false);
   assert.equal('push_on_commit' in (plan.components[1]?.create ?? {}), false);
   assert.deepEqual(plan.retire, ['management-web', 'web']);
@@ -434,6 +445,15 @@ test('live configure creates shared first, then linked components', async () => 
     mockFetch.calls.some((call) => call.method === 'DELETE'),
     false
   );
+  const addonInstalls = mockFetch.calls.filter(
+    (call) =>
+      call.method === 'POST' && /\/api\/components\/metaboost\/[^/]+\/addons\/$/.test(call.url)
+  );
+  assert.deepEqual([...new Set(addonInstalls.map((call) => call.body.name))].sort(), [
+    'weblate.cleanup.blank',
+    'weblate.cleanup.generic',
+  ]);
+  assert.equal(componentCreates[3]?.body.check_flags, 'icu-message-format, auto-safe-html');
 });
 
 test('live configure relinks helpers-i18n, then deletes only legacy MetaBoost components', async () => {
