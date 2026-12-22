@@ -1,19 +1,19 @@
 {
   "password": {
-    "required": "Password is required",
-    "minLength": "Password must be at least {min} characters",
-    "maxLength": "Password must be no more than {max} characters",
-    "requirements": "Use at least 8 characters and include a mix of letters, numbers, and symbols"
+    "required": "La password è obbligatoria",
+    "minLength": "La password deve contenere almeno {min} caratteri",
+    "maxLength": "La password non deve superare {max} caratteri",
+    "requirements": "Usa almeno 8 caratteri e includi un mix di lettere, numeri e simboli"
   },
   "email": {
-    "verifySubject": "Verify your email — {brand}",
-    "verifyText": "You are verifying an account with {brand}. Open this link: {link}",
-    "verifyHtml": "<p>You are verifying an account with <strong>{brand}</strong>.</p><p>Please <a href=\"{link}\">verify your email</a>.</p>",
-    "resetSubject": "Reset your password — {brand}",
-    "resetText": "You requested a password reset for {brand}. Open this link: {link}",
-    "resetHtml": "<p>You requested a password reset for <strong>{brand}</strong>.</p><p><a href=\"{link}\">Reset your password</a>.</p>",
-    "confirmEmailChangeSubject": "Confirm your new email — {brand}",
-    "confirmEmailChangeText": "Confirm your new email address for {brand} by opening this link: {link}",
-    "confirmEmailChangeHtml": "<p>Confirm your new email for <strong>{brand}</strong>.</p><p><a href=\"{link}\">Confirm your new email</a>.</p>"
+    "verifySubject": "Verifica la tua email — {brand}",
+    "verifyText": "Stai verificando un account su {brand}. Apri questo link: {link}",
+    "verifyHtml": "<p>Stai verificando un account su <strong>{brand}</strong>.</p><p>Ti chiediamo di <a href=\"{link}\">verificare la tua email</a>.</p>",
+    "resetSubject": "Reimposta la password — {brand}",
+    "resetText": "Hai richiesto di reimpostare la password per {brand}. Apri questo link: {link}",
+    "resetHtml": "<p>Hai richiesto di reimpostare la password per <strong>{brand}</strong>.</p><p><a href=\"{link}\">Reimposta la password</a>.</p>",
+    "confirmEmailChangeSubject": "Conferma la nuova email — {brand}",
+    "confirmEmailChangeText": "Conferma il nuovo indirizzo email per {brand} aprendo questo link: {link}",
+    "confirmEmailChangeHtml": "<p>Conferma la nuova email per <strong>{brand}</strong>.</p><p><a href=\"{link}\">Conferma la nuova email</a>.</p>"
   }
 }
