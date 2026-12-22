@@ -73,6 +73,7 @@ export {
   BUCKET_ADMIN_INVITATION_TOKEN_BYTES,
 } from './invitation/constants.js';
 export { ALL_AVAILABLE_LOCALES, DEFAULT_LOCALE, type Locale } from './locale/constants.js';
+export { matchSupportedLocale } from './locale/matchSupportedLocale.js';
 export {
   DEFAULT_BUCKET_PREFERRED_CURRENCY,
   DEFAULT_PUBLIC_BOOST_DISPLAY_MINIMUM_MINOR,

@@ -5,7 +5,27 @@
  */
 
 /** All locales that have (or can have) originals/compiled messages. Same for all apps and backend. */
-export const ALL_AVAILABLE_LOCALES = ['en-US', 'es'] as const;
+export const ALL_AVAILABLE_LOCALES = [
+  'en-US',
+  'es',
+  'fr',
+  'el-GR',
+  'da',
+  'de',
+  'ia',
+  'it',
+  'ja',
+  'lt',
+  'nb',
+  'nl',
+  'oc',
+  'pt',
+  'pt-BR',
+  'ru',
+  'sv',
+  'ta',
+  'tr',
+] as const;
 
 export type Locale = (typeof ALL_AVAILABLE_LOCALES)[number];
 

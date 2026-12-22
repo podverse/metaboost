@@ -62,6 +62,12 @@ There is **no built-in auto-translate**. Translations for non–en-US locales ca
 
 Locale list and default are defined once in **`packages/helpers/src/locale/constants.ts`** (`ALL_AVAILABLE_LOCALES`, `DEFAULT_LOCALE`, `Locale`). Web and management-web import from `@metaboost/helpers`; backend (helpers-i18n) re-exports from helpers. Runtime behavior is filtered by env vars `DEFAULT_LOCALE` and `SUPPORTED_LOCALES`.
 
+### Supported locales
+
+`en-US`, `es`, `fr`, `el-GR`, `da`, `de`, `ia`, `it`, `ja`, `lt`, `nb`, `nl`, `oc`, `pt`, `pt-BR`, `ru`, `sv`, `ta`, `tr`.
+
+New-locale catalogs start as English stubs until that locale is translated. Requested tags are matched with `matchSupportedLocale` in `@metaboost/helpers`: case-insensitive, `_` becomes `-`, exact `pt-BR` wins over base `pt`, `el` and `el-GR` resolve to `el-GR`, and `nb-NO` / `nb_NO` resolve to `nb`.
+
 ### Sync points (all locations to update when adding a locale or changing default/supported)
 
 | Purpose                                   | File                                                                                                                                                              |
