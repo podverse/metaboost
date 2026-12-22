@@ -9,6 +9,7 @@ import {
   isRecord,
   joinUrl,
   listPaginatedResults,
+  pollTask,
   weblateDeleteAllow404,
   weblateGetAllow404,
   weblateJson,
@@ -511,6 +512,10 @@ function verifyComponent(payload, component, project) {
         `${component.slug} vcs is ${JSON.stringify(vcs)}, expected "github" or "github-app"`
       );
     }
+    const linked = emptyToString(payload.linked_component).replace(/\/+$/, '');
+    if (linked !== '') {
+      throw new Error(`${component.slug} is linked to ${linked}, expected the GitHub parent`);
+    }
   } else {
     const repo = emptyToString(payload.repo);
     const linked = emptyToString(payload.linked_component).replace(/\/+$/, '');
@@ -578,6 +583,89 @@ async function ensureProject(config, workspace, fetchImpl, log) {
 
 async function unlockCatalogComponent(componentUrl, config, fetchImpl, log) {
   await setLock(joinUrl(componentUrl, '/lock/'), false, config, fetchImpl, log);
+}
+
+function catalogComponentUrl(config, slug) {
+  return joinUrl(
+    config.url,
+    `/api/components/${encodeURIComponent(config.project)}/${encodeURIComponent(slug)}/`
+  );
+}
+
+function linkedComponentSlug(payload) {
+  if (!isRecord(payload)) {
+    return '';
+  }
+  const linked = emptyToString(payload.linked_component).replace(/\/+$/, '');
+  if (linked === '') {
+    return '';
+  }
+  const parts = linked.split('/');
+  return parts[parts.length - 1] ?? '';
+}
+
+async function pullRepository(componentUrl, config, fetchImpl, log) {
+  log('Pulling Weblate repository from develop');
+  const pulled = await weblateJson(joinUrl(componentUrl, '/repository/'), {
+    ...apiOptions(config, fetchImpl, log),
+    method: 'POST',
+    json: { operation: 'pull' },
+  });
+  if (isRecord(pulled.payload) && typeof pulled.payload.task_url === 'string') {
+    await pollTask(pulled.payload.task_url, config.token, fetchImpl);
+  }
+  if (isRecord(pulled.payload) && pulled.payload.result === false) {
+    throw new Error('Weblate repository pull failed');
+  }
+}
+
+async function deleteIncompleteShared(config, fetchImpl, log) {
+  if (config.project !== DEFAULT_WEBLATE_PROJECT) {
+    throw new Error(
+      `Refusing to delete Weblate components outside project ${DEFAULT_WEBLATE_PROJECT}`
+    );
+  }
+  const sharedUrl = catalogComponentUrl(config, 'shared');
+  if (!sharedUrl.includes('/api/components/metaboost/shared/')) {
+    throw new Error(`Refusing to delete Weblate component at ${sharedUrl}`);
+  }
+  log('Removing incomplete component shared linked to web');
+  await unlockCatalogComponent(sharedUrl, config, fetchImpl, log);
+  await weblateDeleteAllow404(sharedUrl, apiOptions(config, fetchImpl, log));
+  const remaining = await getComponentAllow404(sharedUrl, config, fetchImpl, log);
+  if (remaining !== undefined) {
+    throw new Error('Incomplete component shared is still present after delete');
+  }
+}
+
+async function migrateLegacyWebParent(config, fetchImpl, log) {
+  const webUrl = catalogComponentUrl(config, 'web');
+  const web = await getComponentAllow404(webUrl, config, fetchImpl, log);
+  if (web === undefined) {
+    return;
+  }
+  await pullRepository(webUrl, config, fetchImpl, log);
+  const sharedUrl = catalogComponentUrl(config, 'shared');
+  const shared = await getComponentAllow404(sharedUrl, config, fetchImpl, log);
+  if (shared !== undefined) {
+    const linked = linkedComponentSlug(shared);
+    if (linked === 'web') {
+      await deleteIncompleteShared(config, fetchImpl, log);
+    } else {
+      throw new Error('Component web still exists beside shared');
+    }
+  }
+  log('Renaming component web to shared');
+  const existingVcs = isRecord(web) && typeof web.vcs === 'string' ? web.vcs : undefined;
+  await weblateJson(webUrl, {
+    ...apiOptions(config, fetchImpl, log),
+    method: 'PATCH',
+    json: {
+      ...componentPatchPayload(componentBySlug('shared'), existingVcs, config.project),
+      slug: 'shared',
+    },
+  });
+  await waitForExisting(sharedUrl, 'shared', config, fetchImpl, log);
 }
 
 async function createSharedComponent(config, fetchImpl, componentUrl, log) {
@@ -764,8 +852,14 @@ export async function configureWeblate(options = {}) {
   const log = createSafeLog(options.log ?? defaultLog, config.token);
   log(`Configuring Weblate project ${config.project} at ${config.url}`);
   await ensureProject(config, workspace, fetchImpl, log);
+  await migrateLegacyWebParent(config, fetchImpl, log);
   for (const component of COMPONENTS) {
     await ensureComponent(config, fetchImpl, component, log);
+  }
+  const sharedUrl = catalogComponentUrl(config, 'shared');
+  const shared = await getComponentAllow404(sharedUrl, config, fetchImpl, log);
+  if (shared !== undefined) {
+    await pullRepository(sharedUrl, config, fetchImpl, log);
   }
   await retireLegacyComponents(config, fetchImpl, log);
   return plan;
@@ -789,6 +883,8 @@ async function main() {
       for (const component of plan.components) {
         console.info(`- ${component.name} (${component.slug}): ${component.filemask}`);
       }
+      console.info('- pull the Weblate clone of develop before updating templates');
+      console.info('- rename component web to shared when web is still the GitHub parent');
       for (const slug of plan.retire) {
         console.info(`- delete legacy component ${slug} from project ${plan.project}`);
       }
