@@ -18,8 +18,10 @@ Catalog JSON uses 2-space indentation and a trailing newline.
 - **`npm run i18n:compile`** — For web, management-web, and **helpers-i18n**: merge originals with sparse overrides and write `compiled/` only. Compile does not rewrite `overrides/`. Run after changing originals or overrides.
 - **`npm run i18n:validate`** — Check that every `originals/<locale>.json` has the same keys **and key order** as `en-US`; every originals file has no empty values; `overrides/<locale>.json` exists for each non–en-US locale (`{}` is valid); extra override keys, empty override strings, and non-string leaves are rejected; `{placeholder}` and ICU parity hold against `en-US`. Validates web, management-web, and helpers-i18n. Run in CI and locally before committing i18n changes.
 - **`npm run i18n:status`** — Report per locale, across web, management-web, and helpers-i18n: total keys, human-verified count (leaf keys in `overrides/`), needs-review count (keys served from `originals/` only), and verified percentage. `en-US` is the 100% baseline. Supports `--by-component` and `--json`.
+- **`npm run i18n:weblate:configure`** — Create or update Hosted Weblate project `metaboost` in the MetaBoost Libre workspace and add components `web`, `management-web`, and `helpers-i18n`. `--dry-run` works without a token. A live run is operator-only.
+- **`npm run i18n:weblate:seed`** — Upload each component's `originals/<locale>.json` as fuzzy drafts with `conflicts=ignore`. Supports `--dry-run`, `--component`, and `--locale`. A live run is operator-only.
 
-Weblate configure and seed commands land later on this same branch. Do not add those commands yet.
+MetaBoost uses a separate Libre workspace and project `metaboost`. Do not add MetaBoost to the Podverse workspace or to project `podverse`. `WEBLATE_WORKSPACE` is the MetaBoost workspace UUID and is not a secret. Live commands prompt for `WEBLATE_API_TOKEN` with hidden input when it is unset. Do not paste the token into chat or onto a command.
 
 ## Adding or changing keys
 
@@ -102,6 +104,10 @@ contain only `RUNTIME_CONFIG_URL`.
 `scripts/i18n/validate.mjs`, or the root `package.json`. It runs `npm run i18n:validate`.
 Sync and compile stay local: `npm run i18n:sync`, then `npm run i18n:compile`. Compiled catalogs
 stay gitignored.
+
+`.github/workflows/weblate-seed.yml` seeds Hosted Weblate on `workflow_dispatch` and on pushes to
+`develop` that touch `**/i18n/originals/*.json`. It skips cleanly when `WEBLATE_API_TOKEN` is
+unset. Live configure and seed stay operator-only.
 
 ## Quick checklist when you add or change strings
 

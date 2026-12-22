@@ -1,0 +1,118 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+
+import { seedOriginals, seedUploadUrl, weblateLanguageCode } from './seed-originals.mjs';
+
+const TOKEN = 'wlu_seed_token_do_not_print';
+
+test('weblateLanguageCode maps catalog locales onto Hosted Weblate language codes', () => {
+  assert.equal(weblateLanguageCode('es'), 'es');
+  assert.equal(weblateLanguageCode('pt-BR'), 'pt_BR');
+  assert.equal(weblateLanguageCode('el-GR'), 'el');
+  assert.equal(weblateLanguageCode('en-US'), 'en_US');
+});
+
+test('seedUploadUrl uses the mapped Weblate language code', () => {
+  const config = { url: 'https://hosted.weblate.org', project: 'metaboost' };
+  assert.equal(
+    seedUploadUrl(config, 'web', 'el-GR'),
+    'https://hosted.weblate.org/api/translations/metaboost/web/el/file/'
+  );
+  assert.equal(
+    seedUploadUrl(config, 'management-web', 'pt-BR'),
+    'https://hosted.weblate.org/api/translations/metaboost/management-web/pt_BR/file/'
+  );
+});
+
+test('seed dry-run lists targets without a token and skips en-US', async () => {
+  const targets = await seedOriginals({
+    dryRun: true,
+    component: 'web',
+    locale: 'es',
+    env: {},
+    stdinIsTTY: false,
+  });
+  assert.equal(targets.length, 1);
+  assert.equal(targets[0]?.component, 'web');
+  assert.equal(targets[0]?.locale, 'es');
+
+  const skipped = await seedOriginals({
+    dryRun: true,
+    component: 'helpers-i18n',
+    locale: 'en-US',
+    env: {},
+    stdinIsTTY: false,
+  });
+  assert.equal(skipped.length, 0);
+});
+
+test('live seed refuses a missing token when stdin is not a TTY', async () => {
+  await assert.rejects(
+    () =>
+      seedOriginals({
+        component: 'web',
+        locale: 'es',
+        env: {},
+        stdinIsTTY: false,
+      }),
+    { message: 'WEBLATE_API_TOKEN is unset' }
+  );
+});
+
+test('seed uploads fuzzy drafts with conflicts=ignore', async () => {
+  let conflicts;
+  let method;
+  let uploadUrl;
+  const fetchImpl = async (input, init) => {
+    const url = String(input);
+    if (url.includes('/api/tasks/')) {
+      return new Response(JSON.stringify({ completed: true, result: { result: true } }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+    uploadUrl = url;
+    const body = init?.body;
+    if (body instanceof FormData) {
+      const conflictsValue = body.get('conflicts');
+      const methodValue = body.get('method');
+      conflicts = typeof conflictsValue === 'string' ? conflictsValue : undefined;
+      method = typeof methodValue === 'string' ? methodValue : undefined;
+    }
+    return new Response(
+      JSON.stringify({ task_url: 'https://hosted.weblate.org/api/tasks/seed/' }),
+      {
+        status: 202,
+        headers: { 'Content-Type': 'application/json' },
+      }
+    );
+  };
+  await seedOriginals({
+    component: 'web',
+    locale: 'el-GR',
+    env: { WEBLATE_API_TOKEN: TOKEN },
+    fetchImpl,
+  });
+  assert.equal(method, 'fuzzy');
+  assert.equal(conflicts, 'ignore');
+  assert.equal(uploadUrl, 'https://hosted.weblate.org/api/translations/metaboost/web/el/file/');
+});
+
+test('seed redacts the token from upload failures', async () => {
+  const fetchImpl = async () => new Response(`upload failed for ${TOKEN}`, { status: 500 });
+  await assert.rejects(
+    () =>
+      seedOriginals({
+        component: 'web',
+        locale: 'es',
+        env: { WEBLATE_API_TOKEN: TOKEN },
+        fetchImpl,
+      }),
+    (error) => {
+      assert.equal(error instanceof Error, true);
+      assert.match(error.message, /\[redacted\]/);
+      assert.equal(error.message.includes(TOKEN), false);
+      return true;
+    }
+  );
+});
