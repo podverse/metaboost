@@ -1,5 +1,10 @@
+import {
+  parseBucketRolesEnvelope,
+  parseCustomBucketRoleEnvelope,
+  parseVoid,
+} from '../parseJson.js';
 import type { ApiResponse } from '../request.js';
-import { request } from '../request.js';
+import { managementAuthOptions, mapOkData, request } from '../request.js';
 
 /** Predefined role item (id is everything|bucket_full|read_everything|bucket_read). */
 export type PredefinedBucketRoleItem = {
@@ -47,24 +52,34 @@ export type UpdateBucketRoleBody = {
 export async function listBucketRoles(
   baseUrl: string,
   bucketId: string,
-  token?: string | null
+  token?: string | null,
+  cookieHeader?: string
 ): Promise<ApiResponse<{ roles: BucketRoleItem[] }>> {
-  return request<{ roles: BucketRoleItem[] }>(baseUrl, `/buckets/${bucketId}/roles`, {
-    token: token ?? undefined,
-  });
+  return mapOkData(
+    await request(
+      baseUrl,
+      `/buckets/${bucketId}/roles`,
+      managementAuthOptions(token, cookieHeader)
+    ),
+    parseBucketRolesEnvelope
+  );
 }
 
 export async function createBucketRole(
   baseUrl: string,
   bucketId: string,
   body: CreateBucketRoleBody,
-  token?: string | null
+  token?: string | null,
+  cookieHeader?: string
 ): Promise<ApiResponse<{ role: CustomBucketRoleItem }>> {
-  return request<{ role: CustomBucketRoleItem }>(baseUrl, `/buckets/${bucketId}/roles`, {
-    method: 'POST',
-    body: JSON.stringify(body),
-    token: token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, `/buckets/${bucketId}/roles`, {
+      method: 'POST',
+      body: JSON.stringify(body),
+      ...managementAuthOptions(token, cookieHeader),
+    }),
+    parseCustomBucketRoleEnvelope
+  );
 }
 
 export async function updateBucketRole(
@@ -72,13 +87,17 @@ export async function updateBucketRole(
   bucketId: string,
   roleId: string,
   body: UpdateBucketRoleBody,
-  token?: string | null
+  token?: string | null,
+  cookieHeader?: string
 ): Promise<ApiResponse<{ role: CustomBucketRoleItem }>> {
-  return request<{ role: CustomBucketRoleItem }>(baseUrl, `/buckets/${bucketId}/roles/${roleId}`, {
-    method: 'PATCH',
-    body: JSON.stringify(body),
-    token: token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, `/buckets/${bucketId}/roles/${roleId}`, {
+      method: 'PATCH',
+      body: JSON.stringify(body),
+      ...managementAuthOptions(token, cookieHeader),
+    }),
+    parseCustomBucketRoleEnvelope
+  );
 }
 
 export async function deleteBucketRole(
@@ -87,8 +106,11 @@ export async function deleteBucketRole(
   roleId: string,
   token?: string | null
 ): Promise<ApiResponse<void>> {
-  return request<void>(baseUrl, `/buckets/${bucketId}/roles/${roleId}`, {
-    method: 'DELETE',
-    token: token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, `/buckets/${bucketId}/roles/${roleId}`, {
+      method: 'DELETE',
+      token: token ?? undefined,
+    }),
+    parseVoid
+  );
 }

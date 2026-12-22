@@ -1,6 +1,8 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 
+import { managementWebAuth } from '@metaboost/helpers-requests';
+
 import { getServerManagementApiBaseUrl } from './config/env';
 import { fetchManagementWebRuntimeConfigFromSidecar } from './config/runtime-config.server';
 import { hasRuntimeConfig, setRuntimeConfig } from './config/runtime-config-store';
@@ -81,24 +83,16 @@ async function trySessionRestore(request: NextRequest): Promise<{
     };
   }
 
-  const meRes = await fetch(`${baseUrl}/auth/me`, {
-    headers: { Cookie: cookieHeader },
-    cache: 'no-store',
-  });
+  const meRes = await managementWebAuth.me(baseUrl, undefined, cookieHeader);
   if (meRes.status === 200) {
-    try {
-      const meBody = await meRes.json();
-      const authUser = parseManagementMeEnvelope(meBody);
-      if (authUser !== null) {
-        return {
-          response: nextResponseWithAuthUser(request, authUser),
-          hasRestoredSession: false,
-          sessionInvalidated: false,
-          authUser,
-        };
-      }
-    } catch {
-      // If me JSON cannot be parsed, continue with normal session handling.
+    const authUser = parseManagementMeEnvelope(meRes.data);
+    if (authUser !== null) {
+      return {
+        response: nextResponseWithAuthUser(request, authUser),
+        hasRestoredSession: false,
+        sessionInvalidated: false,
+        authUser,
+      };
     }
     const res = nextWithoutInboundAuthUser(request);
     appendClearSessionCookies(res);
@@ -120,26 +114,14 @@ async function trySessionRestore(request: NextRequest): Promise<{
     };
   }
 
-  const refreshRes = await fetch(`${baseUrl}/auth/refresh`, {
-    method: 'POST',
-    headers: { Cookie: cookieHeader },
-    cache: 'no-store',
-  });
+  const refreshRes = await managementWebAuth.refresh(baseUrl, cookieHeader);
   if (refreshRes.status !== 200) {
     const res = nextWithoutInboundAuthUser(request);
     appendClearSessionCookies(res);
     return { response: res, hasRestoredSession: false, sessionInvalidated: true, authUser: null };
   }
 
-  let body: unknown;
-  try {
-    body = await refreshRes.json();
-  } catch {
-    const res = nextWithoutInboundAuthUser(request);
-    appendClearSessionCookies(res);
-    return { response: res, hasRestoredSession: false, sessionInvalidated: true, authUser: null };
-  }
-  const authUser = parseManagementMeEnvelope(body);
+  const authUser = parseManagementMeEnvelope(refreshRes.data);
   if (authUser === null) {
     const res = nextWithoutInboundAuthUser(request);
     appendClearSessionCookies(res);

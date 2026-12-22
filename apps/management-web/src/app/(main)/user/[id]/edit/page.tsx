@@ -6,7 +6,7 @@ import {
   membershipTierFromStoredValue,
   toDateTimeLocalValue,
 } from '@metaboost/helpers';
-import { request } from '@metaboost/helpers-requests';
+import { managementWebUsers } from '@metaboost/helpers-requests';
 import type { BreadcrumbItem } from '@metaboost/ui';
 import { Breadcrumbs, ContentPageLayout } from '@metaboost/ui';
 
@@ -32,14 +32,9 @@ async function fetchUser(id: string): Promise<{ user: MainAppUser } | null> {
   const cookieHeader = await getCookieHeader();
   const baseUrl = getServerManagementApiBaseUrl();
   try {
-    const res = await request(baseUrl, `/users/${id}`, {
-      headers: { Cookie: cookieHeader },
-      cache: 'no-store',
-    });
+    const res = await managementWebUsers.getUser(baseUrl, id, undefined, cookieHeader);
     if (!res.ok || res.data === undefined) return null;
-    const data = res.data as { user?: MainAppUser };
-    if (data.user === undefined) return null;
-    return { user: data.user };
+    return { user: res.data.user };
   } catch {
     return null;
   }

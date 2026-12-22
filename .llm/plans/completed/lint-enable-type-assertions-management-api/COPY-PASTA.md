@@ -1,11 +1,11 @@
-# Type assertions: MetaBoost API
+# Type assertions: MetaBoost management API
 
-- [ ] **01 — Enable type-assertion lint for the API**
+- [x] **01 — Enable type-assertion lint for the management API**
 
 **Cursor model:** Cursor Grok 4.7 · **Reasoning:** high
 
 ```
-Read `.llm/plans/active/lint-enable-type-assertions-api/00-SUMMARY.md` and `.llm/plans/active/lint-enable-type-assertions-api/01-enable.md`, then do that work.
+Read `.llm/plans/completed/lint-enable-type-assertions-management-api/00-SUMMARY.md` and `.llm/plans/completed/lint-enable-type-assertions-management-api/01-enable.md`, then do that work.
 
 This directory is one pull request. Do not combine it with another `lint-` plan directory.
 

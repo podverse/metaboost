@@ -3,7 +3,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { resolveReturnUrlFromQuery } from '@metaboost/helpers';
 import type { ManagementBucket } from '@metaboost/helpers-requests';
-import { request } from '@metaboost/helpers-requests';
+import { managementWebBucketRoles, managementWebBuckets } from '@metaboost/helpers-requests';
 import { PageHeader } from '@metaboost/ui';
 
 import { getServerManagementApiBaseUrl } from '../../../../../../../config/env';
@@ -16,13 +16,9 @@ import { BucketRoleFormClient } from '../BucketRoleFormClient';
 async function fetchBucket(id: string): Promise<ManagementBucket | null> {
   const cookieHeader = await getCookieHeader();
   const baseUrl = getServerManagementApiBaseUrl();
-  const res = await request(baseUrl, `/buckets/${id}`, {
-    headers: { Cookie: cookieHeader },
-    cache: 'no-store',
-  });
+  const res = await managementWebBuckets.getBucket(baseUrl, id, undefined, cookieHeader);
   if (!res.ok || res.data === undefined) return null;
-  const data = res.data as { bucket?: ManagementBucket };
-  return data.bucket ?? null;
+  return res.data.bucket;
 }
 
 export default async function NewBucketRolePage({
@@ -76,17 +72,15 @@ export default async function NewBucketRolePage({
     'use server';
     const cookieHeader = await getCookieHeader();
     const baseUrl = getServerManagementApiBaseUrl();
-    const res = await request(baseUrl, `/buckets/${bucketId}/roles`, {
-      method: 'POST',
-      body: JSON.stringify(payload),
-      headers: { Cookie: cookieHeader },
-    });
+    const res = await managementWebBucketRoles.createBucketRole(
+      baseUrl,
+      bucketId,
+      payload,
+      undefined,
+      cookieHeader
+    );
     if (!res.ok) {
-      throw new Error(
-        res.error !== undefined && typeof res.error.message === 'string'
-          ? res.error.message
-          : 'Failed to create role'
-      );
+      throw new Error(res.error.message !== '' ? res.error.message : 'Failed to create role');
     }
   }
 

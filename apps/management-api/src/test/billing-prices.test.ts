@@ -8,7 +8,9 @@ import { CRUD_BITS } from '@metaboost/helpers';
 import { appDataSourceRead } from '@metaboost/orm';
 
 import { config } from '../config/index.js';
+import { isRecord } from '../lib/requestFields.js';
 import { createManagementLoginAgent } from './helpers/login-agent.js';
+import { readQueryRows } from './helpers/responseBody.js';
 import {
   createManagementApiTestAppWithSuperAdmin,
   destroyManagementApiTestDataSources,
@@ -97,11 +99,18 @@ describe('management-api billing-prices', () => {
 
     it('returns windows with status for billing reader', async () => {
       const res = await billingReaderAgent.get(`${API}/billing-prices/windows`).expect(200);
-      expect(res.body.data.defaultCurrency).toBe('USD');
-      expect(Array.isArray(res.body.data.windows)).toBe(true);
-      expect(res.body.data.windows.length).toBeGreaterThanOrEqual(2);
-      const first = res.body.data.windows[0] as { status?: string };
-      expect(['active', 'scheduled', 'historical']).toContain(first?.status);
+      const body: unknown = res.body;
+      const data = isRecord(body) ? body.data : undefined;
+      expect(isRecord(data) ? data.defaultCurrency : undefined).toBe('USD');
+      const windows = isRecord(data) ? data.windows : undefined;
+      expect(Array.isArray(windows)).toBe(true);
+      if (!Array.isArray(windows)) {
+        throw new Error('expected windows array');
+      }
+      expect(windows.length).toBeGreaterThanOrEqual(2);
+      const first = windows[0];
+      const status = isRecord(first) ? first.status : undefined;
+      expect(['active', 'scheduled', 'historical']).toContain(status);
     });
   });
 
@@ -169,11 +178,15 @@ describe('management-api billing-prices', () => {
         .expect(201);
       expect(res.body.data.newPriceId).toEqual(expect.any(Number));
 
-      const auditRows = (await appDataSourceRead.query(
+      const body: unknown = res.body;
+      const data = isRecord(body) ? body.data : undefined;
+      const newPriceId = isRecord(data) ? data.newPriceId : undefined;
+      const auditRaw: unknown = await appDataSourceRead.query(
         `SELECT COUNT(*)::int AS c FROM billing_price_change_audit WHERE billing_price_id = $1`,
-        [res.body.data.newPriceId]
-      )) as Array<{ c: number }>;
-      expect(auditRows[0]?.c).toBeGreaterThanOrEqual(1);
+        [newPriceId]
+      );
+      const auditCount = readQueryRows(auditRaw)[0]?.c;
+      expect(typeof auditCount === 'number' && auditCount >= 1).toBe(true);
     });
   });
 

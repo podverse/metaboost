@@ -15,6 +15,11 @@ import {
 
 import { config } from '../config/index.js';
 import { createManagementLoginAgent } from './helpers/login-agent.js';
+import {
+  readBodyRecordArray,
+  readMessageBodies,
+  readNestedBodyString,
+} from './helpers/responseBody.js';
 import { retryTransientNetwork } from './helpers/retry-transient-network.js';
 import {
   createManagementApiTestAppWithSuperAdmin,
@@ -224,7 +229,7 @@ describe('management-api buckets and messages', () => {
           isPublic: true,
         })
         .expect(201);
-      const parentBucketId = parentRes.body.bucket.id as string;
+      const parentBucketId = readNestedBodyString(parentRes.body, 'bucket', 'id');
       await superAdminAgent
         .patch(`${API}/buckets/${parentBucketId}`)
         .send({ messageBodyMaxLength: 150 })
@@ -274,7 +279,7 @@ describe('management-api buckets and messages', () => {
         ownerId: ownerUserId,
         name: 'Private Child Bucket',
         isPublic: false,
-        parentBucketId: parentRes.body.bucket.id as string,
+        parentBucketId: readNestedBodyString(parentRes.body, 'bucket', 'id'),
       });
 
       await superAdminAgent
@@ -448,7 +453,7 @@ describe('management-api buckets and messages', () => {
         .expect(200);
       expect(res.body).toHaveProperty('messages');
       expect(Array.isArray(res.body.messages)).toBe(true);
-      const hasStream = (res.body.messages as Array<{ id: string; action?: string }>).some(
+      const hasStream = readBodyRecordArray(res.body, 'messages').some(
         (message) => message.id === streamMessageId || message.action === 'stream'
       );
       expect(hasStream).toBe(false);
@@ -514,9 +519,7 @@ describe('management-api buckets and messages', () => {
       const baselineRes = await superAdminAgent
         .get(`${API}/buckets/${leaf.id}/messages`)
         .expect(200);
-      const baselineBodies = (baselineRes.body.messages as Array<{ body: string | null }>).map(
-        (message) => message.body
-      );
+      const baselineBodies = readMessageBodies(baselineRes.body);
       expect(baselineBodies).toContain(highBody);
       expect(baselineBodies).not.toContain(lowBody);
       expect(baselineBodies).not.toContain(nullBody);
@@ -637,40 +640,30 @@ describe('management-api buckets and messages', () => {
       const networkRecentRes = await superAdminAgent
         .get(`${API}/buckets/${network.id}/messages`)
         .expect(200);
-      const networkRecentBodies = (networkRecentRes.body.messages as Array<{ body: string }>).map(
-        (message) => message.body
-      );
+      const networkRecentBodies = readMessageBodies(networkRecentRes.body);
       expect(networkRecentBodies).toEqual([itemBody, channelBody]);
       expect(networkRecentBodies).not.toContain(directNetworkBody);
 
       const networkOldestRes = await superAdminAgent
         .get(`${API}/buckets/${network.id}/messages?sort=oldest`)
         .expect(200);
-      const networkOldestBodies = (networkOldestRes.body.messages as Array<{ body: string }>).map(
-        (message) => message.body
-      );
+      const networkOldestBodies = readMessageBodies(networkOldestRes.body);
       expect(networkOldestBodies).toEqual([channelBody, itemBody]);
 
       const channelRes = await superAdminAgent
         .get(`${API}/buckets/${channel.id}/messages`)
         .expect(200);
-      const channelBodies = (channelRes.body.messages as Array<{ body: string }>).map(
-        (message) => message.body
-      );
+      const channelBodies = readMessageBodies(channelRes.body);
       expect(channelBodies).toEqual([itemBody, channelBody]);
 
       const channelOldestRes = await superAdminAgent
         .get(`${API}/buckets/${channel.id}/messages?sort=oldest`)
         .expect(200);
-      const channelOldestBodies = (channelOldestRes.body.messages as Array<{ body: string }>).map(
-        (message) => message.body
-      );
+      const channelOldestBodies = readMessageBodies(channelOldestRes.body);
       expect(channelOldestBodies).toEqual([channelBody, itemBody]);
 
       const itemRes = await superAdminAgent.get(`${API}/buckets/${item.id}/messages`).expect(200);
-      const itemBodies = (itemRes.body.messages as Array<{ body: string }>).map(
-        (message) => message.body
-      );
+      const itemBodies = readMessageBodies(itemRes.body);
       expect(itemBodies).toContain(itemBody);
       expect(itemBodies).not.toContain(channelBody);
     });
@@ -727,25 +720,19 @@ describe('management-api buckets and messages', () => {
       });
 
       const rootRes = await superAdminAgent.get(`${API}/buckets/${mbRoot.id}/messages`).expect(200);
-      const rootBodies = (rootRes.body.messages as Array<{ body: string }>).map(
-        (message) => message.body
-      );
+      const rootBodies = readMessageBodies(rootRes.body);
       expect(rootBodies).toContain(rootBody);
       expect(rootBodies).not.toContain(midBody);
       expect(rootBodies).not.toContain(leafBody);
 
       const midRes = await superAdminAgent.get(`${API}/buckets/${mbMid.id}/messages`).expect(200);
-      const midBodies = (midRes.body.messages as Array<{ body: string }>).map(
-        (message) => message.body
-      );
+      const midBodies = readMessageBodies(midRes.body);
       expect(midBodies).toContain(midBody);
       expect(midBodies).not.toContain(rootBody);
       expect(midBodies).not.toContain(leafBody);
 
       const leafRes = await superAdminAgent.get(`${API}/buckets/${mbLeaf.id}/messages`).expect(200);
-      const leafBodies = (leafRes.body.messages as Array<{ body: string }>).map(
-        (message) => message.body
-      );
+      const leafBodies = readMessageBodies(leafRes.body);
       expect(leafBodies).toContain(leafBody);
       expect(leafBodies).not.toContain(rootBody);
       expect(leafBodies).not.toContain(midBody);

@@ -1,4 +1,3 @@
-import type { Request } from 'express';
 import { describe, expect, it, vi } from 'vitest';
 
 import { AppRegistryService } from '../appRegistry/AppRegistryService.js';
@@ -18,14 +17,20 @@ function makeRequest(
   authorizationHeader: string | undefined,
   originalUrl: string,
   rawBody: string
-): Request {
+): {
+  headers: { authorization?: string };
+  method: string;
+  originalUrl: string;
+  url: string;
+  rawBody: Buffer;
+} {
   return {
     headers: authorizationHeader === undefined ? {} : { authorization: authorizationHeader },
     method: 'POST',
     originalUrl,
     url: originalUrl,
     rawBody: Buffer.from(rawBody, 'utf8'),
-  } as Request;
+  };
 }
 
 function makeRegistry(): AppRegistryService {
@@ -51,12 +56,12 @@ describe('parseAppAssertionToken', () => {
 
 describe('requestPathname', () => {
   it('strips query string and preserves leading slash', () => {
-    const req = { originalUrl: '/v1/messages?sort=desc', url: '/fallback' } as Request;
+    const req = { originalUrl: '/v1/messages?sort=desc', url: '/fallback' };
     expect(requestPathname(req)).toBe('/v1/messages');
   });
 
   it('adds leading slash when original path does not include one', () => {
-    const req = { originalUrl: 'v2/messages', url: 'v2/messages' } as Request;
+    const req = { originalUrl: 'v2/messages', url: 'v2/messages' };
     expect(requestPathname(req)).toBe('/v2/messages');
   });
 });

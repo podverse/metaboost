@@ -10,13 +10,47 @@ type E2ETermsVersion = {
   status: 'draft' | 'upcoming' | 'current' | 'deprecated';
 };
 
+function isTermsVersionStatus(value: unknown): value is E2ETermsVersion['status'] {
+  return value === 'draft' || value === 'upcoming' || value === 'current' || value === 'deprecated';
+}
+
+function parseTermsVersion(value: unknown): E2ETermsVersion | undefined {
+  if (typeof value !== 'object' || value === null) {
+    return undefined;
+  }
+  if (!('id' in value) || typeof value.id !== 'string') {
+    return undefined;
+  }
+  if (!('versionKey' in value) || typeof value.versionKey !== 'string') {
+    return undefined;
+  }
+  if (!('status' in value) || !isTermsVersionStatus(value.status)) {
+    return undefined;
+  }
+  return { id: value.id, versionKey: value.versionKey, status: value.status };
+}
+
 async function listTermsVersions(
   page: import('@playwright/test').Page
 ): Promise<E2ETermsVersion[]> {
   const response = await page.request.get('/api/management/v1/terms-versions');
   expect(response.ok()).toBeTruthy();
-  const payload = (await response.json()) as { termsVersions?: E2ETermsVersion[] };
-  return payload.termsVersions ?? [];
+  const payload: unknown = await response.json();
+  if (typeof payload !== 'object' || payload === null || !('termsVersions' in payload)) {
+    return [];
+  }
+  const termsVersions = payload.termsVersions;
+  if (!Array.isArray(termsVersions)) {
+    return [];
+  }
+  const parsed: E2ETermsVersion[] = [];
+  for (const item of termsVersions) {
+    const version = parseTermsVersion(item);
+    if (version !== undefined) {
+      parsed.push(version);
+    }
+  }
+  return parsed;
 }
 
 async function promoteUpcomingIfPresent(page: import('@playwright/test').Page): Promise<void> {

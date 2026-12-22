@@ -29,12 +29,12 @@ function ensureVapidConfigured(): boolean {
   return true;
 }
 
-/** Reads HTTP status from web-push send failures (single assertion for library error shape). */
+/** Reads HTTP status from web-push send failures. */
 function getWebPushErrorStatusCode(err: unknown): number | undefined {
   if (err === null || typeof err !== 'object' || !('statusCode' in err)) {
     return undefined;
   }
-  const status = (err as { statusCode: unknown }).statusCode;
+  const status = Reflect.get(err, 'statusCode');
   return typeof status === 'number' ? status : undefined;
 }
 
@@ -64,12 +64,7 @@ export async function sendWebPushForNewBucketMessage(input: {
     messageGuid: input.message.messageGuid,
   });
 
-  /* Intersection documents batch list API; root `@metaboost/orm` typings come from `dist` — run `npm run build -w @metaboost/orm` if your IDE still shows a stale surface. */
-  const subscriptionService =
-    UserWebPushSubscriptionService as typeof UserWebPushSubscriptionService & {
-      listByUserIds: (userIds: string[]) => Promise<UserWebPushSubscription[]>;
-    };
-  const subscriptions = await subscriptionService.listByUserIds(enabledUserIds);
+  const subscriptions = await UserWebPushSubscriptionService.listByUserIds(enabledUserIds);
   if (subscriptions.length === 0) {
     return;
   }

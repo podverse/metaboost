@@ -2,7 +2,7 @@ import { notFound, redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 
 import type { ManagementTermsVersion } from '@metaboost/helpers-requests';
-import { request } from '@metaboost/helpers-requests';
+import { managementWebTermsVersions } from '@metaboost/helpers-requests';
 import type { BreadcrumbItem } from '@metaboost/ui';
 import { Breadcrumbs, ContentPageLayout, Stack } from '@metaboost/ui';
 
@@ -24,15 +24,16 @@ async function fetchTermsVersion(id: string): Promise<ManagementTermsVersion | n
   const cookieHeader = await getCookieHeader();
   const baseUrl = getServerManagementApiBaseUrl();
   try {
-    const res = await request(baseUrl, `/terms-versions/${id}`, {
-      headers: { Cookie: cookieHeader },
-      cache: 'no-store',
-    });
+    const res = await managementWebTermsVersions.reqGetTermsVersion(
+      baseUrl,
+      id,
+      undefined,
+      cookieHeader
+    );
     if (!res.ok || res.data === undefined) {
       return null;
     }
-    const data = res.data as { termsVersion?: ManagementTermsVersion };
-    return data.termsVersion ?? null;
+    return res.data.termsVersion;
   } catch {
     return null;
   }

@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from 'react';
 
 import { bitmaskToFlags } from '@metaboost/helpers';
 import type { BucketRoleItem, CustomBucketRoleItem } from '@metaboost/helpers-requests';
+import { webBuckets } from '@metaboost/helpers-requests';
 import { ButtonLink, CrudButtons, SectionWithHeading, Stack, Text } from '@metaboost/ui';
 
 import { getApiBaseUrl } from '../../../../lib/api-client';
@@ -13,11 +14,11 @@ import { bucketSettingsRoleEditRoute, bucketSettingsRoleNewRoute } from '../../.
 import styles from './BucketRolesClient.module.scss';
 
 function getRoleDisplayName(role: BucketRoleItem, tRoles: (key: string) => string): string {
-  if (role.isPredefined && 'nameKey' in role) {
+  if (role.isPredefined) {
     const key = role.nameKey.split('.').pop();
     return key !== undefined ? tRoles(key) : role.nameKey;
   }
-  return (role as CustomBucketRoleItem).name;
+  return role.name;
 }
 
 function formatCrud(mask: number, t: (key: string) => string): string {
@@ -41,14 +42,9 @@ export function BucketRolesClient({ bucketId }: { bucketId: string }) {
   const load = useCallback(async () => {
     setLoading(true);
     const baseUrl = getApiBaseUrl();
-    const res = await fetch(`${baseUrl}/buckets/${bucketId}/roles`, {
-      credentials: 'include',
-      cache: 'no-store',
-    });
+    const res = await webBuckets.reqListBucketRoles(baseUrl, bucketId);
     if (res.ok) {
-      const data = await res.json().catch(() => ({}));
-      const list = Array.isArray(data?.roles) ? data.roles : [];
-      setRoles(list);
+      setRoles(res.data?.roles ?? []);
     }
     setLoading(false);
   }, [bucketId]);
@@ -62,15 +58,11 @@ export function BucketRolesClient({ bucketId }: { bucketId: string }) {
       if (!confirm(t('deleteConfirmRole'))) return;
       setDeleteError(null);
       const baseUrl = getApiBaseUrl();
-      const res = await fetch(`${baseUrl}/buckets/${bucketId}/roles/${roleId}`, {
-        method: 'DELETE',
-        credentials: 'include',
-      });
+      const res = await webBuckets.reqDeleteBucketRole(baseUrl, bucketId, roleId);
       if (res.ok) {
         setRoles((prev) => prev.filter((r) => r.id !== roleId));
       } else {
-        const data = await res.json().catch(() => ({}));
-        setDeleteError(typeof data?.message === 'string' ? data.message : tCommon('loading'));
+        setDeleteError(res.error.message !== '' ? res.error.message : tCommon('loading'));
       }
     },
     [bucketId, t, tCommon]
@@ -81,7 +73,7 @@ export function BucketRolesClient({ bucketId }: { bucketId: string }) {
   }
 
   const predefined = roles.filter((r) => r.isPredefined);
-  const custom = roles.filter((r) => !r.isPredefined);
+  const custom = roles.filter((r): r is CustomBucketRoleItem => !r.isPredefined);
   const bucketsLabel = 'Buckets';
   const messagesLabel = 'Messages';
   const adminsLabel = 'Admins';
@@ -133,7 +125,7 @@ export function BucketRolesClient({ bucketId }: { bucketId: string }) {
               </Text>
             ) : null}
             <ul className={styles.roleList}>
-              {(custom as CustomBucketRoleItem[]).map((role) => (
+              {custom.map((role) => (
                 <li key={role.id} className={styles.roleItem}>
                   <span className={styles.roleName}>{role.name}</span>
                   <div>

@@ -1,11 +1,11 @@
 # Parse JSON as unknown
 
-- [ ] **01 — Parse JSON as unknown**
+- [x] **01 — Parse JSON as unknown**
 
 **Cursor model:** Cursor Grok 4.7 · **Reasoning:** high
 
 ```
-Read `.llm/plans/active/lint-json-unknown/00-SUMMARY.md` and `.llm/plans/active/lint-json-unknown/01-enable.md`, then do that work.
+Read `.llm/plans/completed/lint-json-unknown/00-SUMMARY.md` and `.llm/plans/completed/lint-json-unknown/01-enable.md`, then do that work.
 
 This directory is one pull request. Do not combine it with another `lint-` plan directory.
 

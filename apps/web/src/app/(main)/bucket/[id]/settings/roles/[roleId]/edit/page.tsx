@@ -1,7 +1,6 @@
 import { notFound, redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 
-import type { CustomBucketRoleItem } from '@metaboost/helpers-requests';
 import { webBuckets } from '@metaboost/helpers-requests';
 import { PageHeader } from '@metaboost/ui';
 
@@ -63,9 +62,9 @@ export default async function EditBucketRolePage({
   }
 
   const roles = await fetchBucketRoles(bucketId);
-  const role = roles.find((r) => r.id === roleId && !r.isPredefined);
-  if (role === undefined) notFound();
-  const customRole = role as CustomBucketRoleItem;
+  const role = roles.find((r) => r.id === roleId);
+  if (role === undefined || role.isPredefined) notFound();
+  const customRole = role;
 
   const fallbackNavigationHref = bucketSettingsRolesRoute(bucketId);
   const successHref = fallbackNavigationHref;

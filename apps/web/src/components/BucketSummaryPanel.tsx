@@ -36,11 +36,15 @@ const BUCKET_SUMMARY_COOKIE_PATH = '/';
 
 function parseCookieMap(rawValue: string): Record<string, unknown> | null {
   try {
-    const parsed = JSON.parse(rawValue) as unknown;
+    const parsed: unknown = JSON.parse(rawValue);
     if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
       return null;
     }
-    return parsed as Record<string, unknown>;
+    const record: Record<string, unknown> = {};
+    for (const [key, entry] of Object.entries(parsed)) {
+      record[key] = entry;
+    }
+    return record;
   } catch {
     return null;
   }
@@ -158,10 +162,32 @@ export function BucketSummaryPanel({
           ...baseQuery,
           ...(includeBlockedSenderMessages ? { includeBlockedSenderMessages: true as const } : {}),
         };
-        const response =
-          scope === 'dashboard'
-            ? await webBuckets.reqFetchDashboardBucketSummary(baseUrl, undefined, query)
-            : await webBuckets.reqFetchBucketSummary(baseUrl, bucketId as string, undefined, query);
+        if (scope === 'dashboard') {
+          const response = await webBuckets.reqFetchDashboardBucketSummary(
+            baseUrl,
+            undefined,
+            query
+          );
+          if (!response.ok) {
+            setError(response.error.message);
+            return;
+          }
+          if (response.data === undefined) {
+            setError(t('failedToLoad'));
+            return;
+          }
+          setSummary(response.data);
+          return;
+        }
+        if (bucketId === undefined || bucketId === '') {
+          return;
+        }
+        const response = await webBuckets.reqFetchBucketSummary(
+          baseUrl,
+          bucketId,
+          undefined,
+          query
+        );
         if (!response.ok) {
           setError(response.error.message);
           return;

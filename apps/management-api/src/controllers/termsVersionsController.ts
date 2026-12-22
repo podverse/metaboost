@@ -9,29 +9,36 @@ import {
   TermsVersionContent,
 } from '@metaboost/orm';
 
-import type { CreateTermsVersionBody, UpdateTermsVersionBody } from '../schemas/termsVersions.js';
+import {
+  isRecord,
+  readOptionalNullableString,
+  readOptionalString,
+  readRequestBody,
+  readRequiredString,
+} from '../lib/requestFields.js';
 
 const DUPLICATE_UPCOMING_TERMS_MESSAGE = 'Only one upcoming terms version is allowed.';
 
 /** PostgreSQL / TypeORM: detect unique violation on the partial index for a single "upcoming" row. */
 function isDuplicateUpcomingIndexViolation(err: unknown): boolean {
   const tryLayer = (layer: unknown): boolean => {
-    if (layer === null || typeof layer !== 'object') {
+    if (!isRecord(layer)) {
       return false;
     }
-    const o = layer as { code?: string; constraint?: string; detail?: string; message?: string };
-    if (o.code === '23505' && o.constraint === 'idx_terms_version_single_upcoming') {
+    const code = layer.code;
+    const constraint = layer.constraint;
+    const detail = layer.detail;
+    const message = layer.message;
+    if (code === '23505' && constraint === 'idx_terms_version_single_upcoming') {
       return true;
     }
-    if (o.code === '23505' && o.detail !== undefined) {
-      const d = o.detail;
-      if (d.includes('(upcoming)')) {
+    if (code === '23505' && typeof detail === 'string') {
+      if (detail.includes('(upcoming)')) {
         return true;
       }
     }
-    if (o.code === '23505' && o.message !== undefined) {
-      const m = o.message;
-      if (m.includes('idx_terms_version_single_upcoming')) {
+    if (code === '23505' && typeof message === 'string') {
+      if (message.includes('idx_terms_version_single_upcoming')) {
         return true;
       }
     }
@@ -40,11 +47,11 @@ function isDuplicateUpcomingIndexViolation(err: unknown): boolean {
   if (tryLayer(err)) {
     return true;
   }
-  if (err !== null && typeof err === 'object' && 'driverError' in err) {
-    return tryLayer((err as { driverError: unknown }).driverError);
+  if (isRecord(err) && 'driverError' in err) {
+    return tryLayer(err.driverError);
   }
-  if (err !== null && typeof err === 'object' && 'original' in err) {
-    return tryLayer((err as { original: unknown }).original);
+  if (isRecord(err) && 'original' in err) {
+    return tryLayer(err.original);
   }
   return false;
 }
@@ -112,12 +119,18 @@ export async function getTermsVersion(req: Request, res: Response): Promise<void
 }
 
 export async function createTermsVersion(req: Request, res: Response): Promise<void> {
-  const body = req.body as CreateTermsVersionBody;
+  const raw = readRequestBody(req);
+  const announcementStartsAtRaw = readOptionalNullableString(raw, 'announcementStartsAt');
   const announcementStartsAt =
-    body.announcementStartsAt === undefined || body.announcementStartsAt === null
+    announcementStartsAtRaw === undefined || announcementStartsAtRaw === null
       ? null
-      : new Date(body.announcementStartsAt);
-  const enforcementStartsAt = new Date(body.enforcementStartsAt);
+      : new Date(announcementStartsAtRaw);
+  const enforcementStartsAt = new Date(readRequiredString(raw, 'enforcementStartsAt'));
+  const statusRaw = readRequiredString(raw, 'status');
+  if (statusRaw !== 'draft' && statusRaw !== 'upcoming') {
+    res.status(400).json({ message: 'Invalid terms version status' });
+    return;
+  }
   if (
     Number.isNaN(enforcementStartsAt.getTime()) ||
     (announcementStartsAt !== null && Number.isNaN(announcementStartsAt.getTime()))
@@ -133,7 +146,7 @@ export async function createTermsVersion(req: Request, res: Response): Promise<v
     return;
   }
 
-  if (body.status === 'upcoming') {
+  if (statusRaw === 'upcoming') {
     try {
       await ensureNoOtherUpcoming();
     } catch (err) {
@@ -144,18 +157,18 @@ export async function createTermsVersion(req: Request, res: Response): Promise<v
 
   const repo = appDataSourceReadWrite.getRepository(TermsVersion);
   const contentRepo = appDataSourceReadWrite.getRepository(TermsVersionContent);
-  const contentTextEnUs = body.contentTextEnUs;
-  const contentTextEs = body.contentTextEs;
+  const contentTextEnUs = readRequiredString(raw, 'contentTextEnUs');
+  const contentTextEs = readRequiredString(raw, 'contentTextEs');
   const contentHash = computeTermsContentHash(contentTextEnUs, contentTextEs);
   try {
     const createdVersion = await repo.save(
       repo.create({
-        versionKey: body.versionKey.trim(),
-        title: body.title.trim(),
+        versionKey: readRequiredString(raw, 'versionKey').trim(),
+        title: readRequiredString(raw, 'title').trim(),
         contentHash,
         announcementStartsAt,
         enforcementStartsAt,
-        status: body.status,
+        status: statusRaw,
       })
     );
     await contentRepo.save(
@@ -201,8 +214,15 @@ export async function updateTermsVersion(req: Request, res: Response): Promise<v
     return;
   }
 
-  const body = req.body as UpdateTermsVersionBody;
-  if (body.status === 'upcoming' || (body.status === undefined && existing.status === 'upcoming')) {
+  const raw = readRequestBody(req);
+  const title = readOptionalString(raw, 'title');
+  const contentTextEnUs = readOptionalString(raw, 'contentTextEnUs');
+  const contentTextEs = readOptionalString(raw, 'contentTextEs');
+  const announcementStartsAt = readOptionalNullableString(raw, 'announcementStartsAt');
+  const enforcementStartsAt = readOptionalString(raw, 'enforcementStartsAt');
+  const statusRaw = readOptionalString(raw, 'status');
+  const status = statusRaw === 'draft' || statusRaw === 'upcoming' ? statusRaw : undefined;
+  if (status === 'upcoming' || (status === undefined && existing.status === 'upcoming')) {
     try {
       await ensureNoOtherUpcoming(existing.id);
     } catch (err) {
@@ -211,23 +231,23 @@ export async function updateTermsVersion(req: Request, res: Response): Promise<v
     }
   }
 
-  if (body.title !== undefined) existing.title = body.title.trim();
-  if (body.contentTextEnUs !== undefined) existing.content.contentTextEnUs = body.contentTextEnUs;
-  if (body.contentTextEs !== undefined) existing.content.contentTextEs = body.contentTextEs;
-  if (body.contentTextEnUs !== undefined || body.contentTextEs !== undefined) {
+  if (title !== undefined) existing.title = title.trim();
+  if (contentTextEnUs !== undefined) existing.content.contentTextEnUs = contentTextEnUs;
+  if (contentTextEs !== undefined) existing.content.contentTextEs = contentTextEs;
+  if (contentTextEnUs !== undefined || contentTextEs !== undefined) {
     existing.contentHash = computeTermsContentHash(
       existing.content.contentTextEnUs,
       existing.content.contentTextEs
     );
   }
-  if (body.announcementStartsAt !== undefined) {
+  if (announcementStartsAt !== undefined) {
     existing.announcementStartsAt =
-      body.announcementStartsAt === null ? null : new Date(body.announcementStartsAt);
+      announcementStartsAt === null ? null : new Date(announcementStartsAt);
   }
-  if (body.enforcementStartsAt !== undefined) {
-    existing.enforcementStartsAt = new Date(body.enforcementStartsAt);
+  if (enforcementStartsAt !== undefined) {
+    existing.enforcementStartsAt = new Date(enforcementStartsAt);
   }
-  if (body.status !== undefined) existing.status = body.status;
+  if (status !== undefined) existing.status = status;
 
   if (
     Number.isNaN(existing.enforcementStartsAt.getTime()) ||

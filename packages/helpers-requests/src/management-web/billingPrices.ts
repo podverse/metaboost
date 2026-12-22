@@ -1,5 +1,11 @@
+import {
+  parseBillingPriceAudit,
+  parseBillingPriceWindows,
+  parseNewPriceId,
+  parseUnknown,
+} from '../parseJson.js';
 import type { ApiResponse } from '../request.js';
-import { request } from '../request.js';
+import { managementAuthOptions, mapOkData, request } from '../request.js';
 
 export type BillingPriceWindowStatus = 'active' | 'scheduled' | 'historical';
 
@@ -50,9 +56,12 @@ export async function listBillingPriceWindows(
   baseUrl: string,
   token?: string | null
 ): Promise<ApiResponse<BillingPriceWindowsPayload>> {
-  return request<BillingPriceWindowsPayload>(baseUrl, '/billing-prices/windows', {
-    token: token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, '/billing-prices/windows', {
+      ...managementAuthOptions(token),
+    }),
+    parseBillingPriceWindows
+  );
 }
 
 export async function listBillingPriceAudit(
@@ -64,9 +73,12 @@ export async function listBillingPriceAudit(
     limit !== undefined && limit > 0
       ? `/billing-prices/audit?limit=${encodeURIComponent(String(limit))}`
       : '/billing-prices/audit';
-  return request<BillingPriceAuditPayload>(baseUrl, path, {
-    token: options?.token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, path, {
+      ...managementAuthOptions(options?.token),
+    }),
+    parseBillingPriceAudit
+  );
 }
 
 export async function scheduleBillingPriceChange(
@@ -80,11 +92,14 @@ export async function scheduleBillingPriceChange(
   },
   token?: string | null
 ): Promise<ApiResponse<{ data: { newPriceId: number } }>> {
-  return request<{ data: { newPriceId: number } }>(baseUrl, '/billing-prices', {
-    method: 'POST',
-    body: JSON.stringify(body),
-    token: token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, '/billing-prices', {
+      method: 'POST',
+      body: JSON.stringify(body),
+      ...managementAuthOptions(token),
+    }),
+    parseNewPriceId
+  );
 }
 
 export async function deprecateBillingPrice(
@@ -93,9 +108,12 @@ export async function deprecateBillingPrice(
   body: { changeReason?: string | null },
   token?: string | null
 ): Promise<ApiResponse<unknown>> {
-  return request<unknown>(baseUrl, `/billing-prices/${priceId}/deprecate`, {
-    method: 'POST',
-    body: JSON.stringify(body),
-    token: token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, `/billing-prices/${priceId}/deprecate`, {
+      method: 'POST',
+      body: JSON.stringify(body),
+      ...managementAuthOptions(token),
+    }),
+    parseUnknown
+  );
 }

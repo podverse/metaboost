@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 import http from 'node:http';
 import { URL } from 'node:url';
 
@@ -156,7 +155,7 @@ function sendJson(res: http.ServerResponse, status: number, payload: unknown): v
   res.end(JSON.stringify(payload));
 }
 
-console.log('Running startup validation...');
+console.warn('Running startup validation...');
 const validationResults = buildValidationResults();
 const summary: ValidationSummary = buildSummary(validationResults);
 displayValidationResults(summary);
@@ -166,7 +165,7 @@ if (summary.requiredMissing > 0) {
   );
   process.exit(1);
 }
-console.log('Startup validation completed successfully');
+console.warn('Startup validation completed successfully');
 
 const server = http.createServer((req: http.IncomingMessage, res: http.ServerResponse) => {
   const requestUrl = new URL(req.url ?? '/', `http://${req.headers.host ?? 'localhost'}`);
@@ -205,7 +204,7 @@ const server = http.createServer((req: http.IncomingMessage, res: http.ServerRes
 
 const port = getPort();
 server.listen(port, '0.0.0.0', () => {
-  console.log(`Metaboost management-web runtime-config sidecar listening on port ${port}.`);
+  console.warn(`Metaboost management-web runtime-config sidecar listening on port ${port}.`);
 });
 
 const onSignal = (): void => {

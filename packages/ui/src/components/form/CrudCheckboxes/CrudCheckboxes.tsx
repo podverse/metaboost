@@ -92,7 +92,12 @@ export function CrudCheckboxes({
   };
 
   const handleSelectAll = (checked: boolean) => {
-    const next = Object.fromEntries(BITS.map((bit) => [bit, checked])) as CrudFlags;
+    const next: CrudFlags = {
+      create: checked,
+      read: checked,
+      update: checked,
+      delete: checked,
+    };
     handleChange(next);
   };
 

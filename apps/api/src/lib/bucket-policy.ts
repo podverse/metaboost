@@ -9,12 +9,19 @@ import type { BucketMessage } from '@metaboost/orm';
  * Pass null for bucketAdmin when the user is not an admin for the bucket.
  */
 
-type CanBucketCrudFn = (userId: string, bucket: Bucket, bucketAdmin: BucketAdmin | null) => boolean;
+type BucketOwner = Pick<Bucket, 'ownerId'>;
+type BucketAdminBits = Pick<BucketAdmin, 'bucketCrud' | 'bucketMessagesCrud'>;
+
+type CanBucketCrudFn = (
+  userId: string,
+  bucket: BucketOwner,
+  bucketAdmin: BucketAdminBits | null
+) => boolean;
 
 type CanMessageCrudFn = (
   userId: string,
-  bucket: Bucket,
-  bucketAdmin: BucketAdmin | null,
+  bucket: BucketOwner,
+  bucketAdmin: BucketAdminBits | null,
   _message?: BucketMessage
 ) => boolean;
 
@@ -45,8 +52,8 @@ export const canDeleteBucket = makeCanBucketCrud(CRUD_BITS.delete);
 
 export function canReadMessage(
   userId: string,
-  bucket: Bucket,
-  bucketAdmin: BucketAdmin | null,
+  bucket: BucketOwner,
+  bucketAdmin: BucketAdminBits | null,
   messageBucketIsPublic: boolean
 ): boolean {
   if (messageBucketIsPublic) return true;

@@ -2,7 +2,7 @@ import { notFound, redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 
 import { CRUD_BITS, formatUserLabel } from '@metaboost/helpers';
-import { request } from '@metaboost/helpers-requests';
+import { webBucketAdmins } from '@metaboost/helpers-requests';
 import { PageHeader, Text } from '@metaboost/ui';
 
 import { fetchBucket } from '../../../../../../../../lib/buckets';
@@ -34,23 +34,14 @@ async function fetchAdmin(
 ): Promise<{ admin: AdminRow } | null> {
   const cookieHeader = await getCookieHeader();
   const baseUrl = getServerApiBaseUrl();
-  const res = await request(baseUrl, `/buckets/${bucketId}/admins/${userIdParam}`, {
-    headers: { Cookie: cookieHeader },
-    cache: 'no-store',
-  });
+  const res = await webBucketAdmins.reqFetchBucketAdmin(
+    baseUrl,
+    bucketId,
+    userIdParam,
+    cookieHeader
+  );
   if (!res.ok || res.data === undefined) return null;
-  const data = res.data as { admin?: AdminRow };
-  const bucketAdmin = data.admin;
-  if (
-    bucketAdmin === undefined ||
-    typeof bucketAdmin.bucketCrud !== 'number' ||
-    typeof bucketAdmin.bucketMessagesCrud !== 'number'
-  ) {
-    return null;
-  }
-  const bucketAdminsCrud =
-    typeof bucketAdmin.bucketAdminsCrud === 'number' ? bucketAdmin.bucketAdminsCrud : 2;
-  return { admin: { ...bucketAdmin, bucketAdminsCrud } };
+  return { admin: res.data.admin };
 }
 
 export default async function EditBucketAdminPage({

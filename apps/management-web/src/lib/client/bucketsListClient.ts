@@ -1,8 +1,7 @@
 'use client';
 
 import { DEFAULT_PAGE_LIMIT } from '@metaboost/helpers';
-import type { ListBucketsData } from '@metaboost/helpers-requests';
-import { request } from '@metaboost/helpers-requests';
+import { managementWebBuckets } from '@metaboost/helpers-requests';
 import { getSortPrefsFromCookie, getTableListStateEntryFromCookie } from '@metaboost/ui';
 
 import { getManagementApiBaseUrl } from '../../config/env';
@@ -28,16 +27,14 @@ export async function fetchBucketsTableFromCookies(args: {
   const sortOrder = cookieSort?.sortOrder;
 
   const baseUrl = getManagementApiBaseUrl();
-  const params = new URLSearchParams();
-  params.set('page', String(page));
-  params.set('limit', String(limit));
-  if (search.trim() !== '') params.set('search', search.trim());
-  if (sortBy !== undefined && sortBy.trim() !== '') params.set('sortBy', sortBy.trim());
-  if (sortOrder === 'asc' || sortOrder === 'desc') params.set('sortOrder', sortOrder);
-  const path = `/buckets?${params.toString()}`;
-
-  const res = await request<ListBucketsData>(baseUrl, path, {});
-  if (!res.ok || res.data === undefined || !Array.isArray(res.data.buckets)) return null;
+  const res = await managementWebBuckets.listBuckets(baseUrl, {
+    page,
+    limit,
+    search,
+    sortBy,
+    sortOrder: sortOrder === 'asc' || sortOrder === 'desc' ? sortOrder : undefined,
+  });
+  if (!res.ok || res.data === undefined) return null;
 
   const tableRows = res.data.buckets.map((b) => ({
     id: b.idText,

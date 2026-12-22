@@ -16,6 +16,7 @@ import { AppRegistryService } from '../lib/appRegistry/AppRegistryService.js';
 import { setAppRegistryServiceForTests } from '../lib/appRegistry/singleton.js';
 import { hashPassword } from '../lib/auth/hash.js';
 import { signAppAssertionForTests } from './helpers/appAssertionSign.js';
+import { readBodyRecordArray, readBodyString, readMessageBodies } from './helpers/responseBody.js';
 import { createApiTestApp, destroyApiTestDataSources } from './helpers/setup.js';
 
 const API = config.apiVersionPath;
@@ -341,7 +342,7 @@ describe('mb-v1 spec contract routes', () => {
       .send(usdBoost.raw)
       .expect(201);
     const usdValue = await appDataSourceReadWrite.getRepository(BucketMessageValue).findOne({
-      where: { bucketMessageId: usdCreated.body.message_guid as string },
+      where: { bucketMessageId: readBodyString(usdCreated.body, 'message_guid') },
     });
     expect(usdValue).not.toBeNull();
     expect(usdValue?.thresholdCurrencyAtCreate).toBe('USD');
@@ -364,7 +365,7 @@ describe('mb-v1 spec contract routes', () => {
       .send(btcBoost.raw)
       .expect(201);
     const btcValue = await appDataSourceReadWrite.getRepository(BucketMessageValue).findOne({
-      where: { bucketMessageId: btcCreated.body.message_guid as string },
+      where: { bucketMessageId: readBodyString(btcCreated.body, 'message_guid') },
     });
     expect(btcValue).not.toBeNull();
     if (btcValue === null) {
@@ -381,7 +382,7 @@ describe('mb-v1 spec contract routes', () => {
       .get(`${API}/standard/mb-v1/messages/public/${publicBucketIdText}`)
       .expect(200);
     expect(Array.isArray(list.body.messages)).toBe(true);
-    const first = (list.body.messages as Array<Record<string, unknown>>)[0];
+    const first = readBodyRecordArray(list.body, 'messages')[0];
     if (first !== undefined) {
       expect(first.senderGuid).toBeUndefined();
       expect(first.breadcrumbContext ?? null).toBeNull();
@@ -443,9 +444,7 @@ describe('mb-v1 spec contract routes', () => {
     const baseline = await request(app)
       .get(`${API}/standard/mb-v1/messages/public/${thresholdBucket.idText}`)
       .expect(200);
-    const baselineBodies = (baseline.body.messages as Array<{ body: string | null }>).map(
-      (message) => message.body
-    );
+    const baselineBodies = readMessageBodies(baseline.body);
     expect(baselineBodies).toContain(highBody);
     expect(baselineBodies).not.toContain(lowBody);
     expect(baselineBodies).not.toContain(nullBody);

@@ -17,8 +17,18 @@ import { hashPassword } from '../lib/auth/hash.js';
 import { replaceManagementSession } from '../lib/auth/replaceSession.js';
 import { managementUserToJson } from '../lib/managementUserToJson.js';
 import { recordEvent } from '../lib/recordEvent.js';
-import type { ChangePasswordBody, CreateAdminBody, UpdateAdminBody } from '../schemas/admins.js';
+import {
+  readOptionalNumber,
+  readOptionalString,
+  readParam,
+  readRequestBody,
+  readRequiredString,
+} from '../lib/requestFields.js';
 import { resolveManagementAdminRole } from './adminRolesController.js';
+
+function isEventVisibility(value: unknown): value is 'own' | 'all_admins' | 'all' {
+  return value === 'own' || value === 'all_admins' || value === 'all';
+}
 
 /**
  * All admin responses use managementUserToJson only. Never return req.managementUser or
@@ -54,7 +64,7 @@ export async function listAdmins(req: Request, res: Response): Promise<void> {
 }
 
 export async function getAdmin(req: Request, res: Response): Promise<void> {
-  const id = req.params.id as string;
+  const id = readParam(req, 'id');
   const admin = await ManagementUserService.findById(id);
   if (admin === null) {
     res.status(404).json({ message: 'Admin not found' });
@@ -69,48 +79,55 @@ export async function createAdmin(req: Request, res: Response): Promise<void> {
     res.status(401).json({ message: 'Authentication required' });
     return;
   }
-  const body = req.body as CreateAdminBody;
-  const rolePermissions =
-    body.roleId !== undefined ? await resolveManagementAdminRole(body.roleId) : null;
-  if (body.roleId !== undefined && rolePermissions === null) {
+  const raw = readRequestBody(req);
+  const username = readRequiredString(raw, 'username');
+  const password = readRequiredString(raw, 'password');
+  const displayName = readRequiredString(raw, 'displayName');
+  const roleId = readOptionalString(raw, 'roleId');
+  const rolePermissions = roleId !== undefined ? await resolveManagementAdminRole(roleId) : null;
+  if (roleId !== undefined && rolePermissions === null) {
     res.status(404).json({ message: 'Role not found' });
     return;
   }
 
-  const existingByUsername = await ManagementUserService.findByUsername(body.username);
+  const existingByUsername = await ManagementUserService.findByUsername(username);
   if (existingByUsername !== null) {
     res.status(409).json({ message: 'Username already in use' });
     return;
   }
-  const existingByDisplayName = await ManagementUserService.findByDisplayName(
-    body.displayName.trim()
-  );
+  const existingByDisplayName = await ManagementUserService.findByDisplayName(displayName.trim());
   if (existingByDisplayName !== null) {
     res.status(409).json({ message: 'Display name already in use' });
     return;
   }
 
-  const passwordHash = await hashPassword(body.password);
+  const passwordHash = await hashPassword(password);
+  const eventVisibilityRaw = raw.eventVisibility;
   // createAdmin always creates a non–super-admin; super admin cannot be created via API.
   const admin = await ManagementUserService.createAdmin({
-    username: body.username,
+    username,
     passwordHash,
-    displayName: body.displayName.trim(),
+    displayName: displayName.trim(),
     createdBy: actor.id,
-    adminsCrud: rolePermissions?.adminsCrud ?? body.adminsCrud,
-    usersCrud: rolePermissions?.usersCrud ?? body.usersCrud,
-    bucketsCrud: rolePermissions?.bucketsCrud ?? body.bucketsCrud,
-    bucketMessagesCrud: rolePermissions?.bucketMessagesCrud ?? body.bucketMessagesCrud,
-    bucketAdminsCrud: rolePermissions?.bucketAdminsCrud ?? body.bucketAdminsCrud,
-    billingPricesCrud: rolePermissions?.billingPricesCrud ?? body.billingPricesCrud,
-    eventVisibility: rolePermissions?.eventVisibility ?? body.eventVisibility,
+    adminsCrud: rolePermissions?.adminsCrud ?? readOptionalNumber(raw, 'adminsCrud') ?? 0,
+    usersCrud: rolePermissions?.usersCrud ?? readOptionalNumber(raw, 'usersCrud') ?? 0,
+    bucketsCrud: rolePermissions?.bucketsCrud ?? readOptionalNumber(raw, 'bucketsCrud') ?? 0,
+    bucketMessagesCrud:
+      rolePermissions?.bucketMessagesCrud ?? readOptionalNumber(raw, 'bucketMessagesCrud') ?? 0,
+    bucketAdminsCrud:
+      rolePermissions?.bucketAdminsCrud ?? readOptionalNumber(raw, 'bucketAdminsCrud') ?? 0,
+    billingPricesCrud:
+      rolePermissions?.billingPricesCrud ?? readOptionalNumber(raw, 'billingPricesCrud') ?? 0,
+    eventVisibility:
+      rolePermissions?.eventVisibility ??
+      (isEventVisibility(eventVisibilityRaw) ? eventVisibilityRaw : 'all_admins'),
   });
   await recordEvent({
     actor,
     action: EVENT_ACTIONS.admin.created,
     targetType: EVENT_TARGET_TYPES.admin,
     targetId: admin.id,
-    details: body.username,
+    details: username,
   });
   res.status(201).json({ admin: managementUserToJson(admin) });
 }
@@ -121,7 +138,7 @@ export async function updateAdmin(req: Request, res: Response): Promise<void> {
     res.status(401).json({ message: 'Authentication required' });
     return;
   }
-  const id = req.params.id as string;
+  const id = readParam(req, 'id');
   const admin = await ManagementUserService.findById(id);
   if (admin === null) {
     res.status(404).json({ message: 'Admin not found' });
@@ -133,7 +150,20 @@ export async function updateAdmin(req: Request, res: Response): Promise<void> {
     return;
   }
 
-  const body = req.body as UpdateAdminBody;
+  const raw = readRequestBody(req);
+  const body = {
+    username: readOptionalString(raw, 'username'),
+    displayName: readOptionalString(raw, 'displayName'),
+    password: readOptionalString(raw, 'password'),
+    roleId: readOptionalString(raw, 'roleId'),
+    adminsCrud: readOptionalNumber(raw, 'adminsCrud'),
+    usersCrud: readOptionalNumber(raw, 'usersCrud'),
+    bucketsCrud: readOptionalNumber(raw, 'bucketsCrud'),
+    bucketMessagesCrud: readOptionalNumber(raw, 'bucketMessagesCrud'),
+    bucketAdminsCrud: readOptionalNumber(raw, 'bucketAdminsCrud'),
+    billingPricesCrud: readOptionalNumber(raw, 'billingPricesCrud'),
+    eventVisibility: isEventVisibility(raw.eventVisibility) ? raw.eventVisibility : undefined,
+  };
   const rolePermissions =
     body.roleId !== undefined ? await resolveManagementAdminRole(body.roleId) : null;
   if (body.roleId !== undefined && rolePermissions === null) {
@@ -154,17 +184,15 @@ export async function updateAdmin(req: Request, res: Response): Promise<void> {
       return;
     }
   }
-  const permissionKeys = [
-    'roleId',
-    'adminsCrud',
-    'usersCrud',
-    'bucketsCrud',
-    'bucketMessagesCrud',
-    'bucketAdminsCrud',
-    'billingPricesCrud',
-    'eventVisibility',
-  ] as const;
-  const hasPermissionUpdate = permissionKeys.some((k) => body[k] !== undefined);
+  const hasPermissionUpdate =
+    body.roleId !== undefined ||
+    body.adminsCrud !== undefined ||
+    body.usersCrud !== undefined ||
+    body.bucketsCrud !== undefined ||
+    body.bucketMessagesCrud !== undefined ||
+    body.bucketAdminsCrud !== undefined ||
+    body.billingPricesCrud !== undefined ||
+    body.eventVisibility !== undefined;
   const isSuperAdminSelfUpdate = admin.isSuperAdmin && actor.id === id;
   const actorAdminsCrud = actor.permissions?.adminsCrud ?? 0;
   const canChangePermissions = actor.isSuperAdmin || (actorAdminsCrud & 5) !== 0; // create=1 | update=4
@@ -236,7 +264,7 @@ export async function deleteAdmin(req: Request, res: Response): Promise<void> {
     res.status(401).json({ message: 'Authentication required' });
     return;
   }
-  const id = req.params.id as string;
+  const id = readParam(req, 'id');
   const admin = await ManagementUserService.findById(id);
   // No one can delete the super admin, regardless of delete permission.
   if (admin === null || admin.isSuperAdmin) {
@@ -264,7 +292,9 @@ export async function changePassword(req: Request, res: Response): Promise<void>
     res.status(401).json({ message: 'Authentication required' });
     return;
   }
-  const { currentPassword, newPassword } = req.body as ChangePasswordBody;
+  const changeBody = readRequestBody(req);
+  const currentPassword = readRequiredString(changeBody, 'currentPassword');
+  const newPassword = readRequiredString(changeBody, 'newPassword');
   const { comparePassword } = await import('../lib/auth/hash.js');
   const ok = await comparePassword(currentPassword, actor.credentials.passwordHash);
   if (!ok) {

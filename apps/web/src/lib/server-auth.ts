@@ -1,6 +1,6 @@
 import { cookies, headers } from 'next/headers';
 
-import { request } from '@metaboost/helpers-requests';
+import { webAuth } from '@metaboost/helpers-requests';
 
 import { getServerApiBaseUrl } from '../config/env';
 import { type AuthUserPayload, parseAuthEnvelope, parseAuthUserHeaderJson } from './auth-user';
@@ -16,14 +16,7 @@ async function requestAuthUser(
   cookieHeader: string,
   acceptLanguage: string | null
 ) {
-  const headers: Record<string, string> = { Cookie: cookieHeader };
-  if (acceptLanguage !== null && acceptLanguage !== '') {
-    headers['Accept-Language'] = acceptLanguage;
-  }
-  return request<{ user?: ServerUser }>(baseUrl, '/auth/me', {
-    headers,
-    cache: 'no-store',
-  });
+  return webAuth.me(baseUrl, undefined, cookieHeader, acceptLanguage);
 }
 
 /**

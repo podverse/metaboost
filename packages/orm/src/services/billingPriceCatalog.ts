@@ -7,12 +7,33 @@ import {
 } from '@metaboost/helpers';
 
 import { appDataSourceRead, appDataSourceReadWrite } from '../data-source.js';
+import { queryResultRows, readQueryNumber, readQueryString } from '../lib/queryRows.js';
 import { ProductMembershipSettingsService } from './productMembershipSettings.js';
 
 type ActivePricingRow = {
   billing_cadence: 'monthly' | 'annual';
   amount_cents: number;
 };
+
+function parseActivePricingRow(row: unknown): ActivePricingRow | undefined {
+  const billingCadence = readQueryString(row, 'billing_cadence');
+  const amountCents = readQueryNumber(row, 'amount_cents');
+  if ((billingCadence !== 'monthly' && billingCadence !== 'annual') || amountCents === undefined) {
+    return undefined;
+  }
+  return { billing_cadence: billingCadence, amount_cents: amountCents };
+}
+
+function parseActivePricingRows(result: unknown): ActivePricingRow[] {
+  const rows: ActivePricingRow[] = [];
+  for (const row of queryResultRows(result)) {
+    const parsed = parseActivePricingRow(row);
+    if (parsed !== undefined) {
+      rows.push(parsed);
+    }
+  }
+  return rows;
+}
 
 const PREMIUM_PRODUCT_CODE = BILLING_PRODUCT_CODE_MEMBERSHIP_PREMIUM;
 const USD_CURRENCY_CODE = 'USD';
@@ -27,7 +48,7 @@ export class BillingPriceCatalogService {
   }
 
   private async getActivePremiumPricingRows(now: Date): Promise<ActivePricingRow[]> {
-    const rows = await this.dataSourceRead.query(
+    const rows: unknown = await this.dataSourceRead.query(
       `
       SELECT DISTINCT ON (p.billing_cadence)
         p.billing_cadence,
@@ -45,7 +66,7 @@ export class BillingPriceCatalogService {
       [PREMIUM_PRODUCT_CODE, USD_CURRENCY_CODE, now]
     );
 
-    return rows as ActivePricingRow[];
+    return parseActivePricingRows(rows);
   }
 
   async ensureProductMembershipTrialSeededFromEnv(now = new Date()): Promise<void> {
@@ -71,8 +92,9 @@ export class BillingPriceCatalogService {
         [PREMIUM_PRODUCT_CODE, 'Premium Membership']
       );
 
-      const rows = (await transactionalEntityManager.query(
-        `
+      const rows = parseActivePricingRows(
+        await transactionalEntityManager.query(
+          `
         SELECT DISTINCT ON (p.billing_cadence)
           p.billing_cadence,
           p.amount_cents
@@ -86,8 +108,9 @@ export class BillingPriceCatalogService {
           AND (p.effective_to IS NULL OR p.effective_to > $3)
         ORDER BY p.billing_cadence, p.effective_from DESC
         `,
-        [PREMIUM_PRODUCT_CODE, USD_CURRENCY_CODE, now]
-      )) as ActivePricingRow[];
+          [PREMIUM_PRODUCT_CODE, USD_CURRENCY_CODE, now]
+        )
+      );
 
       const hasMonthly = rows.some((row) => row.billing_cadence === 'monthly');
       const hasAnnual = rows.some((row) => row.billing_cadence === 'annual');

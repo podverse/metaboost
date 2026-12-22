@@ -1,5 +1,5 @@
 import { CRUD_BITS } from '@metaboost/helpers';
-import { request } from '@metaboost/helpers-requests';
+import { webBucketAdmins } from '@metaboost/helpers-requests';
 
 import type { ServerUser } from './server-auth';
 import { getCookieHeader, getServerApiBaseUrl } from './server-request';
@@ -10,10 +10,6 @@ type BucketAdminRow = {
   bucketCrud: number;
   bucketMessagesCrud: number;
   bucketAdminsCrud?: number;
-};
-
-type BucketAdminResponse = {
-  admin?: BucketAdminRow;
 };
 
 type BucketViewerAccess = {
@@ -42,23 +38,12 @@ async function fetchViewerBucketAdmin(
   const baseUrl = getServerApiBaseUrl();
 
   for (const userId of candidateIds) {
-    const res = await request(baseUrl, `/buckets/${bucketId}/admins/${userId}`, {
-      headers: { Cookie: cookieHeader },
-      cache: 'no-store',
-    });
+    const res = await webBucketAdmins.reqFetchBucketAdmin(baseUrl, bucketId, userId, cookieHeader);
     if (!res.ok || res.data === undefined) {
       continue;
     }
 
-    const data = res.data as BucketAdminResponse;
-    const bucketAdmin = data.admin;
-    if (
-      bucketAdmin !== undefined &&
-      typeof bucketAdmin.bucketCrud === 'number' &&
-      typeof bucketAdmin.bucketMessagesCrud === 'number'
-    ) {
-      return bucketAdmin;
-    }
+    return res.data.admin;
   }
 
   return null;

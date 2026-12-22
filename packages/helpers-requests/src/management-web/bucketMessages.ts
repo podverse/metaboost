@@ -1,5 +1,10 @@
+import {
+  parseManagementBucketMessageEnvelope,
+  parseManagementBucketMessages,
+  parseVoid,
+} from '../parseJson.js';
 import type { ApiResponse } from '../request.js';
-import { request } from '../request.js';
+import { managementAuthOptions, mapOkData, request } from '../request.js';
 
 export type ManagementBucketMessage = {
   id: string;
@@ -26,7 +31,8 @@ export async function listBucketMessages(
     sort?: 'recent' | 'oldest';
     minimumAmountMinor?: number;
   },
-  token?: string | null
+  token?: string | null,
+  cookieHeader?: string
 ): Promise<ApiResponse<ListBucketMessagesResponse>> {
   const searchParams = new URLSearchParams();
   if (params?.page !== undefined && params.page > 1) {
@@ -48,9 +54,10 @@ export async function listBucketMessages(
   const query = searchParams.toString();
   const path =
     query !== '' ? `/buckets/${bucketId}/messages?${query}` : `/buckets/${bucketId}/messages`;
-  return request<ListBucketMessagesResponse>(baseUrl, path, {
-    token: token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, path, managementAuthOptions(token, cookieHeader)),
+    parseManagementBucketMessages
+  );
 }
 
 export async function getBucketMessage(
@@ -73,9 +80,12 @@ export async function getBucketMessage(
     query !== ''
       ? `/buckets/${bucketId}/messages/${messageId}?${query}`
       : `/buckets/${bucketId}/messages/${messageId}`;
-  return request<{ message: ManagementBucketMessage }>(baseUrl, path, {
-    token: token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, path, {
+      token: token ?? undefined,
+    }),
+    parseManagementBucketMessageEnvelope
+  );
 }
 
 export async function deleteBucketMessage(
@@ -84,8 +94,11 @@ export async function deleteBucketMessage(
   messageId: string,
   token?: string | null
 ): Promise<ApiResponse<void>> {
-  return request<void>(baseUrl, `/buckets/${bucketId}/messages/${messageId}`, {
-    method: 'DELETE',
-    token: token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, `/buckets/${bucketId}/messages/${messageId}`, {
+      method: 'DELETE',
+      token: token ?? undefined,
+    }),
+    parseVoid
+  );
 }

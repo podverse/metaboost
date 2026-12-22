@@ -1,6 +1,40 @@
-import { request } from '@metaboost/helpers-requests';
+import { isObjectRecord, request } from '@metaboost/helpers-requests';
 
-import type { ManagementWebRuntimeConfig } from './runtime-config';
+import type {
+  ManagementWebRuntimeConfig,
+  ManagementWebRuntimeConfigEnvKey,
+} from './runtime-config';
+
+const MANAGEMENT_WEB_RUNTIME_CONFIG_KEYS: readonly ManagementWebRuntimeConfigEnvKey[] = [
+  'NEXT_PUBLIC_MANAGEMENT_API_PUBLIC_BASE_URL',
+  'NEXT_PUBLIC_MANAGEMENT_API_VERSION_PATH',
+  'NEXT_PUBLIC_MANAGEMENT_SESSION_REFRESH_INTERVAL_MS',
+  'NEXT_PUBLIC_MANAGEMENT_WEB_BRAND_DOMAIN',
+  'NEXT_PUBLIC_MANAGEMENT_WEB_BRAND_NAME',
+  'NEXT_PUBLIC_WEB_BASE_URL',
+  'NEXT_PUBLIC_DEFAULT_LOCALE',
+  'NEXT_PUBLIC_SUPPORTED_LOCALES',
+  'MANAGEMENT_API_SERVER_BASE_URL',
+];
+
+function isManagementWebRuntimeConfigEnvKey(
+  value: string
+): value is ManagementWebRuntimeConfigEnvKey {
+  return MANAGEMENT_WEB_RUNTIME_CONFIG_KEYS.some((key) => key === value);
+}
+
+function parseManagementWebRuntimeConfig(value: unknown): ManagementWebRuntimeConfig | undefined {
+  if (!isObjectRecord(value) || !isObjectRecord(value.env)) {
+    return undefined;
+  }
+  const env: ManagementWebRuntimeConfig['env'] = {};
+  for (const [key, entry] of Object.entries(value.env)) {
+    if (isManagementWebRuntimeConfigEnvKey(key) && typeof entry === 'string') {
+      env[key] = entry;
+    }
+  }
+  return { env };
+}
 
 const getRuntimeConfigUrl = (): string => {
   const url = process.env.RUNTIME_CONFIG_URL;
@@ -30,7 +64,10 @@ const fetchUncached = async (): Promise<ManagementWebRuntimeConfig> => {
       `Runtime config sidecar returned ${res.status}. ${res.error?.message ?? ''}`.trim()
     );
   }
-  const runtimeConfig = res.data as ManagementWebRuntimeConfig;
+  const runtimeConfig = parseManagementWebRuntimeConfig(res.data);
+  if (runtimeConfig === undefined) {
+    throw new Error('Runtime config sidecar returned an invalid payload.');
+  }
   return runtimeConfig;
 };
 

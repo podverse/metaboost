@@ -5,10 +5,12 @@ import {
   BillingPriceGovernanceService,
 } from '@metaboost/orm';
 
-import type {
-  DeprecateBillingPriceBody,
-  ScheduleBillingPriceBody,
-} from '../schemas/billingPrices.js';
+import {
+  readOptionalNullableString,
+  readOptionalNumber,
+  readRequestBody,
+  readRequiredString,
+} from '../lib/requestFields.js';
 
 const governance = new BillingPriceGovernanceService();
 
@@ -32,15 +34,24 @@ export async function schedulePriceChange(req: Request, res: Response): Promise<
     res.status(401).json({ message: 'Authentication required' });
     return;
   }
-  const body = req.body as ScheduleBillingPriceBody;
+  const raw = readRequestBody(req);
+  const billingCadenceRaw = readRequiredString(raw, 'billingCadence');
+  if (billingCadenceRaw !== 'monthly' && billingCadenceRaw !== 'annual') {
+    res.status(400).json({ message: 'Invalid billing cadence' });
+    return;
+  }
+  const effectiveFromValue = raw.effectiveFrom;
   const effectiveFrom =
-    body.effectiveFrom instanceof Date ? body.effectiveFrom : new Date(body.effectiveFrom);
+    effectiveFromValue instanceof Date
+      ? effectiveFromValue
+      : new Date(typeof effectiveFromValue === 'string' ? effectiveFromValue : '');
+  const changeReason = readOptionalNullableString(raw, 'changeReason');
   const result = await governance.schedulePriceChange({
-    currencyCode: body.currencyCode,
-    billingCadence: body.billingCadence,
-    amountCents: body.amountCents,
+    currencyCode: readRequiredString(raw, 'currencyCode'),
+    billingCadence: billingCadenceRaw,
+    amountCents: readOptionalNumber(raw, 'amountCents') ?? 0,
     effectiveFrom,
-    changeReason: body.changeReason === '' ? null : (body.changeReason ?? null),
+    changeReason: changeReason === '' ? null : (changeReason ?? null),
     changedByManagementUserId: user.id,
   });
   res.status(201).json({ data: result });
@@ -94,11 +105,11 @@ export async function deprecatePrice(req: Request, res: Response): Promise<void>
     res.status(400).json({ message: 'Invalid price id' });
     return;
   }
-  const body = req.body as DeprecateBillingPriceBody;
+  const changeReason = readOptionalNullableString(readRequestBody(req), 'changeReason');
   try {
     await governance.deprecatePrice({
       priceId,
-      changeReason: body.changeReason === '' ? null : (body.changeReason ?? null),
+      changeReason: changeReason === '' ? null : (changeReason ?? null),
       changedByManagementUserId: user.id,
     });
   } catch (err) {

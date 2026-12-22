@@ -20,8 +20,16 @@ export async function primeLocalRegistryAppCacheForE2E(request: APIRequestContex
     data: { type: 'mb-root', name: `E2E registry cache ${Date.now()}`, isPublic: true },
   });
   expect(create.ok()).toBe(true);
-  const data = (await create.json()) as { bucket?: { idText?: string } };
-  const idText = data.bucket?.idText;
+  const data: unknown = await create.json();
+  const bucket =
+    typeof data === 'object' && data !== null && 'bucket' in data ? data.bucket : undefined;
+  const idText =
+    typeof bucket === 'object' &&
+    bucket !== null &&
+    'idText' in bucket &&
+    typeof bucket.idText === 'string'
+      ? bucket.idText
+      : undefined;
   if (idText === undefined || idText === '') {
     throw new Error('Expected bucket idText when creating mb-root for registry cache priming');
   }

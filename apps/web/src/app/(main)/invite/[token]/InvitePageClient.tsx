@@ -5,6 +5,8 @@ import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
 
 import { AUTH_MESSAGE_LOGIN_FAILED } from '@metaboost/helpers';
+import type { PublicAdminInvitation } from '@metaboost/helpers-requests';
+import { webInvitations } from '@metaboost/helpers-requests';
 import {
   Button,
   CenterInViewport,
@@ -21,16 +23,6 @@ import { bucketDetailRoute, ROUTES } from '../../../../lib/routes';
 import { useLoginFormLabels } from '../../../../lib/useLoginFormLabels';
 import { useRateLimitModalLabels } from '../../../../lib/useRateLimitModalLabels';
 
-type Invitation = {
-  token: string;
-  bucketId: string;
-  bucketIdText?: string;
-  bucketName?: string;
-  bucketCrud: number;
-  bucketMessagesCrud: number;
-  status: string;
-};
-
 export function InvitePageClient() {
   const params = useParams();
   const router = useRouter();
@@ -39,7 +31,7 @@ export function InvitePageClient() {
   const t = useTranslations('invite');
   const tErrors = useTranslations('errors');
 
-  const [invitation, setInvitation] = useState<Invitation | null>(null);
+  const [invitation, setInvitation] = useState<PublicAdminInvitation | null>(null);
   const [loadingInvitation, setLoadingInvitation] = useState(true);
   const [invitationError, setInvitationError] = useState<string | null>(null);
   const [showLoginForm, setShowLoginForm] = useState(false);
@@ -64,14 +56,9 @@ export function InvitePageClient() {
     setInvitationError(null);
     const baseUrl = getApiBaseUrl();
     try {
-      const res = await fetch(`${baseUrl}/admin-invitations/${token}`, { credentials: 'include' });
+      const res = await webInvitations.reqFetchAdminInvitation(baseUrl, token);
       if (res.status === 404 || res.status === 410) {
-        const data = await res.json().catch(() => ({}));
-        setInvitationError(
-          typeof data?.message === 'string'
-            ? data.message
-            : 'Invitation not found or no longer valid'
-        );
+        setInvitationError(res.ok ? 'Invitation not found or no longer valid' : res.error.message);
         setInvitation(null);
         setLoadingInvitation(false);
         return;
@@ -81,9 +68,8 @@ export function InvitePageClient() {
         setLoadingInvitation(false);
         return;
       }
-      const data = (await res.json()) as { invitation?: Invitation };
-      if (data.invitation !== undefined) {
-        setInvitation(data.invitation);
+      if (res.data?.invitation !== undefined) {
+        setInvitation(res.data.invitation);
       } else {
         setInvitationError('Invalid response');
       }
@@ -122,23 +108,14 @@ export function InvitePageClient() {
     setResultMessage(null);
     const baseUrl = getApiBaseUrl();
     try {
-      const res = await fetch(`${baseUrl}/admin-invitations/${token}/accept`, {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-      });
-      const data = (await res.json().catch(() => ({}))) as {
-        message?: string;
-        alreadyOwner?: boolean;
-        alreadyAdmin?: boolean;
-        bucketIdText?: string;
-      };
+      const res = await webInvitations.reqPostAcceptAdminInvitation(baseUrl, token);
       if (res.ok) {
+        const data = res.data;
         const idText =
-          typeof data.bucketIdText === 'string' ? data.bucketIdText : invitation.bucketIdText;
-        if (data.alreadyOwner === true) {
+          typeof data?.bucketIdText === 'string' ? data.bucketIdText : invitation.bucketIdText;
+        if (data?.alreadyOwner === true) {
           setResultMessage(t('youAreOwner'));
-        } else if (data.alreadyAdmin === true) {
+        } else if (data?.alreadyAdmin === true) {
           setResultMessage(t('alreadyAdmin'));
         } else {
           setResultMessage(t('accepted'));
@@ -146,13 +123,13 @@ export function InvitePageClient() {
         if (typeof idText === 'string') {
           setTimeout(
             () => router.push(bucketDetailRoute(idText)),
-            data.alreadyOwner === true ? 800 : 1500
+            data?.alreadyOwner === true ? 800 : 1500
           );
         } else {
           setTimeout(() => router.push(ROUTES.DASHBOARD), 1500);
         }
       } else {
-        setResultMessage(typeof data?.message === 'string' ? data.message : t('acceptFailed'));
+        setResultMessage(res.error.message !== '' ? res.error.message : t('acceptFailed'));
       }
     } catch {
       setResultMessage('Network error');
@@ -167,18 +144,13 @@ export function InvitePageClient() {
     setResultMessage(null);
     const baseUrl = getApiBaseUrl();
     try {
-      const res = await fetch(`${baseUrl}/admin-invitations/${token}/reject`, {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-      });
+      const res = await webInvitations.reqPostRejectAdminInvitation(baseUrl, token);
       if (res.ok) {
         setResultMessage(t('rejected'));
         setInvitation(null);
         setInvitationError(t('linkInvalidAfterReject'));
       } else {
-        const data = await res.json().catch(() => ({}));
-        setResultMessage(typeof data?.message === 'string' ? data.message : t('rejectFailed'));
+        setResultMessage(res.error.message !== '' ? res.error.message : t('rejectFailed'));
       }
     } catch {
       setResultMessage('Network error');

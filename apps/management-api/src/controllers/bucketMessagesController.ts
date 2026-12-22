@@ -10,6 +10,7 @@ import type { BucketType } from '@metaboost/helpers-requests';
 import { BucketBlockedSenderService, BucketMessageService, BucketService } from '@metaboost/orm';
 
 import { messageToJson } from '../lib/messageToJson.js';
+import { readParam } from '../lib/requestFields.js';
 import { resolveBucket } from './bucketsController.js';
 
 async function getMessageBucketIdsForScope(bucket: {
@@ -37,7 +38,7 @@ export async function listMessages(req: Request, res: Response): Promise<void> {
     });
     return;
   }
-  const bucketIdParam = req.params.bucketId as string;
+  const bucketIdParam = readParam(req, 'bucketId');
   const bucket = await resolveBucket(bucketIdParam);
   if (bucket === null) {
     res.status(404).json({ message: 'Bucket not found' });
@@ -100,8 +101,8 @@ export async function getMessage(req: Request, res: Response): Promise<void> {
     });
     return;
   }
-  const bucketIdParam = req.params.bucketId as string;
-  const messageId = req.params.messageId as string;
+  const bucketIdParam = readParam(req, 'bucketId');
+  const messageId = readParam(req, 'messageId');
   const bucket = await resolveBucket(bucketIdParam);
   if (bucket === null) {
     res.status(404).json({ message: 'Bucket not found' });
@@ -136,8 +137,8 @@ export async function getMessage(req: Request, res: Response): Promise<void> {
 }
 
 export async function deleteMessage(req: Request, res: Response): Promise<void> {
-  const bucketIdParam = req.params.bucketId as string;
-  const messageId = req.params.messageId as string;
+  const bucketIdParam = readParam(req, 'bucketId');
+  const messageId = readParam(req, 'messageId');
   const bucket = await resolveBucket(bucketIdParam);
   if (bucket === null) {
     res.status(404).json({ message: 'Bucket not found' });

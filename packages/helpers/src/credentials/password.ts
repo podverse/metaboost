@@ -28,7 +28,10 @@ export function getPasswordStrength(password: string): PasswordStrength {
   if (/[A-Z]/.test(password)) sets += 1;
   if (/\d/.test(password)) sets += 1;
   if (/[^a-zA-Z0-9]/.test(password)) sets += 1;
-  return Math.min(4, sets) as PasswordStrength;
+  if (sets === 1) return 1;
+  if (sets === 2) return 2;
+  if (sets === 3) return 3;
+  return 4;
 }
 
 export type PasswordValidationResult = { valid: true } | { valid: false; message: string };

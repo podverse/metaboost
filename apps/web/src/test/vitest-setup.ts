@@ -20,6 +20,23 @@ vi.mock('../config/runtime-config-store', () => ({
 }));
 
 // jsdom does not implement PointerEvent; drag/pointer unit tests need a minimal polyfill.
+type PointerEventPolyfillConstructor = new (
+  type: string,
+  eventInitDict?: PointerEventInit
+) => MouseEvent;
+
+function assignPointerEventIfMissing(ctor: PointerEventPolyfillConstructor): void {
+  const existing: unknown = globalThis.PointerEvent;
+  if (existing !== undefined) {
+    return;
+  }
+  Object.defineProperty(globalThis, 'PointerEvent', {
+    configurable: true,
+    writable: true,
+    value: ctor,
+  });
+}
+
 if (typeof globalThis.PointerEvent === 'undefined') {
   class PointerEventPolyfill extends MouseEvent {
     public readonly pointerId: number;
@@ -31,7 +48,7 @@ if (typeof globalThis.PointerEvent === 'undefined') {
       this.pointerType = params.pointerType ?? 'mouse';
     }
   }
-  globalThis.PointerEvent = PointerEventPolyfill as unknown as typeof PointerEvent;
+  assignPointerEventIfMissing(PointerEventPolyfill);
 }
 
 // jsdom intentionally does not implement HTMLMediaElement.play/pause/load.

@@ -12,6 +12,7 @@ import {
 
 import { hashPassword } from '../lib/auth/hash.js';
 import { restoreDefaultApiTestProcessEnv } from './helpers/apiTestAuthEnv.js';
+import { readQueryRows } from './helpers/responseBody.js';
 import { createApiTestApp, destroyApiTestDataSources } from './helpers/setup.js';
 
 const FILE_PREFIX = 'membership-extension';
@@ -63,14 +64,14 @@ describe('MembershipPeriodExtensionService.extendPremiumByCadence', () => {
     expect(second.applied).toBe(false);
     expect(second.membershipExpiresAt?.getTime()).toBe(first.membershipExpiresAt?.getTime());
 
-    const rows = (await appDataSourceReadWrite.query(
+    const rows: unknown = await appDataSourceReadWrite.query(
       `
       SELECT COUNT(*)::int AS c
       FROM billing_domain_event
       WHERE user_id = $1 AND idempotency_key = $2
       `,
       [user.id, idempotencyKey]
-    )) as Array<{ c: number }>;
-    expect(rows[0]?.c).toBe(1);
+    );
+    expect(readQueryRows(rows)[0]?.c).toBe(1);
   });
 });

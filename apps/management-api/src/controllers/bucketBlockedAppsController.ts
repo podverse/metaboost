@@ -3,6 +3,12 @@ import type { Request, Response } from 'express';
 import { BucketBlockedAppService, BucketService, GlobalBlockedAppService } from '@metaboost/orm';
 
 import { listRegistryApps } from '../lib/registryApps.js';
+import {
+  readOptionalNullableString,
+  readParam,
+  readRequestBody,
+  readRequiredString,
+} from '../lib/requestFields.js';
 import { resolveBucket } from './bucketsController.js';
 
 function toJson(row: {
@@ -28,7 +34,7 @@ function toJson(row: {
 }
 
 function bucketIdParam(req: Request): string {
-  return req.params.id as string;
+  return readParam(req, 'id');
 }
 
 export async function listRegistryAppsForBucket(req: Request, res: Response): Promise<void> {
@@ -95,19 +101,20 @@ export async function addBlockedApp(req: Request, res: Response): Promise<void> 
     res.status(404).json({ message: 'Bucket not found' });
     return;
   }
-  const body = req.body as { appId: string; appNameSnapshot?: string | null };
+  const raw = readRequestBody(req);
   const rootId = await BucketService.resolveRootBucketId(bucket.id);
   if (rootId === null) {
     res.status(404).json({ message: 'Bucket not found' });
     return;
   }
-  const appId = body.appId.trim();
+  const appId = readRequiredString(raw, 'appId').trim();
+  const appNameSnapshot = readOptionalNullableString(raw, 'appNameSnapshot');
   const label =
-    body.appNameSnapshot === undefined
+    appNameSnapshot === undefined
       ? null
-      : body.appNameSnapshot === null || body.appNameSnapshot === ''
+      : appNameSnapshot === null || appNameSnapshot === ''
         ? null
-        : body.appNameSnapshot;
+        : appNameSnapshot;
   const row = await BucketBlockedAppService.add(rootId, appId, label);
   res.status(201).json({ blockedApp: toJson(row) });
 }
@@ -118,7 +125,7 @@ export async function removeBlockedApp(req: Request, res: Response): Promise<voi
     res.status(404).json({ message: 'Bucket not found' });
     return;
   }
-  const blockedAppId = req.params.blockedAppId as string;
+  const blockedAppId = readParam(req, 'blockedAppId');
   if (typeof blockedAppId !== 'string' || blockedAppId === '') {
     res.status(400).json({ message: 'Invalid id' });
     return;

@@ -52,7 +52,11 @@ export function TableFilterBar({
   useEffect(() => {
     if (!popoverOpen) return;
     const handleClickOutside = (e: MouseEvent) => {
-      if (wrapperRef.current !== null && !wrapperRef.current.contains(e.target as Node)) {
+      if (
+        wrapperRef.current !== null &&
+        e.target instanceof Node &&
+        !wrapperRef.current.contains(e.target)
+      ) {
         closePopover();
       }
     };

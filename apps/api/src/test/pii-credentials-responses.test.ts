@@ -9,18 +9,25 @@ import { BucketAdminService, BucketService, UserService } from '@metaboost/orm';
 
 import { config } from '../config/index.js';
 import { hashPassword } from '../lib/auth/hash.js';
+import { isRecord } from '../lib/requestFields.js';
 import { createApiLoginAgent } from './helpers/login-agent.js';
+import { readBodyRecordArray } from './helpers/responseBody.js';
 import { createApiTestApp, destroyApiTestDataSources } from './helpers/setup.js';
 
 const API = config.apiVersionPath;
 const FILE_PREFIX = 'pii-responses';
 
 function assertNoCredentialsInObject(obj: unknown): void {
-  if (obj === null || typeof obj !== 'object') return;
-  const o = obj as Record<string, unknown>;
-  expect(o).not.toHaveProperty('passwordHash');
-  expect(o).not.toHaveProperty('credentials');
-  for (const value of Object.values(o)) {
+  if (Array.isArray(obj)) {
+    for (const value of obj) {
+      assertNoCredentialsInObject(value);
+    }
+    return;
+  }
+  if (!isRecord(obj)) return;
+  expect(obj).not.toHaveProperty('passwordHash');
+  expect(obj).not.toHaveProperty('credentials');
+  for (const value of Object.values(obj)) {
     assertNoCredentialsInObject(value);
   }
 }
@@ -92,15 +99,16 @@ describe('PII and credentials in API responses', () => {
     });
     const res = await agent.get(`${API}/buckets/${bucketIdText}/admins`).expect(200);
     expect(res.body).toHaveProperty('admins');
-    const admins = res.body.admins as Array<{ user: Record<string, unknown> | null }>;
+    const admins = readBodyRecordArray(res.body, 'admins');
     expect(admins.length).toBeGreaterThanOrEqual(1);
     for (const admin of admins) {
-      if (admin.user !== null && typeof admin.user === 'object') {
-        expect(admin.user).toHaveProperty('id');
-        expect(admin.user).toHaveProperty('idText');
-        expect(admin.user).toHaveProperty('username');
-        expect(admin.user).toHaveProperty('displayName');
-        expect(admin.user).not.toHaveProperty('email');
+      const user = admin.user;
+      if (user !== null && isRecord(user)) {
+        expect(user).toHaveProperty('id');
+        expect(user).toHaveProperty('idText');
+        expect(user).toHaveProperty('username');
+        expect(user).toHaveProperty('displayName');
+        expect(user).not.toHaveProperty('email');
       }
     }
   });

@@ -54,8 +54,15 @@ function themeFromSavedId(value: string): Theme | null {
 export function getSettingsFromCookieValue(value: string | undefined): Record<string, unknown> {
   if (value === undefined || value === '') return {};
   try {
-    const parsed = JSON.parse(decodeURIComponent(value));
-    return typeof parsed === 'object' && parsed !== null ? parsed : {};
+    const parsed: unknown = JSON.parse(decodeURIComponent(value));
+    if (typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)) {
+      const record: Record<string, unknown> = {};
+      for (const [key, entry] of Object.entries(parsed)) {
+        record[key] = entry;
+      }
+      return record;
+    }
+    return {};
   } catch {
     return {};
   }

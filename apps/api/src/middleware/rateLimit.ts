@@ -17,6 +17,29 @@ import {
 } from '@metaboost/helpers-backend-api';
 import { createValkeyRedisClient } from '@metaboost/helpers-valkey';
 
+async function redisRateLimitCommand(
+  redis: { call: (command: string, ...args: string[]) => Promise<unknown> },
+  cmd: string,
+  rest: string[]
+): Promise<boolean | number | string | Array<boolean | number | string>> {
+  const result: unknown = await redis.call(cmd, ...rest);
+  if (typeof result === 'boolean' || typeof result === 'number' || typeof result === 'string') {
+    return result;
+  }
+  if (Array.isArray(result)) {
+    const items: Array<boolean | number | string> = [];
+    for (const item of result) {
+      if (typeof item === 'boolean' || typeof item === 'number' || typeof item === 'string') {
+        items.push(item);
+      } else {
+        throw new Error('rate-limit-redis sendCommand: unexpected Redis reply item');
+      }
+    }
+    return items;
+  }
+  throw new Error('rate-limit-redis sendCommand: unexpected Redis reply');
+}
+
 function resolveValkeyRateLimitStore(): Store | undefined {
   const raw = process.env.API_AUTH_RATE_LIMIT_USE_KEYVALDB?.trim();
   if (raw === undefined || raw === '') {
@@ -33,7 +56,7 @@ function resolveValkeyRateLimitStore(): Store | undefined {
       if (typeof cmd !== 'string' || cmd === '') {
         return Promise.reject(new Error('rate-limit-redis sendCommand: missing Redis command'));
       }
-      return redis.call(cmd, ...rest) as Promise<boolean | number | string>;
+      return redisRateLimitCommand(redis, cmd, rest);
     },
   });
 }

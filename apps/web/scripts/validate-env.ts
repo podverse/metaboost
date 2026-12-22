@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 /**
  * Validates web process env before build (Podverse-aligned).
  * The Next.js app primarily needs RUNTIME_CONFIG_URL; full public config is served by the sidecar.
@@ -40,9 +39,9 @@ if (nodeEnv === 'production') {
 }
 
 if (loadedEnvFile) {
-  console.log(`Loaded env file: ${loadedEnvFile}`);
+  console.warn(`Loaded env file: ${loadedEnvFile}`);
 } else {
-  console.log(`No .env file found (NODE_ENV=${nodeEnv})`);
+  console.warn(`No .env file found (NODE_ENV=${nodeEnv})`);
 }
 
 const results = [validateHttpOrHttpsUrl('RUNTIME_CONFIG_URL', 'Runtime Config Sidecar')];
@@ -54,4 +53,4 @@ if (summary.failed > 0) {
   process.exit(1);
 }
 
-console.log('All required environment variables are valid.\n');
+console.warn('All required environment variables are valid.\n');

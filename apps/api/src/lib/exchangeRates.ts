@@ -1,4 +1,4 @@
-import { isFinitePositive, isNonNegativeInteger } from '@metaboost/helpers';
+import { fetchWithTimeout, isFinitePositive, isNonNegativeInteger } from '@metaboost/helpers';
 import {
   getCurrencyDenominationSpec,
   normalizeAmountUnitForCurrency,
@@ -37,23 +37,26 @@ export type ExchangeRatesSnapshot = {
 let cachedRates: ExchangeRatesSnapshot | null = null;
 let inflightRatesPromise: Promise<ExchangeRatesSnapshot> | null = null;
 
-type FrankfurterResponse = {
-  rates?: Record<string, number>;
-};
-
-type CoinGeckoResponse = {
-  bitcoin?: Record<string, number | undefined>;
-};
+function readObjectField(value: object, key: string): unknown {
+  return Object.entries(value).find(([entryKey]) => entryKey === key)?.[1];
+}
 
 async function fetchFiatRatesByBase(): Promise<Map<string, number>> {
-  const res = await fetch(FIAT_RATES_URL);
+  const res = await fetchWithTimeout(FIAT_RATES_URL);
   if (!res.ok) {
     throw new Error(`fiat rates request failed with status ${res.status}`);
   }
-  const data = (await res.json()) as FrankfurterResponse;
+  const data: unknown = await res.json();
   const rates = new Map<string, number>();
   rates.set(FIAT_BASE, 1);
-  const source = data.rates ?? {};
+  const source =
+    typeof data === 'object' &&
+    data !== null &&
+    'rates' in data &&
+    typeof data.rates === 'object' &&
+    data.rates !== null
+      ? data.rates
+      : {};
   for (const [codeRaw, value] of Object.entries(source)) {
     const code = normalizeCurrencyCode(codeRaw);
     if (code === null || typeof value !== 'number' || !isFinitePositive(value)) {
@@ -78,12 +81,20 @@ function buildBtcPriceUrlForFiatBase(): string {
 
 async function fetchBtcInFiatBase(): Promise<number> {
   const quoteCurrency = FIAT_BASE.toLowerCase();
-  const res = await fetch(buildBtcPriceUrlForFiatBase());
+  const res = await fetchWithTimeout(buildBtcPriceUrlForFiatBase());
   if (!res.ok) {
     throw new Error(`btc price request failed with status ${res.status}`);
   }
-  const data = (await res.json()) as CoinGeckoResponse;
-  const btcInBase = data.bitcoin?.[quoteCurrency];
+  const data: unknown = await res.json();
+  const bitcoin =
+    typeof data === 'object' &&
+    data !== null &&
+    'bitcoin' in data &&
+    typeof data.bitcoin === 'object' &&
+    data.bitcoin !== null
+      ? data.bitcoin
+      : undefined;
+  const btcInBase = bitcoin !== undefined ? readObjectField(bitcoin, quoteCurrency) : undefined;
   if (typeof btcInBase !== 'number' || !isFinitePositive(btcInBase)) {
     throw new Error(`btc price response missing bitcoin.${quoteCurrency}`);
   }

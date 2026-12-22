@@ -17,6 +17,11 @@ import {
 import { config } from '../config/index.js';
 import { hashPassword } from '../lib/auth/hash.js';
 import { createApiLoginAgent } from './helpers/login-agent.js';
+import {
+  readBodyRecordArray,
+  readMessageBodies,
+  readSourceBucketContext,
+} from './helpers/responseBody.js';
 import { createApiTestApp, destroyApiTestDataSources } from './helpers/setup.js';
 
 const API = config.apiVersionPath;
@@ -1442,9 +1447,7 @@ describe('buckets', () => {
       const baselineRes = await agent
         .get(`${API}/buckets/${leafBucket.idText}/messages`)
         .expect(200);
-      const baselineBodies = (baselineRes.body.messages as Array<{ body: string | null }>).map(
-        (message) => message.body
-      );
+      const baselineBodies = readMessageBodies(baselineRes.body);
       expect(baselineBodies).toContain(highBody);
       expect(baselineBodies).not.toContain(lowBody);
       expect(baselineBodies).not.toContain(nullBody);
@@ -1559,7 +1562,7 @@ describe('buckets', () => {
         password: ownerPassword,
       });
       const res = await agent.get(`${API}/buckets/${channelShortId}/messages`).expect(200);
-      const messages = res.body.messages as Array<{ id: string; body: string; action?: string }>;
+      const messages = readBodyRecordArray(res.body, 'messages');
       expect(messages.some((m) => m.body === boostBody)).toBe(true);
       expect(messages.some((m) => m.id === streamMessage.id)).toBe(false);
       expect(messages.some((m) => m.action === 'stream')).toBe(false);
@@ -1662,72 +1665,59 @@ describe('buckets', () => {
       const networkRecentRes = await agent
         .get(`${API}/buckets/${network.idText}/messages`)
         .expect(200);
-      const networkRecentMessages = networkRecentRes.body.messages as Array<{
-        body: string;
-        sourceBucketContext?: {
-          bucket: { idText: string; name: string; type: string };
-          parentBucket: { idText: string; name: string; type: string } | null;
-        };
-      }>;
-      const networkRecentBodies = (networkRecentRes.body.messages as Array<{ body: string }>).map(
-        (message) => message.body
-      );
+      const networkRecentMessages = readBodyRecordArray(networkRecentRes.body, 'messages');
+      const networkRecentBodies = readMessageBodies(networkRecentRes.body);
       expect(networkRecentBodies).toEqual([itemBody, channelBody]);
       expect(networkRecentBodies).not.toContain(directNetworkBody);
       const itemMessage = networkRecentMessages.find((message) => message.body === itemBody);
       const channelMessage = networkRecentMessages.find((message) => message.body === channelBody);
-      expect(itemMessage?.sourceBucketContext?.bucket.idText).toBe(item.idText);
-      expect(itemMessage?.sourceBucketContext?.bucket.name).toBe(item.name);
-      expect(itemMessage?.sourceBucketContext?.bucket.type).toBe('rss-item');
-      expect(itemMessage?.sourceBucketContext?.parentBucket?.idText).toBe(channel.idText);
-      expect(itemMessage?.sourceBucketContext?.parentBucket?.name).toBe(channel.name);
-      expect(itemMessage?.sourceBucketContext?.parentBucket?.type).toBe('rss-channel');
-      expect(channelMessage?.sourceBucketContext?.bucket.idText).toBe(channel.idText);
-      expect(channelMessage?.sourceBucketContext?.bucket.name).toBe(channel.name);
-      expect(channelMessage?.sourceBucketContext?.bucket.type).toBe('rss-channel');
+      const itemContext = itemMessage === undefined ? null : readSourceBucketContext(itemMessage);
+      const channelContext =
+        channelMessage === undefined ? null : readSourceBucketContext(channelMessage);
+      expect(itemContext?.bucket.idText).toBe(item.idText);
+      expect(itemContext?.bucket.name).toBe(item.name);
+      expect(itemContext?.bucket.type).toBe('rss-item');
+      expect(itemContext?.parentBucket?.idText).toBe(channel.idText);
+      expect(itemContext?.parentBucket?.name).toBe(channel.name);
+      expect(itemContext?.parentBucket?.type).toBe('rss-channel');
+      expect(channelContext?.bucket.idText).toBe(channel.idText);
+      expect(channelContext?.bucket.name).toBe(channel.name);
+      expect(channelContext?.bucket.type).toBe('rss-channel');
 
       const networkOldestRes = await agent
         .get(`${API}/buckets/${network.idText}/messages?sort=oldest`)
         .expect(200);
-      const networkOldestBodies = (networkOldestRes.body.messages as Array<{ body: string }>).map(
-        (message) => message.body
-      );
+      const networkOldestBodies = readMessageBodies(networkOldestRes.body);
       expect(networkOldestBodies).toEqual([channelBody, itemBody]);
 
       const channelRes = await agent.get(`${API}/buckets/${channel.idText}/messages`).expect(200);
-      const channelMessages = channelRes.body.messages as Array<{
-        body: string;
-        sourceBucketContext?: {
-          bucket: { idText: string; name: string; type: string };
-          parentBucket: { idText: string; name: string; type: string } | null;
-        };
-      }>;
-      const channelBodies = channelMessages.map((message) => message.body);
+      const channelMessages = readBodyRecordArray(channelRes.body, 'messages');
+      const channelBodies = readMessageBodies(channelRes.body);
       expect(channelBodies).toEqual([itemBody, channelBody]);
       const channelItemMessage = channelMessages.find((message) => message.body === itemBody);
       const channelChannelMessage = channelMessages.find((message) => message.body === channelBody);
-      expect(channelItemMessage?.sourceBucketContext?.bucket.idText).toBe(item.idText);
-      expect(channelItemMessage?.sourceBucketContext?.bucket.name).toBe(item.name);
-      expect(channelItemMessage?.sourceBucketContext?.bucket.type).toBe('rss-item');
-      expect(channelItemMessage?.sourceBucketContext?.parentBucket?.idText).toBe(channel.idText);
-      expect(channelItemMessage?.sourceBucketContext?.parentBucket?.name).toBe(channel.name);
-      expect(channelItemMessage?.sourceBucketContext?.parentBucket?.type).toBe('rss-channel');
-      expect(channelChannelMessage?.sourceBucketContext?.bucket.idText).toBe(channel.idText);
-      expect(channelChannelMessage?.sourceBucketContext?.bucket.name).toBe(channel.name);
-      expect(channelChannelMessage?.sourceBucketContext?.bucket.type).toBe('rss-channel');
+      const channelItemContext =
+        channelItemMessage === undefined ? null : readSourceBucketContext(channelItemMessage);
+      const channelChannelContext =
+        channelChannelMessage === undefined ? null : readSourceBucketContext(channelChannelMessage);
+      expect(channelItemContext?.bucket.idText).toBe(item.idText);
+      expect(channelItemContext?.bucket.name).toBe(item.name);
+      expect(channelItemContext?.bucket.type).toBe('rss-item');
+      expect(channelItemContext?.parentBucket?.idText).toBe(channel.idText);
+      expect(channelItemContext?.parentBucket?.name).toBe(channel.name);
+      expect(channelItemContext?.parentBucket?.type).toBe('rss-channel');
+      expect(channelChannelContext?.bucket.idText).toBe(channel.idText);
+      expect(channelChannelContext?.bucket.name).toBe(channel.name);
+      expect(channelChannelContext?.bucket.type).toBe('rss-channel');
 
       const channelOldestRes = await agent
         .get(`${API}/buckets/${channel.idText}/messages?sort=oldest`)
         .expect(200);
-      const channelOldestBodies = (channelOldestRes.body.messages as Array<{ body: string }>).map(
-        (message) => message.body
-      );
+      const channelOldestBodies = readMessageBodies(channelOldestRes.body);
       expect(channelOldestBodies).toEqual([channelBody, itemBody]);
 
       const itemRes = await agent.get(`${API}/buckets/${item.idText}/messages`).expect(200);
-      const itemBodies = (itemRes.body.messages as Array<{ body: string }>).map(
-        (message) => message.body
-      );
+      const itemBodies = readMessageBodies(itemRes.body);
       expect(itemBodies).toContain(itemBody);
       expect(itemBodies).not.toContain(channelBody);
     });

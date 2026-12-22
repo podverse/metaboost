@@ -16,8 +16,16 @@ async function createTopLevelRssChannelBucket(
     data: { type: 'rss-channel', rssFeedUrl: RSS_FEED_URL, isPublic: true },
   });
   expect(response.ok()).toBe(true);
-  const data = (await response.json()) as { bucket?: { idText?: string } };
-  const idText = data.bucket?.idText;
+  const data: unknown = await response.json();
+  const bucket =
+    typeof data === 'object' && data !== null && 'bucket' in data ? data.bucket : undefined;
+  const idText =
+    typeof bucket === 'object' &&
+    bucket !== null &&
+    'idText' in bucket &&
+    typeof bucket.idText === 'string'
+      ? bucket.idText
+      : undefined;
   if (idText === undefined || idText === '') {
     throw new Error('Expected bucket idText from create rss-channel response');
   }

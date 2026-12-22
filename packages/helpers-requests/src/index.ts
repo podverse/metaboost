@@ -48,6 +48,9 @@ export type {
 export {
   request,
   cookieHeaderToHeaders,
+  managementAuthOptions,
+  isObjectRecord,
+  mapOkData,
   type ApiError,
   type ApiResponse,
   type RequestOptions,
@@ -69,8 +72,11 @@ export type {
 } from './web/auth.js';
 export * as webAuth from './web/auth.js';
 export * as webBuckets from './web/buckets.js';
+export * as webBucketAdmins from './web/bucketAdmins.js';
+export * as webInvitations from './web/invitations.js';
 export * as webExchangeRates from './web/exchangeRates.js';
 export * as webProduct from './web/product.js';
+export type { AcceptAdminInvitationData, PublicAdminInvitation } from './web/invitations.js';
 export type {
   BucketNotificationPreferencePatchResponse,
   BucketNotificationPreferenceResponse,

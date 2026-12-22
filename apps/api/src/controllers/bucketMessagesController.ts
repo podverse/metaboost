@@ -21,6 +21,7 @@ import {
   parseMinimumAmountMinorFromQuery,
   resolveEffectiveThresholdFilter,
 } from '../lib/message-threshold-filter.js';
+import { readParam } from '../lib/requestFields.js';
 import { withSourceBucketContext } from '../lib/sourceBucketContext.js';
 
 type BucketSummaryRangePreset = '24h' | '7d' | '30d' | '1y' | 'all-time' | 'custom';
@@ -415,7 +416,7 @@ export async function getMessage(req: Request, res: Response): Promise<void> {
   }
   const ctx = await getBucketContext(req, res, { paramKey: 'bucketId', can: canReadBucket });
   if (ctx === null) return;
-  const messageId = req.params.id as string;
+  const messageId = readParam(req, 'id');
   const { bucket, effectiveBucket } = ctx.resolved;
   const messageBucketIds = await getMessageBucketIdsForScope(bucket);
   const message = await BucketMessageService.findById(messageId, { actions: ['boost'] });
@@ -459,7 +460,7 @@ export async function getMessage(req: Request, res: Response): Promise<void> {
 export async function deleteMessage(req: Request, res: Response): Promise<void> {
   const ctx = await getBucketContext(req, res, { paramKey: 'bucketId', can: canDeleteMessage });
   if (ctx === null) return;
-  const messageId = req.params.id as string;
+  const messageId = readParam(req, 'id');
   const { bucket, effectiveBucket } = ctx.resolved;
   const messageBucketIds = await getMessageBucketIdsForScope(bucket);
   const message = await BucketMessageService.findById(messageId);
@@ -483,7 +484,7 @@ export async function listPublicMessages(req: Request, res: Response): Promise<v
     });
     return;
   }
-  const id = req.params.id as string;
+  const id = readParam(req, 'id');
   const resolved = await getBucketAndEffective(id);
   if (resolved === null || !resolved.bucket.isPublic) {
     res.status(404).json({ message: 'Bucket not found' });

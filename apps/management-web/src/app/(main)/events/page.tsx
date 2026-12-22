@@ -4,7 +4,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 
 import { DEFAULT_PAGE_LIMIT } from '@metaboost/helpers';
 import { formatDateTimeReadable } from '@metaboost/helpers-i18n/client';
-import { request } from '@metaboost/helpers-requests';
+import { managementWebEvents } from '@metaboost/helpers-requests';
 import type { BreadcrumbItem } from '@metaboost/ui';
 import {
   Breadcrumbs,
@@ -55,37 +55,30 @@ async function fetchEvents(
 ): Promise<{ data: EventsResponse | null; error: string | null }> {
   const cookieHeader = await getCookieHeader();
   const baseUrl = getServerManagementApiBaseUrl();
-  const params = new URLSearchParams();
-  if (page > 1) params.set('page', String(page));
-  if (limit !== DEFAULT_PAGE_LIMIT) params.set('limit', String(limit));
-  if (sort === 'oldest') params.set('sort', 'oldest');
-  if (sortBy !== undefined && sortBy.trim() !== '') params.set('sortBy', sortBy.trim());
-  if (sortOrder === 'asc' || sortOrder === 'desc') params.set('sortOrder', sortOrder);
-  if (search !== undefined && search !== '') params.set('search', search);
-  const query = params.toString();
-  const path = query ? `${ROUTES.EVENTS}?${query}` : ROUTES.EVENTS;
 
   try {
-    const res = await request(baseUrl, path, {
-      headers: { Cookie: cookieHeader },
-      cache: 'no-store',
-    });
+    const res = await managementWebEvents.list(
+      baseUrl,
+      undefined,
+      {
+        page,
+        limit,
+        sort: sort === 'oldest' ? 'oldest' : 'recent',
+        sortBy,
+        sortOrder: sortOrder === 'asc' || sortOrder === 'desc' ? sortOrder : undefined,
+        search,
+      },
+      cookieHeader
+    );
 
     if (!res.ok) {
       return { data: null, error: 'Failed to load events' };
     }
 
-    const data = res.data as EventsResponse | undefined;
-    if (
-      data === undefined ||
-      !Array.isArray(data.events) ||
-      typeof data.total !== 'number' ||
-      typeof data.page !== 'number' ||
-      typeof data.totalPages !== 'number'
-    ) {
+    if (res.data === undefined) {
       return { data: null, error: null };
     }
-    return { data, error: null };
+    return { data: res.data, error: null };
   } catch {
     return { data: null, error: 'Failed to load events' };
   }

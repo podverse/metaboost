@@ -2,7 +2,7 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 
-import { request } from '@metaboost/helpers-requests';
+import { managementWebUsers } from '@metaboost/helpers-requests';
 import type { BreadcrumbItem } from '@metaboost/ui';
 import {
   Breadcrumbs,
@@ -36,34 +36,27 @@ async function fetchUsers(
 ): Promise<{ data: UsersResponse | null; error: string | null }> {
   const cookieHeader = await getCookieHeader();
   const baseUrl = getServerManagementApiBaseUrl();
-  const params = new URLSearchParams();
-  if (search !== undefined && search.trim() !== '') params.set('search', search.trim());
-  if (
-    filterColumns !== undefined &&
-    filterColumns.length > 0 &&
-    search !== undefined &&
-    search.trim() !== ''
-  ) {
-    params.set('filterColumns', filterColumns.join(','));
-  }
-  if (sortBy !== undefined && sortBy.trim() !== '') params.set('sortBy', sortBy.trim());
-  if (sortOrder === 'asc' || sortOrder === 'desc') params.set('sortOrder', sortOrder);
-  const path = params.toString() !== '' ? `/users?${params.toString()}` : '/users';
   try {
-    const res = await request(baseUrl, path, {
-      headers: { Cookie: cookieHeader },
-      cache: 'no-store',
-    });
+    const res = await managementWebUsers.list(
+      baseUrl,
+      undefined,
+      {
+        search,
+        filterColumns,
+        sortBy,
+        sortOrder: sortOrder === 'asc' || sortOrder === 'desc' ? sortOrder : undefined,
+      },
+      cookieHeader
+    );
 
     if (!res.ok) {
       return { data: null, error: 'Failed to load users' };
     }
 
-    const data = res.data as UsersResponse | undefined;
-    if (data === undefined || !Array.isArray(data.users)) {
+    if (res.data === undefined) {
       return { data: null, error: null };
     }
-    return { data, error: null };
+    return { data: { users: res.data.users }, error: null };
   } catch {
     return { data: null, error: 'Failed to load users' };
   }

@@ -2,29 +2,37 @@ import jwt from 'jsonwebtoken';
 import { describe, expect, it } from 'vitest';
 
 import type { ManagementUser } from '@metaboost/management-orm';
+import {
+  ManagementUser as ManagementUserEntity,
+  ManagementUserBio,
+  ManagementUserCredentials,
+} from '@metaboost/management-orm';
 
 import { signManagementAccessToken, signManagementToken, verifyManagementToken } from './jwt.js';
 
 function managementJwtTestUser(): ManagementUser {
-  return {
-    id: '00000000-0000-4000-8000-000000000123',
-    idText: 'mgmtjwt1',
-    createdAt: new Date(0),
-    updatedAt: new Date(0),
-    credentials: {
-      id: '11111111-1111-4111-8111-111111111111',
-      userId: '00000000-0000-4000-8000-000000000123',
-      username: 'management_jwt_user',
-      passwordHash: 'p'.repeat(60),
-      authGeneration: 0,
-      createdAt: new Date(0),
-      updatedAt: new Date(0),
-    },
-    displayName: null,
-    isSuperAdmin: false,
-    emailVerifiedAt: null,
-    disabledAt: null,
-  } as unknown as ManagementUser;
+  const id = '00000000-0000-4000-8000-000000000123';
+  const user = new ManagementUserEntity();
+  user.id = id;
+  user.isSuperAdmin = false;
+  user.createdAt = new Date(0);
+  user.createdBy = null;
+
+  const credentials = new ManagementUserCredentials();
+  credentials.managementUserId = id;
+  credentials.username = 'management_jwt_user';
+  credentials.passwordHash = 'p'.repeat(60);
+  credentials.authGeneration = 0;
+  credentials.managementUser = user;
+  user.credentials = credentials;
+
+  const bio = new ManagementUserBio();
+  bio.managementUserId = id;
+  bio.displayName = 'management_jwt_user';
+  bio.managementUser = user;
+  user.bio = bio;
+
+  return user;
 }
 
 describe('Management JWT core sign/verify', () => {

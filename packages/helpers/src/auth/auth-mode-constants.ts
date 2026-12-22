@@ -21,6 +21,6 @@ export function normalizedAccountSignupMode(value: string | undefined | null): s
   return t === '' ? undefined : t;
 }
 
-export function isAccountSignupModeValue(normalized: string): boolean {
-  return (ACCOUNT_SIGNUP_MODE_VALUES as readonly string[]).includes(normalized);
+export function isAccountSignupModeValue(normalized: string): normalized is AccountSignupModeValue {
+  return ACCOUNT_SIGNUP_MODE_VALUES.some((item) => item === normalized);
 }

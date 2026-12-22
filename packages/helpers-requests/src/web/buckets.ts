@@ -6,8 +6,29 @@ import type {
   CustomBucketRoleItem,
   UpdateBucketRoleBody,
 } from '../management-web/bucketRoles.js';
+import {
+  parseBlockedAppEnvelope,
+  parseBlockedAppsEnvelope,
+  parseBlockedSenderEnvelope,
+  parseBlockedSendersEnvelope,
+  parseBucketEnvelope,
+  parseBucketMessagesList,
+  parseBucketRolesEnvelope,
+  parseBucketsEnvelope,
+  parseBucketSummary,
+  parseCustomBucketRoleEnvelope,
+  parseNotificationPreference,
+  parseNotificationPreferencePatch,
+  parsePublicBucketConversion,
+  parsePublicBucketEnvelope,
+  parsePublicBucketMessagesList,
+  parseRegistryAppsEnvelope,
+  parseUnknown,
+  parseVerifyRss,
+  parseVoid,
+} from '../parseJson.js';
 import type { ApiResponse } from '../request.js';
-import { cookieHeaderToHeaders, request } from '../request.js';
+import { cookieHeaderToHeaders, mapOkData, request } from '../request.js';
 import type {
   Bucket,
   BucketBlockedApp,
@@ -21,7 +42,7 @@ import type {
   RegistryBucketAppPolicyItem,
 } from '../types/bucket-types.js';
 
-const SERVER_OPTIONS = { cache: 'no-store' as RequestCache } as const;
+const SERVER_OPTIONS = { cache: 'no-store' } as const;
 
 export type CreateBucketBody =
   | { type: 'rss-network'; name: string; isPublic?: boolean }
@@ -71,13 +92,12 @@ export async function reqFetchBucketNotificationPreference(
   bucketId: string,
   cookieHeader?: string
 ): Promise<ApiResponse<BucketNotificationPreferenceResponse>> {
-  return request<BucketNotificationPreferenceResponse>(
-    baseUrl,
-    `/buckets/${bucketId}/notification-preference`,
-    {
+  return mapOkData(
+    await request(baseUrl, `/buckets/${bucketId}/notification-preference`, {
       ...cookieHeaderToHeaders(cookieHeader),
       ...SERVER_OPTIONS,
-    }
+    }),
+    parseNotificationPreference
   );
 }
 
@@ -90,15 +110,14 @@ export async function reqPatchBucketNotificationPreference(
   body: UpdateBucketNotificationPreferenceBody,
   cookieHeader?: string
 ): Promise<ApiResponse<BucketNotificationPreferencePatchResponse>> {
-  return request<BucketNotificationPreferencePatchResponse>(
-    baseUrl,
-    `/buckets/${bucketId}/notification-preference`,
-    {
+  return mapOkData(
+    await request(baseUrl, `/buckets/${bucketId}/notification-preference`, {
       method: 'PATCH',
       body: JSON.stringify(body),
       ...cookieHeaderToHeaders(cookieHeader),
       ...SERVER_OPTIONS,
-    }
+    }),
+    parseNotificationPreferencePatch
   );
 }
 
@@ -107,10 +126,13 @@ export async function reqFetchBucket(
   bucketId: string,
   cookieHeader: string
 ): Promise<ApiResponse<{ bucket: Bucket }>> {
-  return request<{ bucket: Bucket }>(baseUrl, `/buckets/${bucketId}`, {
-    headers: { Cookie: cookieHeader },
-    ...SERVER_OPTIONS,
-  });
+  return mapOkData(
+    await request(baseUrl, `/buckets/${bucketId}`, {
+      headers: { Cookie: cookieHeader },
+      ...SERVER_OPTIONS,
+    }),
+    parseBucketEnvelope
+  );
 }
 
 export type ListTopLevelBucketsQuery = {
@@ -139,10 +161,13 @@ export async function reqFetchBucketsList(
   }
   const qs = params.toString();
   const path = qs !== '' ? `/buckets?${qs}` : '/buckets';
-  return request<{ buckets: Bucket[] }>(baseUrl, path, {
-    ...cookieHeaderToHeaders(cookieHeader),
-    ...SERVER_OPTIONS,
-  });
+  return mapOkData(
+    await request(baseUrl, path, {
+      ...cookieHeaderToHeaders(cookieHeader),
+      ...SERVER_OPTIONS,
+    }),
+    parseBucketsEnvelope
+  );
 }
 
 export type ListChildBucketsQuery = {
@@ -172,10 +197,13 @@ export async function reqFetchChildBuckets(
   }
   const qs = params.toString();
   const path = qs !== '' ? `/buckets/${bucketId}/buckets?${qs}` : `/buckets/${bucketId}/buckets`;
-  return request<{ buckets: Bucket[] }>(baseUrl, path, {
-    ...cookieHeaderToHeaders(cookieHeader),
-    ...SERVER_OPTIONS,
-  });
+  return mapOkData(
+    await request(baseUrl, path, {
+      ...cookieHeaderToHeaders(cookieHeader),
+      ...SERVER_OPTIONS,
+    }),
+    parseBucketsEnvelope
+  );
 }
 
 /**
@@ -186,12 +214,15 @@ export async function reqPostCreateBucket(
   body: CreateBucketBody,
   cookieHeader?: string
 ): Promise<ApiResponse<{ bucket: Bucket }>> {
-  return request<{ bucket: Bucket }>(baseUrl, '/buckets', {
-    method: 'POST',
-    body: JSON.stringify(body),
-    ...cookieHeaderToHeaders(cookieHeader),
-    ...SERVER_OPTIONS,
-  });
+  return mapOkData(
+    await request(baseUrl, '/buckets', {
+      method: 'POST',
+      body: JSON.stringify(body),
+      ...cookieHeaderToHeaders(cookieHeader),
+      ...SERVER_OPTIONS,
+    }),
+    parseBucketEnvelope
+  );
 }
 
 /**
@@ -203,12 +234,15 @@ export async function reqPostCreateChildBucket(
   body: CreateChildBucketBody,
   cookieHeader?: string
 ): Promise<ApiResponse<{ bucket: Bucket }>> {
-  return request<{ bucket: Bucket }>(baseUrl, `/buckets/${bucketId}/buckets`, {
-    method: 'POST',
-    body: JSON.stringify(body),
-    ...cookieHeaderToHeaders(cookieHeader),
-    ...SERVER_OPTIONS,
-  });
+  return mapOkData(
+    await request(baseUrl, `/buckets/${bucketId}/buckets`, {
+      method: 'POST',
+      body: JSON.stringify(body),
+      ...cookieHeaderToHeaders(cookieHeader),
+      ...SERVER_OPTIONS,
+    }),
+    parseBucketEnvelope
+  );
 }
 
 export async function reqPatchUpdateBucket(
@@ -217,12 +251,15 @@ export async function reqPatchUpdateBucket(
   body: UpdateBucketBody,
   cookieHeader?: string
 ): Promise<ApiResponse<{ bucket: Bucket }>> {
-  return request<{ bucket: Bucket }>(baseUrl, `/buckets/${bucketId}`, {
-    method: 'PATCH',
-    body: JSON.stringify(body),
-    ...cookieHeaderToHeaders(cookieHeader),
-    ...SERVER_OPTIONS,
-  });
+  return mapOkData(
+    await request(baseUrl, `/buckets/${bucketId}`, {
+      method: 'PATCH',
+      body: JSON.stringify(body),
+      ...cookieHeaderToHeaders(cookieHeader),
+      ...SERVER_OPTIONS,
+    }),
+    parseBucketEnvelope
+  );
 }
 
 export type BucketMessagesListResponse = {
@@ -262,10 +299,13 @@ export async function reqFetchDashboardBucketSummary(
   cookieHeader?: string,
   query?: BucketSummaryQuery
 ): Promise<ApiResponse<BucketSummaryData>> {
-  return request<BucketSummaryData>(baseUrl, buildBucketSummaryPath('/buckets/summary', query), {
-    ...cookieHeaderToHeaders(cookieHeader),
-    ...SERVER_OPTIONS,
-  });
+  return mapOkData(
+    await request(baseUrl, buildBucketSummaryPath('/buckets/summary', query), {
+      ...cookieHeaderToHeaders(cookieHeader),
+      ...SERVER_OPTIONS,
+    }),
+    parseBucketSummary
+  );
 }
 
 export async function reqFetchBucketSummary(
@@ -274,13 +314,12 @@ export async function reqFetchBucketSummary(
   cookieHeader?: string,
   query?: BucketSummaryQuery
 ): Promise<ApiResponse<BucketSummaryData>> {
-  return request<BucketSummaryData>(
-    baseUrl,
-    buildBucketSummaryPath(`/buckets/${bucketId}/summary`, query),
-    {
+  return mapOkData(
+    await request(baseUrl, buildBucketSummaryPath(`/buckets/${bucketId}/summary`, query), {
       ...cookieHeaderToHeaders(cookieHeader),
       ...SERVER_OPTIONS,
-    }
+    }),
+    parseBucketSummary
   );
 }
 
@@ -305,10 +344,13 @@ export async function reqFetchBlockedSenders(
     qs !== ''
       ? `/buckets/${bucketId}/blocked-senders?${qs}`
       : `/buckets/${bucketId}/blocked-senders`;
-  return request<{ blockedSenders: BucketBlockedSender[] }>(baseUrl, url, {
-    headers: { Cookie: cookieHeader },
-    ...SERVER_OPTIONS,
-  });
+  return mapOkData(
+    await request(baseUrl, url, {
+      headers: { Cookie: cookieHeader },
+      ...SERVER_OPTIONS,
+    }),
+    parseBlockedSendersEnvelope
+  );
 }
 
 /**
@@ -319,13 +361,12 @@ export async function reqFetchRegistryAppsForBucket(
   bucketId: string,
   cookieHeader: string
 ): Promise<ApiResponse<{ apps: RegistryBucketAppPolicyItem[] }>> {
-  return request<{ apps: RegistryBucketAppPolicyItem[] }>(
-    baseUrl,
-    `/buckets/${bucketId}/registry-apps`,
-    {
+  return mapOkData(
+    await request(baseUrl, `/buckets/${bucketId}/registry-apps`, {
       headers: { Cookie: cookieHeader },
       ...SERVER_OPTIONS,
-    }
+    }),
+    parseRegistryAppsEnvelope
   );
 }
 
@@ -345,10 +386,13 @@ export async function reqFetchBlockedApps(
   const qs = params.toString();
   const url =
     qs !== '' ? `/buckets/${bucketId}/blocked-apps?${qs}` : `/buckets/${bucketId}/blocked-apps`;
-  return request<{ blockedApps: BucketBlockedApp[] }>(baseUrl, url, {
-    headers: { Cookie: cookieHeader },
-    ...SERVER_OPTIONS,
-  });
+  return mapOkData(
+    await request(baseUrl, url, {
+      headers: { Cookie: cookieHeader },
+      ...SERVER_OPTIONS,
+    }),
+    parseBlockedAppsEnvelope
+  );
 }
 
 /**
@@ -359,11 +403,14 @@ export async function reqPostBlockedApp(
   bucketId: string,
   body: { appId: string; appNameSnapshot?: string | null }
 ): Promise<ApiResponse<{ blockedApp: BucketBlockedApp }>> {
-  return request<{ blockedApp: BucketBlockedApp }>(baseUrl, `/buckets/${bucketId}/blocked-apps`, {
-    method: 'POST',
-    body: JSON.stringify(body),
-    ...SERVER_OPTIONS,
-  });
+  return mapOkData(
+    await request(baseUrl, `/buckets/${bucketId}/blocked-apps`, {
+      method: 'POST',
+      body: JSON.stringify(body),
+      ...SERVER_OPTIONS,
+    }),
+    parseBlockedAppEnvelope
+  );
 }
 
 /**
@@ -374,10 +421,13 @@ export async function reqDeleteBlockedApp(
   bucketId: string,
   blockedAppId: string
 ): Promise<ApiResponse<unknown>> {
-  return request(baseUrl, `/buckets/${bucketId}/blocked-apps/${blockedAppId}`, {
-    method: 'DELETE',
-    ...SERVER_OPTIONS,
-  });
+  return mapOkData(
+    await request(baseUrl, `/buckets/${bucketId}/blocked-apps/${blockedAppId}`, {
+      method: 'DELETE',
+      ...SERVER_OPTIONS,
+    }),
+    parseUnknown
+  );
 }
 
 /**
@@ -388,14 +438,13 @@ export async function reqPostBlockedSender(
   bucketId: string,
   body: { senderGuid: string; labelSnapshot?: string | null }
 ): Promise<ApiResponse<{ blockedSender: BucketBlockedSender }>> {
-  return request<{ blockedSender: BucketBlockedSender }>(
-    baseUrl,
-    `/buckets/${bucketId}/blocked-senders`,
-    {
+  return mapOkData(
+    await request(baseUrl, `/buckets/${bucketId}/blocked-senders`, {
       method: 'POST',
       body: JSON.stringify(body),
       credentials: 'include',
-    }
+    }),
+    parseBlockedSenderEnvelope
   );
 }
 
@@ -407,16 +456,19 @@ export async function reqDeleteBlockedSender(
   bucketId: string,
   blockedSenderId: string
 ): Promise<ApiResponse<void>> {
-  return request<void>(baseUrl, `/buckets/${bucketId}/blocked-senders/${blockedSenderId}`, {
-    method: 'DELETE',
-    credentials: 'include',
-  });
+  return mapOkData(
+    await request(baseUrl, `/buckets/${bucketId}/blocked-senders/${blockedSenderId}`, {
+      method: 'DELETE',
+      credentials: 'include',
+    }),
+    parseVoid
+  );
 }
 
 export async function reqFetchBucketMessages(
   baseUrl: string,
   bucketId: string,
-  cookieHeader: string,
+  cookieHeader: string | undefined,
   options?: {
     page?: number;
     limit?: number;
@@ -448,10 +500,13 @@ export async function reqFetchBucketMessages(
   const query = params.toString();
   const url =
     query !== '' ? `/buckets/${bucketId}/messages?${query}` : `/buckets/${bucketId}/messages`;
-  return request<BucketMessagesListResponse>(baseUrl, url, {
-    headers: { Cookie: cookieHeader },
-    ...SERVER_OPTIONS,
-  });
+  return mapOkData(
+    await request(baseUrl, url, {
+      ...cookieHeaderToHeaders(cookieHeader),
+      ...SERVER_OPTIONS,
+    }),
+    parseBucketMessagesList
+  );
 }
 
 export type VerifyRssChannelResponse = {
@@ -476,11 +531,14 @@ export async function reqPostVerifyRssChannel(
   bucketId: string,
   cookieHeader?: string
 ): Promise<ApiResponse<VerifyRssChannelResponse>> {
-  return request<VerifyRssChannelResponse>(baseUrl, `/buckets/${bucketId}/rss/verify`, {
-    method: 'POST',
-    ...cookieHeaderToHeaders(cookieHeader),
-    ...SERVER_OPTIONS,
-  });
+  return mapOkData(
+    await request(baseUrl, `/buckets/${bucketId}/rss/verify`, {
+      method: 'POST',
+      ...cookieHeaderToHeaders(cookieHeader),
+      ...SERVER_OPTIONS,
+    }),
+    parseVerifyRss
+  );
 }
 
 /**
@@ -490,9 +548,12 @@ export async function reqFetchPublicBucket(
   baseUrl: string,
   bucketId: string
 ): Promise<ApiResponse<{ bucket?: PublicBucket }>> {
-  return request<{ bucket?: PublicBucket }>(baseUrl, `/buckets/public/${bucketId}`, {
-    ...SERVER_OPTIONS,
-  });
+  return mapOkData(
+    await request(baseUrl, `/buckets/public/${bucketId}`, {
+      ...SERVER_OPTIONS,
+    }),
+    parsePublicBucketEnvelope
+  );
 }
 
 export async function reqFetchPublicBucketConversionSnapshot(
@@ -506,12 +567,11 @@ export async function reqFetchPublicBucketConversionSnapshot(
   const params = new URLSearchParams();
   params.set('source_currency', input.sourceCurrency);
   params.set('amount_unit', input.amountUnit);
-  return request<PublicBucketConversion>(
-    baseUrl,
-    `/buckets/public/${bucketId}/conversion?${params.toString()}`,
-    {
+  return mapOkData(
+    await request(baseUrl, `/buckets/public/${bucketId}/conversion?${params.toString()}`, {
       ...SERVER_OPTIONS,
-    }
+    }),
+    parsePublicBucketConversion
   );
 }
 
@@ -558,9 +618,12 @@ export async function reqFetchPublicBucketMessages(
     query !== ''
       ? `/buckets/public/${bucketId}/messages?${query}`
       : `/buckets/public/${bucketId}/messages`;
-  return request<PublicBucketMessagesListResponse>(baseUrl, url, {
-    ...SERVER_OPTIONS,
-  });
+  return mapOkData(
+    await request(baseUrl, url, {
+      ...SERVER_OPTIONS,
+    }),
+    parsePublicBucketMessagesList
+  );
 }
 
 /**
@@ -576,8 +639,7 @@ export async function reqDeleteBucket(
     ...cookieHeaderToHeaders(cookieHeader),
     ...SERVER_OPTIONS,
   };
-  const res = await request<void>(baseUrl, `/buckets/${bucketId}`, options);
-  return res;
+  return mapOkData(await request(baseUrl, `/buckets/${bucketId}`, options), parseVoid);
 }
 
 /**
@@ -586,12 +648,15 @@ export async function reqDeleteBucket(
 export async function reqListBucketRoles(
   baseUrl: string,
   bucketId: string,
-  cookieHeader: string
+  cookieHeader?: string
 ): Promise<ApiResponse<{ roles: BucketRoleItem[] }>> {
-  return request<{ roles: BucketRoleItem[] }>(baseUrl, `/buckets/${bucketId}/roles`, {
-    headers: { Cookie: cookieHeader },
-    ...SERVER_OPTIONS,
-  });
+  return mapOkData(
+    await request(baseUrl, `/buckets/${bucketId}/roles`, {
+      ...cookieHeaderToHeaders(cookieHeader),
+      ...SERVER_OPTIONS,
+    }),
+    parseBucketRolesEnvelope
+  );
 }
 
 /**
@@ -601,14 +666,17 @@ export async function reqCreateBucketRole(
   baseUrl: string,
   bucketId: string,
   body: CreateBucketRoleBody,
-  cookieHeader: string
+  cookieHeader?: string
 ): Promise<ApiResponse<{ role: CustomBucketRoleItem }>> {
-  return request<{ role: CustomBucketRoleItem }>(baseUrl, `/buckets/${bucketId}/roles`, {
-    method: 'POST',
-    body: JSON.stringify(body),
-    headers: { Cookie: cookieHeader },
-    ...SERVER_OPTIONS,
-  });
+  return mapOkData(
+    await request(baseUrl, `/buckets/${bucketId}/roles`, {
+      method: 'POST',
+      body: JSON.stringify(body),
+      ...cookieHeaderToHeaders(cookieHeader),
+      ...SERVER_OPTIONS,
+    }),
+    parseCustomBucketRoleEnvelope
+  );
 }
 
 /**
@@ -619,14 +687,17 @@ export async function reqUpdateBucketRole(
   bucketId: string,
   roleId: string,
   body: UpdateBucketRoleBody,
-  cookieHeader: string
+  cookieHeader?: string
 ): Promise<ApiResponse<{ role: CustomBucketRoleItem }>> {
-  return request<{ role: CustomBucketRoleItem }>(baseUrl, `/buckets/${bucketId}/roles/${roleId}`, {
-    method: 'PATCH',
-    body: JSON.stringify(body),
-    headers: { Cookie: cookieHeader },
-    ...SERVER_OPTIONS,
-  });
+  return mapOkData(
+    await request(baseUrl, `/buckets/${bucketId}/roles/${roleId}`, {
+      method: 'PATCH',
+      body: JSON.stringify(body),
+      ...cookieHeaderToHeaders(cookieHeader),
+      ...SERVER_OPTIONS,
+    }),
+    parseCustomBucketRoleEnvelope
+  );
 }
 
 /**
@@ -636,11 +707,33 @@ export async function reqDeleteBucketRole(
   baseUrl: string,
   bucketId: string,
   roleId: string,
-  cookieHeader: string
+  cookieHeader?: string
 ): Promise<ApiResponse<void>> {
-  return request<void>(baseUrl, `/buckets/${bucketId}/roles/${roleId}`, {
-    method: 'DELETE',
-    headers: { Cookie: cookieHeader },
-    ...SERVER_OPTIONS,
-  });
+  return mapOkData(
+    await request(baseUrl, `/buckets/${bucketId}/roles/${roleId}`, {
+      method: 'DELETE',
+      ...cookieHeaderToHeaders(cookieHeader),
+      ...SERVER_OPTIONS,
+    }),
+    parseVoid
+  );
+}
+
+/**
+ * DELETE /buckets/:bucketId/messages/:messageId (authenticated).
+ */
+export async function reqDeleteBucketMessage(
+  baseUrl: string,
+  bucketId: string,
+  messageId: string,
+  cookieHeader?: string
+): Promise<ApiResponse<void>> {
+  return mapOkData(
+    await request(baseUrl, `/buckets/${bucketId}/messages/${messageId}`, {
+      method: 'DELETE',
+      ...cookieHeaderToHeaders(cookieHeader),
+      ...SERVER_OPTIONS,
+    }),
+    parseVoid
+  );
 }
