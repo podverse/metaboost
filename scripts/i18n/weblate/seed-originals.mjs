@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { isCliEntry, SOURCE_LOCALE } from '../lib.mjs';
-import { isRecord, joinUrl, pollTask, weblateRequest } from './api.mjs';
+import { isRecord, joinUrl, pollTask, weblateGetAllow404, weblateRequest } from './api.mjs';
 import { COMPONENTS } from './configure.mjs';
 import { redactSecret, resolveWeblateConfig } from './env.mjs';
 
@@ -61,6 +61,34 @@ export function seedUploadUrl(config, componentSlug, locale) {
     config.url,
     `/api/translations/${encodeURIComponent(config.project)}/${encodeURIComponent(componentSlug)}/${encodeURIComponent(weblateLanguageCode(locale))}/file/`
   );
+}
+
+export function seedTranslationUrl(config, componentSlug, locale) {
+  return joinUrl(
+    config.url,
+    `/api/translations/${encodeURIComponent(config.project)}/${encodeURIComponent(componentSlug)}/${encodeURIComponent(weblateLanguageCode(locale))}/`
+  );
+}
+
+function translationCount(payload, key) {
+  if (!isRecord(payload) || typeof payload[key] !== 'number') {
+    return 0;
+  }
+  return payload[key];
+}
+
+async function translationAlreadySeeded(target, config, fetchImpl) {
+  const payload = await weblateGetAllow404(
+    seedTranslationUrl(config, target.component, target.locale),
+    {
+      fetchImpl,
+      token: config.token,
+    }
+  );
+  const total = translationCount(payload, 'total');
+  const translated = translationCount(payload, 'translated');
+  const fuzzy = translationCount(payload, 'fuzzy');
+  return total > 0 && translated + fuzzy >= total;
 }
 
 export function listSeedTargets(options = {}) {
@@ -142,11 +170,16 @@ export async function seedOriginals(options = {}) {
 
   const config = await resolveWeblateConfig(options);
   const fetchImpl = options.fetchImpl ?? fetch;
+  const uploaded = [];
 
   for (const target of targets) {
+    if (await translationAlreadySeeded(target, config, fetchImpl)) {
+      continue;
+    }
     await uploadTarget(target, config, fetchImpl);
+    uploaded.push(target);
   }
-  return targets;
+  return uploaded;
 }
 
 function hasFlag(args, flag) {
@@ -168,7 +201,7 @@ async function main() {
   const locale = readFlagValue(args, '--locale');
 
   try {
-    const targets = await seedOriginals({ dryRun, component, locale });
+    const targets = listSeedTargets({ component, locale });
     if (dryRun) {
       console.info(`Dry run: ${targets.length} originals files would be uploaded`);
       for (const target of targets) {
@@ -176,7 +209,11 @@ async function main() {
       }
       return;
     }
-    console.info(`Seeded ${targets.length} originals files to Weblate`);
+    const uploaded = await seedOriginals({ component, locale });
+    const skipped = targets.length - uploaded.length;
+    console.info(
+      `Seeded ${uploaded.length} originals files to Weblate; skipped ${skipped} already seeded`
+    );
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Weblate seed failed';
     console.error(message);

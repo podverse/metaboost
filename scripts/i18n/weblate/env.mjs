@@ -8,6 +8,24 @@ export const PODVERSE_WEBLATE_PROJECT = 'podverse';
 export const PODVERSE_WORKSPACE_UUID = '024f7732-767b-4be9-b45b-3b05f9fb7437';
 export const LIBRE_WORKSPACE_NEEDED = 'MetaBoost needs its own Libre workspace.';
 
+function stripBracketedPaste(value) {
+  return value.replaceAll('\u001b[200~', '').replaceAll('\u001b[201~', '');
+}
+
+export function normalizeToken(value) {
+  const cleaned = stripBracketedPaste(value)
+    .trim()
+    .replace(/^(?:Token|Bearer)\s+/i, '')
+    .trim();
+  if (cleaned === '') {
+    throw new Error('WEBLATE_API_TOKEN is unset');
+  }
+  if (/\s/.test(cleaned)) {
+    throw new Error('WEBLATE_API_TOKEN must not contain spaces. Paste only the token value.');
+  }
+  return cleaned;
+}
+
 function readEnv(env, name) {
   const value = env[name];
   if (value === undefined) {
@@ -142,7 +160,7 @@ export async function resolveWeblateConfig(options = {}) {
   assertMetaboostProject(connection.project);
   const envToken = readEnv(env, 'WEBLATE_API_TOKEN');
   if (envToken !== undefined) {
-    return { ...connection, token: envToken };
+    return { ...connection, token: normalizeToken(envToken) };
   }
 
   const stdinIsTTY = options.stdinIsTTY ?? process.stdin.isTTY === true;
@@ -151,10 +169,7 @@ export async function resolveWeblateConfig(options = {}) {
   }
 
   const promptToken = options.promptToken ?? promptHiddenToken;
-  const prompted = (await promptToken()).trim();
-  if (prompted === '') {
-    throw new Error('WEBLATE_API_TOKEN is unset');
-  }
+  const prompted = normalizeToken(await promptToken());
   return { ...connection, token: prompted };
 }
 
@@ -176,7 +191,7 @@ export async function resolveWeblateWorkspace(options = {}) {
   }
 
   const promptWorkspace = options.promptWorkspace ?? promptWorkspaceUuid;
-  const prompted = (await promptWorkspace()).trim();
+  const prompted = stripBracketedPaste(await promptWorkspace()).trim();
   if (prompted === '') {
     throw new Error('WEBLATE_WORKSPACE is unset');
   }

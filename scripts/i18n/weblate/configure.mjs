@@ -283,14 +283,12 @@ function addonMatches(addon, componentUrl) {
 }
 
 async function componentHasCleanupAddon(componentUrl, componentPayload, config, fetchImpl, log) {
-  if (isRecord(componentPayload) && Array.isArray(componentPayload.addons)) {
-    if (componentPayload.addons.some((addon) => addonMatches(addon, componentUrl))) {
-      return true;
-    }
-    const addonUrls = componentPayload.addons.filter((addon) => typeof addon === 'string');
-    if (addonUrls.length === 0) {
-      return false;
-    }
+  if (
+    isRecord(componentPayload) &&
+    Array.isArray(componentPayload.addons) &&
+    componentPayload.addons.some((addon) => addonMatches(addon, componentUrl))
+  ) {
+    return true;
   }
 
   const listed = await listPaginatedResults(
@@ -398,6 +396,27 @@ async function waitForExisting(url, label, config, fetchImpl, log) {
   throw new Error(`Weblate resource did not appear: ${url}`);
 }
 
+async function waitForGone(url, label, config, fetchImpl, log) {
+  const started = Date.now();
+  let lastLog = started;
+  log(`Waiting for component ${label} to disappear`);
+  while (Date.now() - started < CREATE_WAIT_MS) {
+    const existing = await getComponentAllow404(url, config, fetchImpl, log);
+    if (existing === undefined) {
+      log(`Component ${label} is gone`);
+      return;
+    }
+    if (Date.now() - lastLog >= WAIT_LOG_MS) {
+      log(`Still waiting for component ${label} to disappear (${elapsedSeconds(started)}s)`);
+      lastLog = Date.now();
+    }
+    await new Promise((resolve) => {
+      setTimeout(resolve, 1000);
+    });
+  }
+  throw new Error(`Weblate resource is still present: ${url}`);
+}
+
 function normalizeFlags(value) {
   return emptyToString(value)
     .split(',')
@@ -458,6 +477,15 @@ function verifyProject(payload, project, workspace) {
   }
   if (!instructions.includes('MetaBoost only')) {
     throw new Error('project instructions are missing the MetaBoost-only note');
+  }
+}
+
+function projectIsConfigured(payload, project, workspace) {
+  try {
+    verifyProject(payload, project, workspace);
+    return true;
+  } catch {
+    return false;
   }
 }
 
@@ -531,6 +559,15 @@ function verifyComponent(payload, component, project) {
   }
 }
 
+function componentIsConfigured(payload, component, project) {
+  try {
+    verifyComponent(payload, component, project);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 async function setLock(url, locked, config, fetchImpl, log) {
   await weblateJson(url, {
     ...apiOptions(config, fetchImpl, log),
@@ -569,6 +606,10 @@ async function ensureProject(config, workspace, fetchImpl, log) {
   if (isRecord(current.payload) && current.payload.locked === true) {
     log(`Unlocking project ${config.project}`);
     await setLock(joinUrl(projectUrl, '/lock/'), false, config, fetchImpl, log);
+  }
+  if (projectIsConfigured(current.payload, config.project, workspace)) {
+    log(`Project ${config.project} settings already current`);
+    return;
   }
   log(`Updating project ${config.project} settings`);
   await weblateJson(projectUrl, {
@@ -629,20 +670,32 @@ async function deleteIncompleteShared(config, fetchImpl, log) {
   if (!sharedUrl.includes('/api/components/metaboost/shared/')) {
     throw new Error(`Refusing to delete Weblate component at ${sharedUrl}`);
   }
+  const translations = await listPaginatedResults(
+    joinUrl(sharedUrl, '/translations/'),
+    apiOptions(config, fetchImpl, log)
+  );
+  const hasProgress = translations.some((translation) => {
+    if (!isRecord(translation)) {
+      return false;
+    }
+    const translated = typeof translation.translated === 'number' ? translation.translated : 0;
+    const fuzzy = typeof translation.fuzzy === 'number' ? translation.fuzzy : 0;
+    return translated > 0 || fuzzy > 0;
+  });
+  if (hasProgress) {
+    throw new Error('Refusing to delete component shared because it already has translations');
+  }
   log('Removing incomplete component shared linked to web');
   await unlockCatalogComponent(sharedUrl, config, fetchImpl, log);
   await weblateDeleteAllow404(sharedUrl, apiOptions(config, fetchImpl, log));
-  const remaining = await getComponentAllow404(sharedUrl, config, fetchImpl, log);
-  if (remaining !== undefined) {
-    throw new Error('Incomplete component shared is still present after delete');
-  }
+  await waitForGone(sharedUrl, 'shared', config, fetchImpl, log);
 }
 
 async function migrateLegacyWebParent(config, fetchImpl, log) {
   const webUrl = catalogComponentUrl(config, 'web');
   const web = await getComponentAllow404(webUrl, config, fetchImpl, log);
   if (web === undefined) {
-    return;
+    return false;
   }
   await pullRepository(webUrl, config, fetchImpl, log);
   const sharedUrl = catalogComponentUrl(config, 'shared');
@@ -666,6 +719,7 @@ async function migrateLegacyWebParent(config, fetchImpl, log) {
     },
   });
   await waitForExisting(sharedUrl, 'shared', config, fetchImpl, log);
+  return true;
 }
 
 async function createSharedComponent(config, fetchImpl, componentUrl, log) {
@@ -730,21 +784,28 @@ async function ensureComponent(config, fetchImpl, component, log) {
     log(`Component ${component.slug} already exists`);
   }
 
-  log(`Updating component ${component.slug} settings`);
-  const existingVcs =
-    isRecord(existing) && typeof existing.vcs === 'string' ? existing.vcs : undefined;
-  const patched = await weblateJson(componentUrl, {
-    ...apiOptions(config, fetchImpl, log),
-    method: 'PATCH',
-    json: componentPatchPayload(component, existingVcs, config.project),
-  });
+  const current = existing ?? (await getComponentAllow404(componentUrl, config, fetchImpl, log));
+  let componentPayload = current;
+  if (componentIsConfigured(current, component, config.project)) {
+    log(`Component ${component.slug} settings already current`);
+  } else {
+    log(`Updating component ${component.slug} settings`);
+    const existingVcs =
+      isRecord(current) && typeof current.vcs === 'string' ? current.vcs : undefined;
+    const patched = await weblateJson(componentUrl, {
+      ...apiOptions(config, fetchImpl, log),
+      method: 'PATCH',
+      json: componentPatchPayload(component, existingVcs, config.project),
+    });
+    componentPayload = patched.payload;
+  }
 
   const addonsUrl = joinUrl(componentUrl, '/addons/');
   let hasAddon = false;
   try {
     hasAddon = await componentHasCleanupAddon(
       componentUrl,
-      patched.payload,
+      componentPayload,
       config,
       fetchImpl,
       log
@@ -780,6 +841,25 @@ async function ensureComponent(config, fetchImpl, component, log) {
   log(`Component ${component.slug} unlocked`);
 }
 
+async function assertCurrentSetupReady(config, fetchImpl, log) {
+  for (const component of COMPONENTS) {
+    const payload = await getComponentAllow404(
+      catalogComponentUrl(config, component.slug),
+      config,
+      fetchImpl,
+      log
+    );
+    if (payload === undefined) {
+      throw new Error(`Refusing to delete old Weblate components until ${component.slug} exists`);
+    }
+    if (!componentIsConfigured(payload, component, config.project)) {
+      throw new Error(
+        `Refusing to delete old Weblate components until ${component.slug} is configured`
+      );
+    }
+  }
+}
+
 async function retireLegacyComponent(config, fetchImpl, slug, log) {
   const componentUrl = legacyComponentUrl(config, slug);
   const existing = await getComponentAllow404(componentUrl, config, fetchImpl, log);
@@ -787,13 +867,11 @@ async function retireLegacyComponent(config, fetchImpl, slug, log) {
     log(`Legacy component ${slug} is already gone`);
     return;
   }
+  await assertCurrentSetupReady(config, fetchImpl, log);
   log(`Deleting legacy component ${slug} from project ${config.project}`);
   await unlockCatalogComponent(componentUrl, config, fetchImpl, log);
   await weblateDeleteAllow404(componentUrl, apiOptions(config, fetchImpl, log));
-  const remaining = await getComponentAllow404(componentUrl, config, fetchImpl, log);
-  if (remaining !== undefined) {
-    throw new Error(`Legacy component ${slug} is still present after delete`);
-  }
+  await waitForGone(componentUrl, slug, config, fetchImpl, log);
   log(`Legacy component ${slug} deleted`);
 }
 
@@ -852,14 +930,16 @@ export async function configureWeblate(options = {}) {
   const log = createSafeLog(options.log ?? defaultLog, config.token);
   log(`Configuring Weblate project ${config.project} at ${config.url}`);
   await ensureProject(config, workspace, fetchImpl, log);
-  await migrateLegacyWebParent(config, fetchImpl, log);
+  const pulledDuringMigrate = await migrateLegacyWebParent(config, fetchImpl, log);
   for (const component of COMPONENTS) {
     await ensureComponent(config, fetchImpl, component, log);
   }
-  const sharedUrl = catalogComponentUrl(config, 'shared');
-  const shared = await getComponentAllow404(sharedUrl, config, fetchImpl, log);
-  if (shared !== undefined) {
-    await pullRepository(sharedUrl, config, fetchImpl, log);
+  if (pulledDuringMigrate !== true) {
+    const sharedUrl = catalogComponentUrl(config, 'shared');
+    const shared = await getComponentAllow404(sharedUrl, config, fetchImpl, log);
+    if (shared !== undefined) {
+      await pullRepository(sharedUrl, config, fetchImpl, log);
+    }
   }
   await retireLegacyComponents(config, fetchImpl, log);
   return plan;

@@ -71,6 +71,12 @@ test('seed uploads fuzzy drafts with conflicts=ignore', async () => {
         headers: { 'Content-Type': 'application/json' },
       });
     }
+    if ((init?.method ?? 'GET') === 'GET') {
+      return new Response(JSON.stringify({ detail: 'Not found' }), {
+        status: 404,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
     uploadUrl = url;
     const body = init?.body;
     if (body instanceof FormData) {
@@ -98,8 +104,83 @@ test('seed uploads fuzzy drafts with conflicts=ignore', async () => {
   assert.equal(uploadUrl, 'https://hosted.weblate.org/api/translations/metaboost/shared/el/file/');
 });
 
+test('seed uploads a translation that only has untranslated strings', async () => {
+  let uploaded = false;
+  const fetchImpl = async (input, init) => {
+    const url = String(input);
+    if (url.includes('/api/tasks/')) {
+      return new Response(JSON.stringify({ completed: true, result: { result: true } }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+    if ((init?.method ?? 'GET') === 'GET') {
+      return new Response(JSON.stringify({ total: 12, translated: 0, fuzzy: 0 }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+    uploaded = true;
+    return new Response(
+      JSON.stringify({ task_url: 'https://hosted.weblate.org/api/tasks/seed/' }),
+      {
+        status: 202,
+        headers: { 'Content-Type': 'application/json' },
+      }
+    );
+  };
+  const uploadedTargets = await seedOriginals({
+    component: 'shared',
+    locale: 'es',
+    env: { WEBLATE_API_TOKEN: TOKEN },
+    fetchImpl,
+  });
+  assert.equal(uploaded, true);
+  assert.equal(uploadedTargets.length, 1);
+});
+
+test('seed skips a translation that already has strings', async () => {
+  let uploaded = false;
+  const fetchImpl = async (input, init) => {
+    const url = String(input);
+    if (
+      (init?.method ?? 'GET') === 'GET' &&
+      url.endsWith('/api/translations/metaboost/shared/es/')
+    ) {
+      return new Response(JSON.stringify({ total: 12, translated: 0, fuzzy: 12 }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+    uploaded = true;
+    return new Response(
+      JSON.stringify({ task_url: 'https://hosted.weblate.org/api/tasks/seed/' }),
+      {
+        status: 202,
+        headers: { 'Content-Type': 'application/json' },
+      }
+    );
+  };
+  const uploadedTargets = await seedOriginals({
+    component: 'shared',
+    locale: 'es',
+    env: { WEBLATE_API_TOKEN: TOKEN },
+    fetchImpl,
+  });
+  assert.equal(uploaded, false);
+  assert.equal(uploadedTargets.length, 0);
+});
+
 test('seed redacts the token from upload failures', async () => {
-  const fetchImpl = async () => new Response(`upload failed for ${TOKEN}`, { status: 500 });
+  const fetchImpl = async (input, init) => {
+    if ((init?.method ?? 'GET') === 'GET') {
+      return new Response(JSON.stringify({ detail: 'Not found' }), {
+        status: 404,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+    return new Response(`upload failed for ${TOKEN}`, { status: 500 });
+  };
   await assert.rejects(
     () =>
       seedOriginals({

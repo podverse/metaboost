@@ -5,6 +5,7 @@ import {
   DEFAULT_WEBLATE_PROJECT,
   DEFAULT_WEBLATE_URL,
   LIBRE_WORKSPACE_NEEDED,
+  normalizeToken,
   PODVERSE_WORKSPACE_UUID,
   redactSecret,
   resolveWeblateConfig,
@@ -74,6 +75,18 @@ test('resolveWeblateWorkspace refuses the Podverse workspace UUID', async () => 
       }),
     { message: LIBRE_WORKSPACE_NEEDED }
   );
+});
+
+test('normalizeToken strips Token/Bearer prefix and bracketed paste escapes', () => {
+  assert.equal(normalizeToken('Token wlu_prompt_token'), 'wlu_prompt_token');
+  assert.equal(normalizeToken('Bearer wlu_prompt_token'), 'wlu_prompt_token');
+  assert.equal(normalizeToken('\u001b[200~wlu_prompt_token\u001b[201~'), 'wlu_prompt_token');
+});
+
+test('normalizeToken rejects tokens that still contain spaces', () => {
+  assert.throws(() => normalizeToken('wlu_first wlu_second'), {
+    message: 'WEBLATE_API_TOKEN must not contain spaces. Paste only the token value.',
+  });
 });
 
 test('redactSecret removes the token from error text', () => {

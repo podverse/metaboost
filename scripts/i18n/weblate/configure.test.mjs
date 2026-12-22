@@ -114,7 +114,13 @@ function createMockFetch(options) {
   if (options.incompleteSharedLinkedToWeb === true) {
     legacySlugs.add('shared');
   }
+  const forwardSlugs = new Set(
+    options.forwardComponentsExist === true
+      ? ['shared', 'consumer', 'management', 'helpers-i18n']
+      : []
+  );
   const renamed = new Set();
+  const pendingDeletes = new Map();
 
   const fetchImpl = async (input, init) => {
     const url = String(input);
@@ -221,6 +227,15 @@ function createMockFetch(options) {
       }
     }
 
+    const translationsMatch = url.match(/\/api\/components\/metaboost\/([^/]+)\/translations\/$/);
+    if (translationsMatch !== null && method === 'GET') {
+      const translated = options.sharedHasTranslations === true ? 12 : 0;
+      return jsonResponse(200, {
+        results: [{ total: 12, translated, fuzzy: 0 }],
+        next: null,
+      });
+    }
+
     const componentMatch = url.match(/\/api\/components\/metaboost\/([^/]+)\/$/);
     if (componentMatch !== null) {
       const slug = componentMatch[1] ?? '';
@@ -229,13 +244,28 @@ function createMockFetch(options) {
         (created.has(`component:${slug}`) ||
           renamed.has(slug) ||
           options.componentsExist === true ||
+          forwardSlugs.has(slug) ||
           legacySlugs.has(slug));
+      if (method === 'GET' && pendingDeletes.has(slug)) {
+        const remainingGets = pendingDeletes.get(slug) ?? 0;
+        if (remainingGets <= 0) {
+          pendingDeletes.delete(slug);
+          deleted.add(slug);
+          created.delete(`component:${slug}`);
+          return jsonResponse(404, { detail: 'Not found' });
+        }
+        pendingDeletes.set(slug, remainingGets - 1);
+      }
       if (method === 'GET' && !present) {
         return jsonResponse(404, { detail: 'Not found' });
       }
       if (method === 'DELETE') {
         if (!present) {
           return jsonResponse(404, { detail: 'Not found' });
+        }
+        if (options.delayedDeleteGets > 0) {
+          pendingDeletes.set(slug, options.delayedDeleteGets);
+          return emptyResponse(204);
         }
         deleted.add(slug);
         created.delete(`component:${slug}`);
@@ -459,6 +489,7 @@ test('live configure removes incomplete shared linked to web, then renames web',
     componentsExist: false,
     legacyComponentsExist: true,
     incompleteSharedLinkedToWeb: true,
+    delayedDeleteGets: 1,
   });
   await configureWeblate({
     env: { WEBLATE_API_TOKEN: TOKEN, WEBLATE_WORKSPACE: WORKSPACE },
@@ -483,6 +514,69 @@ test('live configure removes incomplete shared linked to web, then renames web',
     (call) => call.method === 'DELETE' && call.url.endsWith('/api/components/metaboost/shared/')
   );
   assert.equal(deleteSharedIndex >= 0 && renameIndex > deleteSharedIndex, true);
+});
+
+test('live configure re-run leaves the current MetaBoost components in place', async () => {
+  const mockFetch = createMockFetch({
+    projectExists: true,
+    componentsExist: false,
+    forwardComponentsExist: true,
+  });
+  await configureWeblate({
+    env: { WEBLATE_API_TOKEN: TOKEN, WEBLATE_WORKSPACE: WORKSPACE },
+    fetchImpl: mockFetch.fetchImpl,
+    log: () => undefined,
+  });
+  assert.equal(
+    mockFetch.calls.some((call) => call.method === 'DELETE'),
+    false
+  );
+  assert.equal(
+    mockFetch.calls.some(
+      (call) => call.method === 'POST' && call.url.endsWith('/api/projects/metaboost/components/')
+    ),
+    false
+  );
+  assert.equal(
+    mockFetch.calls.some((call) => call.method === 'PATCH'),
+    false
+  );
+  assert.equal(
+    mockFetch.calls.some(
+      (call) =>
+        call.method === 'DELETE' &&
+        (call.url.includes('/shared/') ||
+          call.url.includes('/consumer/') ||
+          call.url.includes('/management/') ||
+          call.url.includes('/helpers-i18n/') ||
+          call.url.includes('/glossary/') ||
+          call.url.includes('/podverse/'))
+    ),
+    false
+  );
+});
+
+test('live configure refuses to delete shared when it already has translations', async () => {
+  const mockFetch = createMockFetch({
+    projectExists: true,
+    componentsExist: false,
+    legacyComponentsExist: true,
+    incompleteSharedLinkedToWeb: true,
+    sharedHasTranslations: true,
+  });
+  await assert.rejects(
+    () =>
+      configureWeblate({
+        env: { WEBLATE_API_TOKEN: TOKEN, WEBLATE_WORKSPACE: WORKSPACE },
+        fetchImpl: mockFetch.fetchImpl,
+        log: () => undefined,
+      }),
+    { message: 'Refusing to delete component shared because it already has translations' }
+  );
+  assert.equal(
+    mockFetch.calls.some((call) => call.method === 'DELETE'),
+    false
+  );
 });
 
 test('live configure stops when the Libre workspace has no project slot', async () => {
