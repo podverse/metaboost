@@ -1,7 +1,7 @@
 /**
- * Runs workspace type-check, root ESLint, security:check, and Prettier; streams
- * output and prints a summary at the end. When Prettier fails, prints a unified
- * diff for each failed file.
+ * Runs i18n compile, workspace type-check, root ESLint, security:check, and Prettier;
+ * streams output and prints a summary at the end. When Prettier fails, prints a
+ * unified diff for each failed file.
  *
  * Before type-check, every package named by `build:packages` is checked for a
  * build at least as new as its source. When any package build is older than its
@@ -9,6 +9,9 @@
  * `npm run build:packages`. `npm run lint:build:fix` installs any missing or
  * stale root deps, runs that build, then this script in fix mode. ESLint,
  * security:check, and Prettier still run, and the run exits 1.
+ *
+ * i18n:compile runs before type-check because apps/web and apps/management-web
+ * type-check import generated apps/<app>/i18n/compiled/*.json (gitignored).
  *
  * The guidance check reads always-on text and skills against the org-shared budget file.
  *
@@ -58,6 +61,9 @@ const steps = [
   { name: 'guidance', cmd: 'node', args: [guidanceScript] },
   { name: 'css-var-fallback', cmd: 'node', args: ['scripts/ci/check-css-var-fallback.mjs'] },
   { name: 'prettier-submodules', cmd: 'node', args: ['scripts/ci/check-prettier-submodules.mjs'] },
+  // Generated catalogs are gitignored; web/management-web type-check imports
+  // apps/<app>/i18n/compiled/*.json, so compile before tsc (local + CI).
+  { name: 'i18n:compile', cmd: 'npm', args: ['run', 'i18n:compile'] },
   {
     name: 'type-check',
     cmd: 'npm',
@@ -234,6 +240,7 @@ const resultByName = (name) => results.find((result) => result.step === name);
 
 const allOutput = results.map((result) => result.output).join('');
 const summary = summarize(allOutput);
+const i18nCompileFailed = resultByName('i18n:compile')?.code !== 0;
 const typeCheckResult = resultByName('type-check');
 const typeCheckSkipped = typeCheckResult?.skipped === true;
 const typeCheckFailed = typeCheckSkipped || typeCheckResult?.code !== 0;
@@ -267,6 +274,7 @@ const prettierCounts = summary.prettierFiles
 const typeCheckCounts = summary.tsErrors ? ` (${summary.tsErrors} TS error(s))` : '';
 
 console.log('\n--- Lint summary ---');
+console.log(`i18n:compile: ${i18nCompileFailed ? 'failed' : 'passed'}`);
 console.log(`Packages:      ${packagesStatus}`);
 console.log(`Type-check:    ${typeCheckStatus}${typeCheckCounts}`);
 console.log(`Lint:          ${lintFailed ? 'failed' : 'passed'}${lintCounts}`);
@@ -292,6 +300,7 @@ if (prettierFailed && summary.prettierFiles > 0) {
 }
 
 const anyFailed =
+  i18nCompileFailed ||
   guidanceFailed ||
   typeCheckFailed ||
   lintFailed ||
