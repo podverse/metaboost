@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 
-import { request } from '@metaboost/helpers-requests';
+import { managementWebUsers } from '@metaboost/helpers-requests';
 import type { BreadcrumbItem } from '@metaboost/ui';
 import { Breadcrumbs, ContentPageLayout } from '@metaboost/ui';
 
@@ -14,22 +14,15 @@ import { withDashboardBreadcrumb } from '../../../../lib/management-breadcrumbs'
 import { ROUTES } from '../../../../lib/routes';
 import { getServerUser } from '../../../../lib/server-auth';
 import { getCookieHeader } from '../../../../lib/server-request';
-import type { MainAppUser } from '../../../../types/management-api';
-
-type UsersResponse = { users: MainAppUser[] };
-
-async function fetchUsers(): Promise<{ users: MainAppUser[] }> {
+async function fetchUsers(): Promise<{
+  users: Array<{ id: string; email: string | null; displayName: string | null }>;
+}> {
   const cookieHeader = await getCookieHeader();
   const baseUrl = getServerManagementApiBaseUrl();
   try {
-    const res = await request(baseUrl, '/users', {
-      headers: { Cookie: cookieHeader },
-      cache: 'no-store',
-    });
+    const res = await managementWebUsers.list(baseUrl, undefined, undefined, cookieHeader);
     if (!res.ok || res.data === undefined) return { users: [] };
-    const data = res.data as UsersResponse;
-    if (!Array.isArray(data?.users)) return { users: [] };
-    return { users: data.users };
+    return { users: res.data.users };
   } catch {
     return { users: [] };
   }

@@ -21,11 +21,12 @@ import {
   parseMinimumAmountMinorFromQuery,
 } from '../lib/message-threshold-filter.js';
 import { parsePageLimit } from '../lib/parsePageLimit.js';
+import { readMbV1BoostBody } from '../lib/readBoostBody.js';
+import { readParam } from '../lib/requestFields.js';
 import { withSourceBucketContext } from '../lib/sourceBucketContext.js';
 import { normalizeCurrencyAndAmountUnit } from '../lib/standardIngest/currency.js';
 import { persistStandardBoostMessage } from '../lib/standardIngest/persistBoostMessage.js';
 import { evaluateTermsPolicyForUser } from '../lib/terms-policy/index.js';
-import type { CreateMbV1BoostBody } from '../schemas/mbV1.js';
 
 const MB_V1_SCHEMA = 'mb-v1';
 const MB_V1_STANDARD_PREFIX = '/standard/mb-v1';
@@ -85,7 +86,7 @@ const resolveBoostBucket = async (
 };
 
 export async function getBoostCapability(req: Request, res: Response): Promise<void> {
-  const bucketIdText = req.params.bucketIdText as string;
+  const bucketIdText = readParam(req, 'bucketIdText');
   const resolved = await resolveBoostBucket(bucketIdText);
   if (resolved === null) {
     res.status(404).json({ message: 'Bucket not found' });
@@ -158,14 +159,18 @@ export async function getBoostCapability(req: Request, res: Response): Promise<v
 }
 
 export async function createBoostMessage(req: Request, res: Response): Promise<void> {
-  const bucketIdText = req.params.bucketIdText as string;
+  const bucketIdText = readParam(req, 'bucketIdText');
   const resolved = await resolveBoostBucket(bucketIdText);
   if (resolved === null) {
     res.status(404).json({ message: 'Bucket not found' });
     return;
   }
 
-  const body = req.body as CreateMbV1BoostBody;
+  const body = readMbV1BoostBody(req);
+  if (body === null) {
+    res.status(400).json({ message: 'Invalid boost body' });
+    return;
+  }
   let normalizedValue: ReturnType<typeof normalizeCurrencyAndAmountUnit>;
   try {
     normalizedValue = normalizeCurrencyAndAmountUnit({
@@ -337,7 +342,7 @@ export async function listPublicMessages(req: Request, res: Response): Promise<v
     });
     return;
   }
-  const bucketIdText = req.params.bucketIdText as string;
+  const bucketIdText = readParam(req, 'bucketIdText');
   const resolved = await resolveBoostBucket(bucketIdText);
   if (resolved === null || !resolved.isPublic) {
     res.status(404).json({ message: 'Bucket not found' });

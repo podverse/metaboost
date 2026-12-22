@@ -1,21 +1,11 @@
 'use client';
 
 import { DEFAULT_PAGE_LIMIT } from '@metaboost/helpers';
-import { request } from '@metaboost/helpers-requests';
+import { managementWebAdmins } from '@metaboost/helpers-requests';
 import { getSortPrefsFromCookie, getTableListStateEntryFromCookie } from '@metaboost/ui';
 
 import { getManagementApiBaseUrl } from '../../config/env';
-import type { ManagementUser } from '../../types/management-api';
 import { parseFilterColumns } from '../parseFilterColumns';
-import { ROUTES } from '../routes';
-
-type AdminsResponse = {
-  admins: ManagementUser[];
-  total: number;
-  page: number;
-  limit: number;
-  totalPages: number;
-};
 
 export type AdminsTableClientSnapshot = {
   tableRows: Array<{ id: string; cells: Record<string, string>; isSuperAdmin?: boolean }>;
@@ -45,25 +35,15 @@ export async function fetchAdminsTableFromCookies(args: {
   const sortOrder = cookieSort?.sortOrder;
 
   const baseUrl = getManagementApiBaseUrl();
-  const params = new URLSearchParams();
-  if (page > 1) params.set('page', String(page));
-  if (limit !== DEFAULT_PAGE_LIMIT) params.set('limit', String(limit));
-  if (search.trim() !== '') params.set('search', search.trim());
-  if (sortBy !== undefined && sortBy.trim() !== '') params.set('sortBy', sortBy.trim());
-  if (sortOrder === 'asc' || sortOrder === 'desc') params.set('sortOrder', sortOrder);
-  const query = params.toString();
-  const path = query !== '' ? `${ROUTES.ADMINS}?${query}` : ROUTES.ADMINS;
-
-  const res = await request<AdminsResponse>(baseUrl, path, {});
+  const res = await managementWebAdmins.list(baseUrl, undefined, {
+    page,
+    limit,
+    search,
+    sortBy,
+    sortOrder: sortOrder === 'asc' || sortOrder === 'desc' ? sortOrder : undefined,
+  });
   if (!res.ok || res.data === undefined) return null;
   const data = res.data;
-  if (
-    !Array.isArray(data.admins) ||
-    typeof data.totalPages !== 'number' ||
-    typeof data.page !== 'number'
-  ) {
-    return null;
-  }
 
   const tableRows = data.admins.map((a) => ({
     id: a.id,

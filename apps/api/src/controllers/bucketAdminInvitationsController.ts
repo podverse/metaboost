@@ -11,7 +11,7 @@ import { BucketAdminInvitationService, BucketAdminService } from '@metaboost/orm
 import { normalizeBucketMessageCrud } from '../lib/bucket-admin-permissions.js';
 import { getBucketContext } from '../lib/bucket-context.js';
 import { canManageBucketAdmins } from '../lib/bucket-policy.js';
-import type { CreateBucketAdminInvitationBody } from '../schemas/buckets.js';
+import { readOptionalNumber, readParam, readRequestBody } from '../lib/requestFields.js';
 
 const ADMIN_CRUD_READ = CRUD_BITS.read;
 
@@ -23,7 +23,7 @@ function generateInvitationToken(): string {
 
 /** GET /admin-invitations/:token – public, returns invitation details for the invite page. */
 export async function getInvitationByToken(req: Request, res: Response): Promise<void> {
-  const token = req.params.token as string;
+  const token = readParam(req, 'token');
   const inv = await BucketAdminInvitationService.findByToken(token);
   if (inv === null) {
     res.status(404).json({ message: 'Invitation not found or invalid' });
@@ -62,15 +62,16 @@ export async function createBucketAdminInvitation(req: Request, res: Response): 
   });
   if (ctx === null) return;
   const { effectiveBucket } = ctx.resolved;
-  const body = req.body as CreateBucketAdminInvitationBody;
+  const raw = readRequestBody(req);
   const token = generateInvitationToken();
   const expiresAt = new Date(
     Date.now() + BUCKET_ADMIN_INVITATION_EXPIRY_DAYS * 24 * 60 * 60 * 1000
   );
-  const bucketAdminsCrud = (body.bucketAdminsCrud ?? ADMIN_CRUD_READ) | ADMIN_CRUD_READ;
+  const bucketAdminsCrud =
+    (readOptionalNumber(raw, 'bucketAdminsCrud') ?? ADMIN_CRUD_READ) | ADMIN_CRUD_READ;
   const { bucketCrud, bucketMessagesCrud } = normalizeBucketMessageCrud(
-    body.bucketCrud ?? 0,
-    body.bucketMessagesCrud ?? 0
+    readOptionalNumber(raw, 'bucketCrud') ?? 0,
+    readOptionalNumber(raw, 'bucketMessagesCrud') ?? 0
   );
   const inv = await BucketAdminInvitationService.create({
     bucketId: effectiveBucket.id,
@@ -136,7 +137,7 @@ export async function deleteBucketAdminInvitation(req: Request, res: Response): 
     requireRootMessage: INVITATIONS_ROOT_MESSAGE,
   });
   if (ctx === null) return;
-  const invitationId = req.params.invitationId as string;
+  const invitationId = readParam(req, 'invitationId');
   const { effectiveBucket } = ctx.resolved;
   const list = await BucketAdminInvitationService.findByBucketIdPending(effectiveBucket.id);
   const inv = list.find((i) => i.id === invitationId);
@@ -155,7 +156,7 @@ export async function acceptInvitation(req: Request, res: Response): Promise<voi
     res.status(401).json({ message: 'Authentication required' });
     return;
   }
-  const token = req.params.token as string;
+  const token = readParam(req, 'token');
   const inv = await BucketAdminInvitationService.findByToken(token);
   if (inv === null) {
     res.status(404).json({ message: 'Invitation not found or invalid' });
@@ -212,7 +213,7 @@ export async function rejectInvitation(req: Request, res: Response): Promise<voi
     res.status(401).json({ message: 'Authentication required' });
     return;
   }
-  const token = req.params.token as string;
+  const token = readParam(req, 'token');
   const inv = await BucketAdminInvitationService.findByToken(token);
   if (inv === null) {
     res.status(404).json({ message: 'Invitation not found or invalid' });

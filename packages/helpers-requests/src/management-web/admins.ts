@@ -1,5 +1,6 @@
+import { parseAdminEnvelope, parseListAdminsData, parseVoid } from '../parseJson.js';
 import type { ApiResponse } from '../request.js';
-import { request } from '../request.js';
+import { managementAuthOptions, mapOkData, request } from '../request.js';
 import type {
   CreateAdminBody,
   ListAdminsData,
@@ -10,19 +11,43 @@ import type {
 /** Token optional; omit for cookie auth (credentials: 'include'). */
 export async function list(
   baseUrl: string,
-  token?: string | null
+  token?: string | null,
+  query?: {
+    page?: number;
+    limit?: number;
+    search?: string;
+    sortBy?: string;
+    sortOrder?: 'asc' | 'desc';
+  },
+  cookieHeader?: string
 ): Promise<ApiResponse<ListAdminsData>> {
-  return request<ListAdminsData>(baseUrl, '/admins', { token: token ?? undefined });
+  const params = new URLSearchParams();
+  if (query?.page !== undefined && query.page > 1) params.set('page', String(query.page));
+  if (query?.limit !== undefined) params.set('limit', String(query.limit));
+  if (query?.search !== undefined && query.search.trim() !== '')
+    params.set('search', query.search.trim());
+  if (query?.sortBy !== undefined && query.sortBy.trim() !== '')
+    params.set('sortBy', query.sortBy.trim());
+  if (query?.sortOrder === 'asc' || query?.sortOrder === 'desc')
+    params.set('sortOrder', query.sortOrder);
+  const qs = params.toString();
+  const path = qs !== '' ? `/admins?${qs}` : '/admins';
+  return mapOkData(
+    await request(baseUrl, path, managementAuthOptions(token, cookieHeader)),
+    parseListAdminsData
+  );
 }
 
 export async function getAdmin(
   baseUrl: string,
   id: string,
-  token?: string | null
+  token?: string | null,
+  cookieHeader?: string
 ): Promise<ApiResponse<{ admin: PublicManagementUser }>> {
-  return request<{ admin: PublicManagementUser }>(baseUrl, `/admins/${id}`, {
-    token: token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, `/admins/${id}`, managementAuthOptions(token, cookieHeader)),
+    parseAdminEnvelope
+  );
 }
 
 export async function createAdmin(
@@ -30,11 +55,14 @@ export async function createAdmin(
   body: CreateAdminBody,
   token?: string | null
 ): Promise<ApiResponse<{ admin: PublicManagementUser }>> {
-  return request<{ admin: PublicManagementUser }>(baseUrl, '/admins', {
-    method: 'POST',
-    body: JSON.stringify(body),
-    token: token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, '/admins', {
+      method: 'POST',
+      body: JSON.stringify(body),
+      token: token ?? undefined,
+    }),
+    parseAdminEnvelope
+  );
 }
 
 export async function updateAdmin(
@@ -43,11 +71,14 @@ export async function updateAdmin(
   body: UpdateAdminBody,
   token?: string | null
 ): Promise<ApiResponse<{ admin: PublicManagementUser }>> {
-  return request<{ admin: PublicManagementUser }>(baseUrl, `/admins/${id}`, {
-    method: 'PATCH',
-    body: JSON.stringify(body),
-    token: token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, `/admins/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify(body),
+      token: token ?? undefined,
+    }),
+    parseAdminEnvelope
+  );
 }
 
 export async function deleteAdmin(
@@ -55,8 +86,11 @@ export async function deleteAdmin(
   id: string,
   token?: string | null
 ): Promise<ApiResponse<void>> {
-  return request<void>(baseUrl, `/admins/${id}`, {
-    method: 'DELETE',
-    token: token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, `/admins/${id}`, {
+      method: 'DELETE',
+      token: token ?? undefined,
+    }),
+    parseVoid
+  );
 }

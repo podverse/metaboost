@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 
 import type { ManagementBucket } from '@metaboost/helpers-requests';
-import { request } from '@metaboost/helpers-requests';
+import { managementWebBuckets } from '@metaboost/helpers-requests';
 
 import { BucketForm } from '../../../../../components/buckets/BucketForm';
 import { getServerManagementApiBaseUrl } from '../../../../../config/env';
@@ -23,13 +23,9 @@ import { BucketSettingsTabsSlotMount } from './BucketSettingsTabsSlotMount';
 async function fetchBucket(id: string): Promise<ManagementBucket | null> {
   const cookieHeader = await getCookieHeader();
   const baseUrl = getServerManagementApiBaseUrl();
-  const res = await request(baseUrl, `/buckets/${id}`, {
-    headers: { Cookie: cookieHeader },
-    cache: 'no-store',
-  });
+  const res = await managementWebBuckets.getBucket(baseUrl, id, undefined, cookieHeader);
   if (!res.ok || res.data === undefined) return null;
-  const data = res.data as { bucket?: ManagementBucket };
-  return data.bucket ?? null;
+  return res.data.bucket;
 }
 
 export default async function BucketSettingsPage({

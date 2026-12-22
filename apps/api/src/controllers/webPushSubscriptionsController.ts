@@ -4,12 +4,15 @@ import type { WebPushSubscriptionDto } from '@metaboost/helpers-requests';
 import type { UserWebPushSubscription } from '@metaboost/orm';
 import { UserWebPushSubscriptionService } from '@metaboost/orm';
 
+import {
+  readNestedRecord,
+  readOptionalNullableString,
+  readOptionalString,
+  readRequestBody,
+  readRequiredString,
+} from '../lib/requestFields.js';
 import { assertPublicHttpsUrl, PublicEndpointUrlError } from '../lib/rss-safe-fetch.js';
 import { requireUser } from '../middleware/auth.js';
-import type {
-  UpdateWebPushSubscriptionBody,
-  UpsertWebPushSubscriptionBody,
-} from '../schemas/webPushSubscriptions.js';
 
 async function ensureAllowedEndpoint(res: Response, endpoint: string): Promise<boolean> {
   try {
@@ -48,16 +51,22 @@ export async function upsertWebPushSubscription(req: Request, res: Response): Pr
   if (user === null) {
     return;
   }
-  const body = req.body as UpsertWebPushSubscriptionBody;
-  if (!(await ensureAllowedEndpoint(res, body.endpoint))) {
+  const raw = readRequestBody(req);
+  const endpoint = readRequiredString(raw, 'endpoint');
+  const keys = readNestedRecord(raw, 'keys');
+  if (keys === undefined) {
+    res.status(400).json({ message: 'keys are required' });
+    return;
+  }
+  if (!(await ensureAllowedEndpoint(res, endpoint))) {
     return;
   }
   const row = await UserWebPushSubscriptionService.upsert({
     userId: user.id,
-    endpoint: body.endpoint,
-    keyP256dh: body.keys.p256dh,
-    keyAuth: body.keys.auth,
-    locale: body.locale ?? null,
+    endpoint,
+    keyP256dh: readRequiredString(keys, 'p256dh'),
+    keyAuth: readRequiredString(keys, 'auth'),
+    locale: readOptionalNullableString(raw, 'locale') ?? null,
   });
   res.status(200).json({ subscription: subscriptionToJson(row) });
 }
@@ -73,25 +82,28 @@ export async function updateWebPushSubscription(req: Request, res: Response): Pr
     return;
   }
   const subscriptionId = subscriptionIdParam;
-  const body = req.body as UpdateWebPushSubscriptionBody;
+  const raw = readRequestBody(req);
   const patch: {
     endpoint?: string;
     keyP256dh?: string;
     keyAuth?: string;
     locale?: string | null;
   } = {};
-  if (body.endpoint !== undefined) {
-    if (!(await ensureAllowedEndpoint(res, body.endpoint))) {
+  const endpoint = readOptionalString(raw, 'endpoint');
+  if (endpoint !== undefined) {
+    if (!(await ensureAllowedEndpoint(res, endpoint))) {
       return;
     }
-    patch.endpoint = body.endpoint;
+    patch.endpoint = endpoint;
   }
-  if (body.keys !== undefined) {
-    patch.keyP256dh = body.keys.p256dh;
-    patch.keyAuth = body.keys.auth;
+  const keys = readNestedRecord(raw, 'keys');
+  if (keys !== undefined) {
+    patch.keyP256dh = readRequiredString(keys, 'p256dh');
+    patch.keyAuth = readRequiredString(keys, 'auth');
   }
-  if (body.locale !== undefined) {
-    patch.locale = body.locale === '' ? null : body.locale;
+  const locale = readOptionalNullableString(raw, 'locale');
+  if (locale !== undefined) {
+    patch.locale = locale === '' ? null : locale;
   }
   const row = await UserWebPushSubscriptionService.updateForUser(subscriptionId, user.id, patch);
   if (row === null) {

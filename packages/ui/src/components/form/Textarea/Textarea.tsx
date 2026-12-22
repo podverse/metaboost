@@ -1,6 +1,12 @@
-import { forwardRef, useId } from 'react';
+import { type CSSProperties, forwardRef, useId } from 'react';
 
 import styles from './Textarea.module.scss';
+
+function textareaMinRowsStyle(minRows: number): CSSProperties {
+  const style: CSSProperties = {};
+  Reflect.set(style, '--textarea-min-rows', minRows);
+  return style;
+}
 
 export type TextareaProps = Omit<
   React.TextareaHTMLAttributes<HTMLTextAreaElement>,
@@ -69,10 +75,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
           {label}
         </label>
       )}
-      <div
-        className={styles.textareaWrapper}
-        style={{ ['--textarea-min-rows' as string]: minRows }}
-      >
+      <div className={styles.textareaWrapper} style={textareaMinRowsStyle(minRows)}>
         <textarea
           ref={ref}
           id={id}

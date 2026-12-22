@@ -4,7 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import { resolveReturnUrlFromQuery } from '@metaboost/helpers';
 import type { ManagementBucket } from '@metaboost/helpers-requests';
 import type { CustomBucketRoleItem } from '@metaboost/helpers-requests';
-import { request } from '@metaboost/helpers-requests';
+import { managementWebBucketRoles, managementWebBuckets } from '@metaboost/helpers-requests';
 import { PageHeader } from '@metaboost/ui';
 
 import { getServerManagementApiBaseUrl } from '../../../../../../../../config/env';
@@ -17,54 +17,26 @@ import { BucketRoleFormClient } from '../../BucketRoleFormClient';
 async function fetchBucket(id: string): Promise<ManagementBucket | null> {
   const cookieHeader = await getCookieHeader();
   const baseUrl = getServerManagementApiBaseUrl();
-  const res = await request(baseUrl, `/buckets/${id}`, {
-    headers: { Cookie: cookieHeader },
-    cache: 'no-store',
-  });
+  const res = await managementWebBuckets.getBucket(baseUrl, id, undefined, cookieHeader);
   if (!res.ok || res.data === undefined) return null;
-  const data = res.data as { bucket?: ManagementBucket };
-  return data.bucket ?? null;
+  return res.data.bucket;
 }
 
 async function fetchRole(bucketId: string, roleId: string): Promise<CustomBucketRoleItem | null> {
   const cookieHeader = await getCookieHeader();
   const baseUrl = getServerManagementApiBaseUrl();
-  const res = await request(baseUrl, `/buckets/${bucketId}/roles`, {
-    headers: { Cookie: cookieHeader },
-    cache: 'no-store',
-  });
+  const res = await managementWebBucketRoles.listBucketRoles(
+    baseUrl,
+    bucketId,
+    undefined,
+    cookieHeader
+  );
   if (!res.ok || res.data === undefined) return null;
-  const data = res.data as {
-    roles?: Array<{
-      id: string;
-      isPredefined?: boolean;
-      name?: string;
-      bucketCrud: number;
-      bucketMessagesCrud: number;
-      bucketAdminsCrud: number;
-    }>;
-  };
-  const roles = data.roles ?? [];
-  const role = roles.find((r) => r.id === roleId);
-  if (
-    role === undefined ||
-    role.isPredefined === true ||
-    typeof role.name !== 'string' ||
-    typeof role.bucketCrud !== 'number' ||
-    typeof role.bucketMessagesCrud !== 'number' ||
-    typeof role.bucketAdminsCrud !== 'number'
-  ) {
+  const role = res.data.roles.find((r) => r.id === roleId);
+  if (role === undefined || role.isPredefined) {
     return null;
   }
-  return {
-    id: role.id,
-    name: role.name,
-    bucketCrud: role.bucketCrud,
-    bucketMessagesCrud: role.bucketMessagesCrud,
-    bucketAdminsCrud: role.bucketAdminsCrud,
-    isPredefined: false,
-    createdAt: '',
-  };
+  return role;
 }
 
 export default async function EditBucketRolePage({
@@ -121,17 +93,16 @@ export default async function EditBucketRolePage({
     'use server';
     const cookieHeader = await getCookieHeader();
     const baseUrl = getServerManagementApiBaseUrl();
-    const res = await request(baseUrl, `/buckets/${bucketId}/roles/${roleId}`, {
-      method: 'PATCH',
-      body: JSON.stringify(payload),
-      headers: { Cookie: cookieHeader },
-    });
+    const res = await managementWebBucketRoles.updateBucketRole(
+      baseUrl,
+      bucketId,
+      roleId,
+      payload,
+      undefined,
+      cookieHeader
+    );
     if (!res.ok) {
-      throw new Error(
-        res.error !== undefined && typeof res.error.message === 'string'
-          ? res.error.message
-          : 'Failed to update role'
-      );
+      throw new Error(res.error.message !== '' ? res.error.message : 'Failed to update role');
     }
   }
 

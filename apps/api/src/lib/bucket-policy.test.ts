@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
 import { CRUD_BITS } from '@metaboost/helpers';
-import type { Bucket, BucketAdmin } from '@metaboost/orm';
 
 import {
   canCreateBucket,
@@ -16,32 +15,15 @@ import {
   canUpdateMessage,
 } from './bucket-policy.js';
 
-function makeBucket(ownerId: string): Bucket {
-  return {
-    id: '00000000-0000-4000-8000-000000000001',
-    idText: 'bucket01',
-    ownerId,
-    parentBucketId: null,
-    settings: null,
-    title: 'Test Bucket',
-    description: null,
-    iconUrl: null,
-    isPublic: false,
-    createdAt: new Date(0),
-    updatedAt: new Date(0),
-  } as unknown as Bucket;
+function makeBucket(ownerId: string): { ownerId: string } {
+  return { ownerId };
 }
 
-function makeBucketAdmin(bucketCrud: number, bucketMessagesCrud: number): BucketAdmin {
-  return {
-    id: '00000000-0000-4000-8000-000000000010',
-    userId: 'admin-user',
-    bucketId: '00000000-0000-4000-8000-000000000001',
-    bucketCrud,
-    bucketMessagesCrud,
-    createdAt: new Date(0),
-    updatedAt: new Date(0),
-  } as unknown as BucketAdmin;
+function makeBucketAdmin(
+  bucketCrud: number,
+  bucketMessagesCrud: number
+): { bucketCrud: number; bucketMessagesCrud: number } {
+  return { bucketCrud, bucketMessagesCrud };
 }
 
 describe('bucket policy', () => {

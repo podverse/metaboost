@@ -42,10 +42,7 @@ export function BucketMessagesPanel({
 
   const handleDelete = async (messageId: string): Promise<void> => {
     const baseUrl = getApiBaseUrl();
-    const res = await fetch(`${baseUrl}/buckets/${bucketId}/messages/${messageId}`, {
-      method: 'DELETE',
-      credentials: 'include',
-    });
+    const res = await webBuckets.reqDeleteBucketMessage(baseUrl, bucketId, messageId);
     if (res.ok) {
       router.refresh();
     }

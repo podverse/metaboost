@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useCallback, useMemo, useState } from 'react';
 
-import { request } from '@metaboost/helpers-requests';
+import { webBuckets } from '@metaboost/helpers-requests';
 import {
   CheckboxField,
   InfoIcon,
@@ -50,17 +50,12 @@ export function BucketBlockedAppsClient({
       try {
         if (nextAllowed) {
           if (row.bucketBlockedId !== null) {
-            await request(baseUrl, `/buckets/${bucketId}/blocked-apps/${row.bucketBlockedId}`, {
-              method: 'DELETE',
-            });
+            await webBuckets.reqDeleteBlockedApp(baseUrl, bucketId, row.bucketBlockedId);
           }
         } else if (!row.bucketBlocked) {
-          await request(baseUrl, `/buckets/${bucketId}/blocked-apps`, {
-            method: 'POST',
-            body: JSON.stringify({
-              appId: row.appId,
-              appNameSnapshot: row.displayName,
-            }),
+          await webBuckets.reqPostBlockedApp(baseUrl, bucketId, {
+            appId: row.appId,
+            appNameSnapshot: row.displayName,
           });
         }
         router.refresh();

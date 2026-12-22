@@ -24,16 +24,19 @@ import {
 } from '../lib/bucket-policy.js';
 import { toBucketResponse } from '../lib/bucket-response.js';
 import { recomputeRootThresholdSnapshots } from '../lib/recompute-threshold-snapshots.js';
+import {
+  readOptionalBoolean,
+  readOptionalNumber,
+  readOptionalString,
+  readRequestBody,
+  readRequiredString,
+} from '../lib/requestFields.js';
 import { fetchRssFeedXmlWithTimeout } from '../lib/rss-safe-fetch.js';
 import { verifyAndSyncRssChannelBucket } from '../lib/rss-sync.js';
 import { requireUser } from '../middleware/auth.js';
 import type {
   BucketNotificationPreferencePatchResponse,
   BucketNotificationPreferenceResponse,
-  CreateBucketBody,
-  CreateChildBucketBody,
-  UpdateBucketBody,
-  UpdateBucketNotificationPreferenceBody,
 } from '../schemas/buckets.js';
 type BucketRssInfoResponse = {
   rssFeedUrl: string;
@@ -245,8 +248,12 @@ export async function createBucket(req: Request, res: Response): Promise<void> {
   if (user === null) {
     return;
   }
-  const body = req.body as CreateBucketBody;
-  if (!config.rssFeedFetchEnabled && (body.type === 'rss-network' || body.type === 'rss-channel')) {
+  const raw = readRequestBody(req);
+  const type = readRequiredString(raw, 'type');
+  const name = readOptionalString(raw, 'name');
+  const rssFeedUrl = readOptionalString(raw, 'rssFeedUrl');
+  const isPublic = readOptionalBoolean(raw, 'isPublic');
+  if (!config.rssFeedFetchEnabled && (type === 'rss-network' || type === 'rss-channel')) {
     res.status(403).json({
       message:
         'RSS-backed bucket types are unavailable (API_RSS_FEED_FETCH_ENABLED is not true). Create a MetaBoost custom bucket (type mb-root) instead.',
@@ -257,11 +264,11 @@ export async function createBucket(req: Request, res: Response): Promise<void> {
   const ownerPreferredCurrency =
     normalizeCurrencyCode(user.bio?.preferredCurrency ?? null) ?? undefined;
   try {
-    if (body.type === 'rss-network') {
+    if (type === 'rss-network') {
       const createdBucket = await BucketService.createRssNetwork({
         ownerId: user.id,
-        name: body.name,
-        isPublic: body.isPublic ?? true,
+        name: name ?? '',
+        isPublic: isPublic ?? true,
         parentBucketId: null,
         topLevelPreferredCurrency: ownerPreferredCurrency,
       });
@@ -272,11 +279,11 @@ export async function createBucket(req: Request, res: Response): Promise<void> {
       res.status(201).json({ bucket: await toBucketApiResponse(bucket) });
       return;
     }
-    if (body.type === 'mb-root') {
+    if (type === 'mb-root') {
       const createdBucket = await BucketService.createMbRoot({
         ownerId: user.id,
-        name: body.name,
-        isPublic: body.isPublic ?? true,
+        name: name ?? '',
+        isPublic: isPublic ?? true,
         topLevelPreferredCurrency: ownerPreferredCurrency,
       });
       const bucket = await BucketService.findById(createdBucket.id);
@@ -290,8 +297,8 @@ export async function createBucket(req: Request, res: Response): Promise<void> {
     const bucket = await createRssChannelBucket({
       ownerId: user.id,
       parentBucketId: null,
-      rssFeedUrl: body.rssFeedUrl,
-      isPublic: body.isPublic ?? true,
+      rssFeedUrl: rssFeedUrl ?? '',
+      isPublic: isPublic ?? true,
       topLevelPreferredCurrency: ownerPreferredCurrency,
     });
     res.status(201).json({ bucket: await toBucketApiResponse(bucket) });
@@ -325,7 +332,15 @@ export async function updateBucket(req: Request, res: Response): Promise<void> {
   if (ctx === null) return;
   const { resolved } = ctx;
   const { bucket, effectiveBucket } = resolved;
-  const body = req.body as UpdateBucketBody;
+  const raw = readRequestBody(req);
+  const body = {
+    name: readOptionalString(raw, 'name'),
+    isPublic: readOptionalBoolean(raw, 'isPublic'),
+    messageBodyMaxLength: readOptionalNumber(raw, 'messageBodyMaxLength'),
+    preferredCurrency: readOptionalString(raw, 'preferredCurrency'),
+    publicBoostDisplayMinimumMinor: readOptionalNumber(raw, 'publicBoostDisplayMinimumMinor'),
+    applyToDescendants: readOptionalBoolean(raw, 'applyToDescendants'),
+  };
   if (body.name !== undefined && DERIVED_NAME_BUCKET_TYPES.includes(bucket.type)) {
     res.status(400).json({
       message: 'Name is derived for RSS channel and item buckets and cannot be edited manually.',
@@ -452,8 +467,12 @@ export async function createChildBucket(req: Request, res: Response): Promise<vo
   const ctx = await getBucketContext(req, res, { paramKey: 'bucketId', can: canCreateBucket });
   if (ctx === null) return;
   const { bucket: parent, effectiveBucket } = ctx.resolved;
-  const body = req.body as CreateChildBucketBody;
-  if (!config.rssFeedFetchEnabled && body.type === 'rss-channel') {
+  const raw = readRequestBody(req);
+  const type = readRequiredString(raw, 'type');
+  const name = readOptionalString(raw, 'name') ?? '';
+  const rssFeedUrl = readOptionalString(raw, 'rssFeedUrl') ?? '';
+  const isPublic = readOptionalBoolean(raw, 'isPublic');
+  if (!config.rssFeedFetchEnabled && type === 'rss-channel') {
     res.status(403).json({
       message:
         'RSS channel buckets are unavailable (API_RSS_FEED_FETCH_ENABLED is not true). Create mb-mid or mb-leaf buckets instead.',
@@ -461,7 +480,10 @@ export async function createChildBucket(req: Request, res: Response): Promise<vo
     });
     return;
   }
-  if (!BucketService.isAllowedChildType(parent.type, body.type)) {
+  if (
+    (type !== 'rss-channel' && type !== 'mb-mid' && type !== 'mb-leaf') ||
+    !BucketService.isAllowedChildType(parent.type, type)
+  ) {
     res.status(400).json({
       message: 'Invalid child bucket type for parent bucket.',
     });
@@ -470,26 +492,26 @@ export async function createChildBucket(req: Request, res: Response): Promise<vo
 
   let childBucket: Bucket;
   try {
-    if (body.type === 'rss-channel') {
+    if (type === 'rss-channel') {
       childBucket = await createRssChannelBucket({
         ownerId: effectiveBucket.ownerId,
         parentBucketId: parent.id,
-        rssFeedUrl: body.rssFeedUrl,
-        isPublic: body.isPublic ?? true,
+        rssFeedUrl,
+        isPublic: isPublic ?? true,
       });
-    } else if (body.type === 'mb-mid') {
+    } else if (type === 'mb-mid') {
       childBucket = await BucketService.createMbMid({
         ownerId: effectiveBucket.ownerId,
         parentBucketId: parent.id,
-        name: body.name.trim(),
-        isPublic: body.isPublic ?? true,
+        name: name.trim(),
+        isPublic: isPublic ?? true,
       });
     } else {
       childBucket = await BucketService.createMbLeaf({
         ownerId: effectiveBucket.ownerId,
         parentBucketId: parent.id,
-        name: body.name.trim(),
-        isPublic: body.isPublic ?? true,
+        name: name.trim(),
+        isPublic: isPublic ?? true,
       });
     }
   } catch (error) {
@@ -529,22 +551,24 @@ export async function updateBucketNotificationPreference(
   const ctx = await getBucketContext(req, res, { paramKey: 'bucketId', can: canReadBucket });
   if (ctx === null) return;
   const bucketId = ctx.resolved.effectiveBucket.id;
-  const body = req.body as UpdateBucketNotificationPreferenceBody;
-  await BucketNotificationPreferenceService.upsert(ctx.user.id, bucketId, body.enabled);
-  if (body.applyToDescendants === true) {
+  const raw = readRequestBody(req);
+  const enabled = readOptionalBoolean(raw, 'enabled') === true;
+  const applyToDescendants = readOptionalBoolean(raw, 'applyToDescendants') === true;
+  await BucketNotificationPreferenceService.upsert(ctx.user.id, bucketId, enabled);
+  if (applyToDescendants) {
     const descendantIds = await BucketService.findDescendantIds(bucketId);
     if (descendantIds.length > 0) {
       await BucketNotificationPreferenceService.upsertManyForUser(
         ctx.user.id,
         descendantIds,
-        body.enabled
+        enabled
       );
     }
   }
   const payload: BucketNotificationPreferencePatchResponse = {
     bucketId,
-    enabled: body.enabled,
-    applyToDescendants: body.applyToDescendants === true,
+    enabled,
+    applyToDescendants,
   };
   res.status(200).json(payload);
 }

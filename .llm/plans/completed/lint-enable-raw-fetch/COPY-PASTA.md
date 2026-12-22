@@ -1,11 +1,11 @@
 # Enable the raw-fetch lint rule
 
-- [ ] **01 — Enable raw-fetch lint**
+- [x] **01 — Enable raw-fetch lint**
 
 **Cursor model:** Cursor Grok 4.7 · **Reasoning:** high
 
 ```
-Read `.llm/plans/active/lint-enable-raw-fetch/00-SUMMARY.md` and `.llm/plans/active/lint-enable-raw-fetch/01-enable.md`, then do that work.
+Read `.llm/plans/completed/lint-enable-raw-fetch/00-SUMMARY.md` and `.llm/plans/completed/lint-enable-raw-fetch/01-enable.md`, then do that work.
 
 This directory is one pull request. Do not combine it with another `lint-` plan directory.
 

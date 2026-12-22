@@ -6,7 +6,7 @@
 
 import { COOKIE_MAX_AGE_DAYS, isAscDescSortOrder, ONE_DAY_SECONDS } from '@metaboost/helpers';
 
-import { parseCookieValue } from '../../lib/cookieJson';
+import { parseCookieValue, recordFromUnknown } from '../../lib/cookieJson';
 import { isClient } from '../../lib/isClient';
 
 const COOKIE_PATH = '/';
@@ -46,11 +46,10 @@ export function getMessagesSortFromCookieValue(
   cookieValue: string | undefined
 ): 'recent' | 'oldest' | null {
   const map = getSortPrefsMapFromCookieValue(cookieValue);
-  const entry = map[BUCKET_DETAIL_MESSAGES_KEY];
-  if (entry === undefined || entry === null || typeof entry !== 'object' || Array.isArray(entry)) {
+  const o = recordFromUnknown(map[BUCKET_DETAIL_MESSAGES_KEY]);
+  if (o === null) {
     return null;
   }
-  const o = entry as Record<string, unknown>;
   const sort = o.sort;
   if (typeof sort !== 'string' || !isValidMessagesSort(sort)) {
     return null;
@@ -70,11 +69,10 @@ export function getSortPrefsFromCookieValue(
   listKey: string
 ): SortPref | null {
   const map = getSortPrefsMapFromCookieValue(cookieValue);
-  const pref = map[listKey];
-  if (pref === undefined || pref === null || typeof pref !== 'object' || Array.isArray(pref)) {
+  const o = recordFromUnknown(map[listKey]);
+  if (o === null) {
     return null;
   }
-  const o = pref as Record<string, unknown>;
   const orderRaw = o.sortOrder;
   const orderStr = typeof orderRaw === 'string' ? orderRaw.trim() : String(orderRaw ?? '').trim();
   if (typeof o.sortBy !== 'string' || o.sortBy.trim() === '' || !isAscDescSortOrder(orderStr)) {
@@ -86,11 +84,10 @@ export function getSortPrefsFromCookieValue(
 export function getSortPrefsFromCookie(cookieName: string, listKey: string): SortPref | null {
   if (!isClient()) return null;
   const map = getSortPrefsMapFromCookie(cookieName);
-  const pref = map[listKey];
-  if (pref === undefined || pref === null || typeof pref !== 'object' || Array.isArray(pref)) {
+  const o = recordFromUnknown(map[listKey]);
+  if (o === null) {
     return null;
   }
-  const o = pref as Record<string, unknown>;
   const orderRaw = o.sortOrder;
   const orderStr = typeof orderRaw === 'string' ? orderRaw.trim() : String(orderRaw ?? '').trim();
   if (typeof o.sortBy !== 'string' || o.sortBy.trim() === '' || !isAscDescSortOrder(orderStr)) {
@@ -102,11 +99,10 @@ export function getSortPrefsFromCookie(cookieName: string, listKey: string): Sor
 export function getMessagesSortFromCookie(cookieName: string): 'recent' | 'oldest' | null {
   if (!isClient()) return null;
   const map = getSortPrefsMapFromCookie(cookieName);
-  const entry = map[BUCKET_DETAIL_MESSAGES_KEY];
-  if (entry === undefined || entry === null || typeof entry !== 'object' || Array.isArray(entry)) {
+  const o = recordFromUnknown(map[BUCKET_DETAIL_MESSAGES_KEY]);
+  if (o === null) {
     return null;
   }
-  const o = entry as Record<string, unknown>;
   const sort = o.sort;
   if (typeof sort !== 'string' || !isValidMessagesSort(sort)) {
     return null;

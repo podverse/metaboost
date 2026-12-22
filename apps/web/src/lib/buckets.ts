@@ -7,7 +7,7 @@ import type {
   BucketSummaryData,
   BucketSummaryRangePreset,
 } from '@metaboost/helpers-requests';
-import { request, webBuckets } from '@metaboost/helpers-requests';
+import { webBucketAdmins, webBuckets } from '@metaboost/helpers-requests';
 
 import { getCookieHeader, getServerApiBaseUrl, withServerCookie } from './server-request';
 
@@ -197,16 +197,11 @@ export type BucketAdminRow = {
 export async function fetchAdmins(bucketId: string): Promise<BucketAdminRow[]> {
   const cookieHeader = await getCookieHeader();
   const baseUrl = getServerApiBaseUrl();
-  const res = await request(baseUrl, `/buckets/${bucketId}/admins`, {
-    headers: { Cookie: cookieHeader },
-    cache: 'no-store',
-  });
+  const res = await webBucketAdmins.reqFetchBucketAdmins(baseUrl, bucketId, cookieHeader);
   if (!res.ok || res.data === undefined) {
     return [];
   }
-  const data = res.data as { admins?: BucketAdminRow[] };
-  const bucketAdmins = Array.isArray(data.admins) ? data.admins : [];
-  return bucketAdmins;
+  return res.data.admins;
 }
 
 export type BucketAdminInvitationRow = {
@@ -246,15 +241,11 @@ export async function fetchPendingInvitations(
 ): Promise<BucketAdminInvitationRow[]> {
   const cookieHeader = await getCookieHeader();
   const baseUrl = getServerApiBaseUrl();
-  const res = await request(baseUrl, `/buckets/${bucketId}/admin-invitations`, {
-    headers: { Cookie: cookieHeader },
-    cache: 'no-store',
-  });
+  const res = await webBucketAdmins.reqFetchBucketAdminInvitations(baseUrl, bucketId, cookieHeader);
   if (!res.ok || res.data === undefined) {
     return [];
   }
-  const data = res.data as { invitations?: BucketAdminInvitationRow[] };
-  return Array.isArray(data.invitations) ? data.invitations : [];
+  return res.data.invitations;
 }
 
 /**
@@ -285,18 +276,11 @@ export async function fetchBlockedSenders(bucketId: string): Promise<BucketBlock
 export async function fetchBlockedApps(bucketId: string): Promise<BucketBlockedAppRow[]> {
   const cookieHeader = await getCookieHeader();
   const baseUrl = getServerApiBaseUrl();
-  const res = await request<{ blockedApps?: BucketBlockedAppRow[] }>(
-    baseUrl,
-    `/buckets/${bucketId}/blocked-apps`,
-    {
-      headers: { Cookie: cookieHeader },
-      cache: 'no-store',
-    }
-  );
+  const res = await webBuckets.reqFetchBlockedApps(baseUrl, bucketId, cookieHeader);
   if (!res.ok || res.data === undefined) {
     return [];
   }
-  return Array.isArray(res.data.blockedApps) ? res.data.blockedApps : [];
+  return res.data.blockedApps;
 }
 
 /** Server-side: registry app listing with bucket/global block states. */
@@ -305,16 +289,9 @@ export async function fetchRegistryAppsForBucket(
 ): Promise<RegistryBucketAppPolicyItem[]> {
   const cookieHeader = await getCookieHeader();
   const baseUrl = getServerApiBaseUrl();
-  const res = await request<{ apps?: RegistryBucketAppPolicyItem[] }>(
-    baseUrl,
-    `/buckets/${bucketId}/registry-apps`,
-    {
-      headers: { Cookie: cookieHeader },
-      cache: 'no-store',
-    }
-  );
+  const res = await webBuckets.reqFetchRegistryAppsForBucket(baseUrl, bucketId, cookieHeader);
   if (!res.ok || res.data === undefined) {
     return [];
   }
-  return Array.isArray(res.data.apps) ? res.data.apps : [];
+  return res.data.apps;
 }

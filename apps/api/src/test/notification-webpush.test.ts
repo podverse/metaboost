@@ -1,4 +1,3 @@
-import type { Mock } from 'vitest';
 /**
  * API integration tests: bucket notification preferences, Web Push subscriptions, inheritance,
  * apply-to-descendants, dispatch gating (threshold), and web-push send attempts.
@@ -21,6 +20,7 @@ import { config } from '../config/index.js';
 import { hashPassword } from '../lib/auth/hash.js';
 import { notifyNewBucketMessage } from '../lib/notifications/notifyNewBucketMessage.js';
 import { createApiLoginAgent } from './helpers/login-agent.js';
+import { readBodyRecordArray } from './helpers/responseBody.js';
 import { createApiTestApp, destroyApiTestDataSources } from './helpers/setup.js';
 
 vi.mock('web-push', () => ({
@@ -144,11 +144,7 @@ describe('notification web push (API integration)', () => {
   });
 
   it('PATCH applyToDescendants bulk-upserts at least five descendants in one service call', async () => {
-    /* Vitest spy typing; ORM method exists at runtime after packages build. */
-    const bulkSpy = vi.spyOn(
-      BucketNotificationPreferenceService,
-      'upsertManyForUser' as never
-    ) as unknown as Mock;
+    const bulkSpy = vi.spyOn(BucketNotificationPreferenceService, 'upsertManyForUser');
     const agent = await createApiLoginAgent(app, {
       email: ownerEmail,
       password: ownerPassword,
@@ -307,7 +303,7 @@ describe('notification web push (API integration)', () => {
     expect(loaded?.endpoint).toBe(endpoint);
 
     const listRes = await agent.get(`${API}/auth/web-push-subscriptions`).expect(200);
-    const subs = listRes.body.subscriptions as Array<{ id: string; endpoint: string }>;
+    const subs = readBodyRecordArray(listRes.body, 'subscriptions');
     expect(subs.some((s) => s.endpoint === endpoint)).toBe(true);
 
     await agent
@@ -318,15 +314,12 @@ describe('notification web push (API integration)', () => {
     await agent.delete(`${API}/auth/web-push-subscriptions/${subId}`).expect(204);
 
     const afterDel = await agent.get(`${API}/auth/web-push-subscriptions`).expect(200);
-    const subsAfter = afterDel.body.subscriptions as Array<{ endpoint: string }>;
+    const subsAfter = readBodyRecordArray(afterDel.body, 'subscriptions');
     expect(subsAfter.some((s) => s.endpoint === endpoint)).toBe(false);
   });
 
   it('notifyNewBucketMessage loads subscriptions once and sends to every endpoint across users', async () => {
-    const listSpy = vi.spyOn(
-      UserWebPushSubscriptionService,
-      'listByUserIds' as never
-    ) as unknown as Mock;
+    const listSpy = vi.spyOn(UserWebPushSubscriptionService, 'listByUserIds');
     const bucket = await BucketService.createMbRoot({
       ownerId,
       name: 'Multi-subscriber Root',

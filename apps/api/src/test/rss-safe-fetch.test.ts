@@ -167,27 +167,19 @@ describe('RSS safe fetch — redirects', () => {
     vi.unstubAllGlobals();
   });
 
-  /** Minimal fetch Response for redirects; must set `url` so `new URL(Location, res.url)` resolves. */
-  function redirectResponse(location: string, responseUrl: string): Response {
-    const headers = new Headers({ Location: location });
-    return {
+  /** Redirect Response; Location is absolute so `new URL(Location, res.url)` resolves. */
+  function redirectResponse(location: string): Response {
+    return new Response(null, {
       status: 302,
-      ok: false,
-      url: responseUrl,
-      headers,
-      body: null,
-    } as Response;
+      headers: { Location: location },
+    });
   }
 
   it('rejects a redirect target that resolves to a blocked address', async () => {
     const ac = new AbortController();
     vi.stubGlobal(
       'fetch',
-      vi
-        .fn()
-        .mockResolvedValue(
-          redirectResponse('http://127.0.0.1/private.xml', 'https://1.1.1.1/feed.xml')
-        )
+      vi.fn().mockResolvedValue(redirectResponse('http://127.0.0.1/private.xml'))
     );
 
     await expect(
@@ -204,11 +196,9 @@ describe('RSS safe fetch — redirects', () => {
     let call = 0;
     vi.stubGlobal(
       'fetch',
-      vi.fn().mockImplementation(async (_input: Parameters<typeof fetch>[0]) => {
+      vi.fn().mockImplementation(async () => {
         call += 1;
-        const prevUrl =
-          typeof _input === 'string' ? _input : _input instanceof URL ? _input.href : _input.url;
-        return redirectResponse(`https://8.8.8.8/r/${call}`, prevUrl);
+        return redirectResponse(`https://8.8.8.8/r/${call}`);
       })
     );
 

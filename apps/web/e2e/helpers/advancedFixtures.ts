@@ -13,6 +13,10 @@ const WEB_E2E_NON_ADMIN_EMAIL = 'e2e-non-admin@example.com';
 export const nextFixtureName = (prefix: string): string =>
   `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
+function isObjectRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+
 /**
  * After /dashboard load, the buckets table and column headers are visible (there is no top-level "Dashboard" heading).
  * Sortable columns use Table.SortableHeaderCell: the inner button's aria-label is "Sort by {label}. ...", so the
@@ -97,11 +101,12 @@ export async function createChildBucketFixture(
       `Failed to create child bucket fixture: ${response.status()} ${response.statusText()}`
     );
   }
-  const data = (await response.json()) as {
-    bucket?: { id: string; idText?: string; name?: string };
-  };
+  const data: unknown = await response.json();
+  if (!isObjectRecord(data) || !('bucket' in data) || !isObjectRecord(data.bucket)) {
+    throw new Error('Child bucket fixture response missing bucket id');
+  }
   const bucket = data.bucket;
-  if (bucket === undefined || typeof bucket.id !== 'string') {
+  if (typeof bucket.id !== 'string') {
     throw new Error('Child bucket fixture response missing bucket id');
   }
   return {
@@ -124,9 +129,12 @@ export async function createBucketRoleFixture(
       `Failed to create bucket role fixture: ${response.status()} ${response.statusText()}`
     );
   }
-  const data = (await response.json()) as { role?: { id: string; name?: string } };
+  const data: unknown = await response.json();
+  if (!isObjectRecord(data) || !('role' in data) || !isObjectRecord(data.role)) {
+    throw new Error('Bucket role fixture response missing role id');
+  }
   const role = data.role;
-  if (role === undefined || typeof role.id !== 'string') {
+  if (typeof role.id !== 'string') {
     throw new Error('Bucket role fixture response missing role id');
   }
   return { id: role.id, name: typeof role.name === 'string' ? role.name : name };
@@ -148,8 +156,11 @@ export async function createAdminInvitationFixture(
       `Failed to create admin invitation fixture: ${response.status()} ${response.statusText()}`
     );
   }
-  const data = (await response.json()) as { invitation?: { token?: string } };
-  const token = data.invitation?.token;
+  const data: unknown = await response.json();
+  if (!isObjectRecord(data) || !('invitation' in data) || !isObjectRecord(data.invitation)) {
+    throw new Error('Admin invitation fixture response missing token');
+  }
+  const token = data.invitation.token;
   if (typeof token !== 'string' || token === '') {
     throw new Error('Admin invitation fixture response missing token');
   }

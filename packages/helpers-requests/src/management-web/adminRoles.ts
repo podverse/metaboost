@@ -1,5 +1,6 @@
+import { parseAdminRolesEnvelope, parseCustomAdminRoleEnvelope, parseVoid } from '../parseJson.js';
 import type { ApiResponse } from '../request.js';
-import { request } from '../request.js';
+import { managementAuthOptions, mapOkData, request } from '../request.js';
 import type { EventVisibility } from '../types/management-admin-types.js';
 
 export type PredefinedManagementAdminRoleItem = {
@@ -59,9 +60,10 @@ export async function listManagementAdminRoles(
   baseUrl: string,
   token?: string | null
 ): Promise<ApiResponse<{ roles: ManagementAdminRoleItem[] }>> {
-  return request<{ roles: ManagementAdminRoleItem[] }>(baseUrl, '/admins/roles', {
-    token: token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, '/admins/roles', managementAuthOptions(token)),
+    parseAdminRolesEnvelope
+  );
 }
 
 export async function createManagementAdminRole(
@@ -69,11 +71,14 @@ export async function createManagementAdminRole(
   body: CreateManagementAdminRoleBody,
   token?: string | null
 ): Promise<ApiResponse<{ role: CustomManagementAdminRoleItem }>> {
-  return request<{ role: CustomManagementAdminRoleItem }>(baseUrl, '/admins/roles', {
-    method: 'POST',
-    body: JSON.stringify(body),
-    token: token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, '/admins/roles', {
+      method: 'POST',
+      body: JSON.stringify(body),
+      ...managementAuthOptions(token),
+    }),
+    parseCustomAdminRoleEnvelope
+  );
 }
 
 export async function updateManagementAdminRole(
@@ -82,11 +87,14 @@ export async function updateManagementAdminRole(
   body: UpdateManagementAdminRoleBody,
   token?: string | null
 ): Promise<ApiResponse<{ role: CustomManagementAdminRoleItem }>> {
-  return request<{ role: CustomManagementAdminRoleItem }>(baseUrl, `/admins/roles/${roleId}`, {
-    method: 'PATCH',
-    body: JSON.stringify(body),
-    token: token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, `/admins/roles/${roleId}`, {
+      method: 'PATCH',
+      body: JSON.stringify(body),
+      ...managementAuthOptions(token),
+    }),
+    parseCustomAdminRoleEnvelope
+  );
 }
 
 export async function deleteManagementAdminRole(
@@ -94,8 +102,11 @@ export async function deleteManagementAdminRole(
   roleId: string,
   token?: string | null
 ): Promise<ApiResponse<void>> {
-  return request<void>(baseUrl, `/admins/roles/${roleId}`, {
-    method: 'DELETE',
-    token: token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, `/admins/roles/${roleId}`, {
+      method: 'DELETE',
+      ...managementAuthOptions(token),
+    }),
+    parseVoid
+  );
 }

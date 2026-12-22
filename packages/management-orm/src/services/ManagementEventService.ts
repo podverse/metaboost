@@ -22,6 +22,10 @@ export type EventsSortOrder = 'recent' | 'oldest';
 /** Allowed sort fields for findEventsWithVisibility (matches UI column ids). */
 export const EVENTS_SORT_FIELDS = ['timestamp', 'actor', 'action', 'target', 'details'] as const;
 
+function isEventsSortField(value: string): value is (typeof EVENTS_SORT_FIELDS)[number] {
+  return EVENTS_SORT_FIELDS.some((item) => item === value);
+}
+
 export type ListEventsOptions = {
   visibility: EventVisibility;
   actorId: string;
@@ -76,8 +80,7 @@ export class ManagementEventService {
     const limit = options.limit ?? 100;
     const offset = options.offset ?? 0;
     const sortBy =
-      options.sortBy !== undefined &&
-      (EVENTS_SORT_FIELDS as readonly string[]).includes(options.sortBy)
+      options.sortBy !== undefined && isEventsSortField(options.sortBy)
         ? options.sortBy
         : undefined;
     const sortOrder: SqlSortDirection =

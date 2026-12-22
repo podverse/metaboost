@@ -10,7 +10,7 @@ import { BucketAdminInvitationService } from '@metaboost/orm';
 
 import { normalizeBucketMessageCrud } from '../lib/bucket-admin-permissions.js';
 import { getBucketResolved } from '../lib/bucket-context.js';
-import type { CreateBucketAdminInvitationBody } from '../schemas/buckets.js';
+import { readOptionalNumber, readParam, readRequestBody } from '../lib/requestFields.js';
 
 const ADMIN_CRUD_READ = CRUD_BITS.read;
 
@@ -45,15 +45,16 @@ export async function createBucketAdminInvitation(req: Request, res: Response): 
   });
   if (resolved === null) return;
   const { effectiveBucket } = resolved;
-  const body = req.body as CreateBucketAdminInvitationBody;
+  const raw = readRequestBody(req);
   const token = generateInvitationToken();
   const expiresAt = new Date(
     Date.now() + BUCKET_ADMIN_INVITATION_EXPIRY_DAYS * 24 * 60 * 60 * 1000
   );
-  const bucketAdminsCrud = (body.bucketAdminsCrud ?? ADMIN_CRUD_READ) | ADMIN_CRUD_READ;
+  const bucketAdminsCrud =
+    (readOptionalNumber(raw, 'bucketAdminsCrud') ?? ADMIN_CRUD_READ) | ADMIN_CRUD_READ;
   const { bucketCrud, bucketMessagesCrud } = normalizeBucketMessageCrud(
-    body.bucketCrud ?? 0,
-    body.bucketMessagesCrud ?? 0
+    readOptionalNumber(raw, 'bucketCrud') ?? 0,
+    readOptionalNumber(raw, 'bucketMessagesCrud') ?? 0
   );
   const inv = await BucketAdminInvitationService.create({
     bucketId: effectiveBucket.id,
@@ -87,7 +88,7 @@ export async function listBucketAdminInvitations(req: Request, res: Response): P
 }
 
 export async function deleteBucketAdminInvitation(req: Request, res: Response): Promise<void> {
-  const invitationId = req.params.invitationId as string;
+  const invitationId = readParam(req, 'invitationId');
   const resolved = await getBucketResolved(req, res, {
     requireRoot: true,
     requireRootMessage: 'Admin invitations are managed on the root bucket only.',

@@ -1,16 +1,20 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { Bucket } from '@metaboost/orm';
-import { BucketService } from '@metaboost/orm';
+import { Bucket as BucketEntity, BucketService, BucketSettings } from '@metaboost/orm';
 
 import { getBucketAndEffective } from './bucket-effective.js';
 
-vi.mock('@metaboost/orm', () => ({
-  BucketService: {
-    findByIdText: vi.fn(),
-    findById: vi.fn(),
-  },
-}));
+vi.mock('@metaboost/orm', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@metaboost/orm')>();
+  return {
+    ...actual,
+    BucketService: {
+      findByIdText: vi.fn(),
+      findById: vi.fn(),
+    },
+  };
+});
 
 function makeBucket(input: {
   id: string;
@@ -19,29 +23,29 @@ function makeBucket(input: {
   parentBucketId: string | null;
   settings?: Bucket['settings'];
 }): Bucket {
-  return {
-    id: input.id,
-    idText: input.idText,
-    ownerId: input.ownerId,
-    parentBucketId: input.parentBucketId,
-    settings: input.settings ?? null,
-    title: 'Bucket',
-    description: null,
-    iconUrl: null,
-    isPublic: false,
-    createdAt: new Date(0),
-    updatedAt: new Date(0),
-  } as unknown as Bucket;
+  const bucket = new BucketEntity();
+  bucket.id = input.id;
+  bucket.idText = input.idText;
+  bucket.ownerId = input.ownerId;
+  bucket.parentBucketId = input.parentBucketId;
+  bucket.settings = input.settings ?? null;
+  bucket.name = 'Bucket';
+  bucket.type = 'mb-root';
+  bucket.isPublic = false;
+  bucket.createdAt = new Date(0);
+  bucket.updatedAt = new Date(0);
+  bucket.parentBucket = null;
+  bucket.topics = [];
+  return bucket;
 }
 
-function makeBucketSettings(bucketId: string): NonNullable<Bucket['settings']> {
-  return {
-    bucketId,
-    messageBodyMaxLength: 500,
-    preferredCurrency: 'USD',
-    publicBoostDisplayMinimumMinor: 0,
-    bucket: {} as Bucket,
-  };
+function makeBucketSettings(bucketId: string): BucketSettings {
+  const settings = new BucketSettings();
+  settings.bucketId = bucketId;
+  settings.messageBodyMaxLength = 500;
+  settings.preferredCurrency = 'USD';
+  settings.publicBoostDisplayMinimumMinor = 0;
+  return settings;
 }
 
 describe('api getBucketAndEffective', () => {

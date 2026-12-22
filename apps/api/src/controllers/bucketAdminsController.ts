@@ -7,8 +7,14 @@ import { BucketAdminService, UserService } from '@metaboost/orm';
 import { normalizeBucketMessageCrud } from '../lib/bucket-admin-permissions.js';
 import { getBucketContext } from '../lib/bucket-context.js';
 import { canManageBucketAdmins } from '../lib/bucket-policy.js';
+import { isUserWithRelations } from '../lib/isUserWithRelations.js';
+import {
+  readOptionalNumber,
+  readParam,
+  readRequestBody,
+  readRequiredString,
+} from '../lib/requestFields.js';
 import { userToPublicSummary } from '../lib/userToJson.js';
-import type { CreateBucketAdminBody, UpdateBucketAdminBody } from '../schemas/buckets.js';
 
 /** Admin CRUD always includes read; enforce when serializing or persisting. */
 const ADMIN_CRUD_READ = CRUD_BITS.read;
@@ -56,12 +62,7 @@ export async function listBucketAdmins(req: Request, res: Response): Promise<voi
   const { effectiveBucket } = ctx.resolved;
   const bucketAdmins = await BucketAdminService.findByBucketId(effectiveBucket.id);
   const withUser = bucketAdmins.map((bucketAdmin) => {
-    const u =
-      bucketAdmin.user !== undefined &&
-      bucketAdmin.user !== null &&
-      'credentials' in bucketAdmin.user
-        ? (bucketAdmin.user as UserWithRelations)
-        : null;
+    const u = isUserWithRelations(bucketAdmin.user) ? bucketAdmin.user : null;
     return bucketAdminToJson(bucketAdmin, u);
   });
   res.status(200).json({ admins: withUser });
@@ -74,7 +75,7 @@ export async function getBucketAdmin(req: Request, res: Response): Promise<void>
     can: canManageBucketAdmins,
   });
   if (ctx === null) return;
-  const userIdParam = req.params.userId as string;
+  const userIdParam = readParam(req, 'userId');
   const { effectiveBucket } = ctx.resolved;
   const targetUser = await resolveUser(userIdParam);
   if (targetUser === null) {
@@ -112,8 +113,9 @@ export async function createBucketAdmin(req: Request, res: Response): Promise<vo
   });
   if (ctx === null) return;
   const { effectiveBucket } = ctx.resolved;
-  const body = req.body as CreateBucketAdminBody;
-  const targetUser = await resolveUser(body.userId);
+  const raw = readRequestBody(req);
+  const userId = readRequiredString(raw, 'userId');
+  const targetUser = await resolveUser(userId);
   if (targetUser === null) {
     res.status(404).json({ message: 'User not found' });
     return;
@@ -123,10 +125,11 @@ export async function createBucketAdmin(req: Request, res: Response): Promise<vo
     res.status(409).json({ message: 'User is already an admin for this bucket' });
     return;
   }
-  const bucketAdminsCrud = (body.bucketAdminsCrud ?? ADMIN_CRUD_READ) | ADMIN_CRUD_READ;
+  const bucketAdminsCrud =
+    (readOptionalNumber(raw, 'bucketAdminsCrud') ?? ADMIN_CRUD_READ) | ADMIN_CRUD_READ;
   const { bucketCrud, bucketMessagesCrud } = normalizeBucketMessageCrud(
-    body.bucketCrud ?? 0,
-    body.bucketMessagesCrud ?? 0
+    readOptionalNumber(raw, 'bucketCrud') ?? 0,
+    readOptionalNumber(raw, 'bucketMessagesCrud') ?? 0
   );
   const createdBucketAdmin = await BucketAdminService.create({
     bucketId: effectiveBucket.id,
@@ -146,7 +149,7 @@ export async function updateBucketAdmin(req: Request, res: Response): Promise<vo
     requireRootMessage: ADMINS_ROOT_MESSAGE,
   });
   if (ctx === null) return;
-  const userIdParam = req.params.userId as string;
+  const userIdParam = readParam(req, 'userId');
   const { effectiveBucket } = ctx.resolved;
   const targetUser = await resolveUser(userIdParam);
   if (targetUser === null) {
@@ -162,19 +165,22 @@ export async function updateBucketAdmin(req: Request, res: Response): Promise<vo
     res.status(404).json({ message: 'Bucket admin not found' });
     return;
   }
-  const body = req.body as UpdateBucketAdminBody;
+  const raw = readRequestBody(req);
+  const bodyBucketCrud = readOptionalNumber(raw, 'bucketCrud');
+  const bodyBucketMessagesCrud = readOptionalNumber(raw, 'bucketMessagesCrud');
+  const bodyBucketAdminsCrud = readOptionalNumber(raw, 'bucketAdminsCrud');
   const update: { bucketCrud?: number; bucketMessagesCrud?: number; bucketAdminsCrud?: number } =
     {};
-  if (body.bucketCrud !== undefined || body.bucketMessagesCrud !== undefined) {
+  if (bodyBucketCrud !== undefined || bodyBucketMessagesCrud !== undefined) {
     const { bucketCrud, bucketMessagesCrud } = normalizeBucketMessageCrud(
-      body.bucketCrud ?? existing.bucketCrud,
-      body.bucketMessagesCrud ?? existing.bucketMessagesCrud
+      bodyBucketCrud ?? existing.bucketCrud,
+      bodyBucketMessagesCrud ?? existing.bucketMessagesCrud
     );
     update.bucketCrud = bucketCrud;
     update.bucketMessagesCrud = bucketMessagesCrud;
   }
-  if (body.bucketAdminsCrud !== undefined)
-    update.bucketAdminsCrud = body.bucketAdminsCrud | ADMIN_CRUD_READ;
+  if (bodyBucketAdminsCrud !== undefined)
+    update.bucketAdminsCrud = bodyBucketAdminsCrud | ADMIN_CRUD_READ;
   if (Object.keys(update).length > 0) {
     await BucketAdminService.update(effectiveBucket.id, targetUser.id, update);
   }
@@ -194,7 +200,7 @@ export async function deleteBucketAdmin(req: Request, res: Response): Promise<vo
     requireRootMessage: ADMINS_ROOT_MESSAGE,
   });
   if (ctx === null) return;
-  const userIdParam = req.params.userId as string;
+  const userIdParam = readParam(req, 'userId');
   const { effectiveBucket } = ctx.resolved;
   const targetUser = await resolveUser(userIdParam);
   if (targetUser === null) {

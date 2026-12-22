@@ -11,7 +11,7 @@ function getNested(obj: unknown, keyPath: string): unknown {
   let current: unknown = obj;
   for (const part of parts) {
     if (current === null || typeof current !== 'object') return undefined;
-    current = (current as Record<string, unknown>)[part];
+    current = Reflect.get(current, part);
   }
   return current;
 }

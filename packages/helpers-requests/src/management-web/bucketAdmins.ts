@@ -1,5 +1,12 @@
+import {
+  parseBucketAdminEnvelope,
+  parseBucketAdminsEnvelope,
+  parseInvitationEnvelope,
+  parseInvitationsEnvelope,
+  parseVoid,
+} from '../parseJson.js';
 import type { ApiResponse } from '../request.js';
-import { request } from '../request.js';
+import { managementAuthOptions, mapOkData, request } from '../request.js';
 
 /** Main-app user in bucket admin context (id, idText for URLs, username, displayName; email optional). */
 export type BucketAdminUser = {
@@ -48,21 +55,28 @@ export async function listBucketAdmins(
   bucketId: string,
   token?: string | null
 ): Promise<ApiResponse<{ admins: ManagementBucketAdmin[] }>> {
-  return request<{ admins: ManagementBucketAdmin[] }>(baseUrl, `/buckets/${bucketId}/admins`, {
-    token: token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, `/buckets/${bucketId}/admins`, {
+      token: token ?? undefined,
+    }),
+    parseBucketAdminsEnvelope
+  );
 }
 
 export async function getBucketAdmin(
   baseUrl: string,
   bucketId: string,
   userId: string,
-  token?: string | null
+  token?: string | null,
+  cookieHeader?: string
 ): Promise<ApiResponse<{ admin: ManagementBucketAdmin }>> {
-  return request<{ admin: ManagementBucketAdmin }>(
-    baseUrl,
-    `/buckets/${bucketId}/admins/${userId}`,
-    { token: token ?? undefined }
+  return mapOkData(
+    await request(
+      baseUrl,
+      `/buckets/${bucketId}/admins/${userId}`,
+      managementAuthOptions(token, cookieHeader)
+    ),
+    parseBucketAdminEnvelope
   );
 }
 
@@ -73,14 +87,13 @@ export async function updateBucketAdmin(
   body: UpdateBucketAdminBody,
   token?: string | null
 ): Promise<ApiResponse<{ admin: ManagementBucketAdmin }>> {
-  return request<{ admin: ManagementBucketAdmin }>(
-    baseUrl,
-    `/buckets/${bucketId}/admins/${userId}`,
-    {
+  return mapOkData(
+    await request(baseUrl, `/buckets/${bucketId}/admins/${userId}`, {
       method: 'PATCH',
       body: JSON.stringify(body),
       token: token ?? undefined,
-    }
+    }),
+    parseBucketAdminEnvelope
   );
 }
 
@@ -90,21 +103,28 @@ export async function deleteBucketAdmin(
   userId: string,
   token?: string | null
 ): Promise<ApiResponse<void>> {
-  return request<void>(baseUrl, `/buckets/${bucketId}/admins/${userId}`, {
-    method: 'DELETE',
-    token: token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, `/buckets/${bucketId}/admins/${userId}`, {
+      method: 'DELETE',
+      token: token ?? undefined,
+    }),
+    parseVoid
+  );
 }
 
 export async function listBucketAdminInvitations(
   baseUrl: string,
   bucketId: string,
-  token?: string | null
+  token?: string | null,
+  cookieHeader?: string
 ): Promise<ApiResponse<{ invitations: ManagementBucketAdminInvitation[] }>> {
-  return request<{ invitations: ManagementBucketAdminInvitation[] }>(
-    baseUrl,
-    `/buckets/${bucketId}/admin-invitations`,
-    { token: token ?? undefined }
+  return mapOkData(
+    await request(
+      baseUrl,
+      `/buckets/${bucketId}/admin-invitations`,
+      managementAuthOptions(token, cookieHeader)
+    ),
+    parseInvitationsEnvelope
   );
 }
 
@@ -114,14 +134,13 @@ export async function createBucketAdminInvitation(
   body: CreateBucketAdminInvitationBody,
   token?: string | null
 ): Promise<ApiResponse<{ invitation: ManagementBucketAdminInvitation }>> {
-  return request<{ invitation: ManagementBucketAdminInvitation }>(
-    baseUrl,
-    `/buckets/${bucketId}/admin-invitations`,
-    {
+  return mapOkData(
+    await request(baseUrl, `/buckets/${bucketId}/admin-invitations`, {
       method: 'POST',
       body: JSON.stringify(body),
       token: token ?? undefined,
-    }
+    }),
+    parseInvitationEnvelope
   );
 }
 
@@ -131,8 +150,11 @@ export async function deleteBucketAdminInvitation(
   invitationId: string,
   token?: string | null
 ): Promise<ApiResponse<void>> {
-  return request<void>(baseUrl, `/buckets/${bucketId}/admin-invitations/${invitationId}`, {
-    method: 'DELETE',
-    token: token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, `/buckets/${bucketId}/admin-invitations/${invitationId}`, {
+      method: 'DELETE',
+      token: token ?? undefined,
+    }),
+    parseVoid
+  );
 }

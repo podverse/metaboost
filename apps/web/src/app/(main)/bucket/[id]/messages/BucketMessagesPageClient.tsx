@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 
+import { webBuckets } from '@metaboost/helpers-requests';
 import type { BreadcrumbItem, BucketMessageListItem, BucketMessageListLabels } from '@metaboost/ui';
 import { BucketMessagesPageContent } from '@metaboost/ui';
 
@@ -33,10 +34,7 @@ export function BucketMessagesPageClient({
 
   const handleDelete = async (messageId: string): Promise<void> => {
     const baseUrl = getApiBaseUrl();
-    const res = await fetch(`${baseUrl}/buckets/${bucketId}/messages/${messageId}`, {
-      method: 'DELETE',
-      credentials: 'include',
-    });
+    const res = await webBuckets.reqDeleteBucketMessage(baseUrl, bucketId, messageId);
     if (res.ok) {
       router.refresh();
     }

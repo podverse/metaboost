@@ -8,11 +8,7 @@ const serialize = (config: WebRuntimeConfig): string =>
 const buildScript = (config: WebRuntimeConfig): string =>
   `globalThis.__METABOOST_RUNTIME_CONFIG__ = ${serialize(config)};`;
 
-export default function RuntimeConfigScript({
-  runtimeConfig,
-}: {
-  runtimeConfig: WebRuntimeConfig;
-}) {
+export function RuntimeConfigScript({ runtimeConfig }: { runtimeConfig: WebRuntimeConfig }) {
   const script = buildScript(runtimeConfig);
   return (
     <Script id="metaboost-runtime-config" strategy="beforeInteractive">

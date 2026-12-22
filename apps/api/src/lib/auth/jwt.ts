@@ -36,10 +36,21 @@ function baseClaims(user: UserWithRelations): Record<string, unknown> {
   };
 }
 
+function readOptionalClaimString(decoded: object, key: string): string | null | undefined {
+  const value = Reflect.get(decoded, key);
+  if (value === undefined) {
+    return undefined;
+  }
+  if (value === null) {
+    return null;
+  }
+  return typeof value === 'string' ? value : undefined;
+}
+
 /** Sign a JWT. Caller must pass expiration from config (e.g. config.accessTokenExpiration). */
 export function signToken(user: UserWithRelations, secret: string, expiration: number): string {
-  const options = { expiresIn: expiration } as SignOptions;
-  return jwt.sign(baseClaims(user) as jwt.JwtPayload, secret, options);
+  const options: SignOptions = { expiresIn: expiration };
+  return jwt.sign(baseClaims(user), secret, options);
 }
 
 /** Short-lived access token for cookie/Bearer auth. Expiry in seconds (from config.accessTokenExpiration). */
@@ -48,26 +59,26 @@ export function signAccessToken(
   secret: string,
   expiration: number
 ): string {
-  const options = { expiresIn: expiration } as SignOptions;
-  return jwt.sign(baseClaims(user) as jwt.JwtPayload, secret, options);
+  const options: SignOptions = { expiresIn: expiration };
+  return jwt.sign(baseClaims(user), secret, options);
 }
 
 export function verifyToken(token: string, secret: string): JwtPayload | null {
   try {
-    const decoded = jwt.verify(token, secret) as JwtPayload;
-    if (
-      decoded === null ||
-      typeof decoded.sub !== 'string' ||
-      typeof decoded.id_text !== 'string' ||
-      !isValidNanoIdV2IdText(decoded.id_text)
-    ) {
+    const decoded: unknown = jwt.verify(token, secret);
+    if (decoded === null || typeof decoded !== 'object') {
+      return null;
+    }
+    const sub = Reflect.get(decoded, 'sub');
+    const idText = Reflect.get(decoded, 'id_text');
+    if (typeof sub !== 'string' || typeof idText !== 'string' || !isValidNanoIdV2IdText(idText)) {
       return null;
     }
     return {
-      sub: decoded.sub,
-      id_text: decoded.id_text,
-      email: decoded.email,
-      username: decoded.username,
+      sub,
+      id_text: idText,
+      email: readOptionalClaimString(decoded, 'email'),
+      username: readOptionalClaimString(decoded, 'username'),
       ver: authGenerationFromStored(Reflect.get(decoded, 'ver')),
     };
   } catch {

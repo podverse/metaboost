@@ -9,6 +9,7 @@ import { BucketMessageService, BucketService, UserService } from '@metaboost/orm
 import { config } from '../config/index.js';
 import { hashPassword } from '../lib/auth/hash.js';
 import { createApiLoginAgent } from './helpers/login-agent.js';
+import { readBodyRecordArray } from './helpers/responseBody.js';
 import { createApiTestApp, destroyApiTestDataSources } from './helpers/setup.js';
 
 const API = config.apiVersionPath;
@@ -92,8 +93,11 @@ describe('bucket blocked senders', () => {
       .expect(200);
     expect(Array.isArray(listBlocked.body.blockedSenders)).toBe(true);
     expect(listBlocked.body.blockedSenders).toHaveLength(1);
-    const rowId = listBlocked.body.blockedSenders[0].id as string;
+    const rowId = readBodyRecordArray(listBlocked.body, 'blockedSenders')[0]?.id;
     expect(typeof rowId).toBe('string');
+    if (typeof rowId !== 'string') {
+      throw new Error('expected blocked sender id');
+    }
     expect(rowId.length).toBeGreaterThan(0);
 
     await agent.delete(`${API}/buckets/${rootBucketId}/blocked-senders/${rowId}`).expect(204);

@@ -52,29 +52,31 @@ export type AuthContextValue = {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+function isObjectRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+
 function parseUserFromMe(data: unknown): AuthUser | null {
-  if (data === undefined || typeof data !== 'object' || data === null) return null;
-  if (!('user' in data) || typeof (data as { user: unknown }).user !== 'object') return null;
-  const u = (data as { user: { id?: string; username?: string; displayName?: string | null } })
-    .user;
+  if (!isObjectRecord(data) || !('user' in data)) return null;
+  const u = data.user;
+  if (!isObjectRecord(u)) return null;
   if (typeof u.id !== 'string' || typeof u.username !== 'string') return null;
   return {
     id: u.id,
     username: u.username,
-    displayName: u.displayName ?? null,
+    displayName: typeof u.displayName === 'string' ? u.displayName : null,
   };
 }
 
 function parseUserFromLoginOrRefresh(data: unknown): AuthUser | null {
-  if (data === undefined || typeof data !== 'object' || data === null) return null;
-  if (!('user' in data) || typeof (data as { user: unknown }).user !== 'object') return null;
-  const u = (data as { user: { id?: string; username?: string; displayName?: string | null } })
-    .user;
+  if (!isObjectRecord(data) || !('user' in data)) return null;
+  const u = data.user;
+  if (!isObjectRecord(u)) return null;
   if (typeof u.id !== 'string' || typeof u.username !== 'string') return null;
   return {
     id: u.id,
     username: u.username,
-    displayName: u.displayName ?? null,
+    displayName: typeof u.displayName === 'string' ? u.displayName : null,
   };
 }
 
@@ -165,16 +167,8 @@ export function AuthProvider({ children, initialUser }: AuthProviderProps) {
             : undefined;
         return { ok: false, message, rateLimit };
       }
-      const data = res.data as {
-        user?: { id: string; username: string; displayName: string | null };
-      };
-      const u = data?.user
-        ? {
-            id: data.user.id,
-            username: data.user.username,
-            displayName: data.user.displayName ?? null,
-          }
-        : null;
+      const data: unknown = res.data;
+      const u = parseUserFromLoginOrRefresh(data);
       if (u !== null) setUser(u);
       return { ok: true };
     },

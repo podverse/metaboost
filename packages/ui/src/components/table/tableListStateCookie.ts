@@ -5,7 +5,7 @@
 
 import { COOKIE_MAX_AGE_DAYS, ONE_DAY_SECONDS } from '@metaboost/helpers';
 
-import { parseCookieValue } from '../../lib/cookieJson';
+import { parseCookieValue, recordFromUnknown } from '../../lib/cookieJson';
 import { isClient } from '../../lib/isClient';
 
 const COOKIE_PATH = '/';
@@ -35,10 +35,10 @@ export function getTableListStateMapFromCookieValue(
 }
 
 function parseEntry(raw: unknown): TableListStateEntry | null {
-  if (raw === undefined || raw === null || typeof raw !== 'object' || Array.isArray(raw)) {
+  const o = recordFromUnknown(raw);
+  if (o === null) {
     return null;
   }
-  const o = raw as Record<string, unknown>;
   const entry: TableListStateEntry = {};
   if (typeof o.search === 'string') entry.search = o.search;
   if (typeof o.filterColumns === 'string') entry.filterColumns = o.filterColumns;

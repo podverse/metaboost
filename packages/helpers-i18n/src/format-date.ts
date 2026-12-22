@@ -3,7 +3,7 @@
  * Use for human-readable, locale-aware display with optional timezone.
  */
 
-import { ALL_AVAILABLE_LOCALES, DEFAULT_LOCALE } from '@metaboost/helpers';
+import { DEFAULT_LOCALE, isLocale } from '@metaboost/helpers';
 
 export type FormatDateTimeOptions = {
   dateStyle?: 'short' | 'medium' | 'long';
@@ -22,8 +22,7 @@ function resolveLocale(locale: string): string {
     return DEFAULT_LOCALE;
   }
   const trimmed = locale.trim();
-  const allowed = new Set(ALL_AVAILABLE_LOCALES);
-  return allowed.has(trimmed as (typeof ALL_AVAILABLE_LOCALES)[number]) ? trimmed : DEFAULT_LOCALE;
+  return isLocale(trimmed) ? trimmed : DEFAULT_LOCALE;
 }
 
 /**

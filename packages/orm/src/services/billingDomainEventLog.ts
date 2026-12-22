@@ -4,15 +4,7 @@ import type { BillingDomainEventType } from '@metaboost/helpers';
 
 import { appDataSourceReadWrite } from '../data-source.js';
 import { BillingDomainEvent } from '../entities/BillingDomainEvent.js';
-
-function isUniqueViolation(error: unknown): boolean {
-  return (
-    error !== null &&
-    typeof error === 'object' &&
-    'code' in error &&
-    (error as { code: string }).code === '23505'
-  );
-}
+import { isPgUniqueViolation } from '../lib/pgError.js';
 
 export class BillingDomainEventLogService {
   async append(params: {
@@ -35,7 +27,7 @@ export class BillingDomainEventLogService {
       );
     } catch (error) {
       if (
-        isUniqueViolation(error) &&
+        isPgUniqueViolation(error) &&
         params.idempotencyKey !== null &&
         params.idempotencyKey !== undefined
       ) {

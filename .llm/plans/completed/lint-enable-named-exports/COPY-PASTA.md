@@ -1,11 +1,11 @@
-# Type assertions: MetaBoost packages
+# Enable the named-export lint rule
 
-- [ ] **01 — Enable type-assertion lint for packages**
+- [x] **01 — Enable named-export lint**
 
-**Cursor model:** Cursor Grok 4.7 · **Reasoning:** high
+**Cursor model:** Cursor Grok 4.7 · **Reasoning:** medium
 
 ```
-Read `.llm/plans/active/lint-enable-type-assertions-packages/00-SUMMARY.md` and `.llm/plans/active/lint-enable-type-assertions-packages/01-enable.md`, then do that work.
+Read `.llm/plans/completed/lint-enable-named-exports/00-SUMMARY.md` and `.llm/plans/completed/lint-enable-named-exports/01-enable.md`, then do that work.
 
 This directory is one pull request. Do not combine it with another `lint-` plan directory.
 

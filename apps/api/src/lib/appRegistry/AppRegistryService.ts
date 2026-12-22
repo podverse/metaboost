@@ -1,5 +1,73 @@
+import { fetchWithTimeout } from '@metaboost/helpers';
+
 import { buildAppRegistryRecordUrl } from '../../config/standardEndpointRegistry.js';
-import type { RegistryAppRecord } from './types.js';
+import { isRecord } from '../requestFields.js';
+import type { RegistryAppRecord, RegistryAppStatus, RegistrySigningKey } from './types.js';
+
+function isRegistryAppStatus(value: unknown): value is RegistryAppStatus {
+  return value === 'active' || value === 'suspended' || value === 'revoked';
+}
+
+function isRegistrySigningKey(value: unknown): value is RegistrySigningKey {
+  if (!isRecord(value)) {
+    return false;
+  }
+  return (
+    value.kty === 'OKP' &&
+    value.crv === 'Ed25519' &&
+    value.alg === 'EdDSA' &&
+    typeof value.x === 'string' &&
+    (value.status === 'active' || value.status === 'retired' || value.status === 'revoked')
+  );
+}
+
+function parseRegistryAppRecord(value: unknown, appId: string): RegistryAppRecord | null {
+  if (!isRecord(value)) {
+    return null;
+  }
+  if (typeof value.app_id !== 'string' || value.app_id !== appId) {
+    return null;
+  }
+  if (typeof value.display_name !== 'string') {
+    return null;
+  }
+  if (
+    !isRecord(value.owner) ||
+    typeof value.owner.name !== 'string' ||
+    typeof value.owner.email !== 'string'
+  ) {
+    return null;
+  }
+  if (!isRegistryAppStatus(value.status) || !Array.isArray(value.signing_keys)) {
+    return null;
+  }
+  const signingKeys: RegistrySigningKey[] = [];
+  for (const key of value.signing_keys) {
+    if (!isRegistrySigningKey(key)) {
+      return null;
+    }
+    signingKeys.push(key);
+  }
+  if (typeof value.created_at !== 'string' || typeof value.updated_at !== 'string') {
+    return null;
+  }
+  const owner: RegistryAppRecord['owner'] = {
+    name: value.owner.name,
+    email: value.owner.email,
+  };
+  if (typeof value.owner.url === 'string') {
+    owner.url = value.owner.url;
+  }
+  return {
+    app_id: value.app_id,
+    display_name: value.display_name,
+    owner,
+    status: value.status,
+    signing_keys: signingKeys,
+    created_at: value.created_at,
+    updated_at: value.updated_at,
+  };
+}
 
 export type LoadAppRecordFailureReason = 'not_found' | 'unavailable';
 
@@ -37,10 +105,6 @@ export class AppRegistryService {
     }
   ) {}
 
-  private get fetchImpl(): typeof fetch {
-    return this.options.fetchFn ?? globalThis.fetch.bind(globalThis);
-  }
-
   /**
    * Returns cached record if fresh enough; otherwise re-fetches with If-None-Match when possible.
    */
@@ -55,11 +119,6 @@ export class AppRegistryService {
       return { ok: true, record: existing.record };
     }
 
-    const controller = new AbortController();
-    const timeout = setTimeout(() => {
-      controller.abort();
-    }, this.options.fetchTimeoutMs);
-
     try {
       const headers: Record<string, string> = {
         Accept: 'application/json',
@@ -68,10 +127,11 @@ export class AppRegistryService {
         headers['If-None-Match'] = existing.etag;
       }
 
-      const res = await this.fetchImpl(url, {
-        method: 'GET',
+      const res = await fetchWithTimeout(url, {
+        fetchFn: this.options.fetchFn,
         headers,
-        signal: controller.signal,
+        method: 'GET',
+        timeoutMs: this.options.fetchTimeoutMs,
       });
 
       if (res.status === 304 && existing !== undefined) {
@@ -97,7 +157,7 @@ export class AppRegistryService {
       const text = await res.text();
       let parsed: unknown;
       try {
-        parsed = JSON.parse(text) as unknown;
+        parsed = JSON.parse(text);
       } catch {
         if (existing !== undefined) {
           return { ok: true, record: existing.record };
@@ -105,14 +165,8 @@ export class AppRegistryService {
         return { ok: false, reason: 'unavailable' };
       }
 
-      const record = parsed as RegistryAppRecord;
-      if (
-        typeof record !== 'object' ||
-        record === null ||
-        typeof record.app_id !== 'string' ||
-        record.app_id !== appId ||
-        !Array.isArray(record.signing_keys)
-      ) {
+      const record = parseRegistryAppRecord(parsed, appId);
+      if (record === null) {
         if (existing !== undefined) {
           return { ok: true, record: existing.record };
         }
@@ -132,8 +186,6 @@ export class AppRegistryService {
         return { ok: true, record: existing.record };
       }
       return { ok: false, reason: 'unavailable' };
-    } finally {
-      clearTimeout(timeout);
     }
   }
 
@@ -190,19 +242,15 @@ export class AppRegistryService {
       return { ok: false, reason: 'unavailable' };
     }
 
-    const controller = new AbortController();
-    const timeout = setTimeout(() => {
-      controller.abort();
-    }, this.options.fetchTimeoutMs);
-
     try {
-      const res = await this.fetchImpl(githubContentsUrl, {
-        method: 'GET',
+      const res = await fetchWithTimeout(githubContentsUrl, {
+        fetchFn: this.options.fetchFn,
         headers: {
           Accept: 'application/json',
           'User-Agent': 'metaboost-app-registry-client',
         },
-        signal: controller.signal,
+        method: 'GET',
+        timeoutMs: this.options.fetchTimeoutMs,
       });
       if (!res.ok) {
         if (existing !== undefined) {
@@ -211,7 +259,7 @@ export class AppRegistryService {
         }
         return { ok: false, reason: 'unavailable' };
       }
-      const parsed = (await res.json()) as unknown;
+      const parsed: unknown = await res.json();
       if (!Array.isArray(parsed)) {
         if (existing !== undefined) {
           return { ok: true, appIds: [...existing.appIds] };
@@ -220,10 +268,10 @@ export class AppRegistryService {
       }
       const appIds = parsed
         .map((entry) => {
-          if (typeof entry !== 'object' || entry === null) {
+          if (!isRecord(entry)) {
             return null;
           }
-          const name = (entry as { name?: unknown }).name;
+          const name = entry.name;
           if (typeof name !== 'string' || !name.endsWith('.app.json')) {
             return null;
           }
@@ -238,8 +286,6 @@ export class AppRegistryService {
         return { ok: true, appIds: [...existing.appIds] };
       }
       return { ok: false, reason: 'unavailable' };
-    } finally {
-      clearTimeout(timeout);
     }
   }
 

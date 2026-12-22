@@ -133,17 +133,11 @@ export function BucketForm({
     bucketId: string,
     body: BucketUpdatePayload
   ): Promise<{ ok: boolean; message?: string }> => {
-    const res = await fetch(`${baseUrl}/buckets/${bucketId}`, {
-      method: 'PATCH',
-      credentials: 'include',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    });
+    const res = await webBuckets.reqPatchUpdateBucket(baseUrl, bucketId, body);
     if (!res.ok) {
-      const data = await res.json().catch(() => ({}));
       return {
         ok: false,
-        message: typeof data?.message === 'string' ? data.message : 'Failed to update bucket',
+        message: res.error.message !== '' ? res.error.message : 'Failed to update bucket',
       };
     }
     return { ok: true };
@@ -248,11 +242,8 @@ export function BucketForm({
           (body.publicBoostDisplayMinimumMinor !== undefined &&
             body.publicBoostDisplayMinimumMinor !== bucket.publicBoostDisplayMinimumMinor);
         if (settingsChanged) {
-          const childrenRes = await fetch(`${baseUrl}/buckets/${bucket.id}/buckets`, {
-            credentials: 'include',
-          });
-          const childrenJson = await childrenRes.json().catch(() => ({}));
-          const hasChildren = childrenRes.ok && (childrenJson?.buckets?.length ?? 0) > 0;
+          const childrenRes = await webBuckets.reqFetchChildBuckets(baseUrl, bucket.id, undefined);
+          const hasChildren = childrenRes.ok && (childrenRes.data?.buckets.length ?? 0) > 0;
           if (hasChildren) {
             setPendingEditBody(body);
             setShowApplyToDescendantsModal(true);

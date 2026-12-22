@@ -13,7 +13,7 @@ Config env defaults are already on in this repo. Do not add a MetaBoost config-d
 
 Run `npm run lint` from the repo root in **Metaboost Root**.
 
-A Dec 21, 2026 sweep is in `.llm/plans/active/lint-parity-podverse/00-SUMMARY.md`.
+A Dec 21, 2026 sweep is in `.llm/plans/completed/lint-parity-podverse/00-SUMMARY.md`.
 
 ## Directories
 

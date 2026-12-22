@@ -21,9 +21,9 @@ const DEFAULT_MESSAGE = 'Too many requests. Please try again later.';
  */
 function extractResetTime(req: object, propertyName: string): Date | undefined {
   if (!Object.prototype.hasOwnProperty.call(req, propertyName)) return undefined;
-  const info: unknown = (req as Record<string, unknown>)[propertyName];
+  const info: unknown = Reflect.get(req, propertyName);
   if (typeof info !== 'object' || info === null) return undefined;
-  const resetTime: unknown = (info as Record<string, unknown>)['resetTime'];
+  const resetTime: unknown = Reflect.get(info, 'resetTime');
   return resetTime instanceof Date ? resetTime : undefined;
 }
 

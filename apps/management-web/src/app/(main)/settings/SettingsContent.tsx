@@ -31,18 +31,21 @@ import { accountSettingsRoute } from '../../../lib/routes';
 import type { ServerUser } from '../../../lib/server-auth';
 import { usePasswordStrengthLabels } from '../../../lib/usePasswordStrengthLabels';
 
+function isObjectRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+
 function parseUserFromResponse(
   data: unknown
 ): { id: string; username: string; displayName: string | null } | null {
-  if (data === undefined || typeof data !== 'object' || data === null) return null;
-  if (!('user' in data) || typeof (data as { user: unknown }).user !== 'object') return null;
-  const u = (data as { user: { id?: string; username?: string; displayName?: string | null } })
-    .user;
+  if (!isObjectRecord(data) || !('user' in data)) return null;
+  const u = data.user;
+  if (!isObjectRecord(u)) return null;
   if (typeof u.id !== 'string' || typeof u.username !== 'string') return null;
   return {
     id: u.id,
     username: u.username,
-    displayName: u.displayName ?? null,
+    displayName: typeof u.displayName === 'string' ? u.displayName : null,
   };
 }
 

@@ -26,12 +26,13 @@ import {
   parseMinimumAmountMinorFromQuery,
 } from '../lib/message-threshold-filter.js';
 import { parsePageLimit } from '../lib/parsePageLimit.js';
+import { readMbrssV1BoostBody } from '../lib/readBoostBody.js';
+import { readParam } from '../lib/requestFields.js';
 import { verifyAndSyncRssChannelBucket } from '../lib/rss-sync.js';
 import { withSourceBucketContext } from '../lib/sourceBucketContext.js';
 import { normalizeCurrencyAndAmountUnit } from '../lib/standardIngest/currency.js';
 import { persistStandardBoostMessage } from '../lib/standardIngest/persistBoostMessage.js';
 import { evaluateTermsPolicyForUser } from '../lib/terms-policy/index.js';
-import type { CreateMbrssV1BoostBody } from '../schemas/mbrssV1.js';
 
 const MBRSS_V1_SCHEMA = 'mbrss-v1';
 const MBRSS_V1_STANDARD_PREFIX = '/standard/mbrss-v1';
@@ -97,7 +98,7 @@ const resolveBoostBucket = async (
 };
 
 export async function getBoostCapability(req: Request, res: Response): Promise<void> {
-  const bucketIdText = req.params.bucketIdText as string;
+  const bucketIdText = readParam(req, 'bucketIdText');
   const resolved = await resolveBoostBucket(bucketIdText);
   if (resolved === null) {
     res.status(404).json({ message: 'Bucket not found' });
@@ -170,14 +171,18 @@ export async function getBoostCapability(req: Request, res: Response): Promise<v
 }
 
 export async function createBoostMessage(req: Request, res: Response): Promise<void> {
-  const bucketIdText = req.params.bucketIdText as string;
+  const bucketIdText = readParam(req, 'bucketIdText');
   const resolved = await resolveBoostBucket(bucketIdText);
   if (resolved === null) {
     res.status(404).json({ message: 'Bucket not found' });
     return;
   }
 
-  const body = req.body as CreateMbrssV1BoostBody;
+  const body = readMbrssV1BoostBody(req);
+  if (body === null) {
+    res.status(400).json({ message: 'Invalid boost body' });
+    return;
+  }
   let normalizedValue: ReturnType<typeof normalizeCurrencyAndAmountUnit>;
   try {
     normalizedValue = normalizeCurrencyAndAmountUnit({
@@ -456,7 +461,7 @@ export async function listPublicMessages(req: Request, res: Response): Promise<v
     });
     return;
   }
-  const bucketIdText = req.params.bucketIdText as string;
+  const bucketIdText = readParam(req, 'bucketIdText');
   const resolved = await resolveBoostBucket(bucketIdText);
   if (resolved === null || !resolved.isPublic) {
     res.status(404).json({ message: 'Bucket not found' });
@@ -494,8 +499,8 @@ export async function listPublicMessagesForChannel(req: Request, res: Response):
     });
     return;
   }
-  const bucketIdText = req.params.bucketIdText as string;
-  const podcastGuid = req.params.podcastGuid as string;
+  const bucketIdText = readParam(req, 'bucketIdText');
+  const podcastGuid = readParam(req, 'podcastGuid');
   if (podcastGuid.trim() === '') {
     res.status(400).json({ message: 'podcastGuid is required' });
     return;
@@ -555,8 +560,8 @@ export async function listPublicMessagesForItem(req: Request, res: Response): Pr
     });
     return;
   }
-  const bucketIdText = req.params.bucketIdText as string;
-  const itemGuid = req.params.itemGuid as string;
+  const bucketIdText = readParam(req, 'bucketIdText');
+  const itemGuid = readParam(req, 'itemGuid');
   if (itemGuid.trim() === '') {
     res.status(400).json({ message: 'itemGuid is required' });
     return;

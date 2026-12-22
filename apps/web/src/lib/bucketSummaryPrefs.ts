@@ -34,13 +34,21 @@ function isBucketSummaryView(value: string): value is BucketSummaryView {
   return value === 'data' || value === 'graphs';
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
 function parseCookieMap(rawValue: string): Record<string, unknown> | null {
   try {
-    const parsed = JSON.parse(rawValue) as unknown;
-    if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    const parsed: unknown = JSON.parse(rawValue);
+    if (!isRecord(parsed)) {
       return null;
     }
-    return parsed as Record<string, unknown>;
+    const record: Record<string, unknown> = {};
+    for (const [key, entry] of Object.entries(parsed)) {
+      record[key] = entry;
+    }
+    return record;
   } catch {
     return null;
   }
@@ -62,24 +70,23 @@ export function getBucketSummaryPrefFromCookieValue(
   })();
   if (map === null) return null;
   const entry = map[pathKey];
-  if (entry === null || typeof entry !== 'object' || Array.isArray(entry)) {
+  if (!isRecord(entry)) {
     return null;
   }
-  const raw = entry as Record<string, unknown>;
-  if (typeof raw.range !== 'string' || !isBucketSummaryRangePreset(raw.range)) {
+  if (typeof entry.range !== 'string' || !isBucketSummaryRangePreset(entry.range)) {
     return null;
   }
-  if (typeof raw.view !== 'string' || !isBucketSummaryView(raw.view)) {
+  if (typeof entry.view !== 'string' || !isBucketSummaryView(entry.view)) {
     return null;
   }
-  const pref: BucketSummaryPref = { range: raw.range, view: raw.view };
-  if (typeof raw.customFrom === 'string' && isDateInputYyyyMmDd(raw.customFrom)) {
-    pref.customFrom = raw.customFrom;
+  const pref: BucketSummaryPref = { range: entry.range, view: entry.view };
+  if (typeof entry.customFrom === 'string' && isDateInputYyyyMmDd(entry.customFrom)) {
+    pref.customFrom = entry.customFrom;
   }
-  if (typeof raw.customTo === 'string' && isDateInputYyyyMmDd(raw.customTo)) {
-    pref.customTo = raw.customTo;
+  if (typeof entry.customTo === 'string' && isDateInputYyyyMmDd(entry.customTo)) {
+    pref.customTo = entry.customTo;
   }
-  if (raw.includeBlockedSenderMessages === true) {
+  if (entry.includeBlockedSenderMessages === true) {
     pref.includeBlockedSenderMessages = true;
   }
   return pref;

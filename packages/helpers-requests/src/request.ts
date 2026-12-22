@@ -12,7 +12,8 @@ export type ApiError = {
 };
 
 export type ApiResponse<T = unknown> =
-  { ok: true; status: number; data?: T } | { ok: false; status: number; error: ApiError };
+  | { ok: true; status: number; data?: T; headers: Headers }
+  | { ok: false; status: number; error: ApiError; headers: Headers };
 
 export type RequestOptions = RequestInit & {
   token?: BearerToken;
@@ -28,11 +29,59 @@ export function cookieHeaderToHeaders(
     : {};
 }
 
-export async function request<T = unknown>(
+export function managementAuthOptions(
+  token?: string | null,
+  cookieHeader?: string
+): RequestOptions {
+  return {
+    token: token ?? undefined,
+    cache: 'no-store',
+    ...cookieHeaderToHeaders(cookieHeader),
+  };
+}
+
+export function isObjectRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+
+export function mapOkData<T>(
+  res: ApiResponse,
+  parse: (value: unknown) => T | undefined
+): ApiResponse<T> {
+  if (!res.ok) {
+    return res;
+  }
+  return {
+    ok: true,
+    status: res.status,
+    data: parse(res.data),
+    headers: res.headers,
+  };
+}
+
+function readErrorMessage(data: unknown, fallback: string): string {
+  if (isObjectRecord(data) && typeof data.message === 'string') {
+    return data.message;
+  }
+  return fallback;
+}
+
+function readRetryAfterSeconds(data: unknown): number | undefined {
+  if (
+    isObjectRecord(data) &&
+    typeof data.retryAfterSeconds === 'number' &&
+    data.retryAfterSeconds > 0
+  ) {
+    return data.retryAfterSeconds;
+  }
+  return undefined;
+}
+
+export async function request(
   baseUrl: string,
   path: string,
   options: RequestOptions = {}
-): Promise<ApiResponse<T>> {
+): Promise<ApiResponse> {
   const { token, locale, ...init } = options;
   const trimmedBase = baseUrl.replace(/\/$/, '');
   const pathPart = path.startsWith('/') ? path : `/${path}`;
@@ -66,31 +115,19 @@ export async function request<T = unknown>(
   }
 
   if (!res.ok) {
-    const message =
-      typeof data === 'object' &&
-      data !== null &&
-      'message' in data &&
-      typeof (data as { message: unknown }).message === 'string'
-        ? (data as { message: string }).message
-        : res.statusText || 'Request failed';
+    const message = readErrorMessage(data, res.statusText || 'Request failed');
     const error: ApiError = { status: res.status, message };
     if (res.status === 429) {
       // retryAfterSeconds is in the JSON body — the single source of truth for how long
       // until the client can retry. Browser fetch can always read the body regardless of
       // CORS header-exposure rules (unlike the Retry-After header).
-      if (
-        typeof data === 'object' &&
-        data !== null &&
-        'retryAfterSeconds' in data &&
-        typeof (data as { retryAfterSeconds: unknown }).retryAfterSeconds === 'number' &&
-        (data as { retryAfterSeconds: number }).retryAfterSeconds > 0
-      ) {
-        error.retryAfterSeconds = (data as { retryAfterSeconds: number }).retryAfterSeconds;
+      const retryAfterSeconds = readRetryAfterSeconds(data);
+      if (retryAfterSeconds !== undefined) {
+        error.retryAfterSeconds = retryAfterSeconds;
       }
     }
-    return { ok: false, status: res.status, error };
+    return { ok: false, status: res.status, error, headers: res.headers };
   }
 
-  // JSON parse returns unknown; caller supplies type via request<T>() for typed data
-  return { ok: true, status: res.status, data: data as T };
+  return { ok: true, status: res.status, data, headers: res.headers };
 }

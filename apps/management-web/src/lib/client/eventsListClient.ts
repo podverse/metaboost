@@ -2,32 +2,11 @@
 
 import { DEFAULT_PAGE_LIMIT } from '@metaboost/helpers';
 import { formatDateTimeReadable } from '@metaboost/helpers-i18n/client';
-import { request } from '@metaboost/helpers-requests';
+import { managementWebEvents } from '@metaboost/helpers-requests';
 import type { FilterableTableRow } from '@metaboost/ui';
 import { getSortPrefsFromCookie, getTableListStateEntryFromCookie } from '@metaboost/ui';
 
 import { getManagementApiBaseUrl } from '../../config/env';
-import { ROUTES } from '../routes';
-
-type EventItem = {
-  id: string;
-  actorId: string;
-  actorType: string;
-  actorDisplayName?: string | null;
-  action: string;
-  targetType: string | null;
-  targetId: string | null;
-  timestamp: string;
-  details: string | null;
-};
-
-type EventsResponse = {
-  events: EventItem[];
-  total: number;
-  page: number;
-  limit: number;
-  totalPages: number;
-};
 
 export type EventsTableClientSnapshot = {
   tableRows: FilterableTableRow[];
@@ -65,26 +44,16 @@ export async function fetchEventsTableFromCookies(args: {
   const search = listState?.search ?? '';
 
   const baseUrl = getManagementApiBaseUrl();
-  const params = new URLSearchParams();
-  if (page > 1) params.set('page', String(page));
-  if (limit !== DEFAULT_PAGE_LIMIT) params.set('limit', String(limit));
-  if (sort === 'oldest') params.set('sort', 'oldest');
-  if (sortBy !== undefined && sortBy.trim() !== '') params.set('sortBy', sortBy.trim());
-  if (sortOrder === 'asc' || sortOrder === 'desc') params.set('sortOrder', sortOrder);
-  if (search.trim() !== '') params.set('search', search.trim());
-  const query = params.toString();
-  const path = query !== '' ? `${ROUTES.EVENTS}?${query}` : ROUTES.EVENTS;
-
-  const res = await request<EventsResponse>(baseUrl, path, {});
+  const res = await managementWebEvents.list(baseUrl, undefined, {
+    page,
+    limit,
+    sort: sort === 'oldest' ? 'oldest' : 'recent',
+    sortBy,
+    sortOrder: sortOrder === 'asc' || sortOrder === 'desc' ? sortOrder : undefined,
+    search: search.trim() !== '' ? search.trim() : undefined,
+  });
   if (!res.ok || res.data === undefined) return null;
   const data = res.data;
-  if (
-    !Array.isArray(data.events) ||
-    typeof data.totalPages !== 'number' ||
-    typeof data.page !== 'number'
-  ) {
-    return null;
-  }
 
   const tableRows = data.events.map((e) => {
     const actorName =

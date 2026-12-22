@@ -1,5 +1,6 @@
+import { parseAuthenticatedBillingMembership, parsePublicProductMembership } from '../parseJson.js';
 import type { ApiResponse } from '../request.js';
-import { request } from '../request.js';
+import { mapOkData, request } from '../request.js';
 import type {
   AuthenticatedBillingMembershipReadModelData,
   PublicProductMembershipReadModelData,
@@ -17,7 +18,7 @@ export type AuthenticatedBillingMembershipPayload = {
 export async function getPublicProductMembership(
   baseUrl: string
 ): Promise<ApiResponse<PublicProductMembershipPayload>> {
-  return request<PublicProductMembershipPayload>(baseUrl, '/product/membership');
+  return mapOkData(await request(baseUrl, '/product/membership'), parsePublicProductMembership);
 }
 
 /** GET /auth/billing/membership-summary — session cookie or Bearer token. */
@@ -25,9 +26,8 @@ export async function getBillingMembershipSummary(
   baseUrl: string,
   token?: string | null
 ): Promise<ApiResponse<AuthenticatedBillingMembershipPayload>> {
-  return request<AuthenticatedBillingMembershipPayload>(
-    baseUrl,
-    '/auth/billing/membership-summary',
-    { token: token ?? undefined }
+  return mapOkData(
+    await request(baseUrl, '/auth/billing/membership-summary', { token: token ?? undefined }),
+    parseAuthenticatedBillingMembership
   );
 }

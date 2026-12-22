@@ -24,9 +24,18 @@ import {
 
 import { config } from '../config/index.js';
 import { hashPassword } from '../lib/auth/hash.js';
+import { isUserWithRelations } from '../lib/isUserWithRelations.js';
 import { recordEvent } from '../lib/recordEvent.js';
+import {
+  readOptionalBoolean,
+  readOptionalNullableString,
+  readOptionalString,
+  readOptionalStringArray,
+  readParam,
+  readRequestBody,
+  readRequiredString,
+} from '../lib/requestFields.js';
 import { generateToken, getSetPasswordExpiry, hashToken } from '../lib/set-password-token.js';
-import type { ChangeUserPasswordBody, CreateUserBody, UpdateUserBody } from '../schemas/users.js';
 
 /**
  * Single place to serialize a main-app user for responses. Returns only safe, non-sensitive fields.
@@ -58,6 +67,14 @@ const USER_SEARCH_COLUMN_IDS = ['email', 'displayName'] as const;
 
 const USER_SORT_FIELDS = ['email', 'displayName', 'createdAt'] as const;
 
+function isUserSearchColumnId(value: string): value is (typeof USER_SEARCH_COLUMN_IDS)[number] {
+  return USER_SEARCH_COLUMN_IDS.some((id) => id === value);
+}
+
+function isUserSortField(value: string): value is (typeof USER_SORT_FIELDS)[number] {
+  return USER_SORT_FIELDS.some((id) => id === value);
+}
+
 export async function listUsers(req: Request, res: Response): Promise<void> {
   const searchRaw =
     typeof req.query.search === 'string' && req.query.search.trim() !== ''
@@ -72,18 +89,13 @@ export async function listUsers(req: Request, res: Response): Promise<void> {
       ? filterColumnsRaw
           .split(',')
           .map((s) => s.trim())
-          .filter((id): id is (typeof USER_SEARCH_COLUMN_IDS)[number] =>
-            USER_SEARCH_COLUMN_IDS.includes(id as (typeof USER_SEARCH_COLUMN_IDS)[number])
-          )
+          .filter((id): id is (typeof USER_SEARCH_COLUMN_IDS)[number] => isUserSearchColumnId(id))
       : [...USER_SEARCH_COLUMN_IDS];
   const searchInEmail = searchColumns.length === 0 || searchColumns.includes('email');
   const searchInDisplayName = searchColumns.length === 0 || searchColumns.includes('displayName');
 
   const sortByRaw = typeof req.query.sortBy === 'string' ? req.query.sortBy.trim() : undefined;
-  const sortBy =
-    sortByRaw !== undefined && (USER_SORT_FIELDS as readonly string[]).includes(sortByRaw)
-      ? sortByRaw
-      : 'email';
+  const sortBy = sortByRaw !== undefined && isUserSortField(sortByRaw) ? sortByRaw : 'email';
   const sortOrderParam = parseSortOrderQueryParam(req.query.sortOrder);
   const sortOrder: SqlSortDirection =
     sortOrderParam === 'asc'
@@ -124,12 +136,12 @@ export async function listUsers(req: Request, res: Response): Promise<void> {
   }
   const users = await qb.getMany();
   res.status(200).json({
-    users: (users as UserWithRelations[]).map((u) => userToJson(u)),
+    users: users.filter(isUserWithRelations).map((u) => userToJson(u)),
   });
 }
 
 export async function getUser(req: Request, res: Response): Promise<void> {
-  const id = req.params.id as string;
+  const id = readParam(req, 'id');
   const user = await UserService.findById(id);
   if (user === null) {
     res.status(404).json({ message: 'User not found' });
@@ -144,8 +156,8 @@ export async function createUser(req: Request, res: Response): Promise<void> {
     res.status(401).json({ message: 'Authentication required' });
     return;
   }
-  const body = req.body as CreateUserBody;
-  const initialBucketAdminIds = body.initialBucketAdminIds ?? [];
+  const raw = readRequestBody(req);
+  const initialBucketAdminIds = readOptionalStringArray(raw, 'initialBucketAdminIds') ?? [];
   if (
     initialBucketAdminIds.length > 0 &&
     !actor.isSuperAdmin &&
@@ -155,14 +167,11 @@ export async function createUser(req: Request, res: Response): Promise<void> {
     return;
   }
 
-  const email =
-    body.email !== undefined && body.email !== null && body.email.trim() !== ''
-      ? body.email.trim()
-      : null;
+  const emailRaw = readOptionalString(raw, 'email');
+  const usernameRaw = readOptionalString(raw, 'username');
+  const email = emailRaw !== undefined && emailRaw.trim() !== '' ? emailRaw.trim() : null;
   const username =
-    body.username !== undefined && body.username !== null && body.username.trim() !== ''
-      ? body.username.trim()
-      : null;
+    usernameRaw !== undefined && usernameRaw.trim() !== '' ? usernameRaw.trim() : null;
   if (email === null && username === null) {
     res.status(400).json({ message: 'At least one of email or username required' });
     return;
@@ -183,10 +192,9 @@ export async function createUser(req: Request, res: Response): Promise<void> {
     }
   }
 
+  const passwordRaw = readOptionalString(raw, 'password');
   const passwordValue =
-    body.password !== undefined && body.password !== null && body.password.trim() !== ''
-      ? body.password.trim()
-      : null;
+    passwordRaw !== undefined && passwordRaw.trim() !== '' ? passwordRaw.trim() : null;
   const canIssueInviteLink = config.accountSignupModeCapabilities.canIssueAdminInviteLink;
   let hashed: string;
   let useSetPasswordLink = false;
@@ -209,18 +217,21 @@ export async function createUser(req: Request, res: Response): Promise<void> {
     useSetPasswordLink = true;
   }
 
+  const membershipTierRaw = readOptionalString(raw, 'membershipTier');
   const requestedMembershipTier: MembershipTier =
-    body.membershipTier !== undefined
-      ? (membershipTierFromStoredValue(body.membershipTier) ?? MembershipTier.Trial)
+    membershipTierRaw !== undefined
+      ? (membershipTierFromStoredValue(membershipTierRaw) ?? MembershipTier.Trial)
       : MembershipTier.Trial;
+  const membershipExpiresAtRaw = readOptionalNullableString(raw, 'membershipExpiresAt');
   const membershipExpiresAt =
-    body.membershipExpiresAt !== undefined && body.membershipExpiresAt !== null
-      ? new Date(body.membershipExpiresAt)
+    membershipExpiresAtRaw !== undefined && membershipExpiresAtRaw !== null
+      ? new Date(membershipExpiresAtRaw)
       : undefined;
 
+  const premiumBillingCadenceRaw = readOptionalString(raw, 'premiumBillingCadence');
   const premiumBillingCadence: PremiumBillingCadence | undefined =
     requestedMembershipTier === MembershipTier.Premium
-      ? body.premiumBillingCadence === 'monthly'
+      ? premiumBillingCadenceRaw === 'monthly'
         ? 'monthly'
         : 'annual'
       : undefined;
@@ -229,10 +240,10 @@ export async function createUser(req: Request, res: Response): Promise<void> {
     email: email ?? undefined,
     username: username ?? undefined,
     password: hashed,
-    displayName: body.displayName ?? null,
+    displayName: readOptionalNullableString(raw, 'displayName') ?? null,
     membershipTier: requestedMembershipTier,
     membershipExpiresAt,
-    autoRenew: body.autoRenew,
+    autoRenew: readOptionalBoolean(raw, 'autoRenew'),
     premiumBillingCadence,
   });
 
@@ -263,7 +274,7 @@ export async function createUser(req: Request, res: Response): Promise<void> {
   const bucketCrud = fullCrud;
   const bucketMessagesCrud = fullCrud;
   const bucketAdminsCrud = fullCrud;
-  const bucketIds = body.initialBucketAdminIds ?? [];
+  const bucketIds = initialBucketAdminIds;
   for (const bucketId of bucketIds) {
     await BucketAdminService.create({
       bucketId,
@@ -295,36 +306,41 @@ export async function updateUser(req: Request, res: Response): Promise<void> {
     res.status(401).json({ message: 'Authentication required' });
     return;
   }
-  const id = req.params.id as string;
+  const id = readParam(req, 'id');
   const user = await UserService.findById(id);
   if (user === null) {
     res.status(404).json({ message: 'User not found' });
     return;
   }
-  const body = req.body as UpdateUserBody;
-  if (body.email !== undefined) {
-    await UserService.updateEmail(id, body.email);
+  const raw = readRequestBody(req);
+  const email = readOptionalString(raw, 'email');
+  const displayName = readOptionalNullableString(raw, 'displayName');
+  const membershipTier = readOptionalString(raw, 'membershipTier');
+  const membershipExpiresAt = readOptionalNullableString(raw, 'membershipExpiresAt');
+  const autoRenew = readOptionalBoolean(raw, 'autoRenew');
+  if (email !== undefined) {
+    await UserService.updateEmail(id, email);
   }
-  if (body.displayName !== undefined) {
+  if (displayName !== undefined) {
     const bioRepo = appDataSourceReadWrite.getRepository(UserBio);
-    await bioRepo.update({ userId: id }, { displayName: body.displayName });
+    await bioRepo.update({ userId: id }, { displayName });
   }
   if (
-    body.membershipTier !== undefined ||
-    body.membershipExpiresAt !== undefined ||
-    body.autoRenew !== undefined
+    membershipTier !== undefined ||
+    membershipExpiresAt !== undefined ||
+    autoRenew !== undefined
   ) {
     await UserService.upsertMembership({
       userId: id,
       membershipTier:
-        body.membershipTier !== undefined
-          ? (membershipTierFromStoredValue(body.membershipTier) ?? undefined)
+        membershipTier !== undefined
+          ? (membershipTierFromStoredValue(membershipTier) ?? undefined)
           : undefined,
       membershipExpiresAt:
-        body.membershipExpiresAt !== undefined && body.membershipExpiresAt !== null
-          ? new Date(body.membershipExpiresAt)
-          : body.membershipExpiresAt,
-      autoRenew: body.autoRenew,
+        membershipExpiresAt !== undefined && membershipExpiresAt !== null
+          ? new Date(membershipExpiresAt)
+          : membershipExpiresAt,
+      autoRenew,
     });
   }
   await recordEvent({
@@ -343,7 +359,7 @@ export async function deleteUser(req: Request, res: Response): Promise<void> {
     res.status(401).json({ message: 'Authentication required' });
     return;
   }
-  const id = req.params.id as string;
+  const id = readParam(req, 'id');
   const user = await UserService.findById(id);
   if (user === null) {
     res.status(404).json({ message: 'User not found' });
@@ -374,13 +390,13 @@ export async function changeUserPassword(req: Request, res: Response): Promise<v
       return;
     }
   }
-  const id = req.params.id as string;
+  const id = readParam(req, 'id');
   const user = await UserService.findById(id);
   if (user === null) {
     res.status(404).json({ message: 'User not found' });
     return;
   }
-  const { newPassword } = req.body as ChangeUserPasswordBody;
+  const newPassword = readRequiredString(readRequestBody(req), 'newPassword');
   const locale = resolveLocale(req.get('Accept-Language'));
   const passwordCheck = validatePassword(newPassword, getPasswordValidationMessages(locale));
   if (!passwordCheck.valid) {

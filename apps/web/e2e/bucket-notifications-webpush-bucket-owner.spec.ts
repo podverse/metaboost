@@ -166,8 +166,13 @@ test.describe('Bucket Web Push notifications for the bucket-owner user', () => {
       `${getE2EApiV1BaseUrl()}/buckets/${E2E_CHILD_BUCKET_ID_TEXT}/notification-preference`
     );
     expect(childPrefResponse.ok()).toBe(true);
-    const childPrefJson = (await childPrefResponse.json()) as { enabled?: boolean };
-    expect(childPrefJson.enabled).toBe(true);
+    const childPrefJson: unknown = await childPrefResponse.json();
+    const enabled =
+      typeof childPrefJson === 'object' &&
+      childPrefJson !== null &&
+      'enabled' in childPrefJson &&
+      childPrefJson.enabled === true;
+    expect(enabled).toBe(true);
     await capturePageLoad(
       page,
       testInfo,

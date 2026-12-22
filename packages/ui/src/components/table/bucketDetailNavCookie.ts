@@ -5,7 +5,7 @@
 
 import { COOKIE_MAX_AGE_DAYS, ONE_DAY_SECONDS } from '@metaboost/helpers';
 
-import { parseCookieValue } from '../../lib/cookieJson';
+import { parseCookieValue, recordFromUnknown } from '../../lib/cookieJson';
 import { isClient } from '../../lib/isClient';
 
 const COOKIE_PATH = '/';
@@ -18,10 +18,10 @@ export type BucketDetailNavEntry = {
 };
 
 function parseEntry(raw: unknown): BucketDetailNavEntry | null {
-  if (raw === undefined || raw === null || typeof raw !== 'object' || Array.isArray(raw)) {
+  const o = recordFromUnknown(raw);
+  if (o === null) {
     return null;
   }
-  const o = raw as Record<string, unknown>;
   const entry: BucketDetailNavEntry = {};
   if (
     typeof o.messagesPage === 'number' &&

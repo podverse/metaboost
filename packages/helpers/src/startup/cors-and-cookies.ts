@@ -38,6 +38,10 @@ export function effectiveCookieDomainForSetCookie(
 
 const COOKIE_SAME_SITE_VALUES: CookieSameSite[] = ['lax', 'strict', 'none'];
 
+function isCookieSameSite(value: string): value is CookieSameSite {
+  return COOKIE_SAME_SITE_VALUES.some((item) => item === value);
+}
+
 /**
  * Parses a comma-separated CORS origins string. Returns undefined when raw is
  * missing or empty (caller may treat as "allow all").
@@ -87,8 +91,8 @@ export function parseCorsOriginsWithStartupEnforcement(
  */
 export function parseCookieSameSite(value: string, varName = 'COOKIE_SAME_SITE'): CookieSameSite {
   const normalized = value.trim().toLowerCase();
-  if (COOKIE_SAME_SITE_VALUES.includes(normalized as CookieSameSite)) {
-    return normalized as CookieSameSite;
+  if (isCookieSameSite(normalized)) {
+    return normalized;
   }
   throw new Error(`Invalid ${varName}: "${value}". Must be lax, strict, or none.`);
 }

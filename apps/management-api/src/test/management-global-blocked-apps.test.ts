@@ -3,6 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { config } from '../config/index.js';
 import { createManagementLoginAgent } from './helpers/login-agent.js';
+import { readNestedBodyString } from './helpers/responseBody.js';
 import {
   createManagementApiTestAppWithSuperAdmin,
   destroyManagementApiTestDataSources,
@@ -63,7 +64,7 @@ describe('management-api global blocked apps permissions', () => {
         eventVisibility: 'all_admins',
       })
       .expect(201);
-    const readOnlyAdminId = readOnlyCreate.body.admin.id as string;
+    const readOnlyAdminId = readNestedBodyString(readOnlyCreate.body, 'admin', 'id');
     const readOnlyAgent = await createManagementLoginAgent(app, {
       username: readOnlyUsername,
       password: readOnlyPassword,

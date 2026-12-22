@@ -1,7 +1,7 @@
 import { notFound, redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 
-import { request } from '@metaboost/helpers-requests';
+import { managementWebAdmins } from '@metaboost/helpers-requests';
 import type { BreadcrumbItem } from '@metaboost/ui';
 import { Breadcrumbs, ContentPageLayout } from '@metaboost/ui';
 
@@ -25,14 +25,9 @@ async function fetchAdmin(id: string): Promise<{ admin: ManagementUser } | null>
   const cookieHeader = await getCookieHeader();
   const baseUrl = getServerManagementApiBaseUrl();
   try {
-    const res = await request(baseUrl, `/admins/${id}`, {
-      headers: { Cookie: cookieHeader },
-      cache: 'no-store',
-    });
+    const res = await managementWebAdmins.getAdmin(baseUrl, id, undefined, cookieHeader);
     if (!res.ok || res.data === undefined) return null;
-    const data = res.data as { admin?: ManagementUser };
-    if (data.admin === undefined) return null;
-    return { admin: data.admin };
+    return { admin: res.data.admin };
   } catch {
     return null;
   }

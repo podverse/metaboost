@@ -1,6 +1,6 @@
 /**
  * Reports a default export. eslint.config.mjs registers this for ordinary modules
- * and leaves framework files out. The registration block is commented.
+ * and leaves framework files out.
  * Keep this file aligned with the Podverse copy.
  */
 

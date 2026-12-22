@@ -11,6 +11,7 @@ import { signManagementAccessToken } from '../lib/auth/jwt.js';
 import { generateToken, hashToken } from '../lib/auth/refresh-token.js';
 import { replaceManagementSession } from '../lib/auth/replaceSession.js';
 import { managementUserToJson } from '../lib/managementUserToJson.js';
+import { readOptionalString, readRequestBody } from '../lib/requestFields.js';
 
 function getCookieOptions() {
   return {
@@ -29,7 +30,9 @@ function getCookieOptions() {
  * user.credentials; passwordHash and raw tokens must not appear in any response.
  */
 export async function login(req: Request, res: Response): Promise<void> {
-  const { username, password } = req.body as { username?: string; password?: string };
+  const loginBody = readRequestBody(req);
+  const username = readOptionalString(loginBody, 'username');
+  const password = readOptionalString(loginBody, 'password');
   if (username === undefined || password === undefined) {
     res.status(400).json({ message: 'Username and password required' });
     return;
@@ -109,10 +112,9 @@ export async function changePassword(req: Request, res: Response): Promise<void>
     res.status(401).json({ message: 'Authentication required' });
     return;
   }
-  const { currentPassword, newPassword } = req.body as {
-    currentPassword?: string;
-    newPassword?: string;
-  };
+  const changeBody = readRequestBody(req);
+  const currentPassword = readOptionalString(changeBody, 'currentPassword');
+  const newPassword = readOptionalString(changeBody, 'newPassword');
   if (currentPassword === undefined || newPassword === undefined) {
     res.status(400).json({ message: 'Current password and new password required' });
     return;
@@ -141,7 +143,7 @@ export async function updateProfile(req: Request, res: Response): Promise<void> 
     res.status(401).json({ message: 'Authentication required' });
     return;
   }
-  const { displayName } = req.body as { displayName?: string };
+  const displayName = readOptionalString(readRequestBody(req), 'displayName');
   if (displayName === undefined || typeof displayName !== 'string') {
     res.status(400).json({ message: 'Display name required' });
     return;

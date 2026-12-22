@@ -6,7 +6,6 @@ import {
   MAX_TOTAL_CAP,
   parseSortOrderQueryParam,
 } from '@metaboost/helpers';
-import type { ActorType } from '@metaboost/management-orm';
 import { ManagementEventService } from '@metaboost/management-orm';
 
 /**
@@ -58,7 +57,7 @@ export async function listEvents(req: Request, res: Response): Promise<void> {
   const { events, total } = await ManagementEventService.findEventsWithVisibility({
     visibility,
     actorId: user.id,
-    actorType: (user.isSuperAdmin ? 'super_admin' : 'admin') as ActorType,
+    actorType: user.isSuperAdmin ? 'super_admin' : 'admin',
     limit,
     offset,
     order,

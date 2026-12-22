@@ -1,5 +1,10 @@
+import {
+  parseGlobalBlockedAppEnvelope,
+  parseManagementRegistryApps,
+  parseVoid,
+} from '../parseJson.js';
 import type { ApiResponse } from '../request.js';
-import { request } from '../request.js';
+import { managementAuthOptions, mapOkData, request } from '../request.js';
 
 export type ManagementRegistryAppItem = {
   appId: string;
@@ -16,9 +21,10 @@ export async function listRegistryApps(
   baseUrl: string,
   token?: string | null
 ): Promise<ApiResponse<{ apps: ManagementRegistryAppItem[] }>> {
-  return request<{ apps: ManagementRegistryAppItem[] }>(baseUrl, '/apps', {
-    token: token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, '/apps', managementAuthOptions(token)),
+    parseManagementRegistryApps
+  );
 }
 
 export async function addGlobalBlockedApp(
@@ -35,11 +41,14 @@ export async function addGlobalBlockedApp(
     };
   }>
 > {
-  return request(baseUrl, '/apps/global-blocked', {
-    method: 'POST',
-    body: JSON.stringify(body),
-    token: token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, '/apps/global-blocked', {
+      method: 'POST',
+      body: JSON.stringify(body),
+      token: token ?? undefined,
+    }),
+    parseGlobalBlockedAppEnvelope
+  );
 }
 
 export async function removeGlobalBlockedApp(
@@ -47,8 +56,11 @@ export async function removeGlobalBlockedApp(
   appId: string,
   token?: string | null
 ): Promise<ApiResponse<void>> {
-  return request(baseUrl, `/apps/global-blocked/${encodeURIComponent(appId)}`, {
-    method: 'DELETE',
-    token: token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, `/apps/global-blocked/${encodeURIComponent(appId)}`, {
+      method: 'DELETE',
+      token: token ?? undefined,
+    }),
+    parseVoid
+  );
 }
