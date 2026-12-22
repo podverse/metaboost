@@ -1,19 +1,19 @@
 {
   "password": {
-    "required": "Password is required",
-    "minLength": "Password must be at least {min} characters",
-    "maxLength": "Password must be no more than {max} characters",
-    "requirements": "Use at least 8 characters and include a mix of letters, numbers, and symbols"
+    "required": "Пароль обязателен",
+    "minLength": "Пароль должен содержать не менее {min} символов",
+    "maxLength": "Пароль должен содержать не более {max} символов",
+    "requirements": "Используйте не менее 8 символов и сочетайте буквы, цифры и знаки"
   },
   "email": {
-    "verifySubject": "Verify your email — {brand}",
-    "verifyText": "You are verifying an account with {brand}. Open this link: {link}",
-    "verifyHtml": "<p>You are verifying an account with <strong>{brand}</strong>.</p><p>Please <a href=\"{link}\">verify your email</a>.</p>",
-    "resetSubject": "Reset your password — {brand}",
-    "resetText": "You requested a password reset for {brand}. Open this link: {link}",
-    "resetHtml": "<p>You requested a password reset for <strong>{brand}</strong>.</p><p><a href=\"{link}\">Reset your password</a>.</p>",
-    "confirmEmailChangeSubject": "Confirm your new email — {brand}",
-    "confirmEmailChangeText": "Confirm your new email address for {brand} by opening this link: {link}",
-    "confirmEmailChangeHtml": "<p>Confirm your new email for <strong>{brand}</strong>.</p><p><a href=\"{link}\">Confirm your new email</a>.</p>"
+    "verifySubject": "Подтвердите эл. почту — {brand}",
+    "verifyText": "Вы подтверждаете учётную запись в {brand}. Откройте эту ссылку: {link}",
+    "verifyHtml": "<p>Вы подтверждаете учётную запись в <strong>{brand}</strong>.</p><p>Пожалуйста, <a href=\"{link}\">подтвердите эл. почту</a>.</p>",
+    "resetSubject": "Сбросьте пароль — {brand}",
+    "resetText": "Вы запросили сброс пароля для {brand}. Откройте эту ссылку: {link}",
+    "resetHtml": "<p>Вы запросили сброс пароля для <strong>{brand}</strong>.</p><p><a href=\"{link}\">Сбросьте пароль</a>.</p>",
+    "confirmEmailChangeSubject": "Подтвердите новую эл. почту — {brand}",
+    "confirmEmailChangeText": "Подтвердите новый адрес эл. почты для {brand}, открыв эту ссылку: {link}",
+    "confirmEmailChangeHtml": "<p>Подтвердите новую эл. почту для <strong>{brand}</strong>.</p><p><a href=\"{link}\">Подтвердите новую эл. почту</a>.</p>"
   }
 }
