@@ -131,7 +131,7 @@ metaboost@1.0.0
 
 ### Step 5: Document the Rationale
 
-If allowlisting, document **why** in a `docs/NPM-AUDIT-ALLOWLIST.md` or equivalent:
+If allowlisting, document **why** in `docs/development/NPM-AUDIT-ALLOWLIST.md`:
 
 ```markdown
 ### Advisory XXXXX: <vulnerability name>
@@ -157,16 +157,13 @@ Then update the release gate:
 ALLOWED_AUDIT_IDS="1113977,1116970"
 ```
 
-### Step 6: Add to Memory for Revisit
+### Step 6: Record override history and revisit criteria
 
-Update `/memories/user/npm-audit-overrides.md` with:
-
-```markdown
-## Tracked Overrides for Removal
-
-- Advisory 1113977 (uuid): Remove when firebase-admin@14.x+ or @google-cloud/storage@8.x+ upgrades teeny-request
-- Advisory 1116970 (@tootallnate/once): Same dependency chain; will resolve when 1113977 resolves
-```
+Keep current pins and allowlist rationale in `docs/development/NPM-AUDIT-ALLOWLIST.md`.
+Record every override added, removed, restored, or kept after a failed trial in
+`org-shared/docs/NPM-OVERRIDE-HISTORY.md` with the repository, dependency chain, advisory
+or failure, verification performed, unverified checks, and the condition to revisit. Keep
+old entries after a pin is removed so the next sweep does not repeat a failed removal.
 
 ## Common Patterns
 
@@ -206,11 +203,13 @@ If you see a nested uuid entry with version < 14, the override didn't work.
 - [ ] Verified no regression: `npm run build` succeeds
 - [ ] If allowlisting: documented rationale in appropriate docs file
 - [ ] If allowlisting: updated release gate with link to rationale docs
-- [ ] If allowlisting: added advisory ID to `/memories/user/npm-audit-overrides.md` for future revisit
-- [ ] LLM history updated with investigation results
+- [ ] If overrides changed: updated `org-shared/docs/NPM-OVERRIDE-HISTORY.md` with the
+      decision, verification, open checks, and revisit trigger
+- [ ] Investigation results recorded in the shared override history when an override changes
 
 ## See Also
 
-- `docs/` — Check for NPM-AUDIT-ALLOWLIST.md or equivalent
-- Release/publish gate — Audit gate implementation
-- LLM history — Investigation notes
+- `docs/development/NPM-AUDIT-ALLOWLIST.md` — current allowlist and pins
+- [org-shared NPM override history](/org-shared/docs/NPM-OVERRIDE-HISTORY.md) — shared
+  override decisions and revisit triggers
+- Release/publish gate — audit gate implementation

@@ -46,7 +46,7 @@ Keep all call sites **in sync**.
 
 ## How to add an entry
 
-### Step 1: Investigate (see `.cursor/skills/npm-audit/SKILL.md`)
+### Step 1: Investigate (see `.agents/skills/npm-audit/reference.md`)
 
 ```bash
 npm audit --omit=dev --json | jq '.vulnerabilities'
@@ -78,8 +78,16 @@ If applicable, add root-level overrides in `package.json` before allowlisting.
 
 (None. Strict mode — empty allowlist in all publish scripts.)
 
+## Override history
+
+Read [NPM override history](/org-shared/docs/NPM-OVERRIDE-HISTORY.md) before adding,
+removing, or restoring an override. Record every override decision there with the
+repository, dependency chain, advisory or failure, verification performed, unverified
+checks, and the condition to revisit. Keep current pins in this file; keep past decisions,
+removals, and reversions in the shared history.
+
 ## References
 
 - npm docs: [Dependency overrides](https://docs.npmjs.com/cli/v10/configuring-npm/package-json#overrides)
-- `.cursor/skills/npm-audit/SKILL.md` — investigation procedures
+- `.agents/skills/npm-audit/reference.md` — investigation procedures
 - Podverse reference: `docs/development/security/NPM-AUDIT-ALLOWLIST.md` (1117015 pattern)
