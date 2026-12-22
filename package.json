@@ -57,6 +57,7 @@
     "i18n:sync": "node scripts/i18n/sync-originals-from-en-us.mjs web && node scripts/i18n/sync-originals-from-en-us.mjs management-web && node scripts/i18n/sync-originals-from-en-us.mjs helpers-i18n",
     "i18n:compile": "node scripts/i18n/compile.mjs web && node scripts/i18n/compile.mjs management-web && npm run i18n:compile -w @metaboost/helpers-i18n",
     "i18n:validate": "node scripts/i18n/validate.mjs",
+    "i18n:status": "node scripts/i18n/status.mjs",
     "security:check": "node scripts/security/check-sql-dynamic-fragments.mjs && node scripts/security/verify-rss-outbound-wiring.mjs",
     "db:migrate:linear:app": "bash scripts/database/run-linear-migrations.sh --database app",
     "db:migrate:linear:management": "bash scripts/database/run-linear-migrations.sh --database management",

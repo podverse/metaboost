@@ -1,88 +1,107 @@
 /**
- * Sync originals from en-US: add missing keys to each locale's originals with empty string.
- * Do not put English into non-en-US files; those must be in the target language (e.g. Spanish for es).
+ * Sync originals from en-US: add missing keys to each locale's originals as English stubs.
  * Preserves key order to match en-US so validate (key order) passes.
+ * Agents or people then replace those stubs with the target language.
  * Run from repo root: node scripts/i18n/sync-originals-from-en-us.mjs <target>
  * Targets: web | management-web | helpers-i18n
  */
 
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { isCliEntry, isJsonObject, parseJsonObject, SOURCE_LOCALE, writeJsonFile } from './lib.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '../..');
 
-const target = process.argv[2];
 const TARGETS = ['web', 'management-web', 'helpers-i18n'];
-if (!target || !TARGETS.includes(target)) {
-  console.error('Usage: node scripts/i18n/sync-originals-from-en-us.mjs <target>');
-  console.error('Targets: ' + TARGETS.join(' | '));
-  process.exit(1);
-}
 
-function getOriginalsDir() {
+function getOriginalsDir(target, repoRoot) {
   if (target === 'helpers-i18n') {
-    return path.join(root, 'packages', 'helpers-i18n', 'i18n', 'originals');
+    return path.join(repoRoot, 'packages', 'helpers-i18n', 'i18n', 'originals');
   }
-  return path.join(root, 'apps', target, 'i18n', 'originals');
-}
-
-const originalsDir = getOriginalsDir();
-if (!fs.existsSync(originalsDir)) {
-  console.error('Originals dir not found: ' + originalsDir);
-  process.exit(1);
-}
-
-const enUsPath = path.join(originalsDir, 'en-US.json');
-if (!fs.existsSync(enUsPath)) {
-  console.error('en-US.json not found in ' + originalsDir);
-  process.exit(1);
+  return path.join(repoRoot, 'apps', target, 'i18n', 'originals');
 }
 
 /**
  * Deep-merge so result has all keys from enUs in en-US order.
- * Values: from locale when present and different from en-US (real translation); when equal to en-US or missing, use ''.
- * Do not put English into non-en-US files; they must be in the target language (e.g. Spanish for es).
+ * Existing locale values stay. Missing keys copy the English stub.
  */
-function mergeOriginalsFromEnUs(enUs, locale) {
-  if (typeof enUs !== 'object' || enUs === null) {
-    if (locale !== undefined && locale !== null && locale !== enUs) return locale;
-    return '';
+export function mergeOriginalsFromEnUs(enUs, locale) {
+  if (!isJsonObject(enUs)) {
+    if (locale !== undefined && locale !== null) {
+      return locale;
+    }
+    return enUs;
   }
   const result = {};
   for (const key of Object.keys(enUs)) {
     const enVal = enUs[key];
-    const localeVal = locale && locale[key];
-    if (typeof enVal === 'object' && enVal !== null && !Array.isArray(enVal)) {
+    const localeVal = isJsonObject(locale) ? locale[key] : undefined;
+    if (isJsonObject(enVal)) {
       result[key] = mergeOriginalsFromEnUs(enVal, localeVal);
+    } else if (localeVal !== undefined && localeVal !== null) {
+      result[key] = localeVal;
     } else {
-      if (localeVal !== undefined && localeVal !== null && localeVal !== enVal) {
-        result[key] = localeVal;
-      } else {
-        result[key] = '';
-      }
+      result[key] = enVal;
     }
   }
   return result;
 }
 
-const enUs = JSON.parse(fs.readFileSync(enUsPath, 'utf8'));
-const localeFiles = fs
-  .readdirSync(originalsDir)
-  .filter((f) => f.endsWith('.json'))
-  .map((f) => f.replace('.json', ''));
-
-for (const locale of localeFiles) {
-  if (locale === 'en-US') continue;
-  const localePath = path.join(originalsDir, locale + '.json');
-  let existing = {};
-  if (fs.existsSync(localePath)) {
-    existing = JSON.parse(fs.readFileSync(localePath, 'utf8'));
+export function syncOriginalsFromEnUs(target, repoRoot = root) {
+  if (!TARGETS.includes(target)) {
+    throw new Error('Unknown target: ' + target);
   }
-  const merged = mergeOriginalsFromEnUs(enUs, existing);
-  fs.writeFileSync(localePath, JSON.stringify(merged, null, 2), 'utf8');
-  console.warn('[' + target + '] Synced originals/' + locale + '.json from en-US');
+  const originalsDir = getOriginalsDir(target, repoRoot);
+  if (!fs.existsSync(originalsDir)) {
+    throw new Error('Originals dir not found: ' + originalsDir);
+  }
+
+  const enUsPath = path.join(originalsDir, SOURCE_LOCALE + '.json');
+  if (!fs.existsSync(enUsPath)) {
+    throw new Error(SOURCE_LOCALE + '.json not found in ' + originalsDir);
+  }
+
+  const enUs = parseJsonObject(enUsPath);
+  const localeFiles = fs
+    .readdirSync(originalsDir)
+    .filter((fileName) => fileName.endsWith('.json'))
+    .map((fileName) => fileName.replace(/\.json$/, ''));
+
+  for (const locale of localeFiles) {
+    if (locale === SOURCE_LOCALE) {
+      continue;
+    }
+    const localePath = path.join(originalsDir, locale + '.json');
+    let existing = {};
+    if (fs.existsSync(localePath)) {
+      existing = parseJsonObject(localePath);
+    }
+    const merged = mergeOriginalsFromEnUs(enUs, existing);
+    writeJsonFile(localePath, merged);
+    console.warn('[' + target + '] Synced originals/' + locale + '.json from en-US');
+  }
+
+  console.warn('[' + target + '] sync-originals-from-en-us complete');
 }
 
-console.warn('[' + target + '] sync-originals-from-en-us complete');
+function main() {
+  const target = process.argv[2];
+  if (!target || !TARGETS.includes(target)) {
+    console.error('Usage: node scripts/i18n/sync-originals-from-en-us.mjs <target>');
+    console.error('Targets: ' + TARGETS.join(' | '));
+    process.exit(1);
+  }
+  try {
+    syncOriginalsFromEnUs(target);
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : String(error));
+    process.exit(1);
+  }
+}
+
+if (isCliEntry(import.meta.url)) {
+  main();
+}

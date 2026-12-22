@@ -22,8 +22,9 @@ rule for `packages/ui`.
   **ui-copy-casing**.
 - Add a new app string to that app's `i18n/originals/en-US.json`. Add a new password-validation
   or email subject/body string to `packages/helpers-i18n/i18n/originals/en-US.json`.
-- Keep `es.json` in the same tree in the same key order. Spanish values stay Spanish. Follow
-  the **i18n** skill (`i18n:sync`, `i18n:compile`, `i18n:validate`) and **i18n-locale-language**.
+- Keep `es.json` in the same tree in the same key order. Spanish values stay Spanish. Agents
+  write `originals/` only. Follow the **i18n** skill (`i18n:sync`, `i18n:compile`,
+  `i18n:validate`, `i18n:status`) and **i18n-locale-language**. Do not edit `overrides/`.
 - Keep `@metaboost/ui` string-free: apps pass already-localized strings as props
   (**shared-ui-i18n**).
 
