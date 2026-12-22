@@ -1,19 +1,19 @@
 {
   "password": {
-    "required": "Password is required",
-    "minLength": "Password must be at least {min} characters",
-    "maxLength": "Password must be no more than {max} characters",
-    "requirements": "Use at least 8 characters and include a mix of letters, numbers, and symbols"
+    "required": "Slaptažodis privalomas",
+    "minLength": "Slaptažodis turi būti bent {min} simbolių",
+    "maxLength": "Slaptažodis negali būti ilgesnis kaip {max} simbolių",
+    "requirements": "Naudokite bent 8 simbolius ir derinkite raides, skaičius bei simbolius"
   },
   "email": {
-    "verifySubject": "Verify your email — {brand}",
-    "verifyText": "You are verifying an account with {brand}. Open this link: {link}",
-    "verifyHtml": "<p>You are verifying an account with <strong>{brand}</strong>.</p><p>Please <a href=\"{link}\">verify your email</a>.</p>",
-    "resetSubject": "Reset your password — {brand}",
-    "resetText": "You requested a password reset for {brand}. Open this link: {link}",
-    "resetHtml": "<p>You requested a password reset for <strong>{brand}</strong>.</p><p><a href=\"{link}\">Reset your password</a>.</p>",
-    "confirmEmailChangeSubject": "Confirm your new email — {brand}",
-    "confirmEmailChangeText": "Confirm your new email address for {brand} by opening this link: {link}",
-    "confirmEmailChangeHtml": "<p>Confirm your new email for <strong>{brand}</strong>.</p><p><a href=\"{link}\">Confirm your new email</a>.</p>"
+    "verifySubject": "Patvirtinkite el. paštą — {brand}",
+    "verifyText": "Patvirtinate paskyrą {brand}. Atidarykite šią nuorodą: {link}",
+    "verifyHtml": "<p>Patvirtinate paskyrą <strong>{brand}</strong>.</p><p>Prašome <a href=\"{link}\">patvirtinti el. paštą</a>.</p>",
+    "resetSubject": "Atkurkite slaptažodį — {brand}",
+    "resetText": "Paprašėte atkurti {brand} slaptažodį. Atidarykite šią nuorodą: {link}",
+    "resetHtml": "<p>Paprašėte atkurti <strong>{brand}</strong> slaptažodį.</p><p><a href=\"{link}\">Atkurti slaptažodį</a>.</p>",
+    "confirmEmailChangeSubject": "Patvirtinkite naują el. paštą — {brand}",
+    "confirmEmailChangeText": "Patvirtinkite naują {brand} el. pašto adresą atidarę šią nuorodą: {link}",
+    "confirmEmailChangeHtml": "<p>Patvirtinkite naują <strong>{brand}</strong> el. paštą.</p><p><a href=\"{link}\">Patvirtinti naują el. paštą</a>.</p>"
   }
 }
