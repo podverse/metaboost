@@ -1,0 +1,240 @@
+{
+  "buckets": {
+    "publicLabel": "Openbaar",
+    "privateLabel": "Privé",
+    "messages": "Berichten",
+    "noMessagesYet": "Nog geen berichten.",
+    "messageDetails": {
+      "show": "Details tonen",
+      "hide": "Details verbergen"
+    },
+    "editAdminTitle": "Beheerder bewerken",
+    "cannotEditBucketOwnerAdmin": "Je kunt de beheerdersinstellingen van de eigenaar van een bucket niet bewerken.",
+    "blockedAppsTab": "Geblokkeerde apps",
+    "blockedAppsControllableAllSiteWide": "Elke register-app is sitebreed geblokkeerd. Je kunt de lijst bekijken onder Sitebreed geblokkeerde apps. Toestaan-regels per bucket gelden pas wanneer een sitebrede blokkade is verwijderd.",
+    "blockedAppsEmpty": "Geen register-apps gevonden.",
+    "blockedAppsNameColumn": "App",
+    "blockedAppsStatusColumn": "Registerstatus",
+    "blockedAppsAllowedColumn": "Toegestaan",
+    "blockedAppsGlobalDisabledTooltip": "Deze app is overal op deze server geblokkeerd.",
+    "blockedAppsGlobalBlockedLabel": "Sitebreed geblokkeerd",
+    "blockedAppsRegistryDisabledTooltip": "Deze app is geschorst of ingetrokken in het appregister en is overal op deze server geblokkeerd.",
+    "blockedAppsSiteWidePolicyColumn": "Serverbeleid",
+    "blockedAppsSiteWideSectionSummary": "Sitebreed geblokkeerde apps ({count})",
+    "blockedAppsSiteWideTableAria": "Apps die sitebreed zijn geblokkeerd door serverbeheerders",
+    "blockSender": "Afzender blokkeren",
+    "messageMenuAriaLabel": "Menu met berichtacties openen",
+    "anonymous": "Anoniem",
+    "general": "Algemeen",
+    "currency": "Valuta",
+    "crudCreate": "Aanmaken",
+    "crudRead": "Lezen",
+    "crudUpdate": "Bijwerken",
+    "crudDelete": "Verwijderen",
+    "adminPermissionsLabel": "Beheerdersmachtigingen",
+    "bucketPermissions": "Bucketmachtigingen",
+    "bucketPermissionsInfo": "Bucketmachtigingen gelden voor deze bucket en geneste buckets.",
+    "bucketMessagesPermissions": "Berichtmachtigingen",
+    "invitationLink": "Uitnodigingslink",
+    "expires": "Verloopt",
+    "copy": "Kopiëren",
+    "copied": "Gekopieerd",
+    "roles": "Rollen",
+    "roleName": "Rolnaam",
+    "createRole": "Rol aanmaken",
+    "editRole": "Rol bewerken",
+    "deleteConfirmRole": "Deze rol verwijderen?",
+    "predefinedRoles": "Vooraf gedefinieerde rollen",
+    "customRoles": "Aangepaste rollen",
+    "customRole": "Aangepaste rol"
+  },
+  "roles": {
+    "adminFull": "Beheerder volledig",
+    "adminRead": "Beheerder lezen",
+    "bucketFull": "Bucket volledig",
+    "bucketRead": "Bucket lezen",
+    "everything": "Alles",
+    "readEverything": "Alles lezen",
+    "descriptionCustomRole": "Gebruik een aangepaste rol wanneer je machtigingen nodig hebt die niet overeenkomen met een vooraf gedefinieerde optie."
+  },
+  "common": {
+    "loading": "Laden…",
+    "dashboard": "Dashboard",
+    "profile": "Profiel",
+    "settings": "Instellingen",
+    "buckets": "Buckets",
+    "logout": "Uitloggen",
+    "logIn": "Inloggen",
+    "signUp": "Registreren",
+    "backToLogin": "Terug naar inloggen",
+    "cancel": "Annuleren",
+    "delete": "Verwijderen",
+    "edit": "Bewerken",
+    "view": "Bekijken",
+    "actions": "Acties",
+    "save": "Opslaan",
+    "email": "E-mail",
+    "password": "Wachtwoord",
+    "username": "Gebruikersnaam",
+    "changePassword": "Wachtwoord wijzigen",
+    "resetPassword": "Wachtwoord opnieuw instellen",
+    "newPassword": "Nieuw wachtwoord",
+    "confirmNewPassword": "Nieuw wachtwoord bevestigen",
+    "placeholderEmail": "jij@example.com",
+    "placeholderPassword": "••••••••",
+    "placeholderDisplayName": "Jouw naam"
+  },
+  "dashboard": {
+    "hello": "Hallo, {name}.",
+    "signedInAs": "Ingelogd als {email}"
+  },
+  "profile": {
+    "currentPassword": "Huidig wachtwoord",
+    "updateProfile": "Profiel bijwerken",
+    "profileUpdated": "Profiel bijgewerkt",
+    "passwordChanged": "Wachtwoord gewijzigd"
+  },
+  "settings": {
+    "generalTab": "Algemeen",
+    "preferences": "Voorkeuren",
+    "theme": "Thema",
+    "currentTheme": "Huidig thema: {theme}",
+    "languages": {
+      "language": "Taal",
+      "languagePlaceholder": "De taalkiezer wordt beschikbaar in een latere update.",
+      "en-US": "Engels",
+      "es": "Spaans",
+      "fr": "Frans",
+      "el-GR": "Grieks",
+      "da": "Deens",
+      "de": "Duits",
+      "ia": "Interlingua",
+      "it": "Italiaans",
+      "ja": "Japans",
+      "lt": "Litouws",
+      "nb": "Noors (Bokmål)",
+      "nl": "Nederlands",
+      "oc": "Occitaans",
+      "pt": "Portugees",
+      "pt-BR": "Braziliaans Portugees",
+      "ru": "Russisch",
+      "sv": "Zweeds",
+      "ta": "Tamil",
+      "tr": "Turks"
+    }
+  },
+  "errors": {
+    "signupFailed": "Registreren mislukt",
+    "requestFailed": "Verzoek mislukt",
+    "resetFailed": "Opnieuw instellen mislukt",
+    "passwordsDoNotMatch": "Wachtwoorden komen niet overeen",
+    "resetTokenRequired": "Reset-token is verplicht",
+    "loginFailed": "Inloggen mislukt",
+    "deleteFailed": "Verwijderen mislukt",
+    "boundary_title": "Er is iets misgegaan",
+    "boundary_message": "Er is een onverwachte fout opgetreden. Probeer het opnieuw.",
+    "global_title": "Applicatiefout",
+    "global_message": "Er is een kritieke fout opgetreden. Vernieuw de pagina.",
+    "details_development_only": "Foutdetails (alleen ontwikkeling)",
+    "try_again": "Opnieuw proberen",
+    "reload_page": "Pagina opnieuw laden",
+    "return_to_home_page": "Naar startpagina"
+  },
+  "ui": {
+    "auth": {
+      "login": {
+        "forgotPassword": "Wachtwoord vergeten?"
+      },
+      "signup": {
+        "displayName": "Weergavenaam (optioneel)",
+        "confirmPassword": "Wachtwoord bevestigen",
+        "prefix": "Heb je al een account? "
+      },
+      "forgotPassword": {
+        "title": "Wachtwoord vergeten",
+        "submit": "Resetlink verzenden",
+        "successTitle": "Controleer je e-mail",
+        "successMessage": "Als er een account bestaat voor dat e-mailadres, hebben we een resetlink verzonden."
+      },
+      "resetPassword": {
+        "token": "Reset-token",
+        "tokenPlaceholder": "Plak het token uit je e-mail"
+      }
+    },
+    "header": {
+      "userMenuAria": "Gebruikersmenu",
+      "emptyUserLabel": "—"
+    },
+    "themeSelector": {
+      "groupAriaLabel": "Thema",
+      "useThemeAriaLabel": "Thema {theme} gebruiken",
+      "graphite": "Grafiet",
+      "graphite-light": "Grafiet licht",
+      "dracula": "Dracula"
+    },
+    "passwordStrength": {
+      "hint": "Gebruik minstens {minLength} tekens en een mix van letters, cijfers en symbolen",
+      "requireLength": "Minstens {count} tekens",
+      "requireMix": "Mix van letters, cijfers en symbolen",
+      "tooShort": "Te kort",
+      "weak": "Zwak",
+      "fair": "Redelijk",
+      "good": "Goed",
+      "strong": "Sterk"
+    },
+    "loadingSpinner": {
+      "ariaLabel": "Laden"
+    },
+    "modal": {
+      "ariaClose": "Sluiten"
+    },
+    "rateLimitModal": {
+      "title": "Te veel pogingen",
+      "bodyWithTime": "Je kunt het over {time} opnieuw proberen.",
+      "bodyFallback": "Je kunt het over een paar minuten opnieuw proberen.",
+      "timeMinutes": "{count, plural, one {# minuut} other {# minuten}}",
+      "timeSeconds": "{count, plural, one {# seconde} other {# seconden}}"
+    },
+    "tableFilterBar": {
+      "placeholder": "Filteren…",
+      "filterColumnsLabel": "Zoeken in kolommen",
+      "funnelButtonLabel": "Kolommen kiezen om te doorzoeken"
+    },
+    "table": {
+      "emptyCell": "—"
+    },
+    "tabs": {
+      "navAriaLabel": "Sectienavigatie"
+    },
+    "formLinks": {
+      "separator": " • "
+    },
+    "validation": {
+      "emailRequired": "E-mail is verplicht",
+      "invalidEmail": "Voer een geldig e-mailadres in",
+      "fieldRequired": "{field} is verplicht",
+      "passwordMinLength": "Wachtwoord moet minstens {count} tekens bevatten",
+      "passwordMaxLength": "Wachtwoord mag maximaal {count} tekens bevatten"
+    },
+    "pagination": {
+      "previous": "Vorige",
+      "next": "Volgende",
+      "goToPage": "Ga naar pagina",
+      "ariaPagination": "Paginering",
+      "ariaFirstPage": "Eerste pagina",
+      "ariaPreviousPage": "Vorige pagina",
+      "ariaNextPage": "Volgende pagina",
+      "ariaLastPage": "Laatste pagina",
+      "pagesRangeOf": "Pagina's 1 tot {max} van 500+",
+      "goToPageModal": {
+        "pageLabel": "Pagina",
+        "submitLabel": "Ga",
+        "closeLabel": "Sluiten",
+        "pagesRange": "Pagina's 1 tot {totalPages}",
+        "pagesRangeSingle": "Pagina's 1 tot 1",
+        "pageBetween": "Voer een pagina in tussen 1 en {totalPages}",
+        "placeholder": "1–{max}"
+      }
+    }
+  }
+}

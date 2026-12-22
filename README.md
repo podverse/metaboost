@@ -118,8 +118,9 @@ policy and Renovate (npm, Docker, Kubernetes, Actions; Node LTS ≥ 24):
 ## Translations
 
 MetaBoost uses [Hosted Weblate](https://hosted.weblate.org/projects/metaboost/) for translations.
-Catalog files live in this repository under `apps/web/i18n/`, `apps/management-web/i18n/`, and
-`packages/helpers-i18n/i18n/`. See [docs/localization/I18N.md](docs/localization/I18N.md).
+Catalog files live in this repository under `packages/i18n-catalog/` and
+`packages/helpers-i18n/i18n/`. Apps load generated `apps/*/i18n/compiled/`. See
+[docs/localization/I18N.md](docs/localization/I18N.md).
 
 ## License
 

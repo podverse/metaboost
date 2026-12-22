@@ -51,11 +51,11 @@ Proper nouns keep their own capitalization wherever they appear:
 
 ## Where this applies
 
-- `apps/web/i18n/originals/en-US.json` and `apps/management-web/i18n/originals/en-US.json` — the
-  authoring source for each app. Get chrome right here.
+- `packages/i18n-catalog/<layer>/originals/en-US.json` — the authoring source for UI copy. Get
+  chrome right here.
 - `packages/helpers-i18n/i18n/originals/en-US.json` — password-validation text and API email
   subject and body.
-- `i18n/originals/es.json` in those same trees — Spanish capitalization. Do not mirror English
+- `originals/es.json` in those same trees — Spanish capitalization. Do not mirror English
   title case. See **i18n-locale-language**.
 - Hardcoded copy that has not moved into originals yet. See **i18n-user-facing-strings**.
 - E2E text assertions (`getByRole({ name })`, `getByText`) must match the shipped copy exactly.

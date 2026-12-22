@@ -4,8 +4,7 @@ on:
   pull_request_target:
     types: [opened, synchronize, reopened]
     paths:
-      - "apps/web/i18n/**"
-      - "apps/management-web/i18n/**"
+      - "packages/i18n-catalog/**"
       - "packages/helpers-i18n/i18n/**"
 
 jobs:
@@ -25,7 +24,7 @@ jobs:
         with:
           script: |
             const allow =
-              /^(apps\/web|apps\/management-web|packages\/helpers-i18n)\/i18n\/overrides\/[A-Za-z0-9-]+\.json$/;
+              /^(packages\/i18n-catalog\/(shared|consumer|management|mobile)|packages\/helpers-i18n\/i18n)\/overrides\/[A-Za-z0-9-]+\.json$/;
             const files = await github.paginate(github.rest.pulls.listFiles, {
               owner: context.repo.owner,
               repo: context.repo.repo,
@@ -49,8 +48,10 @@ jobs:
           set -euo pipefail
           git fetch origin "pull/${PR_NUMBER}/head"
           git checkout FETCH_HEAD -- \
-            apps/web/i18n/overrides \
-            apps/management-web/i18n/overrides \
+            packages/i18n-catalog/shared/overrides \
+            packages/i18n-catalog/consumer/overrides \
+            packages/i18n-catalog/management/overrides \
+            packages/i18n-catalog/mobile/overrides \
             packages/helpers-i18n/i18n/overrides
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7

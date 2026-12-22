@@ -30,4 +30,5 @@ temp/
 # i18n compiled output (generated at build)
 apps/web/i18n/compiled/
 apps/management-web/i18n/compiled/
+packages/i18n-catalog/*/compiled/
 

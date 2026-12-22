@@ -1,0 +1,355 @@
+{
+  "buckets": {
+    "blockedAppsTreeDescription": "Užregistruotos programėlės pagal numatytuosius nustatymus yra leidžiamos. Nuimkite žymėjimą, kad užblokuotumėte programėlę šiame bucket ir visuose įdėtiniuose bucket. Svetainės masto blokavimus galite pridėti puslapyje „Visuotinai užblokuotos programėlės“; bet kuris svetainės masto blokavimas pateikiamas šios skilties apačioje kaip nuoroda.",
+    "blockedAppsGlobalPageDescription": "Blokuokite programėles visoje šio serverio svetainėje. Registre sustabdytos arba atšauktos programėlės visada užblokuotos ir čia jų keisti negalima.",
+    "blockedAppsGlobalBlockedColumn": "Užblokuota visuotinai",
+    "blockedAppsSiteWideSectionDescription": "Šios programėlės užblokuotos visiems šio serverio bucket. Šis sąrašas yra informacinis; svetainės masto politiką keiskite puslapyje „Visuotinai užblokuotos programėlės“.",
+    "addAdminDescription": "Sukurkite kvietimo nuorodą ir ja pasidalykite. Gavėjas gali priimti ir tapti bucket administratoriumi su toliau nurodytomis teisėmis.",
+    "noAdminsYet": "Bucket administratorių dar nėra.",
+    "pendingInvitations": "Laukiantys kvietimai",
+    "inviteLinkCopy": "Kopijuoti kvietimo nuorodą",
+    "noCustomRolesYet": "Pasirinktinių vaidmenų dar nėra. Sukurkite vieną, kad priskirtumėte administratoriams.",
+    "customRoleLabel": "Pasirinktinis (nėra atitinkančio vaidmens)"
+  },
+  "roles": {
+    "usersFull": "Naudotojai – visos teisės",
+    "descriptionEverything": "Suteikia visas kūrimo, skaitymo, atnaujinimo ir ištrynimo teises administratoriams, naudotojams, bucket, žinutėms ir bucket administratoriams.",
+    "descriptionBucketFull": "Suteikia visas kūrimo, skaitymo, atnaujinimo ir ištrynimo teises bucket, žinutėms ir bucket administratoriams.",
+    "descriptionUsersFull": "Suteikia visas kūrimo, skaitymo, atnaujinimo ir ištrynimo teises naudotojams, bucket, žinutėms ir bucket administratoriams. Administratorių valdymas nesuteikiamas.",
+    "descriptionReadEverything": "Suteikia tik skaitymo teises administratoriams, naudotojams, bucket, žinutėms ir bucket administratoriams.",
+    "descriptionBucketRead": "Suteikia tik skaitymo teises bucket, žinutėms ir bucket administratoriams."
+  },
+  "common": {
+    "globalBlockedApps": "Visuotinai užblokuotos programėlės",
+    "productsMembership": "Narystės atsiskaitymas",
+    "displayName": "Rodomas vardas",
+    "saveChanges": "Išsaugoti pakeitimus",
+    "name": "Pavadinimas",
+    "owner": "Savininkas",
+    "status": "Būsena",
+    "passwordRequired": "Slaptažodis privalomas",
+    "usernameRequired": "Naudotojo vardas privalomas",
+    "passwordInsecure": "Slaptažodyje turi būti raidžių, skaičių ir simbolių derinys",
+    "admins": "Administratoriai",
+    "events": "Įvykiai",
+    "loadingAdmins": "Įkeliami administratoriai…",
+    "noAdmins": "Administratorių nerasta.",
+    "loadingEvents": "Įkeliami įvykiai…",
+    "noEvents": "Įvykių nerasta.",
+    "eventsTable": {
+      "timestamp": "Laiko žyma",
+      "actorType": "Veikėjo tipas",
+      "actor": "Veikėjas",
+      "action": "Veiksmas",
+      "target": "Tikslas",
+      "details": "Išsami informacija"
+    },
+    "eventsSort": {
+      "label": "Rikiuoti"
+    },
+    "eventsSortOptions": {
+      "recent": "Naujausi",
+      "oldest": "Seniausi"
+    },
+    "eventsLimit": {
+      "label": "Elementų puslapyje"
+    },
+    "tableFilter": {
+      "placeholder": "Filtruoti lentelę…",
+      "columnsLabel": "Ieškoti stulpeliuose",
+      "funnelButtonLabel": "Pasirinkti, kuriuose stulpeliuose ieškoti"
+    },
+    "termsVersions": "Sąlygų versijos",
+    "termsVersionsTable": {
+      "contentHash": "Turinio maiša",
+      "contentHashAutoNote": "Apskaičiuojama išsaugant: SHA-256 šešioliktainė en-US teksto, naujos eilutės, \"---\", naujos eilutės ir es teksto reikšmė.",
+      "announcementStartsAt": "Pranešimo pradžia",
+      "enforcementStartsAt": "Taikymo pradžia"
+    },
+    "addTermsVersion": "Pridėti sąlygų versiją",
+    "viewTermsVersionTitle": "Peržiūrėti sąlygų versiją: {name}",
+    "editTermsVersionTitle": "Redaguoti sąlygų versiją: {name}",
+    "failedToLoadTermsVersions": "Nepavyko įkelti sąlygų versijų",
+    "noTermsVersions": "Sąlygų versijų nerasta.",
+    "termsVersionReadOnlyNotice": "Dabartinės ir nebenaudojamos sąlygų versijos yra tik skaitomos.",
+    "termsVersionStatus": {
+      "draft": "Juodraštis",
+      "upcoming": "Būsima",
+      "current": "Dabartinė",
+      "deprecated": "Nebenaudojama"
+    },
+    "termsVersionActions": {
+      "scheduleUpcoming": "Suplanuoti kaip būsimą",
+      "promoteToCurrent": "Pakelti į dabartinę",
+      "scheduleFailed": "Nepavyko suplanuoti sąlygų versijos",
+      "promoteFailed": "Nepavyko pakelti sąlygų versijos",
+      "immutableStatusHelp": "Šios sąlygų versijos redaguoti negalima, nes jos gyvavimo ciklas yra nekintamas.",
+      "promoteHelp": "Pakėlus šią būsimą versiją, esama dabartinė versija tampa nebenaudojama."
+    },
+    "termsVersionForm": {
+      "versionKey": "Versijos raktas",
+      "title": "Pavadinimas",
+      "contentTextEnUs": "Sąlygų turinys (en-US)",
+      "contentTextEs": "Sąlygų turinys (es)",
+      "formattingHint": "Formatavimo sintaksė: eilučių lūžiams naudokite tuščią eilutę, o skyrių antraštes apgaubkite dvigubomis žvaigždutėmis, pavyzdžiui, **1 skyrius: Apimtis**.",
+      "scheduleDateTimeTimezoneNote": "Pranešimo ir taikymo laikai naudoja jūsų naršyklės vietinę laiko juostą: {timeZoneLong} ({timeZone}). Serveryje jie saugomi UTC.",
+      "scheduleDateTimeTimezoneNoteShort": "Pranešimo ir taikymo laikai naudoja jūsų naršyklės vietinę laiko juostą ({timeZone}). Serveryje jie saugomi UTC.",
+      "announcementStartsAt": "Pranešimas prasideda",
+      "enforcementStartsAt": "Taikymas prasideda",
+      "dateTimePlaceholder": "YYYY-MM-DDTHH:mm",
+      "createTermsVersion": "Sukurti sąlygų versiją",
+      "createFailed": "Nepavyko sukurti sąlygų versijos",
+      "updateFailed": "Nepavyko atnaujinti sąlygų versijos",
+      "titleRequired": "Pavadinimas privalomas",
+      "versionKeyRequired": "Versijos raktas privalomas",
+      "contentTextEnUsRequired": "Sąlygų turinys (en-US) privalomas",
+      "contentTextEsRequired": "Sąlygų turinys (es) privalomas",
+      "enforcementStartsAtRequired": "Taikymo pradžia privaloma",
+      "invalidDateTime": "Įveskite galiojančią datą ir laiką"
+    },
+    "confirmDeleteTermsVersion": {
+      "message": "Sąlygų versijų trinti negalima.",
+      "fallbackName": "šią sąlygų versiją"
+    },
+    "addAdmin": "Pridėti administratorių",
+    "addRoleTitle": "Pridėti vaidmenį",
+    "viewAdminTitle": "Peržiūrėti administratorių: {name}",
+    "viewAdminSuperAdminNote": "Tai superadministratoriaus paskyra. Teisių keisti negalima.",
+    "editAdminTitle": "Redaguoti administratorių: {name}",
+    "adminForm": {
+      "loadingRoles": "Įkeliami vaidmenys…",
+      "roleSelectLabel": "Vaidmuo",
+      "passwordEditHint": "Slaptažodis (palikite tuščią, kad išliktų dabartinis)",
+      "permissions": "Teisės",
+      "adminsCrud": "Administratorių CRUD",
+      "usersCrud": "Naudotojų CRUD",
+      "bucketsCrud": "Bucket CRUD",
+      "bucketMessagesCrud": "Bucket žinučių CRUD",
+      "bucketAdminsCrud": "Bucket administratorių CRUD",
+      "billingPricesCrud": "Atsiskaitymo kainų CRUD",
+      "eventVisibility": "Įvykių matomumas",
+      "eventVisibilityOwn": "Tik savi įvykiai",
+      "eventVisibilityAllAdmins": "Visi administratorių įvykiai",
+      "eventVisibilityAll": "Visi įvykiai (įskaitant superadministratorių)",
+      "crudCreate": "Kurti",
+      "crudRead": "Skaityti",
+      "crudUpdate": "Atnaujinti",
+      "crudDelete": "Ištrinti",
+      "createAdmin": "Sukurti administratorių",
+      "createFailed": "Nepavyko sukurti administratoriaus",
+      "updateFailed": "Nepavyko atnaujinti administratoriaus",
+      "displayNameRequired": "Rodomas vardas privalomas",
+      "usernameInvalid": "Naudotojo vardas turi būti nuo 1 iki 50 simbolių"
+    },
+    "confirmDeleteAdmin": {
+      "message": "Ar tikrai norite ištrinti {name}? Šio veiksmo atšaukti negalima.",
+      "fallbackName": "šį administratorių"
+    },
+    "users": "Naudotojai",
+    "loadingBuckets": "Įkeliami bucket…",
+    "noBuckets": "Bucket nerasta.",
+    "failedToLoadBuckets": "Nepavyko įkelti bucket",
+    "bucketsTable": {
+      "isPublic": "Viešas"
+    },
+    "addBucket": "Pridėti bucket",
+    "confirmDeleteBucket": {
+      "message": "Ar tikrai norite ištrinti {name}? Visos šio bucket žinutės taip pat bus ištrintos. Šio veiksmo atšaukti negalima.",
+      "fallbackName": "šį bucket"
+    },
+    "bucketDetail": {
+      "isPublic": "Viešas",
+      "publicYes": "Taip",
+      "publicNo": "Ne",
+      "publicPage": "Viešas puslapis",
+      "editBucket": "Redaguoti bucket",
+      "lastMessage": "Paskutinė žinutė",
+      "created": "Sukurta",
+      "addBucket": "Pridėti bucket",
+      "noBucketsYet": "Bucket dar nėra.",
+      "valueDetails": {
+        "heading": "Vertės informacija"
+      },
+      "messageMeta": {
+        "amount": "Suma",
+        "currency": "Valiuta",
+        "amountUnit": "Sumos vienetas",
+        "appName": "Programėlės pavadinimas",
+        "senderGuid": "Siuntėjo GUID",
+        "bitcoin": "Bitcoin",
+        "satoshis": "satošiai"
+      }
+    },
+    "bucketForm": {
+      "nameRequired": "Pavadinimas privalomas",
+      "ownerRequired": "Savininkas privalomas",
+      "noUsersAvailable": "Naudotojų nėra. Pirmiausia sukurkite naudotoją.",
+      "messageBodyMaxLengthInvalid": "Įveskite sveikąjį skaičių nuo 140 iki 2500",
+      "publicBoostDisplayMinimumMinorInvalid": "Įveskite sveikąjį skaičių nuo 0 iki 2147483647",
+      "isPublic": "Viešas",
+      "publicTooltip": "Vieši bucket: visos žinutės matomos visiems. Nevieši: žinutes mato tik savininkas ir bucket administratoriai.",
+      "messageBodyMaxLength": "Didžiausias žinutės teksto ilgis",
+      "messageBodyMaxLengthPlaceholder": "Nuo 140 iki 2500",
+      "baselineCurrencyLabel": "Bazinė valiuta",
+      "publicBoostDisplayMinimumMinor": "Viešo žinučių sąrašo slenkstis ({currency} {unit})",
+      "publicBoostDisplayMinimumMinorPlaceholder": "Nuo 0 iki 2147483647",
+      "publicBoostDisplayMinimumMinorHelp": "Slėpkite boost žinutes viešuose sąrašuose, kai išsaugota vertės momentinė kopija yra mažesnė už šią sumą šakninėje valiutoje (0 rodo visas). Pasirinktinis URL minimumAmountMinor naudoja didžiausią reikšmę kartu su šia.",
+      "currencyMinorUnits": {
+        "cents": "centai",
+        "satoshis": "satošiai",
+        "pence": "pensai",
+        "yen": "jenos",
+        "rappen": "rapenai",
+        "ore": "erės",
+        "paise": "paisos",
+        "centavos": "sentavai",
+        "won": "vonai"
+      },
+      "derivedBucketNameNotice": "Kanalo ir elemento bucket pavadinimas imamas iš RSS metaduomenų.",
+      "applySettingsScopePrompt": "Taikyti šiuos nustatymų pakeitimus tik šiam bucket ar visiems antriniams bucket?",
+      "applySettingsScopeThisBucketOnly": "Tik šis bucket",
+      "applySettingsScopeAllSubBuckets": "Taikyti visiems antriniams bucket",
+      "createBucket": "Sukurti bucket",
+      "createFailed": "Nepavyko sukurti bucket",
+      "updateFailed": "Nepavyko atnaujinti bucket"
+    },
+    "editBucketTitle": "Redaguoti bucket: {name}",
+    "bucketMessages": {
+      "addMessage": "Pridėti žinutę",
+      "body": "Žinutės tekstas",
+      "isPublic": "Viešas",
+      "createMessage": "Sukurti žinutę",
+      "senderNameRequired": "Siuntėjo vardas privalomas",
+      "bodyRequired": "Žinutės tekstas privalomas",
+      "createFailed": "Nepavyko sukurti žinutės",
+      "deleteFailed": "Nepavyko ištrinti žinutės"
+    },
+    "loadingUsers": "Įkeliami naudotojai…",
+    "noUsers": "Naudotojų nerasta.",
+    "failedToLoadUsers": "Nepavyko įkelti naudotojų",
+    "usersTable": {
+      "visibilityYes": "Taip",
+      "visibilityNo": "Ne"
+    },
+    "addUser": "Pridėti naudotoją",
+    "viewUserTitle": "Peržiūrėti naudotoją: {name}",
+    "editUserTitle": "Redaguoti naudotoją: {name}",
+    "userForm": {
+      "displayNameOptional": "Rodomas vardas (nebūtina)",
+      "createUser": "Sukurti naudotoją",
+      "createFailed": "Nepavyko sukurti naudotojo",
+      "updateFailed": "Nepavyko atnaujinti naudotojo",
+      "changePasswordFailed": "Nepavyko pakeisti slaptažodžio",
+      "createUserWith": "Sukurti naudotoją su",
+      "createModeEmailPassword": "El. paštu ir slaptažodžiu",
+      "createModeUsernameOnly": "Tik naudotojo vardu (slaptažodžio nustatymo nuoroda)",
+      "emailOptional": "El. paštas (nebūtina)",
+      "usernameOptional": "Naudotojo vardas (nebūtina)",
+      "emailOrUsernameRequired": "Įveskite bent vieną: el. paštą arba naudotojo vardą",
+      "emailOrUsernameHint": "Privalomas bent el. paštas arba naudotojo vardas.",
+      "passwordOptional": "Slaptažodis (nebūtina)",
+      "passwordInviteHint": "Jei paliksite slaptažodį tuščią, naudotojas gaus kvietimo nuorodą, kuria galėsite pasidalyti, kad jis nustatytų slaptažodį.",
+      "initialBucketAdmins": "Pridėti kaip administratorių prie bucket (nebūtina)",
+      "setPasswordLinkLabel": "Kvietimo nuoroda (pasidalyti su naudotoju)",
+      "copyLink": "Kopijuoti nuorodą",
+      "linkCopied": "Nuoroda nukopijuota",
+      "backToList": "Grįžti prie naudotojų",
+      "userCreatedWithLink": "Naudotojas sukurtas. Pasidalykite su juo kvietimo nuoroda.",
+      "membershipTierLabel": "Narystės būsena",
+      "membershipTierTrial": "Bandomoji",
+      "membershipTierPremium": "Premium",
+      "membershipTierTrialHelp": "Bandomoji narystė pagal numatytuosius nustatymus priskiria naudotojus kaip nepatikimus ir taiko griežtesnius apribojimus, kol jie nebus paaukštinti.",
+      "membershipTierPremiumHelp": "Premium pagal numatytuosius nustatymus priskiria naudotojus kaip patikimus, suteikia platesnę prieigą ir narystės tvarkymą.",
+      "membershipStatusMembership": "Narystė",
+      "membershipStatusLabel": "Naudotojui rodoma būsena",
+      "membershipTrialLimitations": "Bandomoji narystė turi sumažintą funkcijų prieigą, kol paskyra nebus paaukštinta.",
+      "premiumBillingCadenceLabel": "Premium atsiskaitymo periodiškumas",
+      "premiumBillingCadenceMonthly": "Kas mėnesį",
+      "premiumBillingCadenceAnnual": "Kasmet",
+      "premiumBillingCadenceHint": "Naudojama su Premium, kad būtų pasiūlyta narystės pabaigos data (+1 mėnuo arba +12 mėnesių nuo šiandien).",
+      "membershipExpiresAtLabel": "Narystė baigiasi",
+      "autoRenewLabel": "Automatinis pratęsimas",
+      "trustTierLabel": "Patikimumo lygis",
+      "trustTierUntrusted": "Nepatikimas",
+      "trustTierTrusted": "Patikimas"
+    },
+    "confirmDeleteUser": {
+      "message": "Ar tikrai norite ištrinti {name}? Šio veiksmo atšaukti negalima.",
+      "fallbackName": "šį naudotoją"
+    }
+  },
+  "dashboard": {
+    "links": {
+      "admins": {
+        "description": "Tvarkykite valdymo administratorius ir teises."
+      },
+      "globalBlockedApps": {
+        "description": "Peržiūrėkite ir tvarkykite visuotinai užblokuotų programėlių ID."
+      },
+      "events": {
+        "description": "Peržiūrėkite valdymo veiklą ir įvykių žurnalus."
+      },
+      "termsVersions": {
+        "description": "Tvarkykite paskelbtas sąlygas ir versijų istoriją."
+      },
+      "users": {
+        "description": "Naršykite naudotojus ir peržiūrėkite paskyrų informaciją."
+      },
+      "buckets": {
+        "description": "Tvarkykite bucket, administratorius, vaidmenis ir žinutes."
+      },
+      "productsMembership": {
+        "description": "Peržiūrėkite narystės numatytuosius nustatymus, kainų langus, suplanuotus pakeitimus ir audito istoriją."
+      }
+    }
+  },
+  "billingGovernance": {
+    "resolvedMembership": "Nustatytos narystės kainos",
+    "freeTrialSeconds": "Nemokamos bandomosios trukmė (sekundėmis)",
+    "premiumMonthly": "Premium kas mėnesį (sąrašo valiuta)",
+    "premiumAnnual": "Premium kasmet (sąrašo valiuta)",
+    "priceWindows": "Kainų langai",
+    "auditLog": "Kainų pakeitimų auditas",
+    "columnCurrency": "Valiuta",
+    "columnCadence": "Periodiškumas",
+    "columnAmount": "Suma",
+    "columnEffectiveFrom": "Galioja nuo",
+    "columnEffectiveTo": "Galioja iki",
+    "columnSource": "Šaltinis",
+    "columnWhen": "Kada",
+    "columnReason": "Priežastis",
+    "columnActor": "Veikėjas",
+    "statusActive": "Aktyvus",
+    "statusScheduled": "Suplanuotas",
+    "statusHistorical": "Istorinis",
+    "scheduleHeading": "Suplanuoti arba taikyti kainos pakeitimą",
+    "currencyCode": "Valiutos kodas",
+    "billingCadence": "Atsiskaitymo periodiškumas",
+    "amountDollars": "Suma (pagrindiniai vienetai)",
+    "effectiveFrom": "Galioja nuo (vietinis)",
+    "changeReasonOptional": "Priežastis (nebūtina)",
+    "scheduleSubmit": "Suplanuoti pakeitimą",
+    "deprecate": "Uždaryti langą dabar",
+    "deprecateReasonOptional": "Uždarymo priežastis (nebūtina)",
+    "loadError": "Nepavyko įkelti atsiskaitymo duomenų.",
+    "validationAmount": "Įveskite galiojančią neneigiamą sumą.",
+    "validationEffective": "Pasirinkite galiojimo datą ir laiką.",
+    "scheduleSuccess": "Kainos pakeitimas užfiksuotas.",
+    "deprecateSuccess": "Kainos langas uždarytas.",
+    "unknownCurrency": "—"
+  },
+  "profile": {
+    "profileInformation": "Informacija"
+  },
+  "errors": {
+    "failedToLoadAdmins": "Nepavyko įkelti administratorių",
+    "failedToLoadEvents": "Nepavyko įkelti įvykių"
+  },
+  "ui": {
+    "auth": {
+      "login": {
+        "placeholderUsername": "naudotojo vardas"
+      }
+    }
+  }
+}

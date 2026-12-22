@@ -26,7 +26,7 @@ When **web** (`apps/web`) and **management-web** both have a similar generic con
 ## i18n (shared UI)
 
 - **Do not** bake user-visible strings (including `aria-label`, `title`, empty/loading copy) into `packages/ui`. Apps own localization (`next-intl`) and pass strings in via props or `children`.
-- When you add or extend a shared component that needs copy, add keys in `apps/web` / `apps/management-web` `i18n/originals/en-US.json` (and keep locales aligned per **i18n** skill and **i18n-locale-language** rule).
+- When you add or extend a shared component that needs copy, add keys in the correct `packages/i18n-catalog/<layer>/originals/en-US.json` (and keep locales aligned per **i18n** skill and **i18n-locale-language** rule).
 - Follow the **shared-ui-i18n** workspace rule for details.
 
 ## Prefer this order

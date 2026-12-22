@@ -3,6 +3,8 @@ description: Non–en-US i18n originals must be in the target language; agents w
 globs:
   - "**/i18n/originals/*.json"
   - "**/i18n/overrides/*.json"
+  - "packages/i18n-catalog/**/originals/*.json"
+  - "packages/i18n-catalog/**/overrides/*.json"
 alwaysApply: false
 ---
 

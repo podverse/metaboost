@@ -25,9 +25,9 @@ const ESLINT_EXTENSIONS = new Set(['.cjs', '.cts', '.jsx', '.mjs', '.mts', '.ts'
 const I18N_COMPILE_DIRS = new Set(['apps/management-web', 'apps/web']);
 
 const I18N_SOURCE_PREFIXES = [
-  'apps/management-web/i18n/',
-  'apps/web/i18n/',
+  'packages/i18n-catalog/',
   'packages/helpers-i18n/i18n/',
+  'scripts/i18n/',
 ];
 
 const CHUNK_SIZE = 80;

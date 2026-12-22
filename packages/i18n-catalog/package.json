@@ -1,0 +1,6 @@
+{
+  "name": "@metaboost/i18n-catalog",
+  "version": "0.1.16",
+  "private": true,
+  "description": "Layered i18n catalog sources for web, management-web, and a future mobile app"
+}

@@ -1,0 +1,240 @@
+{
+  "buckets": {
+    "publicLabel": "Público",
+    "privateLabel": "Privado",
+    "messages": "Mensagens",
+    "noMessagesYet": "Ainda não há mensagens.",
+    "messageDetails": {
+      "show": "Mostrar detalhes",
+      "hide": "Ocultar detalhes"
+    },
+    "editAdminTitle": "Editar administrador",
+    "cannotEditBucketOwnerAdmin": "Você não pode editar as configurações de administrador do proprietário de um bucket.",
+    "blockedAppsTab": "Aplicativos bloqueados",
+    "blockedAppsControllableAllSiteWide": "Todos os aplicativos do registro estão bloqueados em todo o site. Você pode consultar a lista em Aplicativos bloqueados em todo o site. As regras de permissão por bucket não se aplicam até um bloqueio em todo o site ser removido.",
+    "blockedAppsEmpty": "Nenhum aplicativo do registro foi encontrado.",
+    "blockedAppsNameColumn": "Aplicativo",
+    "blockedAppsStatusColumn": "Status do registro",
+    "blockedAppsAllowedColumn": "Permitido",
+    "blockedAppsGlobalDisabledTooltip": "Este aplicativo está bloqueado em todo este servidor.",
+    "blockedAppsGlobalBlockedLabel": "Bloqueado em todo o site",
+    "blockedAppsRegistryDisabledTooltip": "Este aplicativo está suspenso ou revogado no registro de aplicativos e está bloqueado em todo este servidor.",
+    "blockedAppsSiteWidePolicyColumn": "Política do servidor",
+    "blockedAppsSiteWideSectionSummary": "Aplicativos bloqueados em todo o site ({count})",
+    "blockedAppsSiteWideTableAria": "Aplicativos bloqueados em todo o site pelos administradores do servidor",
+    "blockSender": "Bloquear remetente",
+    "messageMenuAriaLabel": "Abrir o menu de ações da mensagem",
+    "anonymous": "Anônimo",
+    "general": "Geral",
+    "currency": "Moeda",
+    "crudCreate": "Criar",
+    "crudRead": "Ler",
+    "crudUpdate": "Atualizar",
+    "crudDelete": "Excluir",
+    "adminPermissionsLabel": "Permissões de administrador",
+    "bucketPermissions": "Permissões do bucket",
+    "bucketPermissionsInfo": "As permissões do bucket se aplicam a este bucket e aos buckets aninhados.",
+    "bucketMessagesPermissions": "Permissões das mensagens",
+    "invitationLink": "Link de convite",
+    "expires": "Expira",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "roles": "Funções",
+    "roleName": "Nome da função",
+    "createRole": "Criar função",
+    "editRole": "Editar função",
+    "deleteConfirmRole": "Excluir esta função?",
+    "predefinedRoles": "Funções predefinidas",
+    "customRoles": "Funções personalizadas",
+    "customRole": "Função personalizada"
+  },
+  "roles": {
+    "adminFull": "Administrador completo",
+    "adminRead": "Administrador de leitura",
+    "bucketFull": "Bucket completo",
+    "bucketRead": "Bucket de leitura",
+    "everything": "Tudo",
+    "readEverything": "Ler tudo",
+    "descriptionCustomRole": "Use uma função personalizada quando precisar de permissões que não correspondem a uma opção predefinida."
+  },
+  "common": {
+    "loading": "Carregando…",
+    "dashboard": "Painel",
+    "profile": "Perfil",
+    "settings": "Configurações",
+    "buckets": "Buckets",
+    "logout": "Sair",
+    "logIn": "Entrar",
+    "signUp": "Cadastrar-se",
+    "backToLogin": "Voltar ao login",
+    "cancel": "Cancelar",
+    "delete": "Excluir",
+    "edit": "Editar",
+    "view": "Ver",
+    "actions": "Ações",
+    "save": "Salvar",
+    "email": "E-mail",
+    "password": "Senha",
+    "username": "Nome de usuário",
+    "changePassword": "Alterar senha",
+    "resetPassword": "Redefinir senha",
+    "newPassword": "Nova senha",
+    "confirmNewPassword": "Confirmar nova senha",
+    "placeholderEmail": "voce@example.com",
+    "placeholderPassword": "••••••••",
+    "placeholderDisplayName": "Seu nome"
+  },
+  "dashboard": {
+    "hello": "Olá, {name}.",
+    "signedInAs": "Conectado como {email}"
+  },
+  "profile": {
+    "currentPassword": "Senha atual",
+    "updateProfile": "Atualizar perfil",
+    "profileUpdated": "Perfil atualizado",
+    "passwordChanged": "Senha alterada"
+  },
+  "settings": {
+    "generalTab": "Geral",
+    "preferences": "Preferências",
+    "theme": "Tema",
+    "currentTheme": "Tema atual: {theme}",
+    "languages": {
+      "language": "Idioma",
+      "languagePlaceholder": "O seletor de idioma estará disponível em uma atualização futura.",
+      "en-US": "Inglês",
+      "es": "Espanhol",
+      "fr": "Francês",
+      "el-GR": "Grego",
+      "da": "Dinamarquês",
+      "de": "Alemão",
+      "ia": "Interlíngua",
+      "it": "Italiano",
+      "ja": "Japonês",
+      "lt": "Lituano",
+      "nb": "Norueguês Bokmål",
+      "nl": "Holandês",
+      "oc": "Occitano",
+      "pt": "Português",
+      "pt-BR": "Português do Brasil",
+      "ru": "Russo",
+      "sv": "Sueco",
+      "ta": "Tâmil",
+      "tr": "Turco"
+    }
+  },
+  "errors": {
+    "signupFailed": "Falha no cadastro",
+    "requestFailed": "Falha na solicitação",
+    "resetFailed": "Falha na redefinição",
+    "passwordsDoNotMatch": "As senhas não coincidem",
+    "resetTokenRequired": "O token de redefinição é obrigatório",
+    "loginFailed": "Falha no login",
+    "deleteFailed": "Falha ao excluir",
+    "boundary_title": "Algo deu errado",
+    "boundary_message": "Ocorreu um erro inesperado. Tente novamente.",
+    "global_title": "Erro do aplicativo",
+    "global_message": "Ocorreu um erro crítico. Atualize a página.",
+    "details_development_only": "Detalhes do erro (somente desenvolvimento)",
+    "try_again": "Tentar novamente",
+    "reload_page": "Recarregar página",
+    "return_to_home_page": "Ir para o início"
+  },
+  "ui": {
+    "auth": {
+      "login": {
+        "forgotPassword": "Esqueceu a senha?"
+      },
+      "signup": {
+        "displayName": "Nome de exibição (opcional)",
+        "confirmPassword": "Confirmar senha",
+        "prefix": "Já tem uma conta? "
+      },
+      "forgotPassword": {
+        "title": "Esqueci a senha",
+        "submit": "Enviar link de redefinição",
+        "successTitle": "Verifique seu e-mail",
+        "successMessage": "Se existir uma conta para esse e-mail, enviamos um link de redefinição."
+      },
+      "resetPassword": {
+        "token": "Token de redefinição",
+        "tokenPlaceholder": "Cole o token do seu e-mail"
+      }
+    },
+    "header": {
+      "userMenuAria": "Menu do usuário",
+      "emptyUserLabel": "—"
+    },
+    "themeSelector": {
+      "groupAriaLabel": "Tema",
+      "useThemeAriaLabel": "Usar o tema {theme}",
+      "graphite": "Graphite",
+      "graphite-light": "Graphite claro",
+      "dracula": "Dracula"
+    },
+    "passwordStrength": {
+      "hint": "Use pelo menos {minLength} caracteres e inclua uma mistura de letras, números e símbolos",
+      "requireLength": "Pelo menos {count} caracteres",
+      "requireMix": "Mistura de letras, números e símbolos",
+      "tooShort": "Muito curta",
+      "weak": "Fraca",
+      "fair": "Razoável",
+      "good": "Boa",
+      "strong": "Forte"
+    },
+    "loadingSpinner": {
+      "ariaLabel": "Carregando"
+    },
+    "modal": {
+      "ariaClose": "Fechar"
+    },
+    "rateLimitModal": {
+      "title": "Muitas tentativas",
+      "bodyWithTime": "Você pode tentar novamente em {time}.",
+      "bodyFallback": "Você pode tentar novamente em alguns minutos.",
+      "timeMinutes": "{count, plural, one {# minuto} other {# minutos}}",
+      "timeSeconds": "{count, plural, one {# segundo} other {# segundos}}"
+    },
+    "tableFilterBar": {
+      "placeholder": "Filtrar…",
+      "filterColumnsLabel": "Pesquisar nas colunas",
+      "funnelButtonLabel": "Escolher colunas para pesquisar"
+    },
+    "table": {
+      "emptyCell": "—"
+    },
+    "tabs": {
+      "navAriaLabel": "Navegação das seções"
+    },
+    "formLinks": {
+      "separator": " • "
+    },
+    "validation": {
+      "emailRequired": "O e-mail é obrigatório",
+      "invalidEmail": "Digite um endereço de e-mail válido",
+      "fieldRequired": "{field} é obrigatório",
+      "passwordMinLength": "A senha deve ter pelo menos {count} caracteres",
+      "passwordMaxLength": "A senha não pode ter mais de {count} caracteres"
+    },
+    "pagination": {
+      "previous": "Anterior",
+      "next": "Próximo",
+      "goToPage": "Ir para a página",
+      "ariaPagination": "Paginação",
+      "ariaFirstPage": "Primeira página",
+      "ariaPreviousPage": "Página anterior",
+      "ariaNextPage": "Próxima página",
+      "ariaLastPage": "Última página",
+      "pagesRangeOf": "Páginas 1 a {max} de 500+",
+      "goToPageModal": {
+        "pageLabel": "Página",
+        "submitLabel": "Ir",
+        "closeLabel": "Fechar",
+        "pagesRange": "Páginas 1 a {totalPages}",
+        "pagesRangeSingle": "Páginas 1 a 1",
+        "pageBetween": "Digite uma página entre 1 e {totalPages}",
+        "placeholder": "1–{max}"
+      }
+    }
+  }
+}

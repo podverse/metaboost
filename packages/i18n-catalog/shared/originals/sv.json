@@ -1,0 +1,240 @@
+{
+  "buckets": {
+    "publicLabel": "Offentlig",
+    "privateLabel": "Privat",
+    "messages": "Meddelanden",
+    "noMessagesYet": "Inga meddelanden ännu.",
+    "messageDetails": {
+      "show": "Visa detaljer",
+      "hide": "Dölj detaljer"
+    },
+    "editAdminTitle": "Redigera administratör",
+    "cannotEditBucketOwnerAdmin": "Du kan inte redigera administratörsinställningarna för ägaren av en bucket.",
+    "blockedAppsTab": "Blockerade appar",
+    "blockedAppsControllableAllSiteWide": "Varje registrerad app är blockerad på hela webbplatsen. Du kan granska listan under Appar blockerade på hela webbplatsen. Tillåtelseregler per bucket gäller först när en blockering för hela webbplatsen tas bort.",
+    "blockedAppsEmpty": "Inga registrerade appar hittades.",
+    "blockedAppsNameColumn": "App",
+    "blockedAppsStatusColumn": "Registerstatus",
+    "blockedAppsAllowedColumn": "Tillåten",
+    "blockedAppsGlobalDisabledTooltip": "Den här appen är blockerad överallt på den här servern.",
+    "blockedAppsGlobalBlockedLabel": "Blockerad på hela webbplatsen",
+    "blockedAppsRegistryDisabledTooltip": "Den här appen är avstängd eller återkallad i appregistret och är blockerad överallt på den här servern.",
+    "blockedAppsSiteWidePolicyColumn": "Serverpolicy",
+    "blockedAppsSiteWideSectionSummary": "Appar blockerade på hela webbplatsen ({count})",
+    "blockedAppsSiteWideTableAria": "Appar som serveradministratörer har blockerat på hela webbplatsen",
+    "blockSender": "Blockera avsändare",
+    "messageMenuAriaLabel": "Öppna menyn för meddelandeåtgärder",
+    "anonymous": "Anonym",
+    "general": "Allmänt",
+    "currency": "Valuta",
+    "crudCreate": "Skapa",
+    "crudRead": "Läs",
+    "crudUpdate": "Uppdatera",
+    "crudDelete": "Ta bort",
+    "adminPermissionsLabel": "Administratörsbehörigheter",
+    "bucketPermissions": "Bucket-behörigheter",
+    "bucketPermissionsInfo": "Bucket-behörigheter gäller för den här bucketen och nästlade buckets.",
+    "bucketMessagesPermissions": "Meddelandebehörigheter",
+    "invitationLink": "Inbjudningslänk",
+    "expires": "Upphör",
+    "copy": "Kopiera",
+    "copied": "Kopierad",
+    "roles": "Roller",
+    "roleName": "Rollnamn",
+    "createRole": "Skapa roll",
+    "editRole": "Redigera roll",
+    "deleteConfirmRole": "Ta bort den här rollen?",
+    "predefinedRoles": "Fördefinierade roller",
+    "customRoles": "Anpassade roller",
+    "customRole": "Anpassad roll"
+  },
+  "roles": {
+    "adminFull": "Administratör full",
+    "adminRead": "Administratör läs",
+    "bucketFull": "Bucket full",
+    "bucketRead": "Bucket läs",
+    "everything": "Allt",
+    "readEverything": "Läs allt",
+    "descriptionCustomRole": "Använd en anpassad roll när du behöver behörigheter som inte matchar ett fördefinierat alternativ."
+  },
+  "common": {
+    "loading": "Läser in…",
+    "dashboard": "Instrumentpanel",
+    "profile": "Profil",
+    "settings": "Inställningar",
+    "buckets": "Buckets",
+    "logout": "Logga ut",
+    "logIn": "Logga in",
+    "signUp": "Registrera dig",
+    "backToLogin": "Tillbaka till inloggning",
+    "cancel": "Avbryt",
+    "delete": "Ta bort",
+    "edit": "Redigera",
+    "view": "Visa",
+    "actions": "Åtgärder",
+    "save": "Spara",
+    "email": "E-post",
+    "password": "Lösenord",
+    "username": "Användarnamn",
+    "changePassword": "Byt lösenord",
+    "resetPassword": "Återställ lösenord",
+    "newPassword": "Nytt lösenord",
+    "confirmNewPassword": "Bekräfta nytt lösenord",
+    "placeholderEmail": "du@example.com",
+    "placeholderPassword": "••••••••",
+    "placeholderDisplayName": "Ditt namn"
+  },
+  "dashboard": {
+    "hello": "Hej, {name}.",
+    "signedInAs": "Inloggad som {email}"
+  },
+  "profile": {
+    "currentPassword": "Nuvarande lösenord",
+    "updateProfile": "Uppdatera profil",
+    "profileUpdated": "Profilen uppdaterades",
+    "passwordChanged": "Lösenordet ändrades"
+  },
+  "settings": {
+    "generalTab": "Allmänt",
+    "preferences": "Preferenser",
+    "theme": "Tema",
+    "currentTheme": "Nuvarande tema: {theme}",
+    "languages": {
+      "language": "Språk",
+      "languagePlaceholder": "Språkväljaren blir tillgänglig i en senare uppdatering.",
+      "en-US": "Engelska",
+      "es": "Spanska",
+      "fr": "Franska",
+      "el-GR": "Grekiska",
+      "da": "Danska",
+      "de": "Tyska",
+      "ia": "Interlingua",
+      "it": "Italienska",
+      "ja": "Japanska",
+      "lt": "Litauiska",
+      "nb": "Norska bokmål",
+      "nl": "Nederländska",
+      "oc": "Occitanska",
+      "pt": "Portugisiska",
+      "pt-BR": "Brasiliansk portugisiska",
+      "ru": "Ryska",
+      "sv": "Svenska",
+      "ta": "Tamil",
+      "tr": "Turkiska"
+    }
+  },
+  "errors": {
+    "signupFailed": "Registreringen misslyckades",
+    "requestFailed": "Begäran misslyckades",
+    "resetFailed": "Återställningen misslyckades",
+    "passwordsDoNotMatch": "Lösenorden stämmer inte överens",
+    "resetTokenRequired": "Återställningstoken krävs",
+    "loginFailed": "Inloggningen misslyckades",
+    "deleteFailed": "Borttagningen misslyckades",
+    "boundary_title": "Något gick fel",
+    "boundary_message": "Ett oväntat fel uppstod. Försök igen.",
+    "global_title": "Programfel",
+    "global_message": "Ett kritiskt fel uppstod. Ladda om sidan.",
+    "details_development_only": "Felinformation (endast utveckling)",
+    "try_again": "Försök igen",
+    "reload_page": "Ladda om sidan",
+    "return_to_home_page": "Gå till startsidan"
+  },
+  "ui": {
+    "auth": {
+      "login": {
+        "forgotPassword": "Glömt lösenordet?"
+      },
+      "signup": {
+        "displayName": "Visningsnamn (valfritt)",
+        "confirmPassword": "Bekräfta lösenord",
+        "prefix": "Har du redan ett konto? "
+      },
+      "forgotPassword": {
+        "title": "Glömt lösenordet",
+        "submit": "Skicka återställningslänk",
+        "successTitle": "Kontrollera din e-post",
+        "successMessage": "Om det finns ett konto med den e-postadressen har vi skickat en återställningslänk."
+      },
+      "resetPassword": {
+        "token": "Återställningstoken",
+        "tokenPlaceholder": "Klistra in token från ditt mejl"
+      }
+    },
+    "header": {
+      "userMenuAria": "Användarmeny",
+      "emptyUserLabel": "—"
+    },
+    "themeSelector": {
+      "groupAriaLabel": "Tema",
+      "useThemeAriaLabel": "Använd temat {theme}",
+      "graphite": "Grafit",
+      "graphite-light": "Grafit ljus",
+      "dracula": "Dracula"
+    },
+    "passwordStrength": {
+      "hint": "Använd minst {minLength} tecken och blanda bokstäver, siffror och symboler",
+      "requireLength": "Minst {count} tecken",
+      "requireMix": "Blandning av bokstäver, siffror och symboler",
+      "tooShort": "För kort",
+      "weak": "Svagt",
+      "fair": "Medel",
+      "good": "Bra",
+      "strong": "Starkt"
+    },
+    "loadingSpinner": {
+      "ariaLabel": "Läser in"
+    },
+    "modal": {
+      "ariaClose": "Stäng"
+    },
+    "rateLimitModal": {
+      "title": "För många försök",
+      "bodyWithTime": "Du kan försöka igen om {time}.",
+      "bodyFallback": "Du kan försöka igen om några minuter.",
+      "timeMinutes": "{count, plural, one {# minut} other {# minuter}}",
+      "timeSeconds": "{count, plural, one {# sekund} other {# sekunder}}"
+    },
+    "tableFilterBar": {
+      "placeholder": "Filtrera…",
+      "filterColumnsLabel": "Sök i kolumner",
+      "funnelButtonLabel": "Välj kolumner att söka i"
+    },
+    "table": {
+      "emptyCell": "—"
+    },
+    "tabs": {
+      "navAriaLabel": "Avsnittsnavigering"
+    },
+    "formLinks": {
+      "separator": " • "
+    },
+    "validation": {
+      "emailRequired": "E-post krävs",
+      "invalidEmail": "Ange en giltig e-postadress",
+      "fieldRequired": "{field} krävs",
+      "passwordMinLength": "Lösenordet måste vara minst {count} tecken",
+      "passwordMaxLength": "Lösenordet får vara högst {count} tecken"
+    },
+    "pagination": {
+      "previous": "Föregående",
+      "next": "Nästa",
+      "goToPage": "Gå till sida",
+      "ariaPagination": "Sidnumrering",
+      "ariaFirstPage": "Första sidan",
+      "ariaPreviousPage": "Föregående sida",
+      "ariaNextPage": "Nästa sida",
+      "ariaLastPage": "Sista sidan",
+      "pagesRangeOf": "Sidor 1 till {max} av 500+",
+      "goToPageModal": {
+        "pageLabel": "Sida",
+        "submitLabel": "Gå",
+        "closeLabel": "Stäng",
+        "pagesRange": "Sidor 1 till {totalPages}",
+        "pagesRangeSingle": "Sidor 1 till 1",
+        "pageBetween": "Ange en sida mellan 1 och {totalPages}",
+        "placeholder": "1–{max}"
+      }
+    }
+  }
+}

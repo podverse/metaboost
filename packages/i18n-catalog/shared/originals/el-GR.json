@@ -1,0 +1,240 @@
+{
+  "buckets": {
+    "publicLabel": "Δημόσιο",
+    "privateLabel": "Ιδιωτικό",
+    "messages": "Μηνύματα",
+    "noMessagesYet": "Δεν υπάρχουν ακόμη μηνύματα.",
+    "messageDetails": {
+      "show": "Εμφάνιση λεπτομερειών",
+      "hide": "Απόκρυψη λεπτομερειών"
+    },
+    "editAdminTitle": "Επεξεργασία διαχειριστή",
+    "cannotEditBucketOwnerAdmin": "Δεν μπορείτε να επεξεργαστείτε τις ρυθμίσεις διαχειριστή του ιδιοκτήτη ενός bucket.",
+    "blockedAppsTab": "Αποκλεισμένες εφαρμογές",
+    "blockedAppsControllableAllSiteWide": "Κάθε εφαρμογή του μητρώου είναι αποκλεισμένη σε όλο τον ιστότοπο. Μπορείτε να ελέγξετε τη λίστα στην ενότητα Εφαρμογές αποκλεισμένες σε όλο τον ιστότοπο. Οι κανόνες άδειας ανά bucket δεν ισχύουν μέχρι να αφαιρεθεί ένας αποκλεισμός σε όλο τον ιστότοπο.",
+    "blockedAppsEmpty": "Δεν βρέθηκαν εφαρμογές στο μητρώο.",
+    "blockedAppsNameColumn": "Εφαρμογή",
+    "blockedAppsStatusColumn": "Κατάσταση μητρώου",
+    "blockedAppsAllowedColumn": "Επιτρέπεται",
+    "blockedAppsGlobalDisabledTooltip": "Αυτή η εφαρμογή είναι αποκλεισμένη παντού σε αυτόν τον διακομιστή.",
+    "blockedAppsGlobalBlockedLabel": "Αποκλεισμένη σε όλο τον ιστότοπο",
+    "blockedAppsRegistryDisabledTooltip": "Αυτή η εφαρμογή είναι σε αναστολή ή έχει ανακληθεί στο μητρώο εφαρμογών και είναι αποκλεισμένη παντού σε αυτόν τον διακομιστή.",
+    "blockedAppsSiteWidePolicyColumn": "Πολιτική διακομιστή",
+    "blockedAppsSiteWideSectionSummary": "Εφαρμογές αποκλεισμένες σε όλο τον ιστότοπο ({count})",
+    "blockedAppsSiteWideTableAria": "Εφαρμογές που αποκλείστηκαν σε όλο τον ιστότοπο από διαχειριστές διακομιστή",
+    "blockSender": "Αποκλεισμός αποστολέα",
+    "messageMenuAriaLabel": "Άνοιγμα μενού ενεργειών μηνύματος",
+    "anonymous": "Ανώνυμος",
+    "general": "Γενικά",
+    "currency": "Νόμισμα",
+    "crudCreate": "Δημιουργία",
+    "crudRead": "Ανάγνωση",
+    "crudUpdate": "Ενημέρωση",
+    "crudDelete": "Διαγραφή",
+    "adminPermissionsLabel": "Δικαιώματα διαχειριστή",
+    "bucketPermissions": "Δικαιώματα bucket",
+    "bucketPermissionsInfo": "Τα δικαιώματα bucket ισχύουν για αυτό το bucket και τα ένθετα buckets.",
+    "bucketMessagesPermissions": "Δικαιώματα μηνυμάτων",
+    "invitationLink": "Σύνδεσμος πρόσκλησης",
+    "expires": "Λήγει",
+    "copy": "Αντιγραφή",
+    "copied": "Αντιγράφηκε",
+    "roles": "Ρόλοι",
+    "roleName": "Όνομα ρόλου",
+    "createRole": "Δημιουργία ρόλου",
+    "editRole": "Επεξεργασία ρόλου",
+    "deleteConfirmRole": "Να διαγραφεί αυτός ο ρόλος;",
+    "predefinedRoles": "Προκαθορισμένοι ρόλοι",
+    "customRoles": "Προσαρμοσμένοι ρόλοι",
+    "customRole": "Προσαρμοσμένος ρόλος"
+  },
+  "roles": {
+    "adminFull": "Πλήρης διαχειριστής",
+    "adminRead": "Ανάγνωση διαχειριστή",
+    "bucketFull": "Πλήρες bucket",
+    "bucketRead": "Ανάγνωση bucket",
+    "everything": "Όλα",
+    "readEverything": "Ανάγνωση όλων",
+    "descriptionCustomRole": "Χρησιμοποιήστε έναν προσαρμοσμένο ρόλο όταν χρειάζεστε δικαιώματα που δεν αντιστοιχούν σε προκαθορισμένη επιλογή."
+  },
+  "common": {
+    "loading": "Φόρτωση…",
+    "dashboard": "Πίνακας ελέγχου",
+    "profile": "Προφίλ",
+    "settings": "Ρυθμίσεις",
+    "buckets": "Buckets",
+    "logout": "Αποσύνδεση",
+    "logIn": "Σύνδεση",
+    "signUp": "Εγγραφή",
+    "backToLogin": "Επιστροφή στη σύνδεση",
+    "cancel": "Ακύρωση",
+    "delete": "Διαγραφή",
+    "edit": "Επεξεργασία",
+    "view": "Προβολή",
+    "actions": "Ενέργειες",
+    "save": "Αποθήκευση",
+    "email": "Email",
+    "password": "Κωδικός πρόσβασης",
+    "username": "Όνομα χρήστη",
+    "changePassword": "Αλλαγή κωδικού πρόσβασης",
+    "resetPassword": "Επαναφορά κωδικού πρόσβασης",
+    "newPassword": "Νέος κωδικός πρόσβασης",
+    "confirmNewPassword": "Επιβεβαίωση νέου κωδικού πρόσβασης",
+    "placeholderEmail": "you@example.com",
+    "placeholderPassword": "••••••••",
+    "placeholderDisplayName": "Το όνομά σας"
+  },
+  "dashboard": {
+    "hello": "Γεια σας, {name}.",
+    "signedInAs": "Συνδεδεμένοι ως {email}"
+  },
+  "profile": {
+    "currentPassword": "Τρέχων κωδικός πρόσβασης",
+    "updateProfile": "Ενημέρωση προφίλ",
+    "profileUpdated": "Το προφίλ ενημερώθηκε",
+    "passwordChanged": "Ο κωδικός πρόσβασης άλλαξε"
+  },
+  "settings": {
+    "generalTab": "Γενικά",
+    "preferences": "Προτιμήσεις",
+    "theme": "Θέμα",
+    "currentTheme": "Τρέχον θέμα: {theme}",
+    "languages": {
+      "language": "Γλώσσα",
+      "languagePlaceholder": "Ο επιλογέας γλώσσας θα είναι διαθέσιμος σε μελλοντική ενημέρωση.",
+      "en-US": "Αγγλικά",
+      "es": "Ισπανικά",
+      "fr": "Γαλλικά",
+      "el-GR": "Ελληνικά",
+      "da": "Δανικά",
+      "de": "Γερμανικά",
+      "ia": "Ιντερλίνγκουα",
+      "it": "Ιταλικά",
+      "ja": "Ιαπωνικά",
+      "lt": "Λιθουανικά",
+      "nb": "Νορβηγικά Μποκμάλ",
+      "nl": "Ολλανδικά",
+      "oc": "Οξιτανικά",
+      "pt": "Πορτογαλικά",
+      "pt-BR": "Πορτογαλικά Βραζιλίας",
+      "ru": "Ρωσικά",
+      "sv": "Σουηδικά",
+      "ta": "Ταμιλικά",
+      "tr": "Τουρκικά"
+    }
+  },
+  "errors": {
+    "signupFailed": "Η εγγραφή απέτυχε",
+    "requestFailed": "Το αίτημα απέτυχε",
+    "resetFailed": "Η επαναφορά απέτυχε",
+    "passwordsDoNotMatch": "Οι κωδικοί πρόσβασης δεν ταιριάζουν",
+    "resetTokenRequired": "Απαιτείται διακριτικό επαναφοράς",
+    "loginFailed": "Η σύνδεση απέτυχε",
+    "deleteFailed": "Η διαγραφή απέτυχε",
+    "boundary_title": "Κάτι πήγε στραβά",
+    "boundary_message": "Παρουσιάστηκε απρόβλεπτο σφάλμα. Παρακαλώ δοκιμάστε ξανά.",
+    "global_title": "Σφάλμα εφαρμογής",
+    "global_message": "Παρουσιάστηκε κρίσιμο σφάλμα. Παρακαλώ ανανεώστε τη σελίδα.",
+    "details_development_only": "Λεπτομέρειες σφάλματος (μόνο για ανάπτυξη)",
+    "try_again": "Δοκιμάστε ξανά",
+    "reload_page": "Ανανέωση σελίδας",
+    "return_to_home_page": "Μετάβαση στην αρχική"
+  },
+  "ui": {
+    "auth": {
+      "login": {
+        "forgotPassword": "Ξεχάσατε τον κωδικό;"
+      },
+      "signup": {
+        "displayName": "Εμφανιζόμενο όνομα (προαιρετικό)",
+        "confirmPassword": "Επιβεβαίωση κωδικού πρόσβασης",
+        "prefix": "Έχετε ήδη λογαριασμό; "
+      },
+      "forgotPassword": {
+        "title": "Ξεχάσατε τον κωδικό",
+        "submit": "Αποστολή συνδέσμου επαναφοράς",
+        "successTitle": "Ελέγξτε το email σας",
+        "successMessage": "Αν υπάρχει λογαριασμός για αυτό το email, στείλαμε σύνδεσμο επαναφοράς."
+      },
+      "resetPassword": {
+        "token": "Διακριτικό επαναφοράς",
+        "tokenPlaceholder": "Επικολλήστε το διακριτικό από το email σας"
+      }
+    },
+    "header": {
+      "userMenuAria": "Μενού χρήστη",
+      "emptyUserLabel": "—"
+    },
+    "themeSelector": {
+      "groupAriaLabel": "Θέμα",
+      "useThemeAriaLabel": "Χρήση θέματος {theme}",
+      "graphite": "Γραφίτης",
+      "graphite-light": "Ανοιχτός γραφίτης",
+      "dracula": "Δράκουλας"
+    },
+    "passwordStrength": {
+      "hint": "Χρησιμοποιήστε τουλάχιστον {minLength} χαρακτήρες και συνδυάστε γράμματα, αριθμούς και σύμβολα",
+      "requireLength": "Τουλάχιστον {count} χαρακτήρες",
+      "requireMix": "Συνδυασμός γραμμάτων, αριθμών και συμβόλων",
+      "tooShort": "Πολύ σύντομος",
+      "weak": "Αδύναμος",
+      "fair": "Μέτριος",
+      "good": "Καλός",
+      "strong": "Ισχυρός"
+    },
+    "loadingSpinner": {
+      "ariaLabel": "Φόρτωση"
+    },
+    "modal": {
+      "ariaClose": "Κλείσιμο"
+    },
+    "rateLimitModal": {
+      "title": "Πάρα πολλές προσπάθειες",
+      "bodyWithTime": "Μπορείτε να δοκιμάσετε ξανά σε {time}.",
+      "bodyFallback": "Μπορείτε να δοκιμάσετε ξανά σε λίγα λεπτά.",
+      "timeMinutes": "{count, plural, one {# λεπτό} other {# λεπτά}}",
+      "timeSeconds": "{count, plural, one {# δευτερόλεπτο} other {# δευτερόλεπτα}}"
+    },
+    "tableFilterBar": {
+      "placeholder": "Φίλτρο…",
+      "filterColumnsLabel": "Αναζήτηση στις στήλες",
+      "funnelButtonLabel": "Επιλογή στηλών για αναζήτηση"
+    },
+    "table": {
+      "emptyCell": "—"
+    },
+    "tabs": {
+      "navAriaLabel": "Πλοήγηση ενοτήτων"
+    },
+    "formLinks": {
+      "separator": " • "
+    },
+    "validation": {
+      "emailRequired": "Το email είναι υποχρεωτικό",
+      "invalidEmail": "Εισαγάγετε μια έγκυρη διεύθυνση email",
+      "fieldRequired": "Το πεδίο {field} είναι υποχρεωτικό",
+      "passwordMinLength": "Ο κωδικός πρόσβασης πρέπει να έχει τουλάχιστον {count} χαρακτήρες",
+      "passwordMaxLength": "Ο κωδικός πρόσβασης δεν πρέπει να υπερβαίνει τους {count} χαρακτήρες"
+    },
+    "pagination": {
+      "previous": "Προηγούμενο",
+      "next": "Επόμενο",
+      "goToPage": "Μετάβαση στη σελίδα",
+      "ariaPagination": "Σελιδοποίηση",
+      "ariaFirstPage": "Πρώτη σελίδα",
+      "ariaPreviousPage": "Προηγούμενη σελίδα",
+      "ariaNextPage": "Επόμενη σελίδα",
+      "ariaLastPage": "Τελευταία σελίδα",
+      "pagesRangeOf": "Σελίδες 1 έως {max} από 500+",
+      "goToPageModal": {
+        "pageLabel": "Σελίδα",
+        "submitLabel": "Μετάβαση",
+        "closeLabel": "Κλείσιμο",
+        "pagesRange": "Σελίδες 1 έως {totalPages}",
+        "pagesRangeSingle": "Σελίδες 1 έως 1",
+        "pageBetween": "Εισαγάγετε μια σελίδα μεταξύ 1 και {totalPages}",
+        "placeholder": "1–{max}"
+      }
+    }
+  }
+}

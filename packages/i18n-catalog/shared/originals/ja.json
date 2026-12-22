@@ -1,0 +1,240 @@
+{
+  "buckets": {
+    "publicLabel": "公開",
+    "privateLabel": "非公開",
+    "messages": "メッセージ",
+    "noMessagesYet": "メッセージはまだありません。",
+    "messageDetails": {
+      "show": "詳細を表示",
+      "hide": "詳細を隠す"
+    },
+    "editAdminTitle": "管理者を編集",
+    "cannotEditBucketOwnerAdmin": "バケットのオーナーの管理者設定は編集できません。",
+    "blockedAppsTab": "ブロックしたアプリ",
+    "blockedAppsControllableAllSiteWide": "レジストリのすべてのアプリがサイト全体でブロックされています。サイト全体のブロックアプリで一覧を確認できます。サイト全体のブロックが解除されるまで、バケット単位の許可ルールは適用されません。",
+    "blockedAppsEmpty": "レジストリのアプリが見つかりません。",
+    "blockedAppsNameColumn": "アプリ",
+    "blockedAppsStatusColumn": "レジストリ状態",
+    "blockedAppsAllowedColumn": "許可",
+    "blockedAppsGlobalDisabledTooltip": "このアプリはこのサーバー上のどこでもブロックされています。",
+    "blockedAppsGlobalBlockedLabel": "サイト全体でブロック",
+    "blockedAppsRegistryDisabledTooltip": "このアプリはアプリレジストリで停止または取り消しされており、このサーバー上のどこでもブロックされています。",
+    "blockedAppsSiteWidePolicyColumn": "サーバーポリシー",
+    "blockedAppsSiteWideSectionSummary": "サイト全体のブロックアプリ（{count}）",
+    "blockedAppsSiteWideTableAria": "サーバー管理者がサイト全体でブロックしたアプリ",
+    "blockSender": "送信者をブロック",
+    "messageMenuAriaLabel": "メッセージ操作メニューを開く",
+    "anonymous": "匿名",
+    "general": "一般",
+    "currency": "通貨",
+    "crudCreate": "作成",
+    "crudRead": "閲覧",
+    "crudUpdate": "更新",
+    "crudDelete": "削除",
+    "adminPermissionsLabel": "管理者権限",
+    "bucketPermissions": "バケット権限",
+    "bucketPermissionsInfo": "バケット権限は、このバケットとネストしたバケットに適用されます。",
+    "bucketMessagesPermissions": "メッセージ権限",
+    "invitationLink": "招待リンク",
+    "expires": "有効期限",
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "roles": "ロール",
+    "roleName": "ロール名",
+    "createRole": "ロールを作成",
+    "editRole": "ロールを編集",
+    "deleteConfirmRole": "このロールを削除しますか？",
+    "predefinedRoles": "定義済みロール",
+    "customRoles": "カスタムロール",
+    "customRole": "カスタムロール"
+  },
+  "roles": {
+    "adminFull": "管理者フル",
+    "adminRead": "管理者閲覧",
+    "bucketFull": "バケットフル",
+    "bucketRead": "バケット閲覧",
+    "everything": "すべて",
+    "readEverything": "すべて閲覧",
+    "descriptionCustomRole": "定義済みの選択肢に合わない権限が必要な場合は、カスタムロールを使ってください。"
+  },
+  "common": {
+    "loading": "読み込み中…",
+    "dashboard": "ダッシュボード",
+    "profile": "プロフィール",
+    "settings": "設定",
+    "buckets": "バケット",
+    "logout": "ログアウト",
+    "logIn": "ログイン",
+    "signUp": "新規登録",
+    "backToLogin": "ログインに戻る",
+    "cancel": "キャンセル",
+    "delete": "削除",
+    "edit": "編集",
+    "view": "表示",
+    "actions": "操作",
+    "save": "保存",
+    "email": "メール",
+    "password": "パスワード",
+    "username": "ユーザー名",
+    "changePassword": "パスワードを変更",
+    "resetPassword": "パスワードを再設定",
+    "newPassword": "新しいパスワード",
+    "confirmNewPassword": "新しいパスワードを確認",
+    "placeholderEmail": "you@example.com",
+    "placeholderPassword": "••••••••",
+    "placeholderDisplayName": "あなたの名前"
+  },
+  "dashboard": {
+    "hello": "こんにちは、{name} さん。",
+    "signedInAs": "{email} としてログイン中"
+  },
+  "profile": {
+    "currentPassword": "現在のパスワード",
+    "updateProfile": "プロフィールを更新",
+    "profileUpdated": "プロフィールを更新しました",
+    "passwordChanged": "パスワードを変更しました"
+  },
+  "settings": {
+    "generalTab": "一般",
+    "preferences": "環境設定",
+    "theme": "テーマ",
+    "currentTheme": "現在のテーマ: {theme}",
+    "languages": {
+      "language": "言語",
+      "languagePlaceholder": "言語セレクターは今後の更新で利用できるようになります。",
+      "en-US": "英語",
+      "es": "スペイン語",
+      "fr": "フランス語",
+      "el-GR": "ギリシャ語",
+      "da": "デンマーク語",
+      "de": "ドイツ語",
+      "ia": "インターリングア",
+      "it": "イタリア語",
+      "ja": "日本語",
+      "lt": "リトアニア語",
+      "nb": "ノルウェー語（ブークモール）",
+      "nl": "オランダ語",
+      "oc": "オック語",
+      "pt": "ポルトガル語",
+      "pt-BR": "ブラジルポルトガル語",
+      "ru": "ロシア語",
+      "sv": "スウェーデン語",
+      "ta": "タミル語",
+      "tr": "トルコ語"
+    }
+  },
+  "errors": {
+    "signupFailed": "新規登録に失敗しました",
+    "requestFailed": "リクエストに失敗しました",
+    "resetFailed": "再設定に失敗しました",
+    "passwordsDoNotMatch": "パスワードが一致しません",
+    "resetTokenRequired": "再設定トークンは必須です",
+    "loginFailed": "ログインに失敗しました",
+    "deleteFailed": "削除に失敗しました",
+    "boundary_title": "問題が発生しました",
+    "boundary_message": "予期しないエラーが発生しました。もう一度お試しください。",
+    "global_title": "アプリケーションエラー",
+    "global_message": "重大なエラーが発生しました。ページを再読み込みしてください。",
+    "details_development_only": "エラー詳細（開発環境のみ）",
+    "try_again": "再試行",
+    "reload_page": "ページを再読み込み",
+    "return_to_home_page": "ホームへ"
+  },
+  "ui": {
+    "auth": {
+      "login": {
+        "forgotPassword": "パスワードをお忘れですか？"
+      },
+      "signup": {
+        "displayName": "表示名（任意）",
+        "confirmPassword": "パスワードを確認",
+        "prefix": "すでにアカウントをお持ちですか？ "
+      },
+      "forgotPassword": {
+        "title": "パスワードをお忘れの場合",
+        "submit": "再設定リンクを送信",
+        "successTitle": "メールを確認してください",
+        "successMessage": "そのメールアドレスのアカウントが存在する場合、再設定リンクを送信しました。"
+      },
+      "resetPassword": {
+        "token": "再設定トークン",
+        "tokenPlaceholder": "メールに記載されたトークンを貼り付けてください"
+      }
+    },
+    "header": {
+      "userMenuAria": "ユーザーメニュー",
+      "emptyUserLabel": "—"
+    },
+    "themeSelector": {
+      "groupAriaLabel": "テーマ",
+      "useThemeAriaLabel": "{theme} テーマを使う",
+      "graphite": "Graphite",
+      "graphite-light": "Graphite ライト",
+      "dracula": "Dracula"
+    },
+    "passwordStrength": {
+      "hint": "{minLength} 文字以上で、英字、数字、記号を組み合わせてください",
+      "requireLength": "{count} 文字以上",
+      "requireMix": "英字、数字、記号の組み合わせ",
+      "tooShort": "短すぎます",
+      "weak": "弱い",
+      "fair": "普通",
+      "good": "良い",
+      "strong": "強い"
+    },
+    "loadingSpinner": {
+      "ariaLabel": "読み込み中"
+    },
+    "modal": {
+      "ariaClose": "閉じる"
+    },
+    "rateLimitModal": {
+      "title": "試行回数が多すぎます",
+      "bodyWithTime": "{time} 後に再試行できます。",
+      "bodyFallback": "数分後に再試行できます。",
+      "timeMinutes": "{count, plural, other {#分}}",
+      "timeSeconds": "{count, plural, other {#秒}}"
+    },
+    "tableFilterBar": {
+      "placeholder": "絞り込み…",
+      "filterColumnsLabel": "列を検索",
+      "funnelButtonLabel": "検索する列を選択"
+    },
+    "table": {
+      "emptyCell": "—"
+    },
+    "tabs": {
+      "navAriaLabel": "セクションナビゲーション"
+    },
+    "formLinks": {
+      "separator": " • "
+    },
+    "validation": {
+      "emailRequired": "メールは必須です",
+      "invalidEmail": "有効なメールアドレスを入力してください",
+      "fieldRequired": "{field} は必須です",
+      "passwordMinLength": "パスワードは {count} 文字以上にしてください",
+      "passwordMaxLength": "パスワードは {count} 文字以内にしてください"
+    },
+    "pagination": {
+      "previous": "前へ",
+      "next": "次へ",
+      "goToPage": "ページへ移動",
+      "ariaPagination": "ページネーション",
+      "ariaFirstPage": "最初のページ",
+      "ariaPreviousPage": "前のページ",
+      "ariaNextPage": "次のページ",
+      "ariaLastPage": "最後のページ",
+      "pagesRangeOf": "1 から {max} ページ（全 500+）",
+      "goToPageModal": {
+        "pageLabel": "ページ",
+        "submitLabel": "移動",
+        "closeLabel": "閉じる",
+        "pagesRange": "1 から {totalPages} ページ",
+        "pagesRangeSingle": "1 から 1 ページ",
+        "pageBetween": "1 から {totalPages} までのページを入力してください",
+        "placeholder": "1–{max}"
+      }
+    }
+  }
+}

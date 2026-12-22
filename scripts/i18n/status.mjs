@@ -1,5 +1,5 @@
 /**
- * i18n status: per-locale human-verified vs needs-review counts across web, management-web,
+ * i18n status: per-locale human-verified vs needs-review counts across catalog layers
  * and helpers-i18n. en-US is the 100% baseline.
  * Run from repo root: node scripts/i18n/status.mjs [--by-component] [--json]
  */
@@ -14,19 +14,21 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '../..');
 
 export const COMPONENTS = [
-  { name: 'web', catalogDir: ['apps', 'web'] },
-  { name: 'management-web', catalogDir: ['apps', 'management-web'] },
-  { name: 'helpers-i18n', catalogDir: ['packages', 'helpers-i18n'] },
+  { name: 'shared', catalogDir: ['packages', 'i18n-catalog', 'shared'] },
+  { name: 'consumer', catalogDir: ['packages', 'i18n-catalog', 'consumer'] },
+  { name: 'management', catalogDir: ['packages', 'i18n-catalog', 'management'] },
+  { name: 'mobile', catalogDir: ['packages', 'i18n-catalog', 'mobile'] },
+  { name: 'helpers-i18n', catalogDir: ['packages', 'helpers-i18n', 'i18n'] },
 ];
 
 function catalogPath(repoRoot, component, section, locale) {
-  return path.join(repoRoot, ...component.catalogDir, 'i18n', section, locale + '.json');
+  return path.join(repoRoot, ...component.catalogDir, section, locale + '.json');
 }
 
 function listLocales(repoRoot) {
   const locales = new Set([SOURCE_LOCALE]);
   for (const component of COMPONENTS) {
-    const originalsDir = path.join(repoRoot, ...component.catalogDir, 'i18n', 'originals');
+    const originalsDir = path.join(repoRoot, ...component.catalogDir, 'originals');
     if (!fs.existsSync(originalsDir)) {
       continue;
     }

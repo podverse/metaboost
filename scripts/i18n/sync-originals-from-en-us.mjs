@@ -3,7 +3,7 @@
  * Preserves key order to match en-US so validate (key order) passes.
  * Agents or people then replace those stubs with the target language.
  * Run from repo root: node scripts/i18n/sync-originals-from-en-us.mjs <target>
- * Targets: web | management-web | helpers-i18n
+ * Targets: shared | consumer | management | mobile | helpers-i18n
  */
 
 import fs from 'node:fs';
@@ -15,13 +15,13 @@ import { isCliEntry, isJsonObject, parseJsonObject, SOURCE_LOCALE, writeJsonFile
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '../..');
 
-const TARGETS = ['web', 'management-web', 'helpers-i18n'];
+const TARGETS = ['shared', 'consumer', 'management', 'mobile', 'helpers-i18n'];
 
 function getOriginalsDir(target, repoRoot) {
   if (target === 'helpers-i18n') {
     return path.join(repoRoot, 'packages', 'helpers-i18n', 'i18n', 'originals');
   }
-  return path.join(repoRoot, 'apps', target, 'i18n', 'originals');
+  return path.join(repoRoot, 'packages', 'i18n-catalog', target, 'originals');
 }
 
 /**

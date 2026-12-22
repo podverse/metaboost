@@ -1,0 +1,240 @@
+{
+  "buckets": {
+    "publicLabel": "Viešas",
+    "privateLabel": "Privatus",
+    "messages": "Žinutės",
+    "noMessagesYet": "Žinučių dar nėra.",
+    "messageDetails": {
+      "show": "Rodyti išsamią informaciją",
+      "hide": "Slėpti išsamią informaciją"
+    },
+    "editAdminTitle": "Redaguoti administratorių",
+    "cannotEditBucketOwnerAdmin": "Negalite redaguoti bucket savininko administratoriaus nustatymų.",
+    "blockedAppsTab": "Užblokuotos programėlės",
+    "blockedAppsControllableAllSiteWide": "Kiekviena registro programėlė užblokuota visoje svetainėje. Sąrašą galite peržiūrėti skiltyje „Visoje svetainėje užblokuotos programėlės“. Bucket leidimo taisyklės netaikomos, kol nepašalinamas svetainės masto blokavimas.",
+    "blockedAppsEmpty": "Registro programėlių nerasta.",
+    "blockedAppsNameColumn": "Programėlė",
+    "blockedAppsStatusColumn": "Registro būsena",
+    "blockedAppsAllowedColumn": "Leidžiama",
+    "blockedAppsGlobalDisabledTooltip": "Ši programėlė užblokuota visur šiame serveryje.",
+    "blockedAppsGlobalBlockedLabel": "Užblokuota visoje svetainėje",
+    "blockedAppsRegistryDisabledTooltip": "Ši programėlė registre sustabdyta arba atšaukta ir užblokuota visur šiame serveryje.",
+    "blockedAppsSiteWidePolicyColumn": "Serverio politika",
+    "blockedAppsSiteWideSectionSummary": "Visoje svetainėje užblokuotos programėlės ({count})",
+    "blockedAppsSiteWideTableAria": "Programėlės, kurias serverio administratoriai užblokavo visoje svetainėje",
+    "blockSender": "Užblokuoti siuntėją",
+    "messageMenuAriaLabel": "Atidaryti žinutės veiksmų meniu",
+    "anonymous": "Anonimas",
+    "general": "Bendrieji",
+    "currency": "Valiuta",
+    "crudCreate": "Kurti",
+    "crudRead": "Skaityti",
+    "crudUpdate": "Atnaujinti",
+    "crudDelete": "Ištrinti",
+    "adminPermissionsLabel": "Administratoriaus teisės",
+    "bucketPermissions": "Bucket teisės",
+    "bucketPermissionsInfo": "Bucket teisės taikomos šiam bucket ir įdėtiniams bucket.",
+    "bucketMessagesPermissions": "Žinučių teisės",
+    "invitationLink": "Kvietimo nuoroda",
+    "expires": "Galioja iki",
+    "copy": "Kopijuoti",
+    "copied": "Nukopijuota",
+    "roles": "Vaidmenys",
+    "roleName": "Vaidmens pavadinimas",
+    "createRole": "Sukurti vaidmenį",
+    "editRole": "Redaguoti vaidmenį",
+    "deleteConfirmRole": "Ištrinti šį vaidmenį?",
+    "predefinedRoles": "Iš anksto nustatyti vaidmenys",
+    "customRoles": "Pasirinktiniai vaidmenys",
+    "customRole": "Pasirinktinis vaidmuo"
+  },
+  "roles": {
+    "adminFull": "Administratorius – visos teisės",
+    "adminRead": "Administratorius – skaitymas",
+    "bucketFull": "Bucket – visos teisės",
+    "bucketRead": "Bucket – skaitymas",
+    "everything": "Viskas",
+    "readEverything": "Skaityti viską",
+    "descriptionCustomRole": "Naudokite pasirinktinį vaidmenį, kai reikia teisių, kurios neatitinka iš anksto nustatytos parinkties."
+  },
+  "common": {
+    "loading": "Įkeliama…",
+    "dashboard": "Skydelis",
+    "profile": "Profilis",
+    "settings": "Nustatymai",
+    "buckets": "Bucket",
+    "logout": "Atsijungti",
+    "logIn": "Prisijungti",
+    "signUp": "Registruotis",
+    "backToLogin": "Grįžti prie prisijungimo",
+    "cancel": "Atšaukti",
+    "delete": "Ištrinti",
+    "edit": "Redaguoti",
+    "view": "Peržiūrėti",
+    "actions": "Veiksmai",
+    "save": "Išsaugoti",
+    "email": "El. paštas",
+    "password": "Slaptažodis",
+    "username": "Naudotojo vardas",
+    "changePassword": "Keisti slaptažodį",
+    "resetPassword": "Atkurti slaptažodį",
+    "newPassword": "Naujas slaptažodis",
+    "confirmNewPassword": "Patvirtinkite naują slaptažodį",
+    "placeholderEmail": "jus@example.com",
+    "placeholderPassword": "••••••••",
+    "placeholderDisplayName": "Jūsų vardas"
+  },
+  "dashboard": {
+    "hello": "Sveiki, {name}.",
+    "signedInAs": "Prisijungta kaip {email}"
+  },
+  "profile": {
+    "currentPassword": "Dabartinis slaptažodis",
+    "updateProfile": "Atnaujinti profilį",
+    "profileUpdated": "Profilis atnaujintas",
+    "passwordChanged": "Slaptažodis pakeistas"
+  },
+  "settings": {
+    "generalTab": "Bendrieji",
+    "preferences": "Nuostatos",
+    "theme": "Tema",
+    "currentTheme": "Dabartinė tema: {theme}",
+    "languages": {
+      "language": "Kalba",
+      "languagePlaceholder": "Kalbos parinkiklis bus prieinamas būsimame atnaujinime.",
+      "en-US": "Anglų",
+      "es": "Ispanų",
+      "fr": "Prancūzų",
+      "el-GR": "Graikų",
+      "da": "Danų",
+      "de": "Vokiečių",
+      "ia": "Interlingva",
+      "it": "Italų",
+      "ja": "Japonų",
+      "lt": "Lietuvių",
+      "nb": "Norvegų bukmolas",
+      "nl": "Olandų",
+      "oc": "Oksitanų",
+      "pt": "Portugalų",
+      "pt-BR": "Brazilijos portugalų",
+      "ru": "Rusų",
+      "sv": "Švedų",
+      "ta": "Tamilų",
+      "tr": "Turkų"
+    }
+  },
+  "errors": {
+    "signupFailed": "Registracija nepavyko",
+    "requestFailed": "Užklausa nepavyko",
+    "resetFailed": "Atkūrimas nepavyko",
+    "passwordsDoNotMatch": "Slaptažodžiai nesutampa",
+    "resetTokenRequired": "Reikalingas atkūrimo prieigos raktas",
+    "loginFailed": "Prisijungti nepavyko",
+    "deleteFailed": "Ištrinti nepavyko",
+    "boundary_title": "Kažkas nepavyko",
+    "boundary_message": "Įvyko netikėta klaida. Bandykite dar kartą.",
+    "global_title": "Programos klaida",
+    "global_message": "Įvyko kritinė klaida. Atnaujinkite puslapį.",
+    "details_development_only": "Klaidos informacija (tik kūrimo aplinkoje)",
+    "try_again": "Bandyti dar kartą",
+    "reload_page": "Įkelti puslapį iš naujo",
+    "return_to_home_page": "Eiti į pradžią"
+  },
+  "ui": {
+    "auth": {
+      "login": {
+        "forgotPassword": "Pamiršote slaptažodį?"
+      },
+      "signup": {
+        "displayName": "Rodomas vardas (nebūtina)",
+        "confirmPassword": "Patvirtinkite slaptažodį",
+        "prefix": "Jau turite paskyrą? "
+      },
+      "forgotPassword": {
+        "title": "Pamiršote slaptažodį",
+        "submit": "Siųsti atkūrimo nuorodą",
+        "successTitle": "Patikrinkite el. paštą",
+        "successMessage": "Jei tokia paskyra su šiuo el. paštu yra, išsiuntėme atkūrimo nuorodą."
+      },
+      "resetPassword": {
+        "token": "Atkūrimo prieigos raktas",
+        "tokenPlaceholder": "Įklijuokite prieigos raktą iš el. laiško"
+      }
+    },
+    "header": {
+      "userMenuAria": "Naudotojo meniu",
+      "emptyUserLabel": "—"
+    },
+    "themeSelector": {
+      "groupAriaLabel": "Tema",
+      "useThemeAriaLabel": "Naudoti temą {theme}",
+      "graphite": "Grafitas",
+      "graphite-light": "Šviesus grafitas",
+      "dracula": "Drakula"
+    },
+    "passwordStrength": {
+      "hint": "Naudokite bent {minLength} simbolius ir derinkite raides, skaičius bei simbolius",
+      "requireLength": "Bent {count} simbolių",
+      "requireMix": "Raidžių, skaičių ir simbolių derinys",
+      "tooShort": "Per trumpas",
+      "weak": "Silpnas",
+      "fair": "Vidutinis",
+      "good": "Geras",
+      "strong": "Stiprus"
+    },
+    "loadingSpinner": {
+      "ariaLabel": "Įkeliama"
+    },
+    "modal": {
+      "ariaClose": "Uždaryti"
+    },
+    "rateLimitModal": {
+      "title": "Per daug bandymų",
+      "bodyWithTime": "Galėsite bandyti dar kartą po {time}.",
+      "bodyFallback": "Galėsite bandyti dar kartą po kelių minučių.",
+      "timeMinutes": "{count, plural, one {# minutė} few {# minutės} other {# minučių}}",
+      "timeSeconds": "{count, plural, one {# sekundė} few {# sekundės} other {# sekundžių}}"
+    },
+    "tableFilterBar": {
+      "placeholder": "Filtruoti…",
+      "filterColumnsLabel": "Ieškoti stulpeliuose",
+      "funnelButtonLabel": "Pasirinkti stulpelius paieškai"
+    },
+    "table": {
+      "emptyCell": "—"
+    },
+    "tabs": {
+      "navAriaLabel": "Skyriaus naršymas"
+    },
+    "formLinks": {
+      "separator": " • "
+    },
+    "validation": {
+      "emailRequired": "El. paštas privalomas",
+      "invalidEmail": "Įveskite galiojantį el. pašto adresą",
+      "fieldRequired": "{field} privalomas",
+      "passwordMinLength": "Slaptažodis turi būti bent {count} simbolių",
+      "passwordMaxLength": "Slaptažodis negali būti ilgesnis kaip {count} simbolių"
+    },
+    "pagination": {
+      "previous": "Ankstesnis",
+      "next": "Kitas",
+      "goToPage": "Eiti į puslapį",
+      "ariaPagination": "Puslapiavimas",
+      "ariaFirstPage": "Pirmas puslapis",
+      "ariaPreviousPage": "Ankstesnis puslapis",
+      "ariaNextPage": "Kitas puslapis",
+      "ariaLastPage": "Paskutinis puslapis",
+      "pagesRangeOf": "Puslapiai nuo 1 iki {max} iš 500+",
+      "goToPageModal": {
+        "pageLabel": "Puslapis",
+        "submitLabel": "Eiti",
+        "closeLabel": "Uždaryti",
+        "pagesRange": "Puslapiai nuo 1 iki {totalPages}",
+        "pagesRangeSingle": "Puslapiai nuo 1 iki 1",
+        "pageBetween": "Įveskite puslapį nuo 1 iki {totalPages}",
+        "placeholder": "1–{max}"
+      }
+    }
+  }
+}

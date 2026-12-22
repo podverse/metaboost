@@ -1,8 +1,8 @@
 /**
  * i18n validate: originals key parity and key order against en-US; no empty original values;
  * sparse overrides; placeholder, ICU, and markup parity.
- * Run from repo root: node scripts/i18n/validate.mjs [appName]
- * If appName omitted, validates both web and management-web and helpers-i18n.
+ * Run from repo root: node scripts/i18n/validate.mjs [layer|helpers-i18n]
+ * If omitted, validates catalog layers, duplicate key paths, and helpers-i18n.
  */
 
 import fs from 'node:fs';
@@ -17,7 +17,9 @@ import {
   icuSyntaxError,
   isCliEntry,
   isJsonObject,
+  LAYERS,
   parseJsonObject,
+  REQUIRED_LOCALES,
   signaturesMatch,
   SOURCE_LOCALE,
   valueAtPath,
@@ -119,7 +121,7 @@ function validateOverrideTree(originals, overrides, fileLabel, errors, prefix = 
 
 export function validateI18nDir(originalsDir, overridesDir, label) {
   if (!fs.existsSync(originalsDir)) {
-    return { label, ok: true, errors: [] };
+    return { label, ok: false, errors: ['originals dir not found: ' + originalsDir] };
   }
   const enPath = path.join(originalsDir, SOURCE_LOCALE + '.json');
   if (!fs.existsSync(enPath)) {
@@ -231,28 +233,94 @@ export function validateI18nDir(originalsDir, overridesDir, label) {
   return { label, ok: errors.length === 0, errors };
 }
 
-export function validateApp(appName, repoRoot = root) {
-  const appDir = path.join(repoRoot, 'apps', appName);
-  return validateI18nDir(
-    path.join(appDir, 'i18n', 'originals'),
-    path.join(appDir, 'i18n', 'overrides'),
-    appName
+function missingRequiredLocales(originalsDir) {
+  const errors = [];
+  for (const locale of REQUIRED_LOCALES) {
+    if (!fs.existsSync(path.join(originalsDir, locale + '.json'))) {
+      errors.push('originals/' + locale + '.json is missing');
+    }
+  }
+  return errors;
+}
+
+export function validateLayer(layerName, repoRoot = root) {
+  const layerDir = path.join(repoRoot, 'packages', 'i18n-catalog', layerName);
+  const originalsDir = path.join(layerDir, 'originals');
+  const result = validateI18nDir(originalsDir, path.join(layerDir, 'overrides'), layerName);
+  const missing = missingRequiredLocales(originalsDir);
+  const errors = [...missing, ...result.errors];
+  return { label: layerName, ok: errors.length === 0, errors };
+}
+
+function collectLayerKeys(repoRoot, layerName, locale) {
+  const originalsPath = path.join(
+    repoRoot,
+    'packages',
+    'i18n-catalog',
+    layerName,
+    'originals',
+    locale + '.json'
   );
+  if (!fs.existsSync(originalsPath)) {
+    return new Set();
+  }
+  return new Set(getLeafKeys(parseJsonObject(originalsPath)));
+}
+
+function overlappingKeys(left, right) {
+  return [...left].filter((key) => right.has(key));
+}
+
+export function validateLayerDuplicates(repoRoot = root) {
+  const errors = [];
+  const mergePairs = [
+    ['shared', 'consumer'],
+    ['shared', 'management'],
+    ['shared', 'mobile'],
+    ['consumer', 'mobile'],
+    ['management', 'mobile'],
+  ];
+  for (const locale of REQUIRED_LOCALES) {
+    const keysByLayer = {};
+    for (const layer of LAYERS) {
+      keysByLayer[layer] = collectLayerKeys(repoRoot, layer, locale);
+    }
+    for (const [left, right] of mergePairs) {
+      const dupes = overlappingKeys(keysByLayer[left], keysByLayer[right]);
+      if (dupes.length > 0) {
+        errors.push(
+          'duplicate keys in ' +
+            left +
+            '+' +
+            right +
+            ' (' +
+            locale +
+            '): ' +
+            dupes.slice(0, 5).join(', ')
+        );
+      }
+    }
+  }
+  return { label: 'layer-duplicates', ok: errors.length === 0, errors };
 }
 
 export function validateHelpersI18n(repoRoot = root) {
   const pkgDir = path.join(repoRoot, 'packages', 'helpers-i18n');
-  return validateI18nDir(
-    path.join(pkgDir, 'i18n', 'originals'),
+  const originalsDir = path.join(pkgDir, 'i18n', 'originals');
+  const result = validateI18nDir(
+    originalsDir,
     path.join(pkgDir, 'i18n', 'overrides'),
     'helpers-i18n'
   );
+  const missing = missingRequiredLocales(originalsDir);
+  const errors = [...missing, ...result.errors];
+  return { label: 'helpers-i18n', ok: errors.length === 0, errors };
 }
 
 export function validateAll(repoRoot = root) {
   return [
-    validateApp('web', repoRoot),
-    validateApp('management-web', repoRoot),
+    ...LAYERS.map((layer) => validateLayer(layer, repoRoot)),
+    validateLayerDuplicates(repoRoot),
     validateHelpersI18n(repoRoot),
   ];
 }
@@ -275,13 +343,11 @@ function main() {
 
   if (appNameArg === 'helpers-i18n') {
     failed = printResult(validateHelpersI18n()) || failed;
+  } else if (appNameArg !== undefined) {
+    failed = printResult(validateLayer(appNameArg)) || failed;
   } else {
-    const apps = appNameArg ? [appNameArg] : ['web', 'management-web'];
-    for (const appName of apps) {
-      failed = printResult(validateApp(appName)) || failed;
-    }
-    if (!appNameArg) {
-      failed = printResult(validateHelpersI18n()) || failed;
+    for (const result of validateAll()) {
+      failed = printResult(result) || failed;
     }
   }
 

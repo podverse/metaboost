@@ -1,0 +1,240 @@
+{
+  "buckets": {
+    "publicLabel": "Public",
+    "privateLabel": "Privat",
+    "messages": "Messatges",
+    "noMessagesYet": "Cap de messatge pel moment.",
+    "messageDetails": {
+      "show": "Mostrar los detalhs",
+      "hide": "Amagar los detalhs"
+    },
+    "editAdminTitle": "Modificar l’administrator",
+    "cannotEditBucketOwnerAdmin": "Podètz pas modificar los paramètres d’administrator del proprietari d’un bucket.",
+    "blockedAppsTab": "Aplicacions blocadas",
+    "blockedAppsControllableAllSiteWide": "Cada aplicacion del registre es blocada a l’escala del site. Podètz consultar la lista jos Aplicacions blocadas a l’escala del site. Las règlas d’autorizacion per bucket s’aplican pas tant qu’un blocatge a l’escala del site es pas levat.",
+    "blockedAppsEmpty": "Cap d’aplicacion del registre trobada.",
+    "blockedAppsNameColumn": "Aplicacion",
+    "blockedAppsStatusColumn": "Estat del registre",
+    "blockedAppsAllowedColumn": "Autorizada",
+    "blockedAppsGlobalDisabledTooltip": "Aquesta aplicacion es blocada pertot sus aqueste servidor.",
+    "blockedAppsGlobalBlockedLabel": "Blocada a l’escala del site",
+    "blockedAppsRegistryDisabledTooltip": "Aquesta aplicacion es suspenduda o revocada dins lo registre de las aplicacions e es blocada pertot sus aqueste servidor.",
+    "blockedAppsSiteWidePolicyColumn": "Politica del servidor",
+    "blockedAppsSiteWideSectionSummary": "Aplicacions blocadas a l’escala del site ({count})",
+    "blockedAppsSiteWideTableAria": "Aplicacions blocadas a l’escala del site pels administrators del servidor",
+    "blockSender": "Blocar l’expedidor",
+    "messageMenuAriaLabel": "Dobrir lo menú d’accions del messatge",
+    "anonymous": "Anonim",
+    "general": "General",
+    "currency": "Devisa",
+    "crudCreate": "Crear",
+    "crudRead": "Legir",
+    "crudUpdate": "Metre a jorn",
+    "crudDelete": "Suprimir",
+    "adminPermissionsLabel": "Permissions d’administrator",
+    "bucketPermissions": "Permissions del bucket",
+    "bucketPermissionsInfo": "Las permissions del bucket s’aplican a aqueste bucket e als buckets imbricats.",
+    "bucketMessagesPermissions": "Permissions dels messatges",
+    "invitationLink": "Ligam d’invitacion",
+    "expires": "Expira",
+    "copy": "Copiar",
+    "copied": "Copiat",
+    "roles": "Ròtles",
+    "roleName": "Nom del ròtle",
+    "createRole": "Crear un ròtle",
+    "editRole": "Modificar lo ròtle",
+    "deleteConfirmRole": "Suprimir aqueste ròtle ?",
+    "predefinedRoles": "Ròtles predefinits",
+    "customRoles": "Ròtles personalizats",
+    "customRole": "Ròtle personalizat"
+  },
+  "roles": {
+    "adminFull": "Administrator complet",
+    "adminRead": "Administrator en lectura",
+    "bucketFull": "Bucket complet",
+    "bucketRead": "Bucket en lectura",
+    "everything": "Tot",
+    "readEverything": "Tot legir",
+    "descriptionCustomRole": "Utilizatz un ròtle personalizat quand avètz besonh de permissions que correspondon pas a una opcion predefinida."
+  },
+  "common": {
+    "loading": "Cargament…",
+    "dashboard": "Taulièr de bòrd",
+    "profile": "Perfil",
+    "settings": "Paramètres",
+    "buckets": "Buckets",
+    "logout": "Se desconnectar",
+    "logIn": "Se connectar",
+    "signUp": "S’inscriure",
+    "backToLogin": "Tornar a la connexion",
+    "cancel": "Anullar",
+    "delete": "Suprimir",
+    "edit": "Modificar",
+    "view": "Veire",
+    "actions": "Accions",
+    "save": "Enregistrar",
+    "email": "Corrièl",
+    "password": "Senhal",
+    "username": "Nom d’utilizaire",
+    "changePassword": "Cambiar lo senhal",
+    "resetPassword": "Reïnicializar lo senhal",
+    "newPassword": "Senhal nòu",
+    "confirmNewPassword": "Confirmar lo senhal nòu",
+    "placeholderEmail": "vos@example.com",
+    "placeholderPassword": "••••••••",
+    "placeholderDisplayName": "Vòstre nom"
+  },
+  "dashboard": {
+    "hello": "Bonjorn, {name}.",
+    "signedInAs": "Connectat coma {email}"
+  },
+  "profile": {
+    "currentPassword": "Senhal actual",
+    "updateProfile": "Metre a jorn lo perfil",
+    "profileUpdated": "Perfil mes a jorn",
+    "passwordChanged": "Senhal cambiat"
+  },
+  "settings": {
+    "generalTab": "General",
+    "preferences": "Preferéncias",
+    "theme": "Tèma",
+    "currentTheme": "Tèma actual : {theme}",
+    "languages": {
+      "language": "Lenga",
+      "languagePlaceholder": "Lo selector de lenga serà disponible dins una mesa a jorn ulteriora.",
+      "en-US": "Anglés",
+      "es": "Espanhòl",
+      "fr": "Francés",
+      "el-GR": "Grèc",
+      "da": "Danés",
+      "de": "Alemand",
+      "ia": "Interlingua",
+      "it": "Italian",
+      "ja": "Japonés",
+      "lt": "Lituanian",
+      "nb": "Norvegian bokmål",
+      "nl": "Neerlandés",
+      "oc": "Occitan",
+      "pt": "Portugués",
+      "pt-BR": "Portugués brasilièr",
+      "ru": "Rus",
+      "sv": "Suedés",
+      "ta": "Tamol",
+      "tr": "Turc"
+    }
+  },
+  "errors": {
+    "signupFailed": "Fracàs de l’inscripcion",
+    "requestFailed": "Fracàs de la requèsta",
+    "resetFailed": "Fracàs de la reïnicializacion",
+    "passwordsDoNotMatch": "Los senhals correspondon pas",
+    "resetTokenRequired": "Lo geton de reïnicializacion es obligatòri",
+    "loginFailed": "Fracàs de la connexion",
+    "deleteFailed": "Fracàs de la suppression",
+    "boundary_title": "Una error s’es produsida",
+    "boundary_message": "Una error imprevista s’es produsida. Tornatz ensajar.",
+    "global_title": "Error de l’aplicacion",
+    "global_message": "Una error critica s’es produsida. Actualizatz la pagina.",
+    "details_development_only": "Detalhs de l’error (desvolopament sonque)",
+    "try_again": "Tornar ensajar",
+    "reload_page": "Tornar cargar la pagina",
+    "return_to_home_page": "Anar a l’acuèlh"
+  },
+  "ui": {
+    "auth": {
+      "login": {
+        "forgotPassword": "Senhal oblidat ?"
+      },
+      "signup": {
+        "displayName": "Nom afichat (facultatiu)",
+        "confirmPassword": "Confirmar lo senhal",
+        "prefix": "Avètz ja un compte ? "
+      },
+      "forgotPassword": {
+        "title": "Senhal oblidat",
+        "submit": "Mandar lo ligam de reïnicializacion",
+        "successTitle": "Consultatz vòstre corrièl",
+        "successMessage": "Se un compte existís per aqueste corrièl, avèm mandat un ligam de reïnicializacion."
+      },
+      "resetPassword": {
+        "token": "Geton de reïnicializacion",
+        "tokenPlaceholder": "Pegatz lo geton recebut per corrièl"
+      }
+    },
+    "header": {
+      "userMenuAria": "Menú utilizaire",
+      "emptyUserLabel": "—"
+    },
+    "themeSelector": {
+      "groupAriaLabel": "Tèma",
+      "useThemeAriaLabel": "Utilizar lo tèma {theme}",
+      "graphite": "Graphite",
+      "graphite-light": "Graphite clar",
+      "dracula": "Dracula"
+    },
+    "passwordStrength": {
+      "hint": "Utilizatz almens {minLength} caractèrs e mesclatz letras, chifras e simbòls",
+      "requireLength": "Almens {count} caractèrs",
+      "requireMix": "Mescla de letras, de chifras e de simbòls",
+      "tooShort": "Tròp cort",
+      "weak": "Feble",
+      "fair": "Mejan",
+      "good": "Bon",
+      "strong": "Fòrt"
+    },
+    "loadingSpinner": {
+      "ariaLabel": "Cargament"
+    },
+    "modal": {
+      "ariaClose": "Tampar"
+    },
+    "rateLimitModal": {
+      "title": "Tròp de temptativas",
+      "bodyWithTime": "Poiretz tornar ensajar dins {time}.",
+      "bodyFallback": "Poiretz tornar ensajar dins qualques minutas.",
+      "timeMinutes": "{count, plural, one {# minuta} other {# minutas}}",
+      "timeSeconds": "{count, plural, one {# segonda} other {# segondas}}"
+    },
+    "tableFilterBar": {
+      "placeholder": "Filtrar…",
+      "filterColumnsLabel": "Cercar dins las colomnas",
+      "funnelButtonLabel": "Causir las colomnas de cercar"
+    },
+    "table": {
+      "emptyCell": "—"
+    },
+    "tabs": {
+      "navAriaLabel": "Navigacion de las seccions"
+    },
+    "formLinks": {
+      "separator": " • "
+    },
+    "validation": {
+      "emailRequired": "Lo corrièl es obligatòri",
+      "invalidEmail": "Picatz una adreça de corrièl valida",
+      "fieldRequired": "{field} es obligatòri",
+      "passwordMinLength": "Lo senhal deu aver almens {count} caractèrs",
+      "passwordMaxLength": "Lo senhal deu pas despassar {count} caractèrs"
+    },
+    "pagination": {
+      "previous": "Precedent",
+      "next": "Seguent",
+      "goToPage": "Anar a la pagina",
+      "ariaPagination": "Paginacion",
+      "ariaFirstPage": "Primièra pagina",
+      "ariaPreviousPage": "Pagina precedenta",
+      "ariaNextPage": "Pagina seguenta",
+      "ariaLastPage": "Darrièra pagina",
+      "pagesRangeOf": "Paginas 1 a {max} sus 500+",
+      "goToPageModal": {
+        "pageLabel": "Pagina",
+        "submitLabel": "Anar",
+        "closeLabel": "Tampar",
+        "pagesRange": "Paginas 1 a {totalPages}",
+        "pagesRangeSingle": "Paginas 1 a 1",
+        "pageBetween": "Picatz una pagina entre 1 e {totalPages}",
+        "placeholder": "1–{max}"
+      }
+    }
+  }
+}

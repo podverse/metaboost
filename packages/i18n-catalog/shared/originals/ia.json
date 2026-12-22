@@ -1,0 +1,240 @@
+{
+  "buckets": {
+    "publicLabel": "Public",
+    "privateLabel": "Private",
+    "messages": "Messages",
+    "noMessagesYet": "Nulle message ancora.",
+    "messageDetails": {
+      "show": "Monstrar detalios",
+      "hide": "Celar detalios"
+    },
+    "editAdminTitle": "Modificar administrator",
+    "cannotEditBucketOwnerAdmin": "Tu non pote modificar le configurationes de administrator del proprietario de un bucket.",
+    "blockedAppsTab": "Applicationes blocate",
+    "blockedAppsControllableAllSiteWide": "Cata application del registro es blocate a scala del sito. Tu pote revider le lista sub Applicationes blocate a scala del sito. Le regulas de permission per bucket non se applica usque un bloco a scala del sito es removite.",
+    "blockedAppsEmpty": "Nulle application del registro trovate.",
+    "blockedAppsNameColumn": "Application",
+    "blockedAppsStatusColumn": "Stato del registro",
+    "blockedAppsAllowedColumn": "Permittite",
+    "blockedAppsGlobalDisabledTooltip": "Iste application es blocate ubique in iste servitor.",
+    "blockedAppsGlobalBlockedLabel": "Blocate a scala del sito",
+    "blockedAppsRegistryDisabledTooltip": "Iste application es suspendite o revocate in le registro de applicationes e es blocate ubique in iste servitor.",
+    "blockedAppsSiteWidePolicyColumn": "Politica del servitor",
+    "blockedAppsSiteWideSectionSummary": "Applicationes blocate a scala del sito ({count})",
+    "blockedAppsSiteWideTableAria": "Applicationes blocate a scala del sito per administratores del servitor",
+    "blockSender": "Blocar inviator",
+    "messageMenuAriaLabel": "Aperir le menu de actiones del message",
+    "anonymous": "Anonyme",
+    "general": "General",
+    "currency": "Moneta",
+    "crudCreate": "Crear",
+    "crudRead": "Leger",
+    "crudUpdate": "Actualisar",
+    "crudDelete": "Deler",
+    "adminPermissionsLabel": "Permissiones de administrator",
+    "bucketPermissions": "Permissiones del bucket",
+    "bucketPermissionsInfo": "Le permissiones del bucket se applica a iste bucket e a buckets imbricate.",
+    "bucketMessagesPermissions": "Permissiones de messages",
+    "invitationLink": "Ligamine de invitation",
+    "expires": "Expira",
+    "copy": "Copiar",
+    "copied": "Copiate",
+    "roles": "Rolos",
+    "roleName": "Nomine del rolo",
+    "createRole": "Crear rolo",
+    "editRole": "Modificar rolo",
+    "deleteConfirmRole": "Deler iste rolo?",
+    "predefinedRoles": "Rolos predefinite",
+    "customRoles": "Rolos personalisate",
+    "customRole": "Rolo personalisate"
+  },
+  "roles": {
+    "adminFull": "Administrator complete",
+    "adminRead": "Administrator de lectura",
+    "bucketFull": "Bucket complete",
+    "bucketRead": "Bucket de lectura",
+    "everything": "Toto",
+    "readEverything": "Leger toto",
+    "descriptionCustomRole": "Usa un rolo personalisate quando tu necessita permissiones que non corresponde a un option predefinite."
+  },
+  "common": {
+    "loading": "Cargante…",
+    "dashboard": "Tabula de bordo",
+    "profile": "Profilo",
+    "settings": "Configurationes",
+    "buckets": "Buckets",
+    "logout": "Clauder session",
+    "logIn": "Aperir session",
+    "signUp": "Inscriber se",
+    "backToLogin": "Retornar a aperir session",
+    "cancel": "Cancellar",
+    "delete": "Deler",
+    "edit": "Modificar",
+    "view": "Vider",
+    "actions": "Actiones",
+    "save": "Salvar",
+    "email": "E-mail",
+    "password": "Contrasigno",
+    "username": "Nomine de usator",
+    "changePassword": "Cambiar contrasigno",
+    "resetPassword": "Reinitialisar contrasigno",
+    "newPassword": "Nove contrasigno",
+    "confirmNewPassword": "Confirmar nove contrasigno",
+    "placeholderEmail": "tu@example.com",
+    "placeholderPassword": "••••••••",
+    "placeholderDisplayName": "Tu nomine"
+  },
+  "dashboard": {
+    "hello": "Salute, {name}.",
+    "signedInAs": "Session aperite como {email}"
+  },
+  "profile": {
+    "currentPassword": "Contrasigno actual",
+    "updateProfile": "Actualisar profilo",
+    "profileUpdated": "Profilo actualisate",
+    "passwordChanged": "Contrasigno cambiate"
+  },
+  "settings": {
+    "generalTab": "General",
+    "preferences": "Preferentias",
+    "theme": "Thema",
+    "currentTheme": "Thema actual: {theme}",
+    "languages": {
+      "language": "Lingua",
+      "languagePlaceholder": "Le selector de lingua essera disponibile in un actualisation futur.",
+      "en-US": "Anglese",
+      "es": "Espaniol",
+      "fr": "Francese",
+      "el-GR": "Greco",
+      "da": "Danese",
+      "de": "Germano",
+      "ia": "Interlingua",
+      "it": "Italiano",
+      "ja": "Japonese",
+      "lt": "Lituano",
+      "nb": "Norvegiano bokmål",
+      "nl": "Nederlandese",
+      "oc": "Occitano",
+      "pt": "Portugese",
+      "pt-BR": "Portugese brasilian",
+      "ru": "Russo",
+      "sv": "Svedese",
+      "ta": "Tamil",
+      "tr": "Turco"
+    }
+  },
+  "errors": {
+    "signupFailed": "Inscription fallite",
+    "requestFailed": "Requesta fallite",
+    "resetFailed": "Reinitialisation fallite",
+    "passwordsDoNotMatch": "Le contrasignos non corresponde",
+    "resetTokenRequired": "Le token de reinitialisation es obligatori",
+    "loginFailed": "Apertura de session fallite",
+    "deleteFailed": "Deletion fallite",
+    "boundary_title": "Un error occurreva",
+    "boundary_message": "Un error inexpectate occurreva. Per favor retenta.",
+    "global_title": "Error del application",
+    "global_message": "Un error critic occurreva. Per favor recarga le pagina.",
+    "details_development_only": "Detalios del error (solmente disveloppamento)",
+    "try_again": "Retentar",
+    "reload_page": "Recargar pagina",
+    "return_to_home_page": "Ir al initio"
+  },
+  "ui": {
+    "auth": {
+      "login": {
+        "forgotPassword": "Contrasigno oblidate?"
+      },
+      "signup": {
+        "displayName": "Nomine monstrate (optional)",
+        "confirmPassword": "Confirmar contrasigno",
+        "prefix": "Ha tu ja un conto? "
+      },
+      "forgotPassword": {
+        "title": "Contrasigno oblidate",
+        "submit": "Inviar ligamine de reinitialisation",
+        "successTitle": "Controla tu e-mail",
+        "successMessage": "Si un conto existe pro ille e-mail, nos inviava un ligamine de reinitialisation."
+      },
+      "resetPassword": {
+        "token": "Token de reinitialisation",
+        "tokenPlaceholder": "Colla le token de tu e-mail"
+      }
+    },
+    "header": {
+      "userMenuAria": "Menu de usator",
+      "emptyUserLabel": "—"
+    },
+    "themeSelector": {
+      "groupAriaLabel": "Thema",
+      "useThemeAriaLabel": "Usar le thema {theme}",
+      "graphite": "Graphite",
+      "graphite-light": "Graphite clar",
+      "dracula": "Dracula"
+    },
+    "passwordStrength": {
+      "hint": "Usa al minus {minLength} characteres e include un mixtura de litteras, numeros e symbolos",
+      "requireLength": "Al minus {count} characteres",
+      "requireMix": "Mixtura de litteras, numeros e symbolos",
+      "tooShort": "Troppo curte",
+      "weak": "Debile",
+      "fair": "Medie",
+      "good": "Bon",
+      "strong": "Forte"
+    },
+    "loadingSpinner": {
+      "ariaLabel": "Cargante"
+    },
+    "modal": {
+      "ariaClose": "Clauder"
+    },
+    "rateLimitModal": {
+      "title": "Troppo tentativas",
+      "bodyWithTime": "Tu pote retentar in {time}.",
+      "bodyFallback": "Tu pote retentar in alcun minutas.",
+      "timeMinutes": "{count, plural, one {# minuta} other {# minutas}}",
+      "timeSeconds": "{count, plural, one {# secunda} other {# secundas}}"
+    },
+    "tableFilterBar": {
+      "placeholder": "Filtrar…",
+      "filterColumnsLabel": "Cercar in columnas",
+      "funnelButtonLabel": "Seliger columnas a cercar"
+    },
+    "table": {
+      "emptyCell": "—"
+    },
+    "tabs": {
+      "navAriaLabel": "Navigation de sectiones"
+    },
+    "formLinks": {
+      "separator": " • "
+    },
+    "validation": {
+      "emailRequired": "Le e-mail es obligatori",
+      "invalidEmail": "Insere un adresse de e-mail valide",
+      "fieldRequired": "{field} es obligatori",
+      "passwordMinLength": "Le contrasigno debe haber al minus {count} characteres",
+      "passwordMaxLength": "Le contrasigno debe haber non plus de {count} characteres"
+    },
+    "pagination": {
+      "previous": "Precedente",
+      "next": "Sequente",
+      "goToPage": "Ir al pagina",
+      "ariaPagination": "Pagination",
+      "ariaFirstPage": "Prime pagina",
+      "ariaPreviousPage": "Pagina precedente",
+      "ariaNextPage": "Pagina sequente",
+      "ariaLastPage": "Ultime pagina",
+      "pagesRangeOf": "Paginas 1 a {max} de 500+",
+      "goToPageModal": {
+        "pageLabel": "Pagina",
+        "submitLabel": "Ir",
+        "closeLabel": "Clauder",
+        "pagesRange": "Paginas 1 a {totalPages}",
+        "pagesRangeSingle": "Paginas 1 a 1",
+        "pageBetween": "Insere un pagina inter 1 e {totalPages}",
+        "placeholder": "1–{max}"
+      }
+    }
+  }
+}

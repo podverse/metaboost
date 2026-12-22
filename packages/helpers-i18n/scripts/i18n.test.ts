@@ -44,16 +44,18 @@ function createFixtureCatalog(options?: {
 function createStatusRepo(): { repoRoot: string; cleanup: () => void } {
   const repoRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'metaboost-i18n-status-'));
   const catalogs = [
-    path.join(repoRoot, 'apps', 'web'),
-    path.join(repoRoot, 'apps', 'management-web'),
-    path.join(repoRoot, 'packages', 'helpers-i18n'),
+    path.join(repoRoot, 'packages', 'i18n-catalog', 'shared'),
+    path.join(repoRoot, 'packages', 'i18n-catalog', 'consumer'),
+    path.join(repoRoot, 'packages', 'i18n-catalog', 'management'),
+    path.join(repoRoot, 'packages', 'i18n-catalog', 'mobile'),
+    path.join(repoRoot, 'packages', 'helpers-i18n', 'i18n'),
   ];
   for (const catalogDir of catalogs) {
-    writeJsonFile(path.join(catalogDir, 'i18n', 'originals', 'en-US.json'), ENGLISH);
-    writeJsonFile(path.join(catalogDir, 'i18n', 'originals', 'es.json'), ENGLISH);
-    writeJsonFile(path.join(catalogDir, 'i18n', 'overrides', 'es.json'), {});
+    writeJsonFile(path.join(catalogDir, 'originals', 'en-US.json'), ENGLISH);
+    writeJsonFile(path.join(catalogDir, 'originals', 'es.json'), ENGLISH);
+    writeJsonFile(path.join(catalogDir, 'overrides', 'es.json'), {});
   }
-  writeJsonFile(path.join(repoRoot, 'apps', 'web', 'i18n', 'overrides', 'es.json'), {
+  writeJsonFile(path.join(repoRoot, 'packages', 'i18n-catalog', 'shared', 'overrides', 'es.json'), {
     media_player: { auto_queue: 'Cola automática' },
   });
   return {
@@ -185,19 +187,19 @@ describe('collectStatus', () => {
 
     expect(english).toEqual({
       locale: 'en-US',
-      totalKeys: 9,
-      humanVerified: 9,
+      totalKeys: 15,
+      humanVerified: 15,
       needsReview: 0,
       verifiedPercent: 100,
     });
     expect(spanish?.humanVerified).toBe(1);
-    expect(spanish?.needsReview).toBe(8);
-    expect(spanish?.totalKeys).toBe(9);
+    expect(spanish?.needsReview).toBe(14);
+    expect(spanish?.totalKeys).toBe(15);
 
-    const spanishWeb = report.components?.find(
-      (row) => row.component === 'web' && row.locale === 'es'
+    const spanishShared = report.components?.find(
+      (row) => row.component === 'shared' && row.locale === 'es'
     );
-    expect(spanishWeb?.humanVerified).toBe(1);
-    expect(spanishWeb?.totalKeys).toBe(3);
+    expect(spanishShared?.humanVerified).toBe(1);
+    expect(spanishShared?.totalKeys).toBe(3);
   });
 });

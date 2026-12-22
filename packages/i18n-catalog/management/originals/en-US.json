@@ -1,0 +1,355 @@
+{
+  "buckets": {
+    "blockedAppsTreeDescription": "Apps are allowed by default when registered. Uncheck to block an app for this bucket and all nested buckets. You can add site-wide blocks on the Global blocked apps page; any site-wide block is listed at the bottom of this section for reference.",
+    "blockedAppsGlobalPageDescription": "Block apps site-wide for this server. Registry-suspended or revoked apps are always blocked and cannot be changed here.",
+    "blockedAppsGlobalBlockedColumn": "Globally blocked",
+    "blockedAppsSiteWideSectionDescription": "These apps are blocked for every bucket on this server. This list is informational; change site-wide policy on the Global blocked apps page.",
+    "addAdminDescription": "Create an invitation link and share it. The recipient can accept to become a bucket admin with the permissions below.",
+    "noAdminsYet": "No bucket admins yet.",
+    "pendingInvitations": "Pending invitations",
+    "inviteLinkCopy": "Copy invite link",
+    "noCustomRolesYet": "No custom roles yet. Create one to assign to admins.",
+    "customRoleLabel": "Custom (no matching role)"
+  },
+  "roles": {
+    "usersFull": "Users Full",
+    "descriptionEverything": "Grants full create, read, update, and delete permissions for admins, users, buckets, messages, and bucket admins.",
+    "descriptionBucketFull": "Grants full create, read, update, and delete permissions for buckets, messages, and bucket admins.",
+    "descriptionUsersFull": "Grants full create, read, update, and delete permissions for users, buckets, messages, and bucket admins. No admin management.",
+    "descriptionReadEverything": "Grants read-only permissions for admins, users, buckets, messages, and bucket admins.",
+    "descriptionBucketRead": "Grants read-only permissions for buckets, messages, and bucket admins."
+  },
+  "common": {
+    "globalBlockedApps": "Global blocked apps",
+    "productsMembership": "Membership billing",
+    "displayName": "Display name",
+    "saveChanges": "Save Changes",
+    "name": "Name",
+    "owner": "Owner",
+    "status": "Status",
+    "passwordRequired": "Password is required",
+    "usernameRequired": "Username is required",
+    "passwordInsecure": "Password must include a mix of letters, numbers, and symbols",
+    "admins": "Admins",
+    "events": "Events",
+    "loadingAdmins": "Loading admins…",
+    "noAdmins": "No admins found.",
+    "loadingEvents": "Loading events…",
+    "noEvents": "No events found.",
+    "eventsTable": {
+      "timestamp": "Timestamp",
+      "actorType": "Actor type",
+      "actor": "Actor",
+      "action": "Action",
+      "target": "Target",
+      "details": "Details"
+    },
+    "eventsSort": {
+      "label": "Sort"
+    },
+    "eventsSortOptions": {
+      "recent": "Recent",
+      "oldest": "Oldest"
+    },
+    "eventsLimit": {
+      "label": "Items per page"
+    },
+    "tableFilter": {
+      "placeholder": "Filter table…",
+      "columnsLabel": "Search in columns",
+      "funnelButtonLabel": "Choose which columns to search"
+    },
+    "termsVersions": "Terms versions",
+    "termsVersionsTable": {
+      "contentHash": "Content hash",
+      "contentHashAutoNote": "Computed on save: SHA-256 hex of the en-US body, a newline, \"---\", a newline, then the es body.",
+      "announcementStartsAt": "Announcement starts",
+      "enforcementStartsAt": "Enforcement starts"
+    },
+    "addTermsVersion": "Add terms version",
+    "viewTermsVersionTitle": "View terms version: {name}",
+    "editTermsVersionTitle": "Edit terms version: {name}",
+    "failedToLoadTermsVersions": "Failed to load terms versions",
+    "noTermsVersions": "No terms versions found.",
+    "termsVersionReadOnlyNotice": "Current and deprecated terms versions are read-only.",
+    "termsVersionStatus": {
+      "draft": "Draft",
+      "upcoming": "Upcoming",
+      "current": "Current",
+      "deprecated": "Deprecated"
+    },
+    "termsVersionActions": {
+      "scheduleUpcoming": "Schedule as upcoming",
+      "promoteToCurrent": "Promote to current",
+      "scheduleFailed": "Failed to schedule terms version",
+      "promoteFailed": "Failed to promote terms version",
+      "immutableStatusHelp": "This terms version cannot be edited because its lifecycle is immutable.",
+      "promoteHelp": "Promoting this upcoming version sets the existing current version to deprecated."
+    },
+    "termsVersionForm": {
+      "versionKey": "Version key",
+      "title": "Title",
+      "contentTextEnUs": "Terms content (en-US)",
+      "contentTextEs": "Terms content (es)",
+      "formattingHint": "Formatting syntax: use a blank line for line breaks and wrap section headers in double asterisks, for example **Section 1: Scope**.",
+      "scheduleDateTimeTimezoneNote": "Announcement and enforcement times use your browser’s local timezone: {timeZoneLong} ({timeZone}). They are stored in UTC on the server.",
+      "scheduleDateTimeTimezoneNoteShort": "Announcement and enforcement times use your browser’s local timezone ({timeZone}). They are stored in UTC on the server.",
+      "announcementStartsAt": "Announcement starts at",
+      "enforcementStartsAt": "Enforcement starts at",
+      "dateTimePlaceholder": "YYYY-MM-DDTHH:mm",
+      "createTermsVersion": "Create terms version",
+      "createFailed": "Failed to create terms version",
+      "updateFailed": "Failed to update terms version",
+      "titleRequired": "Title is required",
+      "versionKeyRequired": "Version key is required",
+      "contentTextEnUsRequired": "Terms content (en-US) is required",
+      "contentTextEsRequired": "Terms content (es) is required",
+      "enforcementStartsAtRequired": "Enforcement starts at is required",
+      "invalidDateTime": "Enter a valid date and time"
+    },
+    "confirmDeleteTermsVersion": {
+      "message": "Deleting terms versions is not supported.",
+      "fallbackName": "this terms version"
+    },
+    "addAdmin": "Add Admin",
+    "addRoleTitle": "Add Role",
+    "viewAdminTitle": "View Admin: {name}",
+    "viewAdminSuperAdminNote": "This is the super admin account. Permissions cannot be changed.",
+    "editAdminTitle": "Edit Admin: {name}",
+    "adminForm": {
+      "loadingRoles": "Loading roles…",
+      "roleSelectLabel": "Role",
+      "passwordEditHint": "Password (leave blank to keep current)",
+      "permissions": "Permissions",
+      "adminsCrud": "Admins CRUD",
+      "usersCrud": "Users CRUD",
+      "bucketsCrud": "Buckets CRUD",
+      "bucketMessagesCrud": "Bucket Messages CRUD",
+      "bucketAdminsCrud": "Bucket Admins CRUD",
+      "billingPricesCrud": "Billing Prices CRUD",
+      "eventVisibility": "Event visibility",
+      "eventVisibilityOwn": "Own events only",
+      "eventVisibilityAllAdmins": "All admin events",
+      "eventVisibilityAll": "All events (including super admin)",
+      "crudCreate": "Create",
+      "crudRead": "Read",
+      "crudUpdate": "Update",
+      "crudDelete": "Delete",
+      "createAdmin": "Create Admin",
+      "createFailed": "Failed to create admin",
+      "updateFailed": "Failed to update admin",
+      "displayNameRequired": "Display name is required",
+      "usernameInvalid": "Username must be 1–50 characters"
+    },
+    "confirmDeleteAdmin": {
+      "message": "Are you sure you want to delete {name}? This cannot be undone.",
+      "fallbackName": "this admin"
+    },
+    "users": "Users",
+    "loadingBuckets": "Loading buckets…",
+    "noBuckets": "No buckets found.",
+    "failedToLoadBuckets": "Failed to load buckets",
+    "bucketsTable": {
+      "isPublic": "Public"
+    },
+    "addBucket": "Add Bucket",
+    "confirmDeleteBucket": {
+      "message": "Are you sure you want to delete {name}? All messages in this bucket will also be deleted. This cannot be undone.",
+      "fallbackName": "this bucket"
+    },
+    "bucketDetail": {
+      "isPublic": "Public",
+      "publicYes": "Yes",
+      "publicNo": "No",
+      "publicPage": "Public page",
+      "editBucket": "Edit bucket",
+      "lastMessage": "Last Message",
+      "created": "Created",
+      "addBucket": "Add bucket",
+      "noBucketsYet": "No buckets yet.",
+      "valueDetails": {
+        "heading": "Value details"
+      },
+      "messageMeta": {
+        "amount": "Amount",
+        "currency": "Currency",
+        "amountUnit": "Amount unit",
+        "appName": "App name",
+        "senderGuid": "Sender GUID",
+        "bitcoin": "Bitcoin",
+        "satoshis": "satoshis"
+      }
+    },
+    "bucketForm": {
+      "nameRequired": "Name is required",
+      "ownerRequired": "Owner is required",
+      "noUsersAvailable": "No users available. Create a user first.",
+      "messageBodyMaxLengthInvalid": "Enter a whole number between 140 and 2500",
+      "publicBoostDisplayMinimumMinorInvalid": "Enter a whole number between 0 and 2147483647",
+      "isPublic": "Public",
+      "publicTooltip": "Public buckets: all messages visible to everyone. Non-public: only the owner and bucket admins can see messages.",
+      "messageBodyMaxLength": "Message body max length",
+      "messageBodyMaxLengthPlaceholder": "140 to 2500",
+      "baselineCurrencyLabel": "Baseline currency",
+      "publicBoostDisplayMinimumMinor": "Public message list floor ({currency} {unit})",
+      "publicBoostDisplayMinimumMinorPlaceholder": "0 to 2147483647",
+      "publicBoostDisplayMinimumMinorHelp": "Hide boost messages in public lists when their stored value snapshot is below this amount in the root currency (0 shows all). Optional URL minimumAmountMinor uses max with this value.",
+      "currencyMinorUnits": {
+        "cents": "cents",
+        "satoshis": "satoshis",
+        "pence": "pence",
+        "yen": "yen",
+        "rappen": "rappen",
+        "ore": "ore",
+        "paise": "paise",
+        "centavos": "centavos",
+        "won": "won"
+      },
+      "derivedBucketNameNotice": "Name is derived from RSS metadata for channel and item buckets.",
+      "applySettingsScopePrompt": "Apply these setting changes only to this bucket, or to all sub-buckets too?",
+      "applySettingsScopeThisBucketOnly": "This bucket only",
+      "applySettingsScopeAllSubBuckets": "Apply to all sub-buckets",
+      "createBucket": "Create Bucket",
+      "createFailed": "Failed to create bucket",
+      "updateFailed": "Failed to update bucket"
+    },
+    "editBucketTitle": "Edit Bucket: {name}",
+    "bucketMessages": {
+      "addMessage": "Add message",
+      "body": "Message body",
+      "isPublic": "Public",
+      "createMessage": "Create message",
+      "senderNameRequired": "Sender name is required",
+      "bodyRequired": "Message body is required",
+      "createFailed": "Failed to create message",
+      "deleteFailed": "Failed to delete message"
+    },
+    "loadingUsers": "Loading users…",
+    "noUsers": "No users found.",
+    "failedToLoadUsers": "Failed to load users",
+    "usersTable": {
+      "visibilityYes": "Yes",
+      "visibilityNo": "No"
+    },
+    "addUser": "Add User",
+    "viewUserTitle": "View User: {name}",
+    "editUserTitle": "Edit User: {name}",
+    "userForm": {
+      "displayNameOptional": "Display name (optional)",
+      "createUser": "Create User",
+      "createFailed": "Failed to create user",
+      "updateFailed": "Failed to update user",
+      "changePasswordFailed": "Failed to change password",
+      "createUserWith": "Create user with",
+      "createModeEmailPassword": "Email and password",
+      "createModeUsernameOnly": "Username only (set-password link)",
+      "emailOptional": "Email (optional)",
+      "usernameOptional": "Username (optional)",
+      "emailOrUsernameRequired": "Enter at least one: email or username",
+      "emailOrUsernameHint": "At least one of email or username is required.",
+      "passwordOptional": "Password (optional)",
+      "passwordInviteHint": "If you leave password blank, the user receives an invitation link you can share so they can set their password.",
+      "initialBucketAdmins": "Add as admin to buckets (optional)",
+      "setPasswordLinkLabel": "Invitation link (share with user)",
+      "copyLink": "Copy link",
+      "linkCopied": "Link copied",
+      "backToList": "Back to users",
+      "userCreatedWithLink": "User created. Share the invitation link with them.",
+      "membershipTierLabel": "Membership status",
+      "membershipTierTrial": "Trial",
+      "membershipTierPremium": "Premium",
+      "membershipTierTrialHelp": "Trial defaults users to untrusted with tighter limits until they are upgraded.",
+      "membershipTierPremiumHelp": "Premium defaults users to trusted with broader access and membership handling.",
+      "membershipStatusMembership": "Membership",
+      "membershipStatusLabel": "Status shown to user",
+      "membershipTrialLimitations": "Trial has reduced feature access until the account is upgraded.",
+      "premiumBillingCadenceLabel": "Premium billing cadence",
+      "premiumBillingCadenceMonthly": "Monthly",
+      "premiumBillingCadenceAnnual": "Annual",
+      "premiumBillingCadenceHint": "Used with Premium to suggest membership end date (+1 month vs +12 months from today).",
+      "membershipExpiresAtLabel": "Membership expires at",
+      "autoRenewLabel": "Auto renew",
+      "trustTierLabel": "Trust tier",
+      "trustTierUntrusted": "Untrusted",
+      "trustTierTrusted": "Trusted"
+    },
+    "confirmDeleteUser": {
+      "message": "Are you sure you want to delete {name}? This cannot be undone.",
+      "fallbackName": "this user"
+    }
+  },
+  "dashboard": {
+    "links": {
+      "admins": {
+        "description": "Manage management admins and permissions."
+      },
+      "globalBlockedApps": {
+        "description": "Review and manage globally blocked app IDs."
+      },
+      "events": {
+        "description": "Review management activity and event logs."
+      },
+      "termsVersions": {
+        "description": "Manage published terms and version history."
+      },
+      "users": {
+        "description": "Browse users and inspect account details."
+      },
+      "buckets": {
+        "description": "Manage buckets, admins, roles, and messages."
+      },
+      "productsMembership": {
+        "description": "Review membership defaults, price windows, scheduled changes, and audit history."
+      }
+    }
+  },
+  "billingGovernance": {
+    "resolvedMembership": "Resolved membership pricing",
+    "freeTrialSeconds": "Free trial duration (seconds)",
+    "premiumMonthly": "Premium monthly (list currency)",
+    "premiumAnnual": "Premium annual (list currency)",
+    "priceWindows": "Price windows",
+    "auditLog": "Price change audit",
+    "columnCurrency": "Currency",
+    "columnCadence": "Cadence",
+    "columnAmount": "Amount",
+    "columnEffectiveFrom": "Effective from",
+    "columnEffectiveTo": "Effective to",
+    "columnSource": "Source",
+    "columnWhen": "When",
+    "columnReason": "Reason",
+    "columnActor": "Actor",
+    "statusActive": "Active",
+    "statusScheduled": "Scheduled",
+    "statusHistorical": "Historical",
+    "scheduleHeading": "Schedule or apply a price change",
+    "currencyCode": "Currency code",
+    "billingCadence": "Billing cadence",
+    "amountDollars": "Amount (major units)",
+    "effectiveFrom": "Effective from (local)",
+    "changeReasonOptional": "Reason (optional)",
+    "scheduleSubmit": "Schedule change",
+    "deprecate": "Close window now",
+    "deprecateReasonOptional": "Deprecation reason (optional)",
+    "loadError": "Failed to load billing data.",
+    "validationAmount": "Enter a valid non-negative amount.",
+    "validationEffective": "Choose an effective date and time.",
+    "scheduleSuccess": "Price change recorded.",
+    "deprecateSuccess": "Price window closed.",
+    "unknownCurrency": "—"
+  },
+  "profile": {
+    "profileInformation": "Info"
+  },
+  "errors": {
+    "failedToLoadAdmins": "Failed to load admins",
+    "failedToLoadEvents": "Failed to load events"
+  },
+  "ui": {
+    "auth": {
+      "login": {
+        "placeholderUsername": "username"
+      }
+    }
+  }
+}
