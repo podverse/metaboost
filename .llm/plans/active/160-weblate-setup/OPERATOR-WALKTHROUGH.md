@@ -1,14 +1,14 @@
 # Operator walkthrough: MetaBoost Hosted Weblate setup (#160) — deferred
 
-**Do not follow this file until** [../160-i18n-process-parity/](../160-i18n-process-parity/) is on `develop`. The current goal is catalog process parity. Hosted Weblate comes later.
+**Do not follow this file until** [../160-i18n-process-parity/](../160-i18n-process-parity/) is on `develop`. Catalog process parity comes first. Hosted Weblate comes after that.
 
 Issue: [#160](https://github.com/podverse/metaboost/issues/160)
 
-MetaBoost has never had Weblate, so there is no legacy freeze or retirement step.
+MetaBoost has never had Weblate, so there is no legacy freeze or retirement step. MetaBoost gets its own Libre workspace. Do not add it to the Podverse workspace or project.
 
-## New Grok Build window
+## This window
 
-Open a **new** Grok Build window. Add **only** this folder:
+Stay in this Cursor window. Use the MetaBoost checkout:
 
 `/Users/mitcheldowney/repos/pv/metaboost`
 
@@ -59,11 +59,11 @@ Review and merge. Pull `develop`. Then do the operator steps below.
 
 ---
 
-## Operator only — Token and GitHub
+## Operator only — Libre workspace, token, and GitHub
 
-Follow [02-operator-token-and-github.md](02-operator-token-and-github.md). Store `WEBLATE_API_TOKEN` with the repo secret script. Do not paste the token.
+Follow [02-operator-token-and-github.md](02-operator-token-and-github.md). Request a new Libre workspace for MetaBoost. Store `WEBLATE_API_TOKEN` with the repo secret script. Do not paste the token. Do not add MetaBoost to the Podverse workspace.
 
-When GitHub access and the secret are ready, start the runner again.
+When the new workspace UUID, GitHub access, and the secret are ready, start the runner again.
 
 ---
 
@@ -76,7 +76,7 @@ npm run i18n:weblate:configure -- --dry-run
 npm run i18n:weblate:configure
 ```
 
-The live command prompts for the Weblate API token with hidden input. Confirm project `metaboost` and components `web`, `management-web`, and `helpers-i18n`. Then tell the agent configure is done.
+The live command prompts for the Weblate API token with hidden input. If it asks for a workspace UUID, paste the MetaBoost Libre workspace UUID, not the Podverse workspace UUID. Confirm project `metaboost` and components `web`, `management-web`, and `helpers-i18n`. Confirm the Podverse project is unchanged. Then tell the agent configure is done.
 
 ---
 
@@ -93,6 +93,7 @@ Then check Weblate yourself:
 
 - Draft strings are yellow **Needs editing** in all 3 components.
 - Weblate did not open a pull request for yellow drafts.
+- The Podverse project still has only Podverse components.
 
 Smoke-test one human edit:
 

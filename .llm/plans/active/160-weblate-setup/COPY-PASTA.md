@@ -30,15 +30,15 @@ After each paused group:
 ```
 Read and execute .llm/plans/active/160-weblate-setup/01-weblate-scripts.md
 ```
-**Operator step after Group 1:** merge the PR 1 pull request into `develop`, pull `develop`. Then do the operator token and GitHub steps. Do not start configure until those are done.
+**Operator step after Group 1:** merge the PR 1 pull request into `develop`, pull `develop`. Then do the operator Libre workspace, token, and GitHub steps. Do not start configure until those are done.
 
-## Operator token and GitHub
+## Operator Libre workspace, token, and GitHub
 
 **Runner:** pause
 
-This heading has no agent prompt. Follow `.llm/plans/active/160-weblate-setup/02-operator-token-and-github.md`. Do not put the token in chat or in a pasted command.
+This heading has no agent prompt. Follow `.llm/plans/active/160-weblate-setup/02-operator-token-and-github.md`. Request a new Libre workspace for MetaBoost. Do not add MetaBoost to the Podverse workspace. Do not put the token in chat or in a pasted command.
 
-When GitHub access and the secret are ready, hand control back and start the runner again.
+When the new workspace UUID, GitHub access, and the secret are ready, hand control back and start the runner again.
 
 ## Operator configure Weblate
 
@@ -51,7 +51,7 @@ When GitHub access and the secret are ready, hand control back and start the run
 ```
 Read and execute .llm/plans/active/160-weblate-setup/03-configure-weblate-api.md
 ```
-**Operator step:** run `npm run i18n:weblate:configure -- --dry-run`, then `npm run i18n:weblate:configure`. The live command prompts for the token. After configure finishes, tell the agent it is done.
+**Operator step:** run `npm run i18n:weblate:configure -- --dry-run`, then `npm run i18n:weblate:configure`. The live command prompts for the token. If it asks for a workspace UUID, paste the MetaBoost Libre workspace UUID. After configure finishes, tell the agent it is done.
 
 ## Operator seed Weblate
 

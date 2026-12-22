@@ -46,4 +46,4 @@ Spanish override files currently contain only empty strings: web 566, management
 
 ## Later set
 
-[../160-weblate-setup/](../160-weblate-setup/) adds the Weblate scripts, then the operator creates the Hosted Weblate project, configures it, and seeds drafts. Do not start that set until this process set is on `develop`.
+[../160-weblate-setup/](../160-weblate-setup/) adds the Weblate scripts, then the operator requests a separate Libre workspace, creates the Hosted Weblate project `metaboost`, configures it, and seeds drafts. Do not start that set until this process set is on `develop`. Do not add MetaBoost to the Podverse Weblate workspace.
