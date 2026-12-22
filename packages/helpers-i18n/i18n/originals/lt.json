@@ -1,0 +1,19 @@
+{
+  "password": {
+    "required": "Slaptažodis privalomas",
+    "minLength": "Slaptažodis turi būti bent {min} simbolių",
+    "maxLength": "Slaptažodis negali būti ilgesnis kaip {max} simbolių",
+    "requirements": "Naudokite bent 8 simbolius ir derinkite raides, skaičius bei simbolius"
+  },
+  "email": {
+    "verifySubject": "Patvirtinkite el. paštą — {brand}",
+    "verifyText": "Patvirtinate paskyrą {brand}. Atidarykite šią nuorodą: {link}",
+    "verifyHtml": "<p>Patvirtinate paskyrą <strong>{brand}</strong>.</p><p>Prašome <a href=\"{link}\">patvirtinti el. paštą</a>.</p>",
+    "resetSubject": "Atkurkite slaptažodį — {brand}",
+    "resetText": "Paprašėte atkurti {brand} slaptažodį. Atidarykite šią nuorodą: {link}",
+    "resetHtml": "<p>Paprašėte atkurti <strong>{brand}</strong> slaptažodį.</p><p><a href=\"{link}\">Atkurti slaptažodį</a>.</p>",
+    "confirmEmailChangeSubject": "Patvirtinkite naują el. paštą — {brand}",
+    "confirmEmailChangeText": "Patvirtinkite naują {brand} el. pašto adresą atidarę šią nuorodą: {link}",
+    "confirmEmailChangeHtml": "<p>Patvirtinkite naują <strong>{brand}</strong> el. paštą.</p><p><a href=\"{link}\">Patvirtinti naują el. paštą</a>.</p>"
+  }
+}

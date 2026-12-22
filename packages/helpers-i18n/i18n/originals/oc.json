@@ -1,0 +1,19 @@
+{
+  "password": {
+    "required": "Lo senhal es obligatòri",
+    "minLength": "Lo senhal deu aver almens {min} caractèrs",
+    "maxLength": "Lo senhal deu pas despassar {max} caractèrs",
+    "requirements": "Utilizatz almens 8 caractèrs e mesclatz letras, chifras e simbòls"
+  },
+  "email": {
+    "verifySubject": "Verificatz vòstre corrièl — {brand}",
+    "verifyText": "Verificatz un compte amb {brand}. Dobritz aqueste ligam : {link}",
+    "verifyHtml": "<p>Verificatz un compte amb <strong>{brand}</strong>.</p><p>Mercés de <a href=\"{link}\">verificar vòstre corrièl</a>.</p>",
+    "resetSubject": "Reïnicializatz vòstre senhal — {brand}",
+    "resetText": "Avètz demandat de reïnicializar lo senhal per {brand}. Dobritz aqueste ligam : {link}",
+    "resetHtml": "<p>Avètz demandat de reïnicializar lo senhal per <strong>{brand}</strong>.</p><p><a href=\"{link}\">Reïnicializatz vòstre senhal</a>.</p>",
+    "confirmEmailChangeSubject": "Confirmatz vòstre corrièl nòu — {brand}",
+    "confirmEmailChangeText": "Confirmatz vòstra nòva adreça de corrièl per {brand} en dobrissent aqueste ligam : {link}",
+    "confirmEmailChangeHtml": "<p>Confirmatz vòstre corrièl nòu per <strong>{brand}</strong>.</p><p><a href=\"{link}\">Confirmatz vòstre corrièl nòu</a>.</p>"
+  }
+}

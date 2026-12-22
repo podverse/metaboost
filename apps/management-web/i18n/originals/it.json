@@ -1,0 +1,575 @@
+{
+  "buckets": {
+    "publicLabel": "Pubblico",
+    "privateLabel": "Privato",
+    "messageMenuAriaLabel": "Apri il menu delle azioni del messaggio",
+    "messageDetails": {
+      "show": "Mostra dettagli",
+      "hide": "Nascondi dettagli"
+    },
+    "blockSender": "Blocca mittente",
+    "anonymous": "Anonimo",
+    "noMessagesYet": "Nessun messaggio ancora.",
+    "messages": "Messaggi",
+    "general": "Generale",
+    "currency": "Valuta",
+    "roles": "Ruoli",
+    "blockedAppsTab": "App bloccate",
+    "blockedAppsTreeDescription": "Le app sono consentite per impostazione predefinita quando sono registrate. Deseleziona per bloccare un'app per questo bucket e tutti i bucket annidati. Puoi aggiungere blocchi a livello di sito nella pagina App bloccate globalmente; qualsiasi blocco a livello di sito è elencato in fondo a questa sezione come riferimento.",
+    "blockedAppsGlobalPageDescription": "Blocca le app a livello di sito per questo server. Le app sospese o revocate nel registro sono sempre bloccate e non possono essere modificate qui.",
+    "blockedAppsEmpty": "Nessuna app del registro trovata.",
+    "blockedAppsNameColumn": "App",
+    "blockedAppsStatusColumn": "Stato del registro",
+    "blockedAppsAllowedColumn": "Consentita",
+    "blockedAppsGlobalBlockedColumn": "Bloccata globalmente",
+    "blockedAppsGlobalBlockedLabel": "Bloccata a livello di sito",
+    "blockedAppsGlobalDisabledTooltip": "Questa app è bloccata ovunque su questo server.",
+    "blockedAppsRegistryDisabledTooltip": "Questa app è sospesa o revocata nel registro delle app ed è bloccata ovunque su questo server.",
+    "blockedAppsControllableAllSiteWide": "Ogni app del registro è bloccata a livello di sito. Puoi consultare l'elenco in App bloccate a livello di sito. Le regole di consenso per bucket non si applicano finché un blocco a livello di sito non viene rimosso.",
+    "blockedAppsSiteWidePolicyColumn": "Politica del server",
+    "blockedAppsSiteWideSectionDescription": "Queste app sono bloccate per ogni bucket su questo server. Questo elenco è informativo; modifica la politica a livello di sito nella pagina App bloccate globalmente.",
+    "blockedAppsSiteWideSectionSummary": "App bloccate a livello di sito ({count})",
+    "blockedAppsSiteWideTableAria": "App bloccate a livello di sito dagli amministratori del server",
+    "addAdminDescription": "Crea un link di invito e condividilo. Il destinatario può accettare per diventare amministratore del bucket con i permessi seguenti.",
+    "adminPermissionsLabel": "Permessi amministratore",
+    "bucketPermissions": "Permessi bucket",
+    "bucketPermissionsInfo": "I permessi del bucket si applicano a questo bucket e ai bucket annidati.",
+    "bucketMessagesPermissions": "Permessi messaggi",
+    "crudCreate": "Crea",
+    "crudRead": "Leggi",
+    "crudUpdate": "Aggiorna",
+    "crudDelete": "Elimina",
+    "noAdminsYet": "Nessun amministratore del bucket ancora.",
+    "pendingInvitations": "Inviti in sospeso",
+    "invitationLink": "Link di invito",
+    "expires": "Scade",
+    "inviteLinkCopy": "Copia link di invito",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "editAdminTitle": "Modifica amministratore",
+    "cannotEditBucketOwnerAdmin": "Non puoi modificare le impostazioni di amministratore del proprietario di un bucket.",
+    "createRole": "Crea ruolo",
+    "editRole": "Modifica ruolo",
+    "roleName": "Nome del ruolo",
+    "deleteConfirmRole": "Eliminare questo ruolo?",
+    "noCustomRolesYet": "Nessun ruolo personalizzato ancora. Creane uno da assegnare agli amministratori.",
+    "customRoleLabel": "Personalizzato (nessun ruolo corrispondente)",
+    "predefinedRoles": "Ruoli predefiniti",
+    "customRoles": "Ruoli personalizzati",
+    "customRole": "Ruolo personalizzato"
+  },
+  "roles": {
+    "adminFull": "Amministratore completo",
+    "adminRead": "Amministratore in lettura",
+    "bucketFull": "Bucket completo",
+    "bucketRead": "Bucket in lettura",
+    "everything": "Tutto",
+    "usersFull": "Utenti completo",
+    "readEverything": "Leggi tutto",
+    "descriptionEverything": "Concede i permessi completi di creazione, lettura, aggiornamento ed eliminazione per amministratori, utenti, bucket, messaggi e amministratori di bucket.",
+    "descriptionBucketFull": "Concede i permessi completi di creazione, lettura, aggiornamento ed eliminazione per bucket, messaggi e amministratori di bucket.",
+    "descriptionUsersFull": "Concede i permessi completi di creazione, lettura, aggiornamento ed eliminazione per utenti, bucket, messaggi e amministratori di bucket. Nessuna gestione degli amministratori.",
+    "descriptionReadEverything": "Concede permessi di sola lettura per amministratori, utenti, bucket, messaggi e amministratori di bucket.",
+    "descriptionBucketRead": "Concede permessi di sola lettura per bucket, messaggi e amministratori di bucket.",
+    "descriptionCustomRole": "Usa un ruolo personalizzato quando ti servono permessi che non corrispondono a un'opzione predefinita."
+  },
+  "common": {
+    "loading": "Caricamento…",
+    "globalBlockedApps": "App bloccate globalmente",
+    "productsMembership": "Fatturazione dell'abbonamento",
+    "dashboard": "Pannello",
+    "profile": "Profilo",
+    "settings": "Impostazioni",
+    "logout": "Esci",
+    "logIn": "Accedi",
+    "signUp": "Registrati",
+    "backToLogin": "Torna all'accesso",
+    "cancel": "Annulla",
+    "delete": "Elimina",
+    "view": "Visualizza",
+    "actions": "Azioni",
+    "save": "Salva",
+    "email": "Email",
+    "password": "Password",
+    "username": "Nome utente",
+    "displayName": "Nome visualizzato",
+    "changePassword": "Cambia password",
+    "resetPassword": "Reimposta password",
+    "newPassword": "Nuova password",
+    "confirmNewPassword": "Conferma nuova password",
+    "placeholderEmail": "tu@esempio.com",
+    "placeholderPassword": "••••••••",
+    "placeholderDisplayName": "Il tuo nome",
+    "saveChanges": "Salva modifiche",
+    "name": "Nome",
+    "owner": "Proprietario",
+    "status": "Stato",
+    "passwordRequired": "La password è obbligatoria",
+    "usernameRequired": "Il nome utente è obbligatorio",
+    "passwordInsecure": "La password deve includere un mix di lettere, numeri e simboli",
+    "admins": "Amministratori",
+    "edit": "Modifica",
+    "events": "Eventi",
+    "loadingAdmins": "Caricamento amministratori…",
+    "noAdmins": "Nessun amministratore trovato.",
+    "loadingEvents": "Caricamento eventi…",
+    "noEvents": "Nessun evento trovato.",
+    "eventsTable": {
+      "timestamp": "Data e ora",
+      "actorType": "Tipo di attore",
+      "actor": "Attore",
+      "action": "Azione",
+      "target": "Destinazione",
+      "details": "Dettagli"
+    },
+    "eventsSort": {
+      "label": "Ordina"
+    },
+    "eventsSortOptions": {
+      "recent": "Recenti",
+      "oldest": "Più vecchi"
+    },
+    "eventsLimit": {
+      "label": "Elementi per pagina"
+    },
+    "tableFilter": {
+      "placeholder": "Filtra tabella…",
+      "columnsLabel": "Cerca nelle colonne",
+      "funnelButtonLabel": "Scegli le colonne in cui cercare"
+    },
+    "termsVersions": "Versioni dei termini",
+    "termsVersionsTable": {
+      "contentHash": "Hash del contenuto",
+      "contentHashAutoNote": "Calcolato al salvataggio: esadecimale SHA-256 del testo en-US, un a capo, \"---\", un a capo, poi il testo es.",
+      "announcementStartsAt": "Inizio annuncio",
+      "enforcementStartsAt": "Inizio applicazione"
+    },
+    "addTermsVersion": "Aggiungi versione dei termini",
+    "viewTermsVersionTitle": "Visualizza versione dei termini: {name}",
+    "editTermsVersionTitle": "Modifica versione dei termini: {name}",
+    "failedToLoadTermsVersions": "Impossibile caricare le versioni dei termini",
+    "noTermsVersions": "Nessuna versione dei termini trovata.",
+    "termsVersionReadOnlyNotice": "Le versioni dei termini attuali e deprecate sono in sola lettura.",
+    "termsVersionStatus": {
+      "draft": "Bozza",
+      "upcoming": "In arrivo",
+      "current": "Attuale",
+      "deprecated": "Deprecata"
+    },
+    "termsVersionActions": {
+      "scheduleUpcoming": "Pianifica come in arrivo",
+      "promoteToCurrent": "Promuovi ad attuale",
+      "scheduleFailed": "Impossibile pianificare la versione dei termini",
+      "promoteFailed": "Impossibile promuovere la versione dei termini",
+      "immutableStatusHelp": "Questa versione dei termini non può essere modificata perché il suo ciclo di vita è immutabile.",
+      "promoteHelp": "Promuovere questa versione in arrivo imposta la versione attuale esistente come deprecata."
+    },
+    "termsVersionForm": {
+      "versionKey": "Chiave di versione",
+      "title": "Titolo",
+      "contentTextEnUs": "Contenuto dei termini (en-US)",
+      "contentTextEs": "Contenuto dei termini (es)",
+      "formattingHint": "Sintassi di formattazione: usa una riga vuota per gli a capo e racchiudi i titoli di sezione tra doppi asterischi, ad esempio **Sezione 1: Ambito**.",
+      "scheduleDateTimeTimezoneNote": "Gli orari di annuncio e applicazione usano il fuso orario locale del browser: {timeZoneLong} ({timeZone}). Sono memorizzati in UTC sul server.",
+      "scheduleDateTimeTimezoneNoteShort": "Gli orari di annuncio e applicazione usano il fuso orario locale del browser ({timeZone}). Sono memorizzati in UTC sul server.",
+      "announcementStartsAt": "L'annuncio inizia alle",
+      "enforcementStartsAt": "L'applicazione inizia alle",
+      "dateTimePlaceholder": "AAAA-MM-GGTHH:mm",
+      "createTermsVersion": "Crea versione dei termini",
+      "createFailed": "Impossibile creare la versione dei termini",
+      "updateFailed": "Impossibile aggiornare la versione dei termini",
+      "titleRequired": "Il titolo è obbligatorio",
+      "versionKeyRequired": "La chiave di versione è obbligatoria",
+      "contentTextEnUsRequired": "Il contenuto dei termini (en-US) è obbligatorio",
+      "contentTextEsRequired": "Il contenuto dei termini (es) è obbligatorio",
+      "enforcementStartsAtRequired": "L'inizio dell'applicazione è obbligatorio",
+      "invalidDateTime": "Inserisci una data e un'ora valide"
+    },
+    "confirmDeleteTermsVersion": {
+      "message": "L'eliminazione delle versioni dei termini non è supportata.",
+      "fallbackName": "questa versione dei termini"
+    },
+    "addAdmin": "Aggiungi amministratore",
+    "addRoleTitle": "Aggiungi ruolo",
+    "viewAdminTitle": "Visualizza amministratore: {name}",
+    "viewAdminSuperAdminNote": "Questo è l'account super amministratore. I permessi non possono essere modificati.",
+    "editAdminTitle": "Modifica amministratore: {name}",
+    "adminForm": {
+      "loadingRoles": "Caricamento ruoli…",
+      "roleSelectLabel": "Ruolo",
+      "passwordEditHint": "Password (lascia vuoto per mantenere quella attuale)",
+      "permissions": "Permessi",
+      "adminsCrud": "CRUD amministratori",
+      "usersCrud": "CRUD utenti",
+      "bucketsCrud": "CRUD bucket",
+      "bucketMessagesCrud": "CRUD messaggi bucket",
+      "bucketAdminsCrud": "CRUD amministratori bucket",
+      "billingPricesCrud": "CRUD prezzi di fatturazione",
+      "eventVisibility": "Visibilità eventi",
+      "eventVisibilityOwn": "Solo i propri eventi",
+      "eventVisibilityAllAdmins": "Tutti gli eventi degli amministratori",
+      "eventVisibilityAll": "Tutti gli eventi (incluso il super amministratore)",
+      "crudCreate": "Crea",
+      "crudRead": "Leggi",
+      "crudUpdate": "Aggiorna",
+      "crudDelete": "Elimina",
+      "createAdmin": "Crea amministratore",
+      "createFailed": "Impossibile creare l'amministratore",
+      "updateFailed": "Impossibile aggiornare l'amministratore",
+      "displayNameRequired": "Il nome visualizzato è obbligatorio",
+      "usernameInvalid": "Il nome utente deve contenere da 1 a 50 caratteri"
+    },
+    "confirmDeleteAdmin": {
+      "message": "Vuoi davvero eliminare {name}? Questa azione è irreversibile.",
+      "fallbackName": "questo amministratore"
+    },
+    "users": "Utenti",
+    "buckets": "Bucket",
+    "loadingBuckets": "Caricamento bucket…",
+    "noBuckets": "Nessun bucket trovato.",
+    "failedToLoadBuckets": "Impossibile caricare i bucket",
+    "bucketsTable": {
+      "isPublic": "Pubblico"
+    },
+    "addBucket": "Aggiungi bucket",
+    "confirmDeleteBucket": {
+      "message": "Vuoi davvero eliminare {name}? Verranno eliminati anche tutti i messaggi di questo bucket. Questa azione è irreversibile.",
+      "fallbackName": "questo bucket"
+    },
+    "bucketDetail": {
+      "isPublic": "Pubblico",
+      "publicYes": "Sì",
+      "publicNo": "No",
+      "publicPage": "Pagina pubblica",
+      "editBucket": "Modifica bucket",
+      "lastMessage": "Ultimo messaggio",
+      "created": "Creato",
+      "addBucket": "Aggiungi bucket",
+      "noBucketsYet": "Nessun bucket ancora.",
+      "valueDetails": {
+        "heading": "Dettagli del valore"
+      },
+      "messageMeta": {
+        "amount": "Importo",
+        "currency": "Valuta",
+        "amountUnit": "Unità dell'importo",
+        "appName": "Nome dell'app",
+        "senderGuid": "GUID del mittente",
+        "bitcoin": "Bitcoin",
+        "satoshis": "satoshi"
+      }
+    },
+    "bucketForm": {
+      "nameRequired": "Il nome è obbligatorio",
+      "ownerRequired": "Il proprietario è obbligatorio",
+      "noUsersAvailable": "Nessun utente disponibile. Crea prima un utente.",
+      "messageBodyMaxLengthInvalid": "Inserisci un numero intero tra 140 e 2500",
+      "publicBoostDisplayMinimumMinorInvalid": "Inserisci un numero intero tra 0 e 2147483647",
+      "isPublic": "Pubblico",
+      "publicTooltip": "Bucket pubblici: tutti i messaggi sono visibili a tutti. Non pubblici: solo il proprietario e gli amministratori del bucket possono vedere i messaggi.",
+      "messageBodyMaxLength": "Lunghezza massima del corpo del messaggio",
+      "messageBodyMaxLengthPlaceholder": "140 a 2500",
+      "baselineCurrencyLabel": "Valuta di riferimento",
+      "publicBoostDisplayMinimumMinor": "Soglia dell'elenco pubblico dei messaggi ({currency} {unit})",
+      "publicBoostDisplayMinimumMinorPlaceholder": "0 a 2147483647",
+      "publicBoostDisplayMinimumMinorHelp": "Nasconde i messaggi boost negli elenchi pubblici quando l'istantanea di valore salvata è inferiore a questo importo nella valuta radice (0 mostra tutti). Il parametro URL facoltativo minimumAmountMinor usa il massimo con questo valore.",
+      "currencyMinorUnits": {
+        "cents": "centesimi",
+        "satoshis": "satoshi",
+        "pence": "pence",
+        "yen": "yen",
+        "rappen": "rappen",
+        "ore": "øre",
+        "paise": "paise",
+        "centavos": "centavos",
+        "won": "won"
+      },
+      "derivedBucketNameNotice": "Il nome è derivato dai metadati RSS per i bucket di canale ed elemento.",
+      "applySettingsScopePrompt": "Applicare queste modifiche di impostazione solo a questo bucket, o anche a tutti i sotto-bucket?",
+      "applySettingsScopeThisBucketOnly": "Solo questo bucket",
+      "applySettingsScopeAllSubBuckets": "Applica a tutti i sotto-bucket",
+      "createBucket": "Crea bucket",
+      "createFailed": "Impossibile creare il bucket",
+      "updateFailed": "Impossibile aggiornare il bucket"
+    },
+    "editBucketTitle": "Modifica bucket: {name}",
+    "bucketMessages": {
+      "addMessage": "Aggiungi messaggio",
+      "body": "Corpo del messaggio",
+      "isPublic": "Pubblico",
+      "createMessage": "Crea messaggio",
+      "senderNameRequired": "Il nome del mittente è obbligatorio",
+      "bodyRequired": "Il corpo del messaggio è obbligatorio",
+      "createFailed": "Impossibile creare il messaggio",
+      "deleteFailed": "Impossibile eliminare il messaggio"
+    },
+    "loadingUsers": "Caricamento utenti…",
+    "noUsers": "Nessun utente trovato.",
+    "failedToLoadUsers": "Impossibile caricare gli utenti",
+    "usersTable": {
+      "visibilityYes": "Sì",
+      "visibilityNo": "No"
+    },
+    "addUser": "Aggiungi utente",
+    "viewUserTitle": "Visualizza utente: {name}",
+    "editUserTitle": "Modifica utente: {name}",
+    "userForm": {
+      "displayNameOptional": "Nome visualizzato (facoltativo)",
+      "createUser": "Crea utente",
+      "createFailed": "Impossibile creare l'utente",
+      "updateFailed": "Impossibile aggiornare l'utente",
+      "changePasswordFailed": "Impossibile cambiare la password",
+      "createUserWith": "Crea utente con",
+      "createModeEmailPassword": "Email e password",
+      "createModeUsernameOnly": "Solo nome utente (link per impostare la password)",
+      "emailOptional": "Email (facoltativa)",
+      "usernameOptional": "Nome utente (facoltativo)",
+      "emailOrUsernameRequired": "Inserisci almeno uno: email o nome utente",
+      "emailOrUsernameHint": "È obbligatorio indicare almeno email o nome utente.",
+      "passwordOptional": "Password (facoltativa)",
+      "passwordInviteHint": "Se lasci la password vuota, l'utente riceve un link di invito che puoi condividere così può impostare la password.",
+      "initialBucketAdmins": "Aggiungi come amministratore ai bucket (facoltativo)",
+      "setPasswordLinkLabel": "Link di invito (da condividere con l'utente)",
+      "copyLink": "Copia link",
+      "linkCopied": "Link copiato",
+      "backToList": "Torna agli utenti",
+      "userCreatedWithLink": "Utente creato. Condividi con lui il link di invito.",
+      "membershipTierLabel": "Stato dell'abbonamento",
+      "membershipTierTrial": "Prova",
+      "membershipTierPremium": "Premium",
+      "membershipTierTrialHelp": "La prova imposta gli utenti come non attendibili con limiti più stretti finché non vengono aggiornati.",
+      "membershipTierPremiumHelp": "Premium imposta gli utenti come attendibili con accesso più ampio e gestione dell'abbonamento.",
+      "membershipStatusMembership": "Abbonamento",
+      "membershipStatusLabel": "Stato mostrato all'utente",
+      "membershipTrialLimitations": "La prova ha un accesso ridotto alle funzioni finché l'account non viene aggiornato.",
+      "premiumBillingCadenceLabel": "Periodicità di fatturazione Premium",
+      "premiumBillingCadenceMonthly": "Mensile",
+      "premiumBillingCadenceAnnual": "Annuale",
+      "premiumBillingCadenceHint": "Usata con Premium per suggerire la data di fine abbonamento (+1 mese rispetto a +12 mesi da oggi).",
+      "membershipExpiresAtLabel": "L'abbonamento scade il",
+      "autoRenewLabel": "Rinnovo automatico",
+      "trustTierLabel": "Livello di fiducia",
+      "trustTierUntrusted": "Non attendibile",
+      "trustTierTrusted": "Attendibile"
+    },
+    "confirmDeleteUser": {
+      "message": "Vuoi davvero eliminare {name}? Questa azione è irreversibile.",
+      "fallbackName": "questo utente"
+    }
+  },
+  "dashboard": {
+    "hello": "Ciao, {name}.",
+    "signedInAs": "Accesso effettuato come {email}",
+    "links": {
+      "admins": {
+        "description": "Gestisci gli amministratori di gestione e i permessi."
+      },
+      "globalBlockedApps": {
+        "description": "Consulta e gestisci gli ID delle app bloccate globalmente."
+      },
+      "events": {
+        "description": "Consulta l'attività di gestione e i registri eventi."
+      },
+      "termsVersions": {
+        "description": "Gestisci i termini pubblicati e la cronologia delle versioni."
+      },
+      "users": {
+        "description": "Sfoglia gli utenti e ispeziona i dettagli degli account."
+      },
+      "buckets": {
+        "description": "Gestisci bucket, amministratori, ruoli e messaggi."
+      },
+      "productsMembership": {
+        "description": "Consulta i valori predefiniti dell'abbonamento, le finestre di prezzo, le modifiche pianificate e la cronologia di audit."
+      }
+    }
+  },
+  "billingGovernance": {
+    "resolvedMembership": "Prezzi di abbonamento risolti",
+    "freeTrialSeconds": "Durata della prova gratuita (secondi)",
+    "premiumMonthly": "Premium mensile (valuta di listino)",
+    "premiumAnnual": "Premium annuale (valuta di listino)",
+    "priceWindows": "Finestre di prezzo",
+    "auditLog": "Audit delle modifiche di prezzo",
+    "columnCurrency": "Valuta",
+    "columnCadence": "Periodicità",
+    "columnAmount": "Importo",
+    "columnEffectiveFrom": "In vigore dal",
+    "columnEffectiveTo": "In vigore fino al",
+    "columnSource": "Origine",
+    "columnWhen": "Quando",
+    "columnReason": "Motivo",
+    "columnActor": "Attore",
+    "statusActive": "Attivo",
+    "statusScheduled": "Pianificato",
+    "statusHistorical": "Storico",
+    "scheduleHeading": "Pianifica o applica una modifica di prezzo",
+    "currencyCode": "Codice valuta",
+    "billingCadence": "Periodicità di fatturazione",
+    "amountDollars": "Importo (unità principali)",
+    "effectiveFrom": "In vigore dal (locale)",
+    "changeReasonOptional": "Motivo (facoltativo)",
+    "scheduleSubmit": "Pianifica modifica",
+    "deprecate": "Chiudi finestra ora",
+    "deprecateReasonOptional": "Motivo di chiusura (facoltativo)",
+    "loadError": "Impossibile caricare i dati di fatturazione.",
+    "validationAmount": "Inserisci un importo non negativo valido.",
+    "validationEffective": "Scegli una data e un'ora di entrata in vigore.",
+    "scheduleSuccess": "Modifica di prezzo registrata.",
+    "deprecateSuccess": "Finestra di prezzo chiusa.",
+    "unknownCurrency": "—"
+  },
+  "profile": {
+    "profileInformation": "Informazioni",
+    "currentPassword": "Password attuale",
+    "updateProfile": "Aggiorna profilo",
+    "profileUpdated": "Profilo aggiornato",
+    "passwordChanged": "Password modificata"
+  },
+  "settings": {
+    "generalTab": "Generale",
+    "preferences": "Preferenze",
+    "theme": "Tema",
+    "currentTheme": "Tema attuale: {theme}",
+    "languages": {
+      "language": "Lingua",
+      "languagePlaceholder": "Il selettore della lingua sarà disponibile in un aggiornamento futuro.",
+      "en-US": "Inglese",
+      "es": "Spagnolo",
+      "fr": "Francese",
+      "el-GR": "Greco",
+      "da": "Danese",
+      "de": "Tedesco",
+      "ia": "Interlingua",
+      "it": "Italiano",
+      "ja": "Giapponese",
+      "lt": "Lituano",
+      "nb": "Norvegese bokmål",
+      "nl": "Olandese",
+      "oc": "Occitano",
+      "pt": "Portoghese",
+      "pt-BR": "Portoghese brasiliano",
+      "ru": "Russo",
+      "sv": "Svedese",
+      "ta": "Tamil",
+      "tr": "Turco"
+    }
+  },
+  "errors": {
+    "signupFailed": "Registrazione non riuscita",
+    "requestFailed": "Richiesta non riuscita",
+    "resetFailed": "Reimpostazione non riuscita",
+    "passwordsDoNotMatch": "Le password non coincidono",
+    "resetTokenRequired": "Il token di reimpostazione è obbligatorio",
+    "loginFailed": "Accesso non riuscito",
+    "failedToLoadAdmins": "Impossibile caricare gli amministratori",
+    "failedToLoadEvents": "Impossibile caricare gli eventi",
+    "deleteFailed": "Eliminazione non riuscita",
+    "boundary_title": "Qualcosa è andato storto",
+    "boundary_message": "Si è verificato un errore imprevisto. Riprova.",
+    "global_title": "Errore dell'applicazione",
+    "global_message": "Si è verificato un errore critico. Aggiorna la pagina.",
+    "details_development_only": "Dettagli dell'errore (solo sviluppo)",
+    "try_again": "Riprova",
+    "reload_page": "Ricarica pagina",
+    "return_to_home_page": "Vai alla home"
+  },
+  "ui": {
+    "auth": {
+      "login": {
+        "placeholderUsername": "nome utente",
+        "forgotPassword": "Password dimenticata?"
+      },
+      "signup": {
+        "displayName": "Nome visualizzato (facoltativo)",
+        "confirmPassword": "Conferma password",
+        "prefix": "Hai già un account? "
+      },
+      "forgotPassword": {
+        "title": "Password dimenticata",
+        "submit": "Invia link di reimpostazione",
+        "successTitle": "Controlla la tua email",
+        "successMessage": "Se esiste un account per quell'email, abbiamo inviato un link di reimpostazione."
+      },
+      "resetPassword": {
+        "token": "Token di reimpostazione",
+        "tokenPlaceholder": "Incolla il token ricevuto via email"
+      }
+    },
+    "header": {
+      "userMenuAria": "Menu utente",
+      "emptyUserLabel": "—"
+    },
+    "themeSelector": {
+      "groupAriaLabel": "Tema",
+      "useThemeAriaLabel": "Usa il tema {theme}",
+      "graphite": "Graphite",
+      "graphite-light": "Graphite chiaro",
+      "dracula": "Dracula"
+    },
+    "passwordStrength": {
+      "hint": "Usa almeno {minLength} caratteri e includi un mix di lettere, numeri e simboli",
+      "requireLength": "Almeno {count} caratteri",
+      "requireMix": "Mix di lettere, numeri e simboli",
+      "tooShort": "Troppo corta",
+      "weak": "Debole",
+      "fair": "Discreta",
+      "good": "Buona",
+      "strong": "Forte"
+    },
+    "loadingSpinner": {
+      "ariaLabel": "Caricamento"
+    },
+    "modal": {
+      "ariaClose": "Chiudi"
+    },
+    "rateLimitModal": {
+      "title": "Troppi tentativi",
+      "bodyWithTime": "Puoi riprovare tra {time}.",
+      "bodyFallback": "Puoi riprovare tra qualche minuto.",
+      "timeMinutes": "{count, plural, one {# minuto} other {# minuti}}",
+      "timeSeconds": "{count, plural, one {# secondo} other {# secondi}}"
+    },
+    "tableFilterBar": {
+      "placeholder": "Filtra…",
+      "filterColumnsLabel": "Cerca nelle colonne",
+      "funnelButtonLabel": "Scegli le colonne in cui cercare"
+    },
+    "table": {
+      "emptyCell": "—"
+    },
+    "tabs": {
+      "navAriaLabel": "Navigazione delle sezioni"
+    },
+    "formLinks": {
+      "separator": " • "
+    },
+    "validation": {
+      "emailRequired": "L'email è obbligatoria",
+      "invalidEmail": "Inserisci un indirizzo email valido",
+      "fieldRequired": "{field} è obbligatorio",
+      "passwordMinLength": "La password deve contenere almeno {count} caratteri",
+      "passwordMaxLength": "La password non deve superare {count} caratteri"
+    },
+    "pagination": {
+      "previous": "Precedente",
+      "next": "Successivo",
+      "goToPage": "Vai alla pagina",
+      "ariaPagination": "Paginazione",
+      "ariaFirstPage": "Prima pagina",
+      "ariaPreviousPage": "Pagina precedente",
+      "ariaNextPage": "Pagina successiva",
+      "ariaLastPage": "Ultima pagina",
+      "pagesRangeOf": "Pagine da 1 a {max} di 500+",
+      "goToPageModal": {
+        "pageLabel": "Pagina",
+        "submitLabel": "Vai",
+        "closeLabel": "Chiudi",
+        "pagesRange": "Pagine da 1 a {totalPages}",
+        "pagesRangeSingle": "Pagine da 1 a 1",
+        "pageBetween": "Inserisci una pagina tra 1 e {totalPages}",
+        "placeholder": "1–{max}"
+      }
+    }
+  }
+}

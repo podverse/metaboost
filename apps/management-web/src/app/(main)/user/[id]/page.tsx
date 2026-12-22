@@ -83,17 +83,17 @@ export default async function ViewUserPage({ params }: ViewUserPageProps) {
       <ResourcePageCard title={tCommon('viewUserTitle', { name: displayLabel })} skipContainer>
         <Stack>
           <Text>
-            <strong>{tCommon('usersTable.email')}:</strong> {mainUser.email ?? '—'}
+            <strong>{tCommon('email')}:</strong> {mainUser.email ?? '—'}
           </Text>
           {mainUser.username !== null &&
             mainUser.username !== undefined &&
             mainUser.username !== '' && (
               <Text>
-                <strong>{tCommon('usersTable.username')}:</strong> {mainUser.username}
+                <strong>{tCommon('username')}:</strong> {mainUser.username}
               </Text>
             )}
           <Text>
-            <strong>{tCommon('usersTable.displayName')}:</strong> {mainUser.displayName ?? '—'}
+            <strong>{tCommon('displayName')}:</strong> {mainUser.displayName ?? '—'}
           </Text>
           <Text>
             <strong>{tCommon('userForm.membershipStatusLabel')}:</strong> {membershipStatusLabel}
@@ -103,11 +103,11 @@ export default async function ViewUserPage({ params }: ViewUserPageProps) {
           )}
           <FormActions>
             <ButtonLink href={ROUTES.USERS} variant="secondary">
-              {tCommon('adminForm.cancel')}
+              {tCommon('cancel')}
             </ButtonLink>
             {crud.update && (
               <ButtonLink href={userEditRoute(id)} variant="primary">
-                {tCommon('usersTable.edit')}
+                {tCommon('edit')}
               </ButtonLink>
             )}
           </FormActions>

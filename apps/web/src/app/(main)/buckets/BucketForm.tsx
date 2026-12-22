@@ -99,6 +99,7 @@ export function BucketForm({
   editSection = 'general',
 }: BucketFormProps) {
   const t = useTranslations('buckets');
+  const tCommon = useTranslations('common');
   const tModal = useTranslations('ui.modal');
   const brandName = getWebBrandName() ?? 'metaboost-web';
   const router = useRouter();
@@ -430,10 +431,10 @@ export function BucketForm({
         )}
         <FormActions>
           <Button type="submit" variant="primary" loading={loading}>
-            {mode === 'create' ? t('addBucket') : t('save')}
+            {mode === 'create' ? tCommon('addBucket') : tCommon('save')}
           </Button>
           <ButtonLink href={cancelHref} variant="secondary">
-            {t('cancel')}
+            {tCommon('cancel')}
           </ButtonLink>
         </FormActions>
       </Stack>

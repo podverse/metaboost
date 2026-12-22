@@ -1,0 +1,575 @@
+{
+  "buckets": {
+    "publicLabel": "Offentlig",
+    "privateLabel": "Privat",
+    "messageMenuAriaLabel": "Åbn menuen med beskedhandlinger",
+    "messageDetails": {
+      "show": "Vis detaljer",
+      "hide": "Skjul detaljer"
+    },
+    "blockSender": "Bloker afsender",
+    "anonymous": "Anonym",
+    "noMessagesYet": "Ingen beskeder endnu.",
+    "messages": "Beskeder",
+    "general": "Generelt",
+    "currency": "Valuta",
+    "roles": "Roller",
+    "blockedAppsTab": "Blokerede apps",
+    "blockedAppsTreeDescription": "Apps er tilladt som standard, når de er registreret. Fjern markeringen for at blokere en app for denne bucket og alle indlejrede buckets. Du kan tilføje blokeringer for hele sitet på siden Globalt blokerede apps; enhver blokering for hele sitet vises nederst i denne sektion til reference.",
+    "blockedAppsGlobalPageDescription": "Bloker apps for hele denne server. Apps, der er suspenderet eller tilbagekaldt i registret, er altid blokeret og kan ikke ændres her.",
+    "blockedAppsEmpty": "Ingen registrerede apps fundet.",
+    "blockedAppsNameColumn": "App",
+    "blockedAppsStatusColumn": "Registerstatus",
+    "blockedAppsAllowedColumn": "Tilladt",
+    "blockedAppsGlobalBlockedColumn": "Globalt blokeret",
+    "blockedAppsGlobalBlockedLabel": "Blokeret på hele sitet",
+    "blockedAppsGlobalDisabledTooltip": "Denne app er blokeret overalt på denne server.",
+    "blockedAppsRegistryDisabledTooltip": "Denne app er suspenderet eller tilbagekaldt i app-registret og er blokeret overalt på denne server.",
+    "blockedAppsControllableAllSiteWide": "Hver registreret app er blokeret på hele sitet. Du kan gennemse listen under Apps blokeret på hele sitet. Tilladelsesregler pr. bucket gælder først, når en blokering for hele sitet fjernes.",
+    "blockedAppsSiteWidePolicyColumn": "Serverpolitik",
+    "blockedAppsSiteWideSectionDescription": "Disse apps er blokeret for hver bucket på denne server. Listen er kun til information; ændr politikken for hele sitet på siden Globalt blokerede apps.",
+    "blockedAppsSiteWideSectionSummary": "Apps blokeret på hele sitet ({count})",
+    "blockedAppsSiteWideTableAria": "Apps blokeret på hele sitet af serveradministratorer",
+    "addAdminDescription": "Opret et invitationslink, og del det. Modtageren kan acceptere og blive bucket-administrator med rettighederne nedenfor.",
+    "adminPermissionsLabel": "Administratorrettigheder",
+    "bucketPermissions": "Bucket-rettigheder",
+    "bucketPermissionsInfo": "Bucket-rettigheder gælder for denne bucket og indlejrede buckets.",
+    "bucketMessagesPermissions": "Beskedrettigheder",
+    "crudCreate": "Opret",
+    "crudRead": "Læs",
+    "crudUpdate": "Opdater",
+    "crudDelete": "Slet",
+    "noAdminsYet": "Ingen bucket-administratorer endnu.",
+    "pendingInvitations": "Afventende invitationer",
+    "invitationLink": "Invitationslink",
+    "expires": "Udløber",
+    "inviteLinkCopy": "Kopiér invitationslink",
+    "copy": "Kopiér",
+    "copied": "Kopieret",
+    "editAdminTitle": "Rediger administrator",
+    "cannotEditBucketOwnerAdmin": "Du kan ikke redigere administratorindstillingerne for ejeren af en bucket.",
+    "createRole": "Opret rolle",
+    "editRole": "Rediger rolle",
+    "roleName": "Rollenavn",
+    "deleteConfirmRole": "Slet denne rolle?",
+    "noCustomRolesYet": "Ingen tilpassede roller endnu. Opret en for at tildele den til administratorer.",
+    "customRoleLabel": "Tilpasset (ingen matchende rolle)",
+    "predefinedRoles": "Foruddefinerede roller",
+    "customRoles": "Tilpassede roller",
+    "customRole": "Tilpasset rolle"
+  },
+  "roles": {
+    "adminFull": "Administrator fuld",
+    "adminRead": "Administrator læs",
+    "bucketFull": "Bucket fuld",
+    "bucketRead": "Bucket læs",
+    "everything": "Alt",
+    "usersFull": "Brugere fuld",
+    "readEverything": "Læs alt",
+    "descriptionEverything": "Giver fulde rettigheder til at oprette, læse, opdatere og slette administratorer, brugere, buckets, beskeder og bucket-administratorer.",
+    "descriptionBucketFull": "Giver fulde rettigheder til at oprette, læse, opdatere og slette buckets, beskeder og bucket-administratorer.",
+    "descriptionUsersFull": "Giver fulde rettigheder til at oprette, læse, opdatere og slette brugere, buckets, beskeder og bucket-administratorer. Ingen administratorstyring.",
+    "descriptionReadEverything": "Giver kun læserettigheder til administratorer, brugere, buckets, beskeder og bucket-administratorer.",
+    "descriptionBucketRead": "Giver kun læserettigheder til buckets, beskeder og bucket-administratorer.",
+    "descriptionCustomRole": "Brug en tilpasset rolle, når du har brug for rettigheder, der ikke matcher en foruddefineret mulighed."
+  },
+  "common": {
+    "loading": "Indlæser…",
+    "globalBlockedApps": "Globalt blokerede apps",
+    "productsMembership": "Medlemskabsfakturering",
+    "dashboard": "Dashboard",
+    "profile": "Profil",
+    "settings": "Indstillinger",
+    "logout": "Log ud",
+    "logIn": "Log ind",
+    "signUp": "Opret konto",
+    "backToLogin": "Tilbage til log ind",
+    "cancel": "Annuller",
+    "delete": "Slet",
+    "view": "Vis",
+    "actions": "Handlinger",
+    "save": "Gem",
+    "email": "E-mail",
+    "password": "Adgangskode",
+    "username": "Brugernavn",
+    "displayName": "Visningsnavn",
+    "changePassword": "Skift adgangskode",
+    "resetPassword": "Nulstil adgangskode",
+    "newPassword": "Ny adgangskode",
+    "confirmNewPassword": "Bekræft ny adgangskode",
+    "placeholderEmail": "dig@example.com",
+    "placeholderPassword": "••••••••",
+    "placeholderDisplayName": "Dit navn",
+    "saveChanges": "Gem ændringer",
+    "name": "Navn",
+    "owner": "Ejer",
+    "status": "Status",
+    "passwordRequired": "Adgangskode er påkrævet",
+    "usernameRequired": "Brugernavn er påkrævet",
+    "passwordInsecure": "Adgangskoden skal indeholde en blanding af bogstaver, tal og symboler",
+    "admins": "Administratorer",
+    "edit": "Rediger",
+    "events": "Hændelser",
+    "loadingAdmins": "Indlæser administratorer…",
+    "noAdmins": "Ingen administratorer fundet.",
+    "loadingEvents": "Indlæser hændelser…",
+    "noEvents": "Ingen hændelser fundet.",
+    "eventsTable": {
+      "timestamp": "Tidsstempel",
+      "actorType": "Aktørtype",
+      "actor": "Aktør",
+      "action": "Handling",
+      "target": "Mål",
+      "details": "Detaljer"
+    },
+    "eventsSort": {
+      "label": "Sortér"
+    },
+    "eventsSortOptions": {
+      "recent": "Nyeste",
+      "oldest": "Ældste"
+    },
+    "eventsLimit": {
+      "label": "Elementer pr. side"
+    },
+    "tableFilter": {
+      "placeholder": "Filtrer tabel…",
+      "columnsLabel": "Søg i kolonner",
+      "funnelButtonLabel": "Vælg hvilke kolonner der skal søges i"
+    },
+    "termsVersions": "Vilkårsversioner",
+    "termsVersionsTable": {
+      "contentHash": "Indholdshash",
+      "contentHashAutoNote": "Beregnes ved gem: SHA-256 hex af en-US-teksten, et linjeskift, \"---\", et linjeskift og derefter es-teksten.",
+      "announcementStartsAt": "Annoncering starter",
+      "enforcementStartsAt": "Håndhævelse starter"
+    },
+    "addTermsVersion": "Tilføj vilkårsversion",
+    "viewTermsVersionTitle": "Vis vilkårsversion: {name}",
+    "editTermsVersionTitle": "Rediger vilkårsversion: {name}",
+    "failedToLoadTermsVersions": "Kunne ikke indlæse vilkårsversioner",
+    "noTermsVersions": "Ingen vilkårsversioner fundet.",
+    "termsVersionReadOnlyNotice": "Aktuelle og udgåede vilkårsversioner er skrivebeskyttede.",
+    "termsVersionStatus": {
+      "draft": "Kladde",
+      "upcoming": "Kommende",
+      "current": "Aktuel",
+      "deprecated": "Udgået"
+    },
+    "termsVersionActions": {
+      "scheduleUpcoming": "Planlæg som kommende",
+      "promoteToCurrent": "Gør til aktuel",
+      "scheduleFailed": "Kunne ikke planlægge vilkårsversion",
+      "promoteFailed": "Kunne ikke gøre vilkårsversion aktuel",
+      "immutableStatusHelp": "Denne vilkårsversion kan ikke redigeres, fordi dens livscyklus er uforanderlig.",
+      "promoteHelp": "Når denne kommende version gøres aktuel, sættes den eksisterende aktuelle version til udgået."
+    },
+    "termsVersionForm": {
+      "versionKey": "Versionsnøgle",
+      "title": "Titel",
+      "contentTextEnUs": "Vilkårstekst (en-US)",
+      "contentTextEs": "Vilkårstekst (es)",
+      "formattingHint": "Formatering: brug en tom linje til linjeskift, og sæt sektionsoverskrifter i dobbelte stjerner, for eksempel **Sektion 1: Omfang**.",
+      "scheduleDateTimeTimezoneNote": "Annoncerings- og håndhævelsestider bruger browserens lokale tidszone: {timeZoneLong} ({timeZone}). De gemmes i UTC på serveren.",
+      "scheduleDateTimeTimezoneNoteShort": "Annoncerings- og håndhævelsestider bruger browserens lokale tidszone ({timeZone}). De gemmes i UTC på serveren.",
+      "announcementStartsAt": "Annoncering starter",
+      "enforcementStartsAt": "Håndhævelse starter",
+      "dateTimePlaceholder": "ÅÅÅÅ-MM-DDTHH:mm",
+      "createTermsVersion": "Opret vilkårsversion",
+      "createFailed": "Kunne ikke oprette vilkårsversion",
+      "updateFailed": "Kunne ikke opdatere vilkårsversion",
+      "titleRequired": "Titel er påkrævet",
+      "versionKeyRequired": "Versionsnøgle er påkrævet",
+      "contentTextEnUsRequired": "Vilkårstekst (en-US) er påkrævet",
+      "contentTextEsRequired": "Vilkårstekst (es) er påkrævet",
+      "enforcementStartsAtRequired": "Starttidspunkt for håndhævelse er påkrævet",
+      "invalidDateTime": "Indtast en gyldig dato og et gyldigt klokkeslæt"
+    },
+    "confirmDeleteTermsVersion": {
+      "message": "Sletning af vilkårsversioner understøttes ikke.",
+      "fallbackName": "denne vilkårsversion"
+    },
+    "addAdmin": "Tilføj administrator",
+    "addRoleTitle": "Tilføj rolle",
+    "viewAdminTitle": "Vis administrator: {name}",
+    "viewAdminSuperAdminNote": "Dette er superadministratorkontoen. Rettigheder kan ikke ændres.",
+    "editAdminTitle": "Rediger administrator: {name}",
+    "adminForm": {
+      "loadingRoles": "Indlæser roller…",
+      "roleSelectLabel": "Rolle",
+      "passwordEditHint": "Adgangskode (lad feltet være tomt for at beholde den nuværende)",
+      "permissions": "Rettigheder",
+      "adminsCrud": "Administrator-CRUD",
+      "usersCrud": "Bruger-CRUD",
+      "bucketsCrud": "Bucket-CRUD",
+      "bucketMessagesCrud": "Bucket-besked-CRUD",
+      "bucketAdminsCrud": "Bucket-administrator-CRUD",
+      "billingPricesCrud": "Faktureringspris-CRUD",
+      "eventVisibility": "Hændelsessynlighed",
+      "eventVisibilityOwn": "Kun egne hændelser",
+      "eventVisibilityAllAdmins": "Alle administratorhændelser",
+      "eventVisibilityAll": "Alle hændelser (inklusive superadministrator)",
+      "crudCreate": "Opret",
+      "crudRead": "Læs",
+      "crudUpdate": "Opdater",
+      "crudDelete": "Slet",
+      "createAdmin": "Opret administrator",
+      "createFailed": "Kunne ikke oprette administrator",
+      "updateFailed": "Kunne ikke opdatere administrator",
+      "displayNameRequired": "Visningsnavn er påkrævet",
+      "usernameInvalid": "Brugernavnet skal være 1–50 tegn"
+    },
+    "confirmDeleteAdmin": {
+      "message": "Er du sikker på, at du vil slette {name}? Dette kan ikke fortrydes.",
+      "fallbackName": "denne administrator"
+    },
+    "users": "Brugere",
+    "buckets": "Buckets",
+    "loadingBuckets": "Indlæser buckets…",
+    "noBuckets": "Ingen buckets fundet.",
+    "failedToLoadBuckets": "Kunne ikke indlæse buckets",
+    "bucketsTable": {
+      "isPublic": "Offentlig"
+    },
+    "addBucket": "Tilføj bucket",
+    "confirmDeleteBucket": {
+      "message": "Er du sikker på, at du vil slette {name}? Alle beskeder i denne bucket slettes også. Dette kan ikke fortrydes.",
+      "fallbackName": "denne bucket"
+    },
+    "bucketDetail": {
+      "isPublic": "Offentlig",
+      "publicYes": "Ja",
+      "publicNo": "Nej",
+      "publicPage": "Offentlig side",
+      "editBucket": "Rediger bucket",
+      "lastMessage": "Seneste besked",
+      "created": "Oprettet",
+      "addBucket": "Tilføj bucket",
+      "noBucketsYet": "Ingen buckets endnu.",
+      "valueDetails": {
+        "heading": "Værdidetaljer"
+      },
+      "messageMeta": {
+        "amount": "Beløb",
+        "currency": "Valuta",
+        "amountUnit": "Beløbsenhed",
+        "appName": "App-navn",
+        "senderGuid": "Afsender-GUID",
+        "bitcoin": "Bitcoin",
+        "satoshis": "satoshis"
+      }
+    },
+    "bucketForm": {
+      "nameRequired": "Navn er påkrævet",
+      "ownerRequired": "Ejer er påkrævet",
+      "noUsersAvailable": "Ingen brugere tilgængelige. Opret først en bruger.",
+      "messageBodyMaxLengthInvalid": "Indtast et helt tal mellem 140 og 2500",
+      "publicBoostDisplayMinimumMinorInvalid": "Indtast et helt tal mellem 0 og 2147483647",
+      "isPublic": "Offentlig",
+      "publicTooltip": "Offentlige buckets: alle beskeder er synlige for alle. Ikke-offentlige: kun ejeren og bucket-administratorer kan se beskeder.",
+      "messageBodyMaxLength": "Maks. længde på beskedtekst",
+      "messageBodyMaxLengthPlaceholder": "140 til 2500",
+      "baselineCurrencyLabel": "Basisvaluta",
+      "publicBoostDisplayMinimumMinor": "Gulv for offentlig beskedliste ({currency} {unit})",
+      "publicBoostDisplayMinimumMinorPlaceholder": "0 til 2147483647",
+      "publicBoostDisplayMinimumMinorHelp": "Skjul boost-beskeder i offentlige lister, når deres gemte værdi-snapshot er under dette beløb i rodvalutaen (0 viser alle). Valgfri URL-parameter minimumAmountMinor bruger det højeste af de to værdier.",
+      "currencyMinorUnits": {
+        "cents": "cent",
+        "satoshis": "satoshis",
+        "pence": "pence",
+        "yen": "yen",
+        "rappen": "rappen",
+        "ore": "øre",
+        "paise": "paise",
+        "centavos": "centavos",
+        "won": "won"
+      },
+      "derivedBucketNameNotice": "Navnet udledes af RSS-metadata for kanal- og element-buckets.",
+      "applySettingsScopePrompt": "Anvend disse indstillingsændringer kun på denne bucket eller også på alle under-buckets?",
+      "applySettingsScopeThisBucketOnly": "Kun denne bucket",
+      "applySettingsScopeAllSubBuckets": "Anvend på alle under-buckets",
+      "createBucket": "Opret bucket",
+      "createFailed": "Kunne ikke oprette bucket",
+      "updateFailed": "Kunne ikke opdatere bucket"
+    },
+    "editBucketTitle": "Rediger bucket: {name}",
+    "bucketMessages": {
+      "addMessage": "Tilføj besked",
+      "body": "Beskedtekst",
+      "isPublic": "Offentlig",
+      "createMessage": "Opret besked",
+      "senderNameRequired": "Afsendernavn er påkrævet",
+      "bodyRequired": "Beskedtekst er påkrævet",
+      "createFailed": "Kunne ikke oprette besked",
+      "deleteFailed": "Kunne ikke slette besked"
+    },
+    "loadingUsers": "Indlæser brugere…",
+    "noUsers": "Ingen brugere fundet.",
+    "failedToLoadUsers": "Kunne ikke indlæse brugere",
+    "usersTable": {
+      "visibilityYes": "Ja",
+      "visibilityNo": "Nej"
+    },
+    "addUser": "Tilføj bruger",
+    "viewUserTitle": "Vis bruger: {name}",
+    "editUserTitle": "Rediger bruger: {name}",
+    "userForm": {
+      "displayNameOptional": "Visningsnavn (valgfrit)",
+      "createUser": "Opret bruger",
+      "createFailed": "Kunne ikke oprette bruger",
+      "updateFailed": "Kunne ikke opdatere bruger",
+      "changePasswordFailed": "Kunne ikke skifte adgangskode",
+      "createUserWith": "Opret bruger med",
+      "createModeEmailPassword": "E-mail og adgangskode",
+      "createModeUsernameOnly": "Kun brugernavn (link til at angive adgangskode)",
+      "emailOptional": "E-mail (valgfrit)",
+      "usernameOptional": "Brugernavn (valgfrit)",
+      "emailOrUsernameRequired": "Angiv mindst ét: e-mail eller brugernavn",
+      "emailOrUsernameHint": "Mindst ét af e-mail eller brugernavn er påkrævet.",
+      "passwordOptional": "Adgangskode (valgfrit)",
+      "passwordInviteHint": "Hvis du lader adgangskoden være tom, modtager brugeren et invitationslink, som du kan dele, så de kan angive deres adgangskode.",
+      "initialBucketAdmins": "Tilføj som administrator til buckets (valgfrit)",
+      "setPasswordLinkLabel": "Invitationslink (del med brugeren)",
+      "copyLink": "Kopiér link",
+      "linkCopied": "Link kopieret",
+      "backToList": "Tilbage til brugere",
+      "userCreatedWithLink": "Bruger oprettet. Del invitationslinket med dem.",
+      "membershipTierLabel": "Medlemskabsstatus",
+      "membershipTierTrial": "Prøve",
+      "membershipTierPremium": "Premium",
+      "membershipTierTrialHelp": "Prøve sætter som standard brugere til ikke-betroet med strammere grænser, indtil de opgraderes.",
+      "membershipTierPremiumHelp": "Premium sætter som standard brugere til betroet med bredere adgang og medlemskabshåndtering.",
+      "membershipStatusMembership": "Medlemskab",
+      "membershipStatusLabel": "Status vist for brugeren",
+      "membershipTrialLimitations": "Prøve har begrænset funktionsadgang, indtil kontoen opgraderes.",
+      "premiumBillingCadenceLabel": "Premium-faktureringskadence",
+      "premiumBillingCadenceMonthly": "Månedlig",
+      "premiumBillingCadenceAnnual": "Årlig",
+      "premiumBillingCadenceHint": "Bruges sammen med Premium til at foreslå medlemskabets slutdato (+1 måned eller +12 måneder fra i dag).",
+      "membershipExpiresAtLabel": "Medlemskab udløber",
+      "autoRenewLabel": "Automatisk fornyelse",
+      "trustTierLabel": "Tillidsniveau",
+      "trustTierUntrusted": "Ikke betroet",
+      "trustTierTrusted": "Betroet"
+    },
+    "confirmDeleteUser": {
+      "message": "Er du sikker på, at du vil slette {name}? Dette kan ikke fortrydes.",
+      "fallbackName": "denne bruger"
+    }
+  },
+  "dashboard": {
+    "hello": "Hej, {name}.",
+    "signedInAs": "Logget ind som {email}",
+    "links": {
+      "admins": {
+        "description": "Administrer administrationsadministratorer og rettigheder."
+      },
+      "globalBlockedApps": {
+        "description": "Gennemgå og administrer globalt blokerede app-id'er."
+      },
+      "events": {
+        "description": "Gennemgå administrationsaktivitet og hændelseslogs."
+      },
+      "termsVersions": {
+        "description": "Administrer offentliggjorte vilkår og versionshistorik."
+      },
+      "users": {
+        "description": "Gennemse brugere og inspicer kontodetaljer."
+      },
+      "buckets": {
+        "description": "Administrer buckets, administratorer, roller og beskeder."
+      },
+      "productsMembership": {
+        "description": "Gennemgå medlemskabsstandarder, prisvinduer, planlagte ændringer og revisionshistorik."
+      }
+    }
+  },
+  "billingGovernance": {
+    "resolvedMembership": "Afklaret medlemskabspris",
+    "freeTrialSeconds": "Gratis prøveperiode (sekunder)",
+    "premiumMonthly": "Premium månedlig (listevaluta)",
+    "premiumAnnual": "Premium årlig (listevaluta)",
+    "priceWindows": "Prisvinduer",
+    "auditLog": "Revision af prisændringer",
+    "columnCurrency": "Valuta",
+    "columnCadence": "Kadence",
+    "columnAmount": "Beløb",
+    "columnEffectiveFrom": "Gældende fra",
+    "columnEffectiveTo": "Gældende til",
+    "columnSource": "Kilde",
+    "columnWhen": "Hvornår",
+    "columnReason": "Årsag",
+    "columnActor": "Aktør",
+    "statusActive": "Aktiv",
+    "statusScheduled": "Planlagt",
+    "statusHistorical": "Historisk",
+    "scheduleHeading": "Planlæg eller anvend en prisændring",
+    "currencyCode": "Valutakode",
+    "billingCadence": "Faktureringskadence",
+    "amountDollars": "Beløb (større enheder)",
+    "effectiveFrom": "Gældende fra (lokal)",
+    "changeReasonOptional": "Årsag (valgfrit)",
+    "scheduleSubmit": "Planlæg ændring",
+    "deprecate": "Luk vindue nu",
+    "deprecateReasonOptional": "Årsag til lukning (valgfrit)",
+    "loadError": "Kunne ikke indlæse faktureringsdata.",
+    "validationAmount": "Indtast et gyldigt ikke-negativt beløb.",
+    "validationEffective": "Vælg en gældende dato og et gældende klokkeslæt.",
+    "scheduleSuccess": "Prisændring registreret.",
+    "deprecateSuccess": "Prisvindue lukket.",
+    "unknownCurrency": "—"
+  },
+  "profile": {
+    "profileInformation": "Info",
+    "currentPassword": "Nuværende adgangskode",
+    "updateProfile": "Opdater profil",
+    "profileUpdated": "Profil opdateret",
+    "passwordChanged": "Adgangskode ændret"
+  },
+  "settings": {
+    "generalTab": "Generelt",
+    "preferences": "Præferencer",
+    "theme": "Tema",
+    "currentTheme": "Nuværende tema: {theme}",
+    "languages": {
+      "language": "Sprog",
+      "languagePlaceholder": "Sprogvælgeren bliver tilgængelig i en senere opdatering.",
+      "en-US": "Engelsk",
+      "es": "Spansk",
+      "fr": "Fransk",
+      "el-GR": "Græsk",
+      "da": "Dansk",
+      "de": "Tysk",
+      "ia": "Interlingua",
+      "it": "Italiensk",
+      "ja": "Japansk",
+      "lt": "Litauisk",
+      "nb": "Norsk bokmål",
+      "nl": "Nederlandsk",
+      "oc": "Occitansk",
+      "pt": "Portugisisk",
+      "pt-BR": "Brasiliansk portugisisk",
+      "ru": "Russisk",
+      "sv": "Svensk",
+      "ta": "Tamil",
+      "tr": "Tyrkisk"
+    }
+  },
+  "errors": {
+    "signupFailed": "Oprettelse af konto mislykkedes",
+    "requestFailed": "Anmodningen mislykkedes",
+    "resetFailed": "Nulstilling mislykkedes",
+    "passwordsDoNotMatch": "Adgangskoderne matcher ikke",
+    "resetTokenRequired": "Nulstillingstoken er påkrævet",
+    "loginFailed": "Login mislykkedes",
+    "failedToLoadAdmins": "Kunne ikke indlæse administratorer",
+    "failedToLoadEvents": "Kunne ikke indlæse hændelser",
+    "deleteFailed": "Sletning mislykkedes",
+    "boundary_title": "Noget gik galt",
+    "boundary_message": "Der opstod en uventet fejl. Prøv igen.",
+    "global_title": "Programfejl",
+    "global_message": "Der opstod en kritisk fejl. Genindlæs siden.",
+    "details_development_only": "Fejldetaljer (kun udvikling)",
+    "try_again": "Prøv igen",
+    "reload_page": "Genindlæs side",
+    "return_to_home_page": "Gå til forsiden"
+  },
+  "ui": {
+    "auth": {
+      "login": {
+        "placeholderUsername": "brugernavn",
+        "forgotPassword": "Glemt adgangskode?"
+      },
+      "signup": {
+        "displayName": "Visningsnavn (valgfrit)",
+        "confirmPassword": "Bekræft adgangskode",
+        "prefix": "Har du allerede en konto? "
+      },
+      "forgotPassword": {
+        "title": "Glemt adgangskode",
+        "submit": "Send nulstillingslink",
+        "successTitle": "Tjek din e-mail",
+        "successMessage": "Hvis der findes en konto med den e-mail, har vi sendt et nulstillingslink."
+      },
+      "resetPassword": {
+        "token": "Nulstillingstoken",
+        "tokenPlaceholder": "Indsæt tokenet fra din e-mail"
+      }
+    },
+    "header": {
+      "userMenuAria": "Brugermenu",
+      "emptyUserLabel": "—"
+    },
+    "themeSelector": {
+      "groupAriaLabel": "Tema",
+      "useThemeAriaLabel": "Brug temaet {theme}",
+      "graphite": "Grafit",
+      "graphite-light": "Grafit lys",
+      "dracula": "Dracula"
+    },
+    "passwordStrength": {
+      "hint": "Brug mindst {minLength} tegn, og bland bogstaver, tal og symboler",
+      "requireLength": "Mindst {count} tegn",
+      "requireMix": "Blanding af bogstaver, tal og symboler",
+      "tooShort": "For kort",
+      "weak": "Svag",
+      "fair": "Rimelig",
+      "good": "God",
+      "strong": "Stærk"
+    },
+    "loadingSpinner": {
+      "ariaLabel": "Indlæser"
+    },
+    "modal": {
+      "ariaClose": "Luk"
+    },
+    "rateLimitModal": {
+      "title": "For mange forsøg",
+      "bodyWithTime": "Du kan prøve igen om {time}.",
+      "bodyFallback": "Du kan prøve igen om et par minutter.",
+      "timeMinutes": "{count, plural, one {# minut} other {# minutter}}",
+      "timeSeconds": "{count, plural, one {# sekund} other {# sekunder}}"
+    },
+    "tableFilterBar": {
+      "placeholder": "Filtrer…",
+      "filterColumnsLabel": "Søg i kolonner",
+      "funnelButtonLabel": "Vælg kolonner at søge i"
+    },
+    "table": {
+      "emptyCell": "—"
+    },
+    "tabs": {
+      "navAriaLabel": "Sektionsnavigation"
+    },
+    "formLinks": {
+      "separator": " • "
+    },
+    "validation": {
+      "emailRequired": "E-mail er påkrævet",
+      "invalidEmail": "Indtast en gyldig e-mailadresse",
+      "fieldRequired": "{field} er påkrævet",
+      "passwordMinLength": "Adgangskoden skal være mindst {count} tegn",
+      "passwordMaxLength": "Adgangskoden må højst være {count} tegn"
+    },
+    "pagination": {
+      "previous": "Forrige",
+      "next": "Næste",
+      "goToPage": "Gå til side",
+      "ariaPagination": "Paginering",
+      "ariaFirstPage": "Første side",
+      "ariaPreviousPage": "Forrige side",
+      "ariaNextPage": "Næste side",
+      "ariaLastPage": "Sidste side",
+      "pagesRangeOf": "Sider 1 til {max} af 500+",
+      "goToPageModal": {
+        "pageLabel": "Side",
+        "submitLabel": "Gå",
+        "closeLabel": "Luk",
+        "pagesRange": "Sider 1 til {totalPages}",
+        "pagesRangeSingle": "Sider 1 til 1",
+        "pageBetween": "Indtast en side mellem 1 og {totalPages}",
+        "placeholder": "1–{max}"
+      }
+    }
+  }
+}

@@ -78,6 +78,7 @@ export {
   isLocale,
   type Locale,
 } from './locale/constants.js';
+export { matchSupportedLocale } from './locale/matchSupportedLocale.js';
 export {
   DEFAULT_BUCKET_PREFERRED_CURRENCY,
   DEFAULT_PUBLIC_BOOST_DISPLAY_MINIMUM_MINOR,

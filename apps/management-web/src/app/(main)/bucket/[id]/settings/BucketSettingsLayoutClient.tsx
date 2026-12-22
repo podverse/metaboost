@@ -53,6 +53,7 @@ export function BucketSettingsLayoutClient({
   const pathname = usePathname();
   const [tabsSlot, setTabsSlot] = useState<ReactNode>(null);
   const t = useTranslations('buckets');
+  const tCommon = useTranslations('common');
   const isEditAdminPage = isEditAdminPath(pathname, bucketId);
   const isRolePage = isRolePagePath(pathname, bucketId);
   const isRoleNew = pathname !== null && pathname.endsWith('/settings/roles/new');
@@ -74,8 +75,8 @@ export function BucketSettingsLayoutClient({
             bucketName={bucketName}
             bucketDetailHref={bucketViewRoute(bucketId)}
             settingsHref={bucketSettingsRoute(bucketId)}
-            settingsLabel={t('bucketSettings')}
-            settingsAriaLabel={t('bucketSettings')}
+            settingsLabel={tCommon('settings')}
+            settingsAriaLabel={tCommon('settings')}
             currentPageLabel={
               isEditAdminPage
                 ? t('editAdminTitle')
@@ -85,7 +86,7 @@ export function BucketSettingsLayoutClient({
             }
             isEditAdminPage={isEditAdminPage}
             adminsHref={bucketSettingsAdminsRoute(bucketId)}
-            adminsLabel={t('admins')}
+            adminsLabel={tCommon('admins')}
             isRolePage={isRolePage}
             rolesHref={bucketSettingsRolesRoute(bucketId)}
             rolesLabel={t('roles')}

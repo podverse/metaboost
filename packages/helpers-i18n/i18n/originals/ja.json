@@ -1,0 +1,19 @@
+{
+  "password": {
+    "required": "パスワードは必須です",
+    "minLength": "パスワードは {min} 文字以上にしてください",
+    "maxLength": "パスワードは {max} 文字以内にしてください",
+    "requirements": "8 文字以上で、英字、数字、記号を組み合わせてください"
+  },
+  "email": {
+    "verifySubject": "メールアドレスを確認してください — {brand}",
+    "verifyText": "{brand} のアカウントを確認しています。このリンクを開いてください: {link}",
+    "verifyHtml": "<p><strong>{brand}</strong> のアカウントを確認しています。</p><p><a href=\"{link}\">メールアドレスを確認</a>してください。</p>",
+    "resetSubject": "パスワードを再設定してください — {brand}",
+    "resetText": "{brand} のパスワード再設定がリクエストされました。このリンクを開いてください: {link}",
+    "resetHtml": "<p><strong>{brand}</strong> のパスワード再設定がリクエストされました。</p><p><a href=\"{link}\">パスワードを再設定</a>してください。</p>",
+    "confirmEmailChangeSubject": "新しいメールアドレスを確認してください — {brand}",
+    "confirmEmailChangeText": "{brand} の新しいメールアドレスを確認するには、このリンクを開いてください: {link}",
+    "confirmEmailChangeHtml": "<p><strong>{brand}</strong> の新しいメールアドレスを確認してください。</p><p><a href=\"{link}\">新しいメールアドレスを確認</a>してください。</p>"
+  }
+}

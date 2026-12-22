@@ -6,6 +6,7 @@ on:
       - "apps/web/i18n/originals/**"
       - "apps/management-web/i18n/originals/**"
       - "packages/helpers-i18n/i18n/originals/**"
+      - "**/i18n/overrides/**"
       - "scripts/i18n/validate.mjs"
       - "package.json"
 

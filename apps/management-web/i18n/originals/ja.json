@@ -1,0 +1,575 @@
+{
+  "buckets": {
+    "publicLabel": "公開",
+    "privateLabel": "非公開",
+    "messageMenuAriaLabel": "メッセージ操作メニューを開く",
+    "messageDetails": {
+      "show": "詳細を表示",
+      "hide": "詳細を隠す"
+    },
+    "blockSender": "送信者をブロック",
+    "anonymous": "匿名",
+    "noMessagesYet": "メッセージはまだありません。",
+    "messages": "メッセージ",
+    "general": "一般",
+    "currency": "通貨",
+    "roles": "ロール",
+    "blockedAppsTab": "ブロックしたアプリ",
+    "blockedAppsTreeDescription": "登録済みのアプリは初期状態で許可されます。チェックを外すと、このバケットとすべてのネストしたバケットでアプリをブロックします。グローバルブロックアプリページでサイト全体のブロックを追加できます。サイト全体のブロックは、このセクションの下部に参考として一覧されます。",
+    "blockedAppsGlobalPageDescription": "このサーバーでアプリをサイト全体でブロックします。レジストリで停止または取り消しされたアプリは常にブロックされ、ここでは変更できません。",
+    "blockedAppsEmpty": "レジストリのアプリが見つかりません。",
+    "blockedAppsNameColumn": "アプリ",
+    "blockedAppsStatusColumn": "レジストリ状態",
+    "blockedAppsAllowedColumn": "許可",
+    "blockedAppsGlobalBlockedColumn": "グローバルにブロック",
+    "blockedAppsGlobalBlockedLabel": "サイト全体でブロック",
+    "blockedAppsGlobalDisabledTooltip": "このアプリはこのサーバー上のどこでもブロックされています。",
+    "blockedAppsRegistryDisabledTooltip": "このアプリはアプリレジストリで停止または取り消しされており、このサーバー上のどこでもブロックされています。",
+    "blockedAppsControllableAllSiteWide": "レジストリのすべてのアプリがサイト全体でブロックされています。サイト全体のブロックアプリで一覧を確認できます。サイト全体のブロックが解除されるまで、バケット単位の許可ルールは適用されません。",
+    "blockedAppsSiteWidePolicyColumn": "サーバーポリシー",
+    "blockedAppsSiteWideSectionDescription": "これらのアプリは、このサーバー上のすべてのバケットでブロックされています。この一覧は参考情報です。サイト全体のポリシーはグローバルブロックアプリページで変更してください。",
+    "blockedAppsSiteWideSectionSummary": "サイト全体のブロックアプリ（{count}）",
+    "blockedAppsSiteWideTableAria": "サーバー管理者がサイト全体でブロックしたアプリ",
+    "addAdminDescription": "招待リンクを作成して共有します。受信者は承認すると、以下の権限を持つバケット管理者になります。",
+    "adminPermissionsLabel": "管理者権限",
+    "bucketPermissions": "バケット権限",
+    "bucketPermissionsInfo": "バケット権限は、このバケットとネストしたバケットに適用されます。",
+    "bucketMessagesPermissions": "メッセージ権限",
+    "crudCreate": "作成",
+    "crudRead": "閲覧",
+    "crudUpdate": "更新",
+    "crudDelete": "削除",
+    "noAdminsYet": "バケット管理者はまだいません。",
+    "pendingInvitations": "保留中の招待",
+    "invitationLink": "招待リンク",
+    "expires": "有効期限",
+    "inviteLinkCopy": "招待リンクをコピー",
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "editAdminTitle": "管理者を編集",
+    "cannotEditBucketOwnerAdmin": "バケットのオーナーの管理者設定は編集できません。",
+    "createRole": "ロールを作成",
+    "editRole": "ロールを編集",
+    "roleName": "ロール名",
+    "deleteConfirmRole": "このロールを削除しますか？",
+    "noCustomRolesYet": "カスタムロールはまだありません。管理者に割り当てるロールを作成してください。",
+    "customRoleLabel": "カスタム（一致するロールなし）",
+    "predefinedRoles": "定義済みロール",
+    "customRoles": "カスタムロール",
+    "customRole": "カスタムロール"
+  },
+  "roles": {
+    "adminFull": "管理者フル",
+    "adminRead": "管理者閲覧",
+    "bucketFull": "バケットフル",
+    "bucketRead": "バケット閲覧",
+    "everything": "すべて",
+    "usersFull": "ユーザーフル",
+    "readEverything": "すべて閲覧",
+    "descriptionEverything": "管理者、ユーザー、バケット、メッセージ、バケット管理者の作成、閲覧、更新、削除の全権限を付与します。",
+    "descriptionBucketFull": "バケット、メッセージ、バケット管理者の作成、閲覧、更新、削除の全権限を付与します。",
+    "descriptionUsersFull": "ユーザー、バケット、メッセージ、バケット管理者の作成、閲覧、更新、削除の全権限を付与します。管理者の管理はできません。",
+    "descriptionReadEverything": "管理者、ユーザー、バケット、メッセージ、バケット管理者の閲覧のみの権限を付与します。",
+    "descriptionBucketRead": "バケット、メッセージ、バケット管理者の閲覧のみの権限を付与します。",
+    "descriptionCustomRole": "定義済みの選択肢に合わない権限が必要な場合は、カスタムロールを使ってください。"
+  },
+  "common": {
+    "loading": "読み込み中…",
+    "globalBlockedApps": "グローバルブロックアプリ",
+    "productsMembership": "メンバーシップ請求",
+    "dashboard": "ダッシュボード",
+    "profile": "プロフィール",
+    "settings": "設定",
+    "logout": "ログアウト",
+    "logIn": "ログイン",
+    "signUp": "新規登録",
+    "backToLogin": "ログインに戻る",
+    "cancel": "キャンセル",
+    "delete": "削除",
+    "view": "表示",
+    "actions": "操作",
+    "save": "保存",
+    "email": "メール",
+    "password": "パスワード",
+    "username": "ユーザー名",
+    "displayName": "表示名",
+    "changePassword": "パスワードを変更",
+    "resetPassword": "パスワードを再設定",
+    "newPassword": "新しいパスワード",
+    "confirmNewPassword": "新しいパスワードを確認",
+    "placeholderEmail": "you@example.com",
+    "placeholderPassword": "••••••••",
+    "placeholderDisplayName": "あなたの名前",
+    "saveChanges": "変更を保存",
+    "name": "名前",
+    "owner": "オーナー",
+    "status": "状態",
+    "passwordRequired": "パスワードは必須です",
+    "usernameRequired": "ユーザー名は必須です",
+    "passwordInsecure": "パスワードには英字、数字、記号を組み合わせてください",
+    "admins": "管理者",
+    "edit": "編集",
+    "events": "イベント",
+    "loadingAdmins": "管理者を読み込み中…",
+    "noAdmins": "管理者が見つかりません。",
+    "loadingEvents": "イベントを読み込み中…",
+    "noEvents": "イベントが見つかりません。",
+    "eventsTable": {
+      "timestamp": "日時",
+      "actorType": "アクターの種類",
+      "actor": "アクター",
+      "action": "操作",
+      "target": "対象",
+      "details": "詳細"
+    },
+    "eventsSort": {
+      "label": "並べ替え"
+    },
+    "eventsSortOptions": {
+      "recent": "新しい順",
+      "oldest": "古い順"
+    },
+    "eventsLimit": {
+      "label": "1 ページあたりの件数"
+    },
+    "tableFilter": {
+      "placeholder": "テーブルを絞り込み…",
+      "columnsLabel": "列を検索",
+      "funnelButtonLabel": "検索する列を選択"
+    },
+    "termsVersions": "規約バージョン",
+    "termsVersionsTable": {
+      "contentHash": "コンテンツハッシュ",
+      "contentHashAutoNote": "保存時に計算: en-US 本文の SHA-256 16 進、改行、\"---\"、改行、続けて es 本文。",
+      "announcementStartsAt": "告知開始",
+      "enforcementStartsAt": "適用開始"
+    },
+    "addTermsVersion": "規約バージョンを追加",
+    "viewTermsVersionTitle": "規約バージョンを表示: {name}",
+    "editTermsVersionTitle": "規約バージョンを編集: {name}",
+    "failedToLoadTermsVersions": "規約バージョンを読み込めませんでした",
+    "noTermsVersions": "規約バージョンが見つかりません。",
+    "termsVersionReadOnlyNotice": "現行および廃止済みの規約バージョンは読み取り専用です。",
+    "termsVersionStatus": {
+      "draft": "下書き",
+      "upcoming": "予定",
+      "current": "現行",
+      "deprecated": "廃止"
+    },
+    "termsVersionActions": {
+      "scheduleUpcoming": "予定としてスケジュール",
+      "promoteToCurrent": "現行に昇格",
+      "scheduleFailed": "規約バージョンをスケジュールできませんでした",
+      "promoteFailed": "規約バージョンを昇格できませんでした",
+      "immutableStatusHelp": "この規約バージョンはライフサイクルが変更できないため、編集できません。",
+      "promoteHelp": "この予定バージョンを昇格すると、既存の現行バージョンは廃止になります。"
+    },
+    "termsVersionForm": {
+      "versionKey": "バージョンキー",
+      "title": "タイトル",
+      "contentTextEnUs": "規約本文（en-US）",
+      "contentTextEs": "規約本文（es）",
+      "formattingHint": "書式: 改行には空行を使い、セクション見出しは二重アスタリスクで囲みます。例: **セクション 1: 範囲**。",
+      "scheduleDateTimeTimezoneNote": "告知と適用の時刻は、ブラウザのローカルタイムゾーンを使います: {timeZoneLong}（{timeZone}）。サーバーには UTC で保存されます。",
+      "scheduleDateTimeTimezoneNoteShort": "告知と適用の時刻は、ブラウザのローカルタイムゾーン（{timeZone}）を使います。サーバーには UTC で保存されます。",
+      "announcementStartsAt": "告知開始日時",
+      "enforcementStartsAt": "適用開始日時",
+      "dateTimePlaceholder": "YYYY-MM-DDTHH:mm",
+      "createTermsVersion": "規約バージョンを作成",
+      "createFailed": "規約バージョンを作成できませんでした",
+      "updateFailed": "規約バージョンを更新できませんでした",
+      "titleRequired": "タイトルは必須です",
+      "versionKeyRequired": "バージョンキーは必須です",
+      "contentTextEnUsRequired": "規約本文（en-US）は必須です",
+      "contentTextEsRequired": "規約本文（es）は必須です",
+      "enforcementStartsAtRequired": "適用開始日時は必須です",
+      "invalidDateTime": "有効な日時を入力してください"
+    },
+    "confirmDeleteTermsVersion": {
+      "message": "規約バージョンの削除はサポートされていません。",
+      "fallbackName": "この規約バージョン"
+    },
+    "addAdmin": "管理者を追加",
+    "addRoleTitle": "ロールを追加",
+    "viewAdminTitle": "管理者を表示: {name}",
+    "viewAdminSuperAdminNote": "これはスーパー管理者アカウントです。権限は変更できません。",
+    "editAdminTitle": "管理者を編集: {name}",
+    "adminForm": {
+      "loadingRoles": "ロールを読み込み中…",
+      "roleSelectLabel": "ロール",
+      "passwordEditHint": "パスワード（空欄のままにすると現在のパスワードを維持）",
+      "permissions": "権限",
+      "adminsCrud": "管理者 CRUD",
+      "usersCrud": "ユーザー CRUD",
+      "bucketsCrud": "バケット CRUD",
+      "bucketMessagesCrud": "バケットメッセージ CRUD",
+      "bucketAdminsCrud": "バケット管理者 CRUD",
+      "billingPricesCrud": "請求価格 CRUD",
+      "eventVisibility": "イベントの表示範囲",
+      "eventVisibilityOwn": "自分のイベントのみ",
+      "eventVisibilityAllAdmins": "すべての管理者イベント",
+      "eventVisibilityAll": "すべてのイベント（スーパー管理者を含む）",
+      "crudCreate": "作成",
+      "crudRead": "閲覧",
+      "crudUpdate": "更新",
+      "crudDelete": "削除",
+      "createAdmin": "管理者を作成",
+      "createFailed": "管理者を作成できませんでした",
+      "updateFailed": "管理者を更新できませんでした",
+      "displayNameRequired": "表示名は必須です",
+      "usernameInvalid": "ユーザー名は 1〜50 文字にしてください"
+    },
+    "confirmDeleteAdmin": {
+      "message": "{name} を削除してもよろしいですか？ この操作は元に戻せません。",
+      "fallbackName": "この管理者"
+    },
+    "users": "ユーザー",
+    "buckets": "バケット",
+    "loadingBuckets": "バケットを読み込み中…",
+    "noBuckets": "バケットが見つかりません。",
+    "failedToLoadBuckets": "バケットを読み込めませんでした",
+    "bucketsTable": {
+      "isPublic": "公開"
+    },
+    "addBucket": "バケットを追加",
+    "confirmDeleteBucket": {
+      "message": "{name} を削除してもよろしいですか？ このバケット内のすべてのメッセージも削除されます。この操作は元に戻せません。",
+      "fallbackName": "このバケット"
+    },
+    "bucketDetail": {
+      "isPublic": "公開",
+      "publicYes": "はい",
+      "publicNo": "いいえ",
+      "publicPage": "公開ページ",
+      "editBucket": "バケットを編集",
+      "lastMessage": "最新メッセージ",
+      "created": "作成日時",
+      "addBucket": "バケットを追加",
+      "noBucketsYet": "バケットはまだありません。",
+      "valueDetails": {
+        "heading": "金額の詳細"
+      },
+      "messageMeta": {
+        "amount": "金額",
+        "currency": "通貨",
+        "amountUnit": "金額の単位",
+        "appName": "アプリ名",
+        "senderGuid": "送信者 GUID",
+        "bitcoin": "Bitcoin",
+        "satoshis": "サトシ"
+      }
+    },
+    "bucketForm": {
+      "nameRequired": "名前は必須です",
+      "ownerRequired": "オーナーは必須です",
+      "noUsersAvailable": "利用できるユーザーがいません。先にユーザーを作成してください。",
+      "messageBodyMaxLengthInvalid": "140 から 2500 までの整数を入力してください",
+      "publicBoostDisplayMinimumMinorInvalid": "0 から 2147483647 までの整数を入力してください",
+      "isPublic": "公開",
+      "publicTooltip": "公開バケット: すべてのメッセージが誰にでも表示されます。非公開: オーナーとバケット管理者だけがメッセージを見られます。",
+      "messageBodyMaxLength": "メッセージ本文の最大文字数",
+      "messageBodyMaxLengthPlaceholder": "140 から 2500",
+      "baselineCurrencyLabel": "基準通貨",
+      "publicBoostDisplayMinimumMinor": "公開メッセージ一覧の下限（{currency} {unit}）",
+      "publicBoostDisplayMinimumMinorPlaceholder": "0 から 2147483647",
+      "publicBoostDisplayMinimumMinorHelp": "保存された金額スナップショットがルート通貨でこの金額を下回るブーストメッセージを、公開一覧から隠します（0 はすべて表示）。任意の URL パラメーター minimumAmountMinor は、この値との最大値を使います。",
+      "currencyMinorUnits": {
+        "cents": "セント",
+        "satoshis": "サトシ",
+        "pence": "ペンス",
+        "yen": "円",
+        "rappen": "ラッペン",
+        "ore": "オーレ",
+        "paise": "パイサ",
+        "centavos": "センターボ",
+        "won": "ウォン"
+      },
+      "derivedBucketNameNotice": "チャンネルおよびアイテムバケットの名前は、RSS メタデータから決まります。",
+      "applySettingsScopePrompt": "これらの設定変更をこのバケットだけに適用しますか、それともすべてのサブバケットにも適用しますか？",
+      "applySettingsScopeThisBucketOnly": "このバケットのみ",
+      "applySettingsScopeAllSubBuckets": "すべてのサブバケットに適用",
+      "createBucket": "バケットを作成",
+      "createFailed": "バケットを作成できませんでした",
+      "updateFailed": "バケットを更新できませんでした"
+    },
+    "editBucketTitle": "バケットを編集: {name}",
+    "bucketMessages": {
+      "addMessage": "メッセージを追加",
+      "body": "メッセージ本文",
+      "isPublic": "公開",
+      "createMessage": "メッセージを作成",
+      "senderNameRequired": "送信者名は必須です",
+      "bodyRequired": "メッセージ本文は必須です",
+      "createFailed": "メッセージを作成できませんでした",
+      "deleteFailed": "メッセージを削除できませんでした"
+    },
+    "loadingUsers": "ユーザーを読み込み中…",
+    "noUsers": "ユーザーが見つかりません。",
+    "failedToLoadUsers": "ユーザーを読み込めませんでした",
+    "usersTable": {
+      "visibilityYes": "はい",
+      "visibilityNo": "いいえ"
+    },
+    "addUser": "ユーザーを追加",
+    "viewUserTitle": "ユーザーを表示: {name}",
+    "editUserTitle": "ユーザーを編集: {name}",
+    "userForm": {
+      "displayNameOptional": "表示名（任意）",
+      "createUser": "ユーザーを作成",
+      "createFailed": "ユーザーを作成できませんでした",
+      "updateFailed": "ユーザーを更新できませんでした",
+      "changePasswordFailed": "パスワードを変更できませんでした",
+      "createUserWith": "ユーザーの作成方法",
+      "createModeEmailPassword": "メールとパスワード",
+      "createModeUsernameOnly": "ユーザー名のみ（パスワード設定リンク）",
+      "emailOptional": "メール（任意）",
+      "usernameOptional": "ユーザー名（任意）",
+      "emailOrUsernameRequired": "メールまたはユーザー名の少なくとも一方を入力してください",
+      "emailOrUsernameHint": "メールまたはユーザー名の少なくとも一方が必要です。",
+      "passwordOptional": "パスワード（任意）",
+      "passwordInviteHint": "パスワードを空欄にすると、ユーザーはパスワードを設定できる招待リンクを受け取ります。そのリンクは共有できます。",
+      "initialBucketAdmins": "バケットの管理者として追加（任意）",
+      "setPasswordLinkLabel": "招待リンク（ユーザーと共有）",
+      "copyLink": "リンクをコピー",
+      "linkCopied": "リンクをコピーしました",
+      "backToList": "ユーザー一覧に戻る",
+      "userCreatedWithLink": "ユーザーを作成しました。招待リンクを共有してください。",
+      "membershipTierLabel": "メンバーシップ状態",
+      "membershipTierTrial": "トライアル",
+      "membershipTierPremium": "プレミアム",
+      "membershipTierTrialHelp": "トライアルでは、アップグレードされるまでユーザーは初期状態で未信頼となり、制限が厳しくなります。",
+      "membershipTierPremiumHelp": "プレミアムでは、ユーザーは初期状態で信頼済みとなり、より広いアクセスとメンバーシップ処理が適用されます。",
+      "membershipStatusMembership": "メンバーシップ",
+      "membershipStatusLabel": "ユーザーに表示する状態",
+      "membershipTrialLimitations": "アカウントがアップグレードされるまで、トライアルでは機能へのアクセスが制限されます。",
+      "premiumBillingCadenceLabel": "プレミアムの請求周期",
+      "premiumBillingCadenceMonthly": "月次",
+      "premiumBillingCadenceAnnual": "年次",
+      "premiumBillingCadenceHint": "プレミアムと組み合わせて、メンバーシップ終了日を提案します（本日から +1 か月または +12 か月）。",
+      "membershipExpiresAtLabel": "メンバーシップの有効期限",
+      "autoRenewLabel": "自動更新",
+      "trustTierLabel": "信頼レベル",
+      "trustTierUntrusted": "未信頼",
+      "trustTierTrusted": "信頼済み"
+    },
+    "confirmDeleteUser": {
+      "message": "{name} を削除してもよろしいですか？ この操作は元に戻せません。",
+      "fallbackName": "このユーザー"
+    }
+  },
+  "dashboard": {
+    "hello": "こんにちは、{name} さん。",
+    "signedInAs": "{email} としてログイン中",
+    "links": {
+      "admins": {
+        "description": "管理画面の管理者と権限を管理します。"
+      },
+      "globalBlockedApps": {
+        "description": "グローバルにブロックされたアプリ ID を確認し、管理します。"
+      },
+      "events": {
+        "description": "管理アクティビティとイベントログを確認します。"
+      },
+      "termsVersions": {
+        "description": "公開済みの規約とバージョン履歴を管理します。"
+      },
+      "users": {
+        "description": "ユーザーを閲覧し、アカウント詳細を確認します。"
+      },
+      "buckets": {
+        "description": "バケット、管理者、ロール、メッセージを管理します。"
+      },
+      "productsMembership": {
+        "description": "メンバーシップの初期値、価格ウィンドウ、予定された変更、監査履歴を確認します。"
+      }
+    }
+  },
+  "billingGovernance": {
+    "resolvedMembership": "解決済みメンバーシップ価格",
+    "freeTrialSeconds": "無料トライアル期間（秒）",
+    "premiumMonthly": "プレミアム月額（表示通貨）",
+    "premiumAnnual": "プレミアム年額（表示通貨）",
+    "priceWindows": "価格ウィンドウ",
+    "auditLog": "価格変更の監査",
+    "columnCurrency": "通貨",
+    "columnCadence": "周期",
+    "columnAmount": "金額",
+    "columnEffectiveFrom": "適用開始",
+    "columnEffectiveTo": "適用終了",
+    "columnSource": "ソース",
+    "columnWhen": "日時",
+    "columnReason": "理由",
+    "columnActor": "アクター",
+    "statusActive": "有効",
+    "statusScheduled": "予定",
+    "statusHistorical": "履歴",
+    "scheduleHeading": "価格変更をスケジュールまたは適用",
+    "currencyCode": "通貨コード",
+    "billingCadence": "請求周期",
+    "amountDollars": "金額（主要単位）",
+    "effectiveFrom": "適用開始（ローカル）",
+    "changeReasonOptional": "理由（任意）",
+    "scheduleSubmit": "変更をスケジュール",
+    "deprecate": "今すぐウィンドウを閉じる",
+    "deprecateReasonOptional": "終了理由（任意）",
+    "loadError": "請求データを読み込めませんでした。",
+    "validationAmount": "有効な 0 以上の金額を入力してください。",
+    "validationEffective": "適用する日時を選択してください。",
+    "scheduleSuccess": "価格変更を記録しました。",
+    "deprecateSuccess": "価格ウィンドウを閉じました。",
+    "unknownCurrency": "—"
+  },
+  "profile": {
+    "profileInformation": "情報",
+    "currentPassword": "現在のパスワード",
+    "updateProfile": "プロフィールを更新",
+    "profileUpdated": "プロフィールを更新しました",
+    "passwordChanged": "パスワードを変更しました"
+  },
+  "settings": {
+    "generalTab": "一般",
+    "preferences": "環境設定",
+    "theme": "テーマ",
+    "currentTheme": "現在のテーマ: {theme}",
+    "languages": {
+      "language": "言語",
+      "languagePlaceholder": "言語セレクターは今後の更新で利用できるようになります。",
+      "en-US": "英語",
+      "es": "スペイン語",
+      "fr": "フランス語",
+      "el-GR": "ギリシャ語",
+      "da": "デンマーク語",
+      "de": "ドイツ語",
+      "ia": "インターリングア",
+      "it": "イタリア語",
+      "ja": "日本語",
+      "lt": "リトアニア語",
+      "nb": "ノルウェー語（ブークモール）",
+      "nl": "オランダ語",
+      "oc": "オック語",
+      "pt": "ポルトガル語",
+      "pt-BR": "ブラジルポルトガル語",
+      "ru": "ロシア語",
+      "sv": "スウェーデン語",
+      "ta": "タミル語",
+      "tr": "トルコ語"
+    }
+  },
+  "errors": {
+    "signupFailed": "新規登録に失敗しました",
+    "requestFailed": "リクエストに失敗しました",
+    "resetFailed": "再設定に失敗しました",
+    "passwordsDoNotMatch": "パスワードが一致しません",
+    "resetTokenRequired": "再設定トークンは必須です",
+    "loginFailed": "ログインに失敗しました",
+    "failedToLoadAdmins": "管理者を読み込めませんでした",
+    "failedToLoadEvents": "イベントを読み込めませんでした",
+    "deleteFailed": "削除に失敗しました",
+    "boundary_title": "問題が発生しました",
+    "boundary_message": "予期しないエラーが発生しました。もう一度お試しください。",
+    "global_title": "アプリケーションエラー",
+    "global_message": "重大なエラーが発生しました。ページを再読み込みしてください。",
+    "details_development_only": "エラー詳細（開発環境のみ）",
+    "try_again": "再試行",
+    "reload_page": "ページを再読み込み",
+    "return_to_home_page": "ホームへ"
+  },
+  "ui": {
+    "auth": {
+      "login": {
+        "placeholderUsername": "ユーザー名",
+        "forgotPassword": "パスワードをお忘れですか？"
+      },
+      "signup": {
+        "displayName": "表示名（任意）",
+        "confirmPassword": "パスワードを確認",
+        "prefix": "すでにアカウントをお持ちですか？ "
+      },
+      "forgotPassword": {
+        "title": "パスワードをお忘れの場合",
+        "submit": "再設定リンクを送信",
+        "successTitle": "メールを確認してください",
+        "successMessage": "そのメールアドレスのアカウントが存在する場合、再設定リンクを送信しました。"
+      },
+      "resetPassword": {
+        "token": "再設定トークン",
+        "tokenPlaceholder": "メールに記載されたトークンを貼り付けてください"
+      }
+    },
+    "header": {
+      "userMenuAria": "ユーザーメニュー",
+      "emptyUserLabel": "—"
+    },
+    "themeSelector": {
+      "groupAriaLabel": "テーマ",
+      "useThemeAriaLabel": "{theme} テーマを使う",
+      "graphite": "Graphite",
+      "graphite-light": "Graphite ライト",
+      "dracula": "Dracula"
+    },
+    "passwordStrength": {
+      "hint": "{minLength} 文字以上で、英字、数字、記号を組み合わせてください",
+      "requireLength": "{count} 文字以上",
+      "requireMix": "英字、数字、記号の組み合わせ",
+      "tooShort": "短すぎます",
+      "weak": "弱い",
+      "fair": "普通",
+      "good": "良い",
+      "strong": "強い"
+    },
+    "loadingSpinner": {
+      "ariaLabel": "読み込み中"
+    },
+    "modal": {
+      "ariaClose": "閉じる"
+    },
+    "rateLimitModal": {
+      "title": "試行回数が多すぎます",
+      "bodyWithTime": "{time} 後に再試行できます。",
+      "bodyFallback": "数分後に再試行できます。",
+      "timeMinutes": "{count, plural, other {#分}}",
+      "timeSeconds": "{count, plural, other {#秒}}"
+    },
+    "tableFilterBar": {
+      "placeholder": "絞り込み…",
+      "filterColumnsLabel": "列を検索",
+      "funnelButtonLabel": "検索する列を選択"
+    },
+    "table": {
+      "emptyCell": "—"
+    },
+    "tabs": {
+      "navAriaLabel": "セクションナビゲーション"
+    },
+    "formLinks": {
+      "separator": " • "
+    },
+    "validation": {
+      "emailRequired": "メールは必須です",
+      "invalidEmail": "有効なメールアドレスを入力してください",
+      "fieldRequired": "{field} は必須です",
+      "passwordMinLength": "パスワードは {count} 文字以上にしてください",
+      "passwordMaxLength": "パスワードは {count} 文字以内にしてください"
+    },
+    "pagination": {
+      "previous": "前へ",
+      "next": "次へ",
+      "goToPage": "ページへ移動",
+      "ariaPagination": "ページネーション",
+      "ariaFirstPage": "最初のページ",
+      "ariaPreviousPage": "前のページ",
+      "ariaNextPage": "次のページ",
+      "ariaLastPage": "最後のページ",
+      "pagesRangeOf": "1 から {max} ページ（全 500+）",
+      "goToPageModal": {
+        "pageLabel": "ページ",
+        "submitLabel": "移動",
+        "closeLabel": "閉じる",
+        "pagesRange": "1 から {totalPages} ページ",
+        "pagesRangeSingle": "1 から 1 ページ",
+        "pageBetween": "1 から {totalPages} までのページを入力してください",
+        "placeholder": "1–{max}"
+      }
+    }
+  }
+}

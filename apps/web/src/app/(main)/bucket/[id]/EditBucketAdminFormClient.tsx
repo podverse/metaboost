@@ -44,6 +44,7 @@ export function EditBucketAdminFormClient({
   readOnly?: boolean;
 }) {
   const t = useTranslations('buckets');
+  const tCommon = useTranslations('common');
   const tRoles = useTranslations('roles');
   const router = useRouter();
   const [roleOptions, setRoleOptions] = useState<BucketAdminRoleOption[]>([]);
@@ -90,8 +91,8 @@ export function EditBucketAdminFormClient({
     crudRead: t('crudRead'),
     crudUpdate: t('crudUpdate'),
     crudDelete: t('crudDelete'),
-    save: t('save'),
-    cancel: t('cancel'),
+    save: tCommon('save'),
+    cancel: tCommon('cancel'),
   };
 
   const handleSubmit = async (payload: EditBucketAdminFormPayload) => {

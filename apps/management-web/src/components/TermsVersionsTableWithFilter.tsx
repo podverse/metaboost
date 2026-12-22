@@ -50,16 +50,16 @@ export function TermsVersionsTableWithFilter({
   const labels: ResourceTableWithFilterLabels = {
     ...shared,
     add: tCommon('addTermsVersion'),
-    actions: tCommon('termsVersionsTable.actions'),
-    edit: tCommon('termsVersionsTable.edit'),
-    delete: tCommon('termsVersionsTable.delete'),
+    actions: tCommon('actions'),
+    edit: tCommon('edit'),
+    delete: tCommon('delete'),
     deleteFailed: tErrors('deleteFailed'),
     confirmDelete: (displayName: string) => {
       const shownName = displayName !== '' ? displayName : tDelete('fallbackName');
       return {
         message: tDelete('message', { name: shownName }),
-        cancel: tDelete('cancel'),
-        delete: tDelete('delete'),
+        cancel: tCommon('cancel'),
+        delete: tCommon('delete'),
         closeAriaLabel: tModal('ariaClose'),
       };
     },

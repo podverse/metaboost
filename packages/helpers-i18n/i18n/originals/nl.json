@@ -1,0 +1,19 @@
+{
+  "password": {
+    "required": "Wachtwoord is verplicht",
+    "minLength": "Wachtwoord moet minstens {min} tekens bevatten",
+    "maxLength": "Wachtwoord mag maximaal {max} tekens bevatten",
+    "requirements": "Gebruik minstens 8 tekens en een mix van letters, cijfers en symbolen"
+  },
+  "email": {
+    "verifySubject": "Verifieer je e-mail — {brand}",
+    "verifyText": "Je verifieert een account bij {brand}. Open deze link: {link}",
+    "verifyHtml": "<p>Je verifieert een account bij <strong>{brand}</strong>.</p><p><a href=\"{link}\">Verifieer je e-mail</a>.</p>",
+    "resetSubject": "Stel je wachtwoord opnieuw in — {brand}",
+    "resetText": "Je hebt gevraagd om je wachtwoord voor {brand} opnieuw in te stellen. Open deze link: {link}",
+    "resetHtml": "<p>Je hebt gevraagd om je wachtwoord voor <strong>{brand}</strong> opnieuw in te stellen.</p><p><a href=\"{link}\">Stel je wachtwoord opnieuw in</a>.</p>",
+    "confirmEmailChangeSubject": "Bevestig je nieuwe e-mail — {brand}",
+    "confirmEmailChangeText": "Bevestig je nieuwe e-mailadres voor {brand} door deze link te openen: {link}",
+    "confirmEmailChangeHtml": "<p>Bevestig je nieuwe e-mail voor <strong>{brand}</strong>.</p><p><a href=\"{link}\">Bevestig je nieuwe e-mail</a>.</p>"
+  }
+}

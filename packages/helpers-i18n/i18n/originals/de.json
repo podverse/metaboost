@@ -1,0 +1,19 @@
+{
+  "password": {
+    "required": "Passwort ist erforderlich",
+    "minLength": "Das Passwort muss mindestens {min} Zeichen lang sein",
+    "maxLength": "Das Passwort darf höchstens {max} Zeichen lang sein",
+    "requirements": "Verwende mindestens 8 Zeichen und mische Buchstaben, Zahlen und Symbole"
+  },
+  "email": {
+    "verifySubject": "Bestätige deine E-Mail — {brand}",
+    "verifyText": "Du bestätigst ein Konto bei {brand}. Öffne diesen Link: {link}",
+    "verifyHtml": "<p>Du bestätigst ein Konto bei <strong>{brand}</strong>.</p><p>Bitte <a href=\"{link}\">bestätige deine E-Mail</a>.</p>",
+    "resetSubject": "Setze dein Passwort zurück — {brand}",
+    "resetText": "Du hast das Zurücksetzen des Passworts für {brand} angefordert. Öffne diesen Link: {link}",
+    "resetHtml": "<p>Du hast das Zurücksetzen des Passworts für <strong>{brand}</strong> angefordert.</p><p><a href=\"{link}\">Setze dein Passwort zurück</a>.</p>",
+    "confirmEmailChangeSubject": "Bestätige deine neue E-Mail — {brand}",
+    "confirmEmailChangeText": "Bestätige deine neue E-Mail-Adresse für {brand}, indem du diesen Link öffnest: {link}",
+    "confirmEmailChangeHtml": "<p>Bestätige deine neue E-Mail für <strong>{brand}</strong>.</p><p><a href=\"{link}\">Bestätige deine neue E-Mail</a>.</p>"
+  }
+}

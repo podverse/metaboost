@@ -139,7 +139,10 @@ export function AdminForm({
 }: AdminFormProps) {
   const router = useRouter();
   const t = useTranslations('common.adminForm');
+  const tCommon = useTranslations('common');
   const tRoles = useTranslations('roles');
+  const tBuckets = useTranslations('buckets');
+  const tValidation = useTranslations('ui.validation');
   const passwordStrengthLabels = usePasswordStrengthLabels();
   const apiBaseUrl = getManagementApiBaseUrl();
 
@@ -251,7 +254,7 @@ export function AdminForm({
 
   const usernameError = usernameTouched
     ? username.trim() === ''
-      ? t('usernameRequired')
+      ? tCommon('usernameRequired')
       : !isValidUsername(username.trim())
         ? t('usernameInvalid')
         : null
@@ -260,10 +263,10 @@ export function AdminForm({
   const passwordValidation =
     mode === 'create' || password !== ''
       ? validatePassword(password, {
-          required: t('passwordRequired'),
-          minLength: (min) => t('passwordMinLength', { count: min }),
-          maxLength: (max) => t('passwordMaxLength', { count: max }),
-          requirements: t('passwordInsecure'),
+          required: tCommon('passwordRequired'),
+          minLength: (min) => tValidation('passwordMinLength', { count: min }),
+          maxLength: (max) => tValidation('passwordMaxLength', { count: max }),
+          requirements: tCommon('passwordInsecure'),
         })
       : { valid: true as const };
 
@@ -275,12 +278,12 @@ export function AdminForm({
 
   const roleSelectOptions = [
     ...roleOptions.map((role) => ({ value: role.id, label: role.label })),
-    { value: ADMIN_FORM_CREATE_ROLE_ID, label: t('customRoleOptionLabel') },
+    { value: ADMIN_FORM_CREATE_ROLE_ID, label: tBuckets('customRole') },
   ];
   if (selectedRoleId === ADMIN_FORM_CUSTOM_ROLE_ID) {
     roleSelectOptions.unshift({
       value: ADMIN_FORM_CUSTOM_ROLE_ID,
-      label: t('customRoleLabel'),
+      label: tBuckets('customRoleLabel'),
     });
   }
   const selectedRoleDescription =
@@ -430,7 +433,7 @@ export function AdminForm({
     >
       <Stack>
         <Input
-          label={t('displayName')}
+          label={tCommon('displayName')}
           value={displayName}
           onChange={setDisplayName}
           onBlur={() => setDisplayNameTouched(true)}
@@ -438,7 +441,7 @@ export function AdminForm({
           autoComplete="off"
         />
         <Input
-          label={t('username')}
+          label={tCommon('username')}
           type="text"
           value={username}
           onChange={setUsername}
@@ -447,7 +450,7 @@ export function AdminForm({
           autoComplete="off"
         />
         <Input
-          label={mode === 'create' ? t('password') : t('passwordEditHint')}
+          label={mode === 'create' ? tCommon('password') : t('passwordEditHint')}
           type="password"
           value={password}
           onChange={setPassword}
@@ -556,7 +559,7 @@ export function AdminForm({
             onClick={() => router.push(ROUTES.ADMINS)}
             disabled={loading}
           >
-            {t('cancel')}
+            {tCommon('cancel')}
           </Button>
           <Button
             type="submit"
@@ -564,7 +567,7 @@ export function AdminForm({
             loading={loading}
             disabled={isInvalidRoleSelection}
           >
-            {mode === 'create' ? t('createAdmin') : t('saveChanges')}
+            {mode === 'create' ? t('createAdmin') : tCommon('saveChanges')}
           </Button>
         </FormActions>
       </Stack>

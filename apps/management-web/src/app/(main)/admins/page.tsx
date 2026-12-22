@@ -158,10 +158,10 @@ export default async function AdminsPage({ searchParams }: PageProps) {
   }));
 
   const adminColumns = [
-    { id: 'username', label: tCommon('adminsTable.username'), defaultSortOrder: 'asc' as const },
+    { id: 'username', label: tCommon('username'), defaultSortOrder: 'asc' as const },
     {
       id: 'displayName',
-      label: tCommon('adminsTable.displayName'),
+      label: tCommon('displayName'),
       defaultSortOrder: 'asc' as const,
     },
   ];

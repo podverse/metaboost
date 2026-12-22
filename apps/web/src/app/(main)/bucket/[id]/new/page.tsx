@@ -50,6 +50,7 @@ export default async function NewChildBucketPage({ params }: { params: Promise<{
   }
 
   const t = await getTranslations('buckets');
+  const tCommon = await getTranslations('common');
   const bucketHref =
     bucket.type === 'rss-network'
       ? bucketDetailRssNetworkAfterAddCancelRoute(bucketId)
@@ -65,7 +66,7 @@ export default async function NewChildBucketPage({ params }: { params: Promise<{
       <Breadcrumbs
         items={breadcrumbItems}
         LinkComponent={BreadcrumbLink}
-        ariaLabel={t('buckets')}
+        ariaLabel={tCommon('buckets')}
       />
       <SectionWithHeading title={addTitle}>
         {bucket.type === 'rss-network' ? (

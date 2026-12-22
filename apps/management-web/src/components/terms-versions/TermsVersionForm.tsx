@@ -300,7 +300,7 @@ export function TermsVersionForm({ mode, termsVersion }: TermsVersionFormProps) 
           disabled={!isEditable}
         />
         <Select
-          label={tForm('status')}
+          label={tCommon('status')}
           options={statusOptions}
           value={status}
           onChange={(nextValue) => {
@@ -323,10 +323,10 @@ export function TermsVersionForm({ mode, termsVersion }: TermsVersionFormProps) 
             }}
             disabled={saving}
           >
-            {tForm('cancel')}
+            {tCommon('cancel')}
           </Button>
           <Button type="submit" variant="primary" loading={saving} disabled={!isEditable}>
-            {mode === 'create' ? tForm('createTermsVersion') : tForm('saveChanges')}
+            {mode === 'create' ? tForm('createTermsVersion') : tCommon('saveChanges')}
           </Button>
         </FormActions>
       </Stack>

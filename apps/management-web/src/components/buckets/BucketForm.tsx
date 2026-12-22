@@ -85,6 +85,7 @@ export function BucketForm({
 }: BucketFormProps) {
   const router = useRouter();
   const t = useTranslations('common.bucketForm');
+  const tCommon = useTranslations('common');
   const tModal = useTranslations('ui.modal');
   const apiBaseUrl = getManagementApiBaseUrl();
 
@@ -248,7 +249,7 @@ export function BucketForm({
       <Stack>
         {(mode === 'create' || editSection === 'general') && (
           <Input
-            label={t('name')}
+            label={tCommon('name')}
             value={name}
             onChange={setName}
             onBlur={() => setNameTouched(true)}
@@ -264,7 +265,7 @@ export function BucketForm({
         )}
         {mode === 'create' && ownerOptions.length > 0 && (
           <Select
-            label={t('owner')}
+            label={tCommon('owner')}
             options={[{ value: '', label: '—' }, ...ownerOptions]}
             value={ownerId}
             onChange={setOwnerId}
@@ -355,7 +356,7 @@ export function BucketForm({
             }
             disabled={loading}
           >
-            {t('cancel')}
+            {tCommon('cancel')}
           </Button>
           <Button
             type="submit"
@@ -368,7 +369,7 @@ export function BucketForm({
                   (editSection === 'currency' && !publicBoostDisplayMinimumMinorValid)))
             }
           >
-            {mode === 'create' ? t('createBucket') : t('saveChanges')}
+            {mode === 'create' ? t('createBucket') : tCommon('saveChanges')}
           </Button>
         </FormActions>
       </Stack>

@@ -1,5 +1,5 @@
 ---
-description: Non–en-US i18n originals must be in the target language; do not put English in es or other locale files
+description: Non–en-US i18n originals must be in the target language; agents write originals, humans write sparse overrides
 globs:
   - "**/i18n/originals/*.json"
   - "**/i18n/overrides/*.json"
@@ -8,6 +8,7 @@ alwaysApply: false
 
 # i18n locale language
 
-- **Non–en-US originals** (e.g. `es.json`, `fr.json`) must contain text **in that locale’s language**. Spanish files must be in Spanish; do not put English strings into `es.json` or other non–en-US originals.
-- The sync script adds missing keys with **empty string** so they can be filled with the correct translation. When you add or edit translations for a locale, use the target language (e.g. Spanish for `es`).
-- Overrides may be used for corrections; same rule: use the locale language, not English, for non–en-US.
+- **Non–en-US originals** (for example `es.json`, `fr.json`) must contain text **in that locale’s language**. Spanish files must be in Spanish.
+- Agents write `originals/`. Humans write sparse `overrides/`. Do not edit override files unless a plan asks to prune empty placeholders.
+- `npm run i18n:sync` copies missing keys from `en-US` as English stubs. Replace those stubs with the target language in the same change that adds the English key.
+- Overrides may be used for human corrections; use the locale language, not English, for non–en-US. Empty override strings are invalid. `{}` is valid.

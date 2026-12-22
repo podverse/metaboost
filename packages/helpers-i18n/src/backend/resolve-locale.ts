@@ -5,7 +5,13 @@
  * Backend only: uses process.env for DEFAULT_LOCALE / SUPPORTED_LOCALES.
  */
 
-import { ALL_AVAILABLE_LOCALES, DEFAULT_LOCALE, isLocale, type Locale } from '@metaboost/helpers';
+import {
+  ALL_AVAILABLE_LOCALES,
+  DEFAULT_LOCALE,
+  isLocale,
+  type Locale,
+  matchSupportedLocale,
+} from '@metaboost/helpers';
 
 /**
  * Parse Accept-Language and return the first matching supported locale, or app default from env.
@@ -24,12 +30,9 @@ export function resolveLocale(acceptLanguageHeader: string | undefined): string 
     .map((part) => part.split(';')[0]?.trim() ?? '')
     .filter(Boolean);
   for (const lang of preferred) {
-    if (supported.includes(lang)) return lang;
-    const base = lang.split('-')[0];
-    // Any base (en, es, fr, …) maps to a supported locale that matches: exact base or base-*.
-    if (base) {
-      const match = supported.find((s) => s === base || s.startsWith(`${base}-`));
-      if (match !== undefined) return match;
+    const matched = matchSupportedLocale(lang, supported);
+    if (matched !== undefined) {
+      return matched;
     }
   }
   const defaultLocale = getDefaultLocale();

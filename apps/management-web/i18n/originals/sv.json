@@ -1,0 +1,575 @@
+{
+  "buckets": {
+    "publicLabel": "Offentlig",
+    "privateLabel": "Privat",
+    "messageMenuAriaLabel": "Öppna menyn för meddelandeåtgärder",
+    "messageDetails": {
+      "show": "Visa detaljer",
+      "hide": "Dölj detaljer"
+    },
+    "blockSender": "Blockera avsändare",
+    "anonymous": "Anonym",
+    "noMessagesYet": "Inga meddelanden ännu.",
+    "messages": "Meddelanden",
+    "general": "Allmänt",
+    "currency": "Valuta",
+    "roles": "Roller",
+    "blockedAppsTab": "Blockerade appar",
+    "blockedAppsTreeDescription": "Appar är tillåtna som standard när de är registrerade. Avmarkera för att blockera en app för den här bucketen och alla nästlade buckets. Du kan lägga till blockeringar för hela webbplatsen på sidan Globalt blockerade appar; varje blockering för hela webbplatsen listas längst ned i det här avsnittet som referens.",
+    "blockedAppsGlobalPageDescription": "Blockera appar för hela den här servern. Appar som är avstängda eller återkallade i registret är alltid blockerade och kan inte ändras här.",
+    "blockedAppsEmpty": "Inga registrerade appar hittades.",
+    "blockedAppsNameColumn": "App",
+    "blockedAppsStatusColumn": "Registerstatus",
+    "blockedAppsAllowedColumn": "Tillåten",
+    "blockedAppsGlobalBlockedColumn": "Globalt blockerad",
+    "blockedAppsGlobalBlockedLabel": "Blockerad på hela webbplatsen",
+    "blockedAppsGlobalDisabledTooltip": "Den här appen är blockerad överallt på den här servern.",
+    "blockedAppsRegistryDisabledTooltip": "Den här appen är avstängd eller återkallad i appregistret och är blockerad överallt på den här servern.",
+    "blockedAppsControllableAllSiteWide": "Varje registrerad app är blockerad på hela webbplatsen. Du kan granska listan under Appar blockerade på hela webbplatsen. Tillåtelseregler per bucket gäller först när en blockering för hela webbplatsen tas bort.",
+    "blockedAppsSiteWidePolicyColumn": "Serverpolicy",
+    "blockedAppsSiteWideSectionDescription": "De här apparna är blockerade för varje bucket på den här servern. Listan är bara till information; ändra policyn för hela webbplatsen på sidan Globalt blockerade appar.",
+    "blockedAppsSiteWideSectionSummary": "Appar blockerade på hela webbplatsen ({count})",
+    "blockedAppsSiteWideTableAria": "Appar som serveradministratörer har blockerat på hela webbplatsen",
+    "addAdminDescription": "Skapa en inbjudningslänk och dela den. Mottagaren kan acceptera och bli bucket-administratör med behörigheterna nedan.",
+    "adminPermissionsLabel": "Administratörsbehörigheter",
+    "bucketPermissions": "Bucket-behörigheter",
+    "bucketPermissionsInfo": "Bucket-behörigheter gäller för den här bucketen och nästlade buckets.",
+    "bucketMessagesPermissions": "Meddelandebehörigheter",
+    "crudCreate": "Skapa",
+    "crudRead": "Läs",
+    "crudUpdate": "Uppdatera",
+    "crudDelete": "Ta bort",
+    "noAdminsYet": "Inga bucket-administratörer ännu.",
+    "pendingInvitations": "Väntande inbjudningar",
+    "invitationLink": "Inbjudningslänk",
+    "expires": "Upphör",
+    "inviteLinkCopy": "Kopiera inbjudningslänk",
+    "copy": "Kopiera",
+    "copied": "Kopierad",
+    "editAdminTitle": "Redigera administratör",
+    "cannotEditBucketOwnerAdmin": "Du kan inte redigera administratörsinställningarna för ägaren av en bucket.",
+    "createRole": "Skapa roll",
+    "editRole": "Redigera roll",
+    "roleName": "Rollnamn",
+    "deleteConfirmRole": "Ta bort den här rollen?",
+    "noCustomRolesYet": "Inga anpassade roller ännu. Skapa en för att tilldela den till administratörer.",
+    "customRoleLabel": "Anpassad (ingen matchande roll)",
+    "predefinedRoles": "Fördefinierade roller",
+    "customRoles": "Anpassade roller",
+    "customRole": "Anpassad roll"
+  },
+  "roles": {
+    "adminFull": "Administratör full",
+    "adminRead": "Administratör läs",
+    "bucketFull": "Bucket full",
+    "bucketRead": "Bucket läs",
+    "everything": "Allt",
+    "usersFull": "Användare full",
+    "readEverything": "Läs allt",
+    "descriptionEverything": "Ger fullständiga behörigheter att skapa, läsa, uppdatera och ta bort administratörer, användare, buckets, meddelanden och bucket-administratörer.",
+    "descriptionBucketFull": "Ger fullständiga behörigheter att skapa, läsa, uppdatera och ta bort buckets, meddelanden och bucket-administratörer.",
+    "descriptionUsersFull": "Ger fullständiga behörigheter att skapa, läsa, uppdatera och ta bort användare, buckets, meddelanden och bucket-administratörer. Ingen administratörshantering.",
+    "descriptionReadEverything": "Ger endast läsbehörighet för administratörer, användare, buckets, meddelanden och bucket-administratörer.",
+    "descriptionBucketRead": "Ger endast läsbehörighet för buckets, meddelanden och bucket-administratörer.",
+    "descriptionCustomRole": "Använd en anpassad roll när du behöver behörigheter som inte matchar ett fördefinierat alternativ."
+  },
+  "common": {
+    "loading": "Läser in…",
+    "globalBlockedApps": "Globalt blockerade appar",
+    "productsMembership": "Medlemskapsfakturering",
+    "dashboard": "Instrumentpanel",
+    "profile": "Profil",
+    "settings": "Inställningar",
+    "logout": "Logga ut",
+    "logIn": "Logga in",
+    "signUp": "Registrera dig",
+    "backToLogin": "Tillbaka till inloggning",
+    "cancel": "Avbryt",
+    "delete": "Ta bort",
+    "view": "Visa",
+    "actions": "Åtgärder",
+    "save": "Spara",
+    "email": "E-post",
+    "password": "Lösenord",
+    "username": "Användarnamn",
+    "displayName": "Visningsnamn",
+    "changePassword": "Byt lösenord",
+    "resetPassword": "Återställ lösenord",
+    "newPassword": "Nytt lösenord",
+    "confirmNewPassword": "Bekräfta nytt lösenord",
+    "placeholderEmail": "du@example.com",
+    "placeholderPassword": "••••••••",
+    "placeholderDisplayName": "Ditt namn",
+    "saveChanges": "Spara ändringar",
+    "name": "Namn",
+    "owner": "Ägare",
+    "status": "Status",
+    "passwordRequired": "Lösenord krävs",
+    "usernameRequired": "Användarnamn krävs",
+    "passwordInsecure": "Lösenordet måste innehålla en blandning av bokstäver, siffror och symboler",
+    "admins": "Administratörer",
+    "edit": "Redigera",
+    "events": "Händelser",
+    "loadingAdmins": "Läser in administratörer…",
+    "noAdmins": "Inga administratörer hittades.",
+    "loadingEvents": "Läser in händelser…",
+    "noEvents": "Inga händelser hittades.",
+    "eventsTable": {
+      "timestamp": "Tidsstämpel",
+      "actorType": "Aktörstyp",
+      "actor": "Aktör",
+      "action": "Åtgärd",
+      "target": "Mål",
+      "details": "Detaljer"
+    },
+    "eventsSort": {
+      "label": "Sortera"
+    },
+    "eventsSortOptions": {
+      "recent": "Senaste",
+      "oldest": "Äldsta"
+    },
+    "eventsLimit": {
+      "label": "Objekt per sida"
+    },
+    "tableFilter": {
+      "placeholder": "Filtrera tabell…",
+      "columnsLabel": "Sök i kolumner",
+      "funnelButtonLabel": "Välj vilka kolumner som ska sökas"
+    },
+    "termsVersions": "Villkorsversioner",
+    "termsVersionsTable": {
+      "contentHash": "Innehållshash",
+      "contentHashAutoNote": "Beräknas vid sparande: SHA-256 hex av en-US-texten, en radbrytning, \"---\", en radbrytning och sedan es-texten.",
+      "announcementStartsAt": "Tillkännagivande startar",
+      "enforcementStartsAt": "Tillämpning startar"
+    },
+    "addTermsVersion": "Lägg till villkorsversion",
+    "viewTermsVersionTitle": "Visa villkorsversion: {name}",
+    "editTermsVersionTitle": "Redigera villkorsversion: {name}",
+    "failedToLoadTermsVersions": "Kunde inte läsa in villkorsversioner",
+    "noTermsVersions": "Inga villkorsversioner hittades.",
+    "termsVersionReadOnlyNotice": "Aktuella och utgångna villkorsversioner är skrivskyddade.",
+    "termsVersionStatus": {
+      "draft": "Utkast",
+      "upcoming": "Kommande",
+      "current": "Aktuell",
+      "deprecated": "Utgången"
+    },
+    "termsVersionActions": {
+      "scheduleUpcoming": "Schemalägg som kommande",
+      "promoteToCurrent": "Gör till aktuell",
+      "scheduleFailed": "Kunde inte schemalägga villkorsversion",
+      "promoteFailed": "Kunde inte göra villkorsversion aktuell",
+      "immutableStatusHelp": "Den här villkorsversionen kan inte redigeras eftersom livscykeln är oföränderlig.",
+      "promoteHelp": "När den här kommande versionen görs aktuell sätts den befintliga aktuella versionen till utgången."
+    },
+    "termsVersionForm": {
+      "versionKey": "Versionsnyckel",
+      "title": "Titel",
+      "contentTextEnUs": "Villkorstext (en-US)",
+      "contentTextEs": "Villkorstext (es)",
+      "formattingHint": "Formatering: använd en tom rad för radbrytning och omslut avsnittsrubriker med dubbla asterisker, till exempel **Avsnitt 1: Omfattning**.",
+      "scheduleDateTimeTimezoneNote": "Tider för tillkännagivande och tillämpning använder webbläsarens lokala tidszon: {timeZoneLong} ({timeZone}). De lagras i UTC på servern.",
+      "scheduleDateTimeTimezoneNoteShort": "Tider för tillkännagivande och tillämpning använder webbläsarens lokala tidszon ({timeZone}). De lagras i UTC på servern.",
+      "announcementStartsAt": "Tillkännagivande startar",
+      "enforcementStartsAt": "Tillämpning startar",
+      "dateTimePlaceholder": "ÅÅÅÅ-MM-DDTHH:mm",
+      "createTermsVersion": "Skapa villkorsversion",
+      "createFailed": "Kunde inte skapa villkorsversion",
+      "updateFailed": "Kunde inte uppdatera villkorsversion",
+      "titleRequired": "Titel krävs",
+      "versionKeyRequired": "Versionsnyckel krävs",
+      "contentTextEnUsRequired": "Villkorstext (en-US) krävs",
+      "contentTextEsRequired": "Villkorstext (es) krävs",
+      "enforcementStartsAtRequired": "Starttid för tillämpning krävs",
+      "invalidDateTime": "Ange ett giltigt datum och en giltig tid"
+    },
+    "confirmDeleteTermsVersion": {
+      "message": "Borttagning av villkorsversioner stöds inte.",
+      "fallbackName": "den här villkorsversionen"
+    },
+    "addAdmin": "Lägg till administratör",
+    "addRoleTitle": "Lägg till roll",
+    "viewAdminTitle": "Visa administratör: {name}",
+    "viewAdminSuperAdminNote": "Det här är superadministratörskontot. Behörigheter kan inte ändras.",
+    "editAdminTitle": "Redigera administratör: {name}",
+    "adminForm": {
+      "loadingRoles": "Läser in roller…",
+      "roleSelectLabel": "Roll",
+      "passwordEditHint": "Lösenord (lämna tomt för att behålla det nuvarande)",
+      "permissions": "Behörigheter",
+      "adminsCrud": "Administratör-CRUD",
+      "usersCrud": "Användar-CRUD",
+      "bucketsCrud": "Bucket-CRUD",
+      "bucketMessagesCrud": "Bucket-meddelande-CRUD",
+      "bucketAdminsCrud": "Bucket-administratör-CRUD",
+      "billingPricesCrud": "Faktureringspris-CRUD",
+      "eventVisibility": "Händelsesynlighet",
+      "eventVisibilityOwn": "Bara egna händelser",
+      "eventVisibilityAllAdmins": "Alla administratörshändelser",
+      "eventVisibilityAll": "Alla händelser (inklusive superadministratör)",
+      "crudCreate": "Skapa",
+      "crudRead": "Läs",
+      "crudUpdate": "Uppdatera",
+      "crudDelete": "Ta bort",
+      "createAdmin": "Skapa administratör",
+      "createFailed": "Kunde inte skapa administratör",
+      "updateFailed": "Kunde inte uppdatera administratör",
+      "displayNameRequired": "Visningsnamn krävs",
+      "usernameInvalid": "Användarnamnet måste vara 1–50 tecken"
+    },
+    "confirmDeleteAdmin": {
+      "message": "Är du säker på att du vill ta bort {name}? Det här kan inte ångras.",
+      "fallbackName": "den här administratören"
+    },
+    "users": "Användare",
+    "buckets": "Buckets",
+    "loadingBuckets": "Läser in buckets…",
+    "noBuckets": "Inga buckets hittades.",
+    "failedToLoadBuckets": "Kunde inte läsa in buckets",
+    "bucketsTable": {
+      "isPublic": "Offentlig"
+    },
+    "addBucket": "Lägg till bucket",
+    "confirmDeleteBucket": {
+      "message": "Är du säker på att du vill ta bort {name}? Alla meddelanden i den här bucketen tas också bort. Det här kan inte ångras.",
+      "fallbackName": "den här bucketen"
+    },
+    "bucketDetail": {
+      "isPublic": "Offentlig",
+      "publicYes": "Ja",
+      "publicNo": "Nej",
+      "publicPage": "Offentlig sida",
+      "editBucket": "Redigera bucket",
+      "lastMessage": "Senaste meddelande",
+      "created": "Skapad",
+      "addBucket": "Lägg till bucket",
+      "noBucketsYet": "Inga buckets ännu.",
+      "valueDetails": {
+        "heading": "Värdedetaljer"
+      },
+      "messageMeta": {
+        "amount": "Belopp",
+        "currency": "Valuta",
+        "amountUnit": "Beloppsenhet",
+        "appName": "Appnamn",
+        "senderGuid": "Avsändar-GUID",
+        "bitcoin": "Bitcoin",
+        "satoshis": "satoshis"
+      }
+    },
+    "bucketForm": {
+      "nameRequired": "Namn krävs",
+      "ownerRequired": "Ägare krävs",
+      "noUsersAvailable": "Inga användare tillgängliga. Skapa först en användare.",
+      "messageBodyMaxLengthInvalid": "Ange ett heltal mellan 140 och 2500",
+      "publicBoostDisplayMinimumMinorInvalid": "Ange ett heltal mellan 0 och 2147483647",
+      "isPublic": "Offentlig",
+      "publicTooltip": "Offentliga buckets: alla meddelanden är synliga för alla. Icke-offentliga: bara ägaren och bucket-administratörer kan se meddelanden.",
+      "messageBodyMaxLength": "Maximal längd på meddelandetext",
+      "messageBodyMaxLengthPlaceholder": "140 till 2500",
+      "baselineCurrencyLabel": "Basvaluta",
+      "publicBoostDisplayMinimumMinor": "Golv för offentlig meddelandelista ({currency} {unit})",
+      "publicBoostDisplayMinimumMinorPlaceholder": "0 till 2147483647",
+      "publicBoostDisplayMinimumMinorHelp": "Dölj boost-meddelanden i offentliga listor när deras lagrade värdeögonblicksbild ligger under det här beloppet i rotvalutan (0 visar alla). Valfri URL-parameter minimumAmountMinor använder det högsta av de två värdena.",
+      "currencyMinorUnits": {
+        "cents": "cent",
+        "satoshis": "satoshis",
+        "pence": "pence",
+        "yen": "yen",
+        "rappen": "rappen",
+        "ore": "öre",
+        "paise": "paise",
+        "centavos": "centavos",
+        "won": "won"
+      },
+      "derivedBucketNameNotice": "Namnet härleds från RSS-metadata för kanal- och objektbuckets.",
+      "applySettingsScopePrompt": "Tillämpa de här inställningsändringarna bara på den här bucketen, eller även på alla underbuckets?",
+      "applySettingsScopeThisBucketOnly": "Bara den här bucketen",
+      "applySettingsScopeAllSubBuckets": "Tillämpa på alla underbuckets",
+      "createBucket": "Skapa bucket",
+      "createFailed": "Kunde inte skapa bucket",
+      "updateFailed": "Kunde inte uppdatera bucket"
+    },
+    "editBucketTitle": "Redigera bucket: {name}",
+    "bucketMessages": {
+      "addMessage": "Lägg till meddelande",
+      "body": "Meddelandetext",
+      "isPublic": "Offentlig",
+      "createMessage": "Skapa meddelande",
+      "senderNameRequired": "Avsändarnamn krävs",
+      "bodyRequired": "Meddelandetext krävs",
+      "createFailed": "Kunde inte skapa meddelande",
+      "deleteFailed": "Kunde inte ta bort meddelande"
+    },
+    "loadingUsers": "Läser in användare…",
+    "noUsers": "Inga användare hittades.",
+    "failedToLoadUsers": "Kunde inte läsa in användare",
+    "usersTable": {
+      "visibilityYes": "Ja",
+      "visibilityNo": "Nej"
+    },
+    "addUser": "Lägg till användare",
+    "viewUserTitle": "Visa användare: {name}",
+    "editUserTitle": "Redigera användare: {name}",
+    "userForm": {
+      "displayNameOptional": "Visningsnamn (valfritt)",
+      "createUser": "Skapa användare",
+      "createFailed": "Kunde inte skapa användare",
+      "updateFailed": "Kunde inte uppdatera användare",
+      "changePasswordFailed": "Kunde inte byta lösenord",
+      "createUserWith": "Skapa användare med",
+      "createModeEmailPassword": "E-post och lösenord",
+      "createModeUsernameOnly": "Bara användarnamn (länk för att ange lösenord)",
+      "emailOptional": "E-post (valfritt)",
+      "usernameOptional": "Användarnamn (valfritt)",
+      "emailOrUsernameRequired": "Ange minst ett: e-post eller användarnamn",
+      "emailOrUsernameHint": "Minst ett av e-post eller användarnamn krävs.",
+      "passwordOptional": "Lösenord (valfritt)",
+      "passwordInviteHint": "Om du lämnar lösenordet tomt får användaren en inbjudningslänk som du kan dela så att de kan ange sitt lösenord.",
+      "initialBucketAdmins": "Lägg till som administratör i buckets (valfritt)",
+      "setPasswordLinkLabel": "Inbjudningslänk (dela med användaren)",
+      "copyLink": "Kopiera länk",
+      "linkCopied": "Länken kopierades",
+      "backToList": "Tillbaka till användare",
+      "userCreatedWithLink": "Användaren skapades. Dela inbjudningslänken med dem.",
+      "membershipTierLabel": "Medlemskapsstatus",
+      "membershipTierTrial": "Provperiod",
+      "membershipTierPremium": "Premium",
+      "membershipTierTrialHelp": "Provperiod sätter som standard användare till icke betrodda med stramare gränser tills de uppgraderas.",
+      "membershipTierPremiumHelp": "Premium sätter som standard användare till betrodda med bredare åtkomst och medlemskapshantering.",
+      "membershipStatusMembership": "Medlemskap",
+      "membershipStatusLabel": "Status som visas för användaren",
+      "membershipTrialLimitations": "Provperiod har begränsad funktionsåtkomst tills kontot uppgraderas.",
+      "premiumBillingCadenceLabel": "Premium-faktureringskadens",
+      "premiumBillingCadenceMonthly": "Månadsvis",
+      "premiumBillingCadenceAnnual": "Årsvis",
+      "premiumBillingCadenceHint": "Används tillsammans med Premium för att föreslå medlemskapets slutdatum (+1 månad eller +12 månader från i dag).",
+      "membershipExpiresAtLabel": "Medlemskapet upphör",
+      "autoRenewLabel": "Automatisk förnyelse",
+      "trustTierLabel": "Förtroendenivå",
+      "trustTierUntrusted": "Inte betrodd",
+      "trustTierTrusted": "Betrodd"
+    },
+    "confirmDeleteUser": {
+      "message": "Är du säker på att du vill ta bort {name}? Det här kan inte ångras.",
+      "fallbackName": "den här användaren"
+    }
+  },
+  "dashboard": {
+    "hello": "Hej, {name}.",
+    "signedInAs": "Inloggad som {email}",
+    "links": {
+      "admins": {
+        "description": "Hantera administrationsadministratörer och behörigheter."
+      },
+      "globalBlockedApps": {
+        "description": "Granska och hantera globalt blockerade app-ID:n."
+      },
+      "events": {
+        "description": "Granska administrationsaktivitet och händelseloggar."
+      },
+      "termsVersions": {
+        "description": "Hantera publicerade villkor och versionshistorik."
+      },
+      "users": {
+        "description": "Bläddra bland användare och granska kontodetaljer."
+      },
+      "buckets": {
+        "description": "Hantera buckets, administratörer, roller och meddelanden."
+      },
+      "productsMembership": {
+        "description": "Granska medlemskapsstandarder, prisfönster, schemalagda ändringar och revisionshistorik."
+      }
+    }
+  },
+  "billingGovernance": {
+    "resolvedMembership": "Fastställt medlemskapspris",
+    "freeTrialSeconds": "Gratis provperiod (sekunder)",
+    "premiumMonthly": "Premium månadsvis (listvaluta)",
+    "premiumAnnual": "Premium årsvis (listvaluta)",
+    "priceWindows": "Prisfönster",
+    "auditLog": "Revision av prisändringar",
+    "columnCurrency": "Valuta",
+    "columnCadence": "Kadens",
+    "columnAmount": "Belopp",
+    "columnEffectiveFrom": "Gäller från",
+    "columnEffectiveTo": "Gäller till",
+    "columnSource": "Källa",
+    "columnWhen": "När",
+    "columnReason": "Orsak",
+    "columnActor": "Aktör",
+    "statusActive": "Aktiv",
+    "statusScheduled": "Schemalagd",
+    "statusHistorical": "Historisk",
+    "scheduleHeading": "Schemalägg eller tillämpa en prisändring",
+    "currencyCode": "Valutakod",
+    "billingCadence": "Faktureringskadens",
+    "amountDollars": "Belopp (större enheter)",
+    "effectiveFrom": "Gäller från (lokal)",
+    "changeReasonOptional": "Orsak (valfritt)",
+    "scheduleSubmit": "Schemalägg ändring",
+    "deprecate": "Stäng fönster nu",
+    "deprecateReasonOptional": "Orsak till stängning (valfritt)",
+    "loadError": "Kunde inte läsa in faktureringsdata.",
+    "validationAmount": "Ange ett giltigt icke-negativt belopp.",
+    "validationEffective": "Välj ett giltigt datum och en giltig tid.",
+    "scheduleSuccess": "Prisändringen registrerades.",
+    "deprecateSuccess": "Prisfönstret stängdes.",
+    "unknownCurrency": "—"
+  },
+  "profile": {
+    "profileInformation": "Information",
+    "currentPassword": "Nuvarande lösenord",
+    "updateProfile": "Uppdatera profil",
+    "profileUpdated": "Profilen uppdaterades",
+    "passwordChanged": "Lösenordet ändrades"
+  },
+  "settings": {
+    "generalTab": "Allmänt",
+    "preferences": "Preferenser",
+    "theme": "Tema",
+    "currentTheme": "Nuvarande tema: {theme}",
+    "languages": {
+      "language": "Språk",
+      "languagePlaceholder": "Språkväljaren blir tillgänglig i en senare uppdatering.",
+      "en-US": "Engelska",
+      "es": "Spanska",
+      "fr": "Franska",
+      "el-GR": "Grekiska",
+      "da": "Danska",
+      "de": "Tyska",
+      "ia": "Interlingua",
+      "it": "Italienska",
+      "ja": "Japanska",
+      "lt": "Litauiska",
+      "nb": "Norska bokmål",
+      "nl": "Nederländska",
+      "oc": "Occitanska",
+      "pt": "Portugisiska",
+      "pt-BR": "Brasiliansk portugisiska",
+      "ru": "Ryska",
+      "sv": "Svenska",
+      "ta": "Tamil",
+      "tr": "Turkiska"
+    }
+  },
+  "errors": {
+    "signupFailed": "Registreringen misslyckades",
+    "requestFailed": "Begäran misslyckades",
+    "resetFailed": "Återställningen misslyckades",
+    "passwordsDoNotMatch": "Lösenorden stämmer inte överens",
+    "resetTokenRequired": "Återställningstoken krävs",
+    "loginFailed": "Inloggningen misslyckades",
+    "failedToLoadAdmins": "Kunde inte läsa in administratörer",
+    "failedToLoadEvents": "Kunde inte läsa in händelser",
+    "deleteFailed": "Borttagningen misslyckades",
+    "boundary_title": "Något gick fel",
+    "boundary_message": "Ett oväntat fel uppstod. Försök igen.",
+    "global_title": "Programfel",
+    "global_message": "Ett kritiskt fel uppstod. Ladda om sidan.",
+    "details_development_only": "Felinformation (endast utveckling)",
+    "try_again": "Försök igen",
+    "reload_page": "Ladda om sidan",
+    "return_to_home_page": "Gå till startsidan"
+  },
+  "ui": {
+    "auth": {
+      "login": {
+        "placeholderUsername": "användarnamn",
+        "forgotPassword": "Glömt lösenordet?"
+      },
+      "signup": {
+        "displayName": "Visningsnamn (valfritt)",
+        "confirmPassword": "Bekräfta lösenord",
+        "prefix": "Har du redan ett konto? "
+      },
+      "forgotPassword": {
+        "title": "Glömt lösenordet",
+        "submit": "Skicka återställningslänk",
+        "successTitle": "Kontrollera din e-post",
+        "successMessage": "Om det finns ett konto med den e-postadressen har vi skickat en återställningslänk."
+      },
+      "resetPassword": {
+        "token": "Återställningstoken",
+        "tokenPlaceholder": "Klistra in token från ditt mejl"
+      }
+    },
+    "header": {
+      "userMenuAria": "Användarmeny",
+      "emptyUserLabel": "—"
+    },
+    "themeSelector": {
+      "groupAriaLabel": "Tema",
+      "useThemeAriaLabel": "Använd temat {theme}",
+      "graphite": "Grafit",
+      "graphite-light": "Grafit ljus",
+      "dracula": "Dracula"
+    },
+    "passwordStrength": {
+      "hint": "Använd minst {minLength} tecken och blanda bokstäver, siffror och symboler",
+      "requireLength": "Minst {count} tecken",
+      "requireMix": "Blandning av bokstäver, siffror och symboler",
+      "tooShort": "För kort",
+      "weak": "Svagt",
+      "fair": "Medel",
+      "good": "Bra",
+      "strong": "Starkt"
+    },
+    "loadingSpinner": {
+      "ariaLabel": "Läser in"
+    },
+    "modal": {
+      "ariaClose": "Stäng"
+    },
+    "rateLimitModal": {
+      "title": "För många försök",
+      "bodyWithTime": "Du kan försöka igen om {time}.",
+      "bodyFallback": "Du kan försöka igen om några minuter.",
+      "timeMinutes": "{count, plural, one {# minut} other {# minuter}}",
+      "timeSeconds": "{count, plural, one {# sekund} other {# sekunder}}"
+    },
+    "tableFilterBar": {
+      "placeholder": "Filtrera…",
+      "filterColumnsLabel": "Sök i kolumner",
+      "funnelButtonLabel": "Välj kolumner att söka i"
+    },
+    "table": {
+      "emptyCell": "—"
+    },
+    "tabs": {
+      "navAriaLabel": "Avsnittsnavigering"
+    },
+    "formLinks": {
+      "separator": " • "
+    },
+    "validation": {
+      "emailRequired": "E-post krävs",
+      "invalidEmail": "Ange en giltig e-postadress",
+      "fieldRequired": "{field} krävs",
+      "passwordMinLength": "Lösenordet måste vara minst {count} tecken",
+      "passwordMaxLength": "Lösenordet får vara högst {count} tecken"
+    },
+    "pagination": {
+      "previous": "Föregående",
+      "next": "Nästa",
+      "goToPage": "Gå till sida",
+      "ariaPagination": "Sidnumrering",
+      "ariaFirstPage": "Första sidan",
+      "ariaPreviousPage": "Föregående sida",
+      "ariaNextPage": "Nästa sida",
+      "ariaLastPage": "Sista sidan",
+      "pagesRangeOf": "Sidor 1 till {max} av 500+",
+      "goToPageModal": {
+        "pageLabel": "Sida",
+        "submitLabel": "Gå",
+        "closeLabel": "Stäng",
+        "pagesRange": "Sidor 1 till {totalPages}",
+        "pagesRangeSingle": "Sidor 1 till 1",
+        "pageBetween": "Ange en sida mellan 1 och {totalPages}",
+        "placeholder": "1–{max}"
+      }
+    }
+  }
+}

@@ -12,6 +12,7 @@ type EndpointPanelProps = {
 
 export function EndpointPanel({ bucketIdText }: EndpointPanelProps) {
   const t = useTranslations('buckets');
+  const tCommon = useTranslations('common');
   const boostUrl = getMbV1BoostPublicUrl(bucketIdText);
   const openApiUrl = getMbV1OpenApiSpecUrl();
 
@@ -27,7 +28,7 @@ export function EndpointPanel({ bucketIdText }: EndpointPanelProps) {
       <Text as="p" size="sm">
         {t('endpointOpenApiIntro')}{' '}
         <Link href={openApiUrl} target="_blank" rel="noopener noreferrer">
-          {t('mbV1OpenApiLink')}
+          {tCommon('mbV1OpenApi')}
         </Link>
       </Text>
     </Stack>

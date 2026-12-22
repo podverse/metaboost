@@ -1,0 +1,19 @@
+{
+  "password": {
+    "required": "Le contrasigno es obligatori",
+    "minLength": "Le contrasigno debe haber al minus {min} characteres",
+    "maxLength": "Le contrasigno debe haber non plus de {max} characteres",
+    "requirements": "Usa al minus 8 characteres e include un mixtura de litteras, numeros e symbolos"
+  },
+  "email": {
+    "verifySubject": "Verifica tu e-mail — {brand}",
+    "verifyText": "Tu verifica un conto con {brand}. Aperi iste ligamine: {link}",
+    "verifyHtml": "<p>Tu verifica un conto con <strong>{brand}</strong>.</p><p>Per favor <a href=\"{link}\">verifica tu e-mail</a>.</p>",
+    "resetSubject": "Reinitialisa tu contrasigno — {brand}",
+    "resetText": "Tu demandava un reinitialisation de contrasigno pro {brand}. Aperi iste ligamine: {link}",
+    "resetHtml": "<p>Tu demandava un reinitialisation de contrasigno pro <strong>{brand}</strong>.</p><p><a href=\"{link}\">Reinitialisa tu contrasigno</a>.</p>",
+    "confirmEmailChangeSubject": "Confirma tu nove e-mail — {brand}",
+    "confirmEmailChangeText": "Confirma tu nove adresse de e-mail pro {brand} aperiente iste ligamine: {link}",
+    "confirmEmailChangeHtml": "<p>Confirma tu nove e-mail pro <strong>{brand}</strong>.</p><p><a href=\"{link}\">Confirma tu nove e-mail</a>.</p>"
+  }
+}

@@ -94,10 +94,10 @@ export function BucketAdminsClient({
     crudUpdate: t('crudUpdate'),
     crudDelete: t('crudDelete'),
     noAdminsYet: 'No bucket admins yet.',
-    edit: t('edit'),
-    delete: t('delete'),
-    deleteConfirmAdmin: t('delete') + ' this admin?',
-    deleteConfirmInvitation: t('delete') + ' this invitation?',
+    edit: tCommon('edit'),
+    delete: tCommon('delete'),
+    deleteConfirmAdmin: tCommon('delete') + ' this admin?',
+    deleteConfirmInvitation: tCommon('delete') + ' this invitation?',
     owner: t('owner'),
     pendingInvitations: t('pendingInvitations'),
     invitationLink: t('invitationLink'),
@@ -105,8 +105,8 @@ export function BucketAdminsClient({
     inviteLinkCopy: t('inviteLinkCopy'),
     copy: t('copy'),
     copied: t('copied'),
-    save: t('save'),
-    cancel: t('cancel'),
+    save: tCommon('save'),
+    cancel: tCommon('cancel'),
   };
 
   const handleCreateInvitation = async (body: {

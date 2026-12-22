@@ -2,7 +2,12 @@ import { cookies, headers } from 'next/headers';
 import { getRequestConfig } from 'next-intl/server';
 import type { AbstractIntlMessages } from 'use-intl/core';
 
-import { ALL_AVAILABLE_LOCALES, DEFAULT_LOCALE, type Locale } from '@metaboost/helpers';
+import {
+  ALL_AVAILABLE_LOCALES,
+  DEFAULT_LOCALE,
+  type Locale,
+  matchSupportedLocale,
+} from '@metaboost/helpers';
 import { getLocaleFromSettingsCookieValue } from '@metaboost/ui';
 
 import { getDefaultLocaleEnv, getSupportedLocalesEnv } from '../config/env';
@@ -68,8 +73,11 @@ async function detectLocale(): Promise<string> {
     return localeFromSettings;
   }
   const nextLocale = cookieStore.get('NEXT_LOCALE')?.value;
-  if (nextLocale && supported.includes(nextLocale)) {
-    return nextLocale;
+  if (nextLocale) {
+    const matchedNextLocale = matchSupportedLocale(nextLocale, supported);
+    if (matchedNextLocale !== undefined) {
+      return matchedNextLocale;
+    }
   }
   const hdrs = await headers();
   const acceptLanguage = hdrs.get('accept-language');
@@ -79,11 +87,10 @@ async function detectLocale(): Promise<string> {
       .map((lang) => lang.split(';')[0]?.trim() ?? '')
       .filter(Boolean);
     for (const lang of preferred) {
-      if (supported.includes(lang)) return lang;
-      const base = lang.split('-')[0];
-      // English (any variant) always maps to en-US; never return bare "en".
-      if (base === 'en') return DEFAULT_LOCALE;
-      if (base && supported.includes(base)) return base;
+      const matched = matchSupportedLocale(lang, supported);
+      if (matched !== undefined) {
+        return matched;
+      }
     }
   }
   return effectiveDefault;

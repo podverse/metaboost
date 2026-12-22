@@ -1,0 +1,575 @@
+{
+  "buckets": {
+    "publicLabel": "Public",
+    "privateLabel": "Privat",
+    "messageMenuAriaLabel": "Dobrir lo menú d’accions del messatge",
+    "messageDetails": {
+      "show": "Mostrar los detalhs",
+      "hide": "Amagar los detalhs"
+    },
+    "blockSender": "Blocar l’expedidor",
+    "anonymous": "Anonim",
+    "noMessagesYet": "Cap de messatge pel moment.",
+    "messages": "Messatges",
+    "general": "General",
+    "currency": "Devisa",
+    "roles": "Ròtles",
+    "blockedAppsTab": "Aplicacions blocadas",
+    "blockedAppsTreeDescription": "Las aplicacions son autorizadas per defaut un còp enregistradas. Desmarcatz per blocar una aplicacion per aqueste bucket e totes los buckets imbricats. Podètz apondre de blocatges a l’escala del site sus la pagina Aplicacions blocadas globalament ; tot blocatge a l’escala del site es listat en bas d’aquesta seccion a títol de referéncia.",
+    "blockedAppsGlobalPageDescription": "Bloca las aplicacions a l’escala del site per aqueste servidor. Las aplicacions suspendudas o revocadas dins lo registre son totjorn blocadas e pòdon pas èsser modificadas aicí.",
+    "blockedAppsEmpty": "Cap d’aplicacion del registre trobada.",
+    "blockedAppsNameColumn": "Aplicacion",
+    "blockedAppsStatusColumn": "Estat del registre",
+    "blockedAppsAllowedColumn": "Autorizada",
+    "blockedAppsGlobalBlockedColumn": "Blocada globalament",
+    "blockedAppsGlobalBlockedLabel": "Blocada a l’escala del site",
+    "blockedAppsGlobalDisabledTooltip": "Aquesta aplicacion es blocada pertot sus aqueste servidor.",
+    "blockedAppsRegistryDisabledTooltip": "Aquesta aplicacion es suspenduda o revocada dins lo registre de las aplicacions e es blocada pertot sus aqueste servidor.",
+    "blockedAppsControllableAllSiteWide": "Cada aplicacion del registre es blocada a l’escala del site. Podètz consultar la lista jos Aplicacions blocadas a l’escala del site. Las règlas d’autorizacion per bucket s’aplican pas tant qu’un blocatge a l’escala del site es pas levat.",
+    "blockedAppsSiteWidePolicyColumn": "Politica del servidor",
+    "blockedAppsSiteWideSectionDescription": "Aquestas aplicacions son blocadas per cada bucket d’aqueste servidor. Aquesta lista es informativa ; modificatz la politica a l’escala del site sus la pagina Aplicacions blocadas globalament.",
+    "blockedAppsSiteWideSectionSummary": "Aplicacions blocadas a l’escala del site ({count})",
+    "blockedAppsSiteWideTableAria": "Aplicacions blocadas a l’escala del site pels administrators del servidor",
+    "addAdminDescription": "Creatz un ligam d’invitacion e partegjatz-lo. Lo destinatari pòt acceptar per venir administrator del bucket amb las permissions çaijós.",
+    "adminPermissionsLabel": "Permissions d’administrator",
+    "bucketPermissions": "Permissions del bucket",
+    "bucketPermissionsInfo": "Las permissions del bucket s’aplican a aqueste bucket e als buckets imbricats.",
+    "bucketMessagesPermissions": "Permissions dels messatges",
+    "crudCreate": "Crear",
+    "crudRead": "Legir",
+    "crudUpdate": "Metre a jorn",
+    "crudDelete": "Suprimir",
+    "noAdminsYet": "Cap d’administrator de bucket pel moment.",
+    "pendingInvitations": "Invitacions en espèra",
+    "invitationLink": "Ligam d’invitacion",
+    "expires": "Expira",
+    "inviteLinkCopy": "Copiar lo ligam d’invitacion",
+    "copy": "Copiar",
+    "copied": "Copiat",
+    "editAdminTitle": "Modificar l’administrator",
+    "cannotEditBucketOwnerAdmin": "Podètz pas modificar los paramètres d’administrator del proprietari d’un bucket.",
+    "createRole": "Crear un ròtle",
+    "editRole": "Modificar lo ròtle",
+    "roleName": "Nom del ròtle",
+    "deleteConfirmRole": "Suprimir aqueste ròtle ?",
+    "noCustomRolesYet": "Cap de ròtle personalizat pel moment. Creatz-ne un per l’atribuir als administrators.",
+    "customRoleLabel": "Personalizat (cap de ròtle correspondent)",
+    "predefinedRoles": "Ròtles predefinits",
+    "customRoles": "Ròtles personalizats",
+    "customRole": "Ròtle personalizat"
+  },
+  "roles": {
+    "adminFull": "Administrator complet",
+    "adminRead": "Administrator en lectura",
+    "bucketFull": "Bucket complet",
+    "bucketRead": "Bucket en lectura",
+    "everything": "Tot",
+    "usersFull": "Utilizaires complets",
+    "readEverything": "Tot legir",
+    "descriptionEverything": "Acòrda las permissions completas de creacion, lectura, mesa a jorn e suppression pels administrators, los utilizaires, los buckets, los messatges e los administrators de bucket.",
+    "descriptionBucketFull": "Acòrda las permissions completas de creacion, lectura, mesa a jorn e suppression pels buckets, los messatges e los administrators de bucket.",
+    "descriptionUsersFull": "Acòrda las permissions completas de creacion, lectura, mesa a jorn e suppression pels utilizaires, los buckets, los messatges e los administrators de bucket. Cap de gestion dels administrators.",
+    "descriptionReadEverything": "Acòrda de permissions en lectura sola pels administrators, los utilizaires, los buckets, los messatges e los administrators de bucket.",
+    "descriptionBucketRead": "Acòrda de permissions en lectura sola pels buckets, los messatges e los administrators de bucket.",
+    "descriptionCustomRole": "Utilizatz un ròtle personalizat quand avètz besonh de permissions que correspondon pas a una opcion predefinida."
+  },
+  "common": {
+    "loading": "Cargament…",
+    "globalBlockedApps": "Aplicacions blocadas globalament",
+    "productsMembership": "Facturacion de las adesions",
+    "dashboard": "Taulièr de bòrd",
+    "profile": "Perfil",
+    "settings": "Paramètres",
+    "logout": "Se desconnectar",
+    "logIn": "Se connectar",
+    "signUp": "S’inscriure",
+    "backToLogin": "Tornar a la connexion",
+    "cancel": "Anullar",
+    "delete": "Suprimir",
+    "view": "Veire",
+    "actions": "Accions",
+    "save": "Enregistrar",
+    "email": "Corrièl",
+    "password": "Senhal",
+    "username": "Nom d’utilizaire",
+    "displayName": "Nom afichat",
+    "changePassword": "Cambiar lo senhal",
+    "resetPassword": "Reïnicializar lo senhal",
+    "newPassword": "Senhal nòu",
+    "confirmNewPassword": "Confirmar lo senhal nòu",
+    "placeholderEmail": "vos@example.com",
+    "placeholderPassword": "••••••••",
+    "placeholderDisplayName": "Vòstre nom",
+    "saveChanges": "Enregistrar las modificacions",
+    "name": "Nom",
+    "owner": "Proprietari",
+    "status": "Estat",
+    "passwordRequired": "Lo senhal es obligatòri",
+    "usernameRequired": "Lo nom d’utilizaire es obligatòri",
+    "passwordInsecure": "Lo senhal deu mesclar letras, chifras e simbòls",
+    "admins": "Administrators",
+    "edit": "Modificar",
+    "events": "Eveniments",
+    "loadingAdmins": "Cargament dels administrators…",
+    "noAdmins": "Cap d’administrator trobat.",
+    "loadingEvents": "Cargament dels eveniments…",
+    "noEvents": "Cap d’eveniment trobat.",
+    "eventsTable": {
+      "timestamp": "Orodatatge",
+      "actorType": "Tipe d’actor",
+      "actor": "Actor",
+      "action": "Accion",
+      "target": "Cibla",
+      "details": "Detalhs"
+    },
+    "eventsSort": {
+      "label": "Triar"
+    },
+    "eventsSortOptions": {
+      "recent": "Recents",
+      "oldest": "Mai ancians"
+    },
+    "eventsLimit": {
+      "label": "Elements per pagina"
+    },
+    "tableFilter": {
+      "placeholder": "Filtrar lo tablèu…",
+      "columnsLabel": "Cercar dins las colomnas",
+      "funnelButtonLabel": "Causir las colomnas de cercar"
+    },
+    "termsVersions": "Versions de las condicions",
+    "termsVersionsTable": {
+      "contentHash": "Emprenta del contengut",
+      "contentHashAutoNote": "Calculada a l’enregistrament : hexadecimal SHA-256 del tèxte en-US, un saut de linha, \"---\", un saut de linha, puèi lo tèxte es.",
+      "announcementStartsAt": "Començament de l’anóncia",
+      "enforcementStartsAt": "Començament de l’aplicacion"
+    },
+    "addTermsVersion": "Apondre una version de las condicions",
+    "viewTermsVersionTitle": "Veire la version de las condicions : {name}",
+    "editTermsVersionTitle": "Modificar la version de las condicions : {name}",
+    "failedToLoadTermsVersions": "Impossible de cargar las versions de las condicions",
+    "noTermsVersions": "Cap de version de las condicions trobada.",
+    "termsVersionReadOnlyNotice": "Las versions actualas e obsolètas de las condicions son en lectura sola.",
+    "termsVersionStatus": {
+      "draft": "Borrolhon",
+      "upcoming": "A venir",
+      "current": "Actuala",
+      "deprecated": "Obsolèta"
+    },
+    "termsVersionActions": {
+      "scheduleUpcoming": "Planificar coma a venir",
+      "promoteToCurrent": "Promòure coma actuala",
+      "scheduleFailed": "Impossible de planificar la version de las condicions",
+      "promoteFailed": "Impossible de promòure la version de las condicions",
+      "immutableStatusHelp": "Aquesta version de las condicions pòt pas èsser modificada, perque son cicle de vida es immutable.",
+      "promoteHelp": "Promòure aquesta version a venir definís la version actuala existenta coma obsolèta."
+    },
+    "termsVersionForm": {
+      "versionKey": "Clau de version",
+      "title": "Títol",
+      "contentTextEnUs": "Contengut de las condicions (en-US)",
+      "contentTextEs": "Contengut de las condicions (es)",
+      "formattingHint": "Sintaxi de mesa en forma : utilizatz una linha voida pels sauts de linha e entoratz los títols de seccion de dobles asteriscs, per exemple **Seccion 1 : Portada**.",
+      "scheduleDateTimeTimezoneNote": "Las oras d’anóncia e d’aplicacion utilizan lo fus orari local de vòstre navigador : {timeZoneLong} ({timeZone}). Son estocadas en UTC sul servidor.",
+      "scheduleDateTimeTimezoneNoteShort": "Las oras d’anóncia e d’aplicacion utilizan lo fus orari local de vòstre navigador ({timeZone}). Son estocadas en UTC sul servidor.",
+      "announcementStartsAt": "L’anóncia comença a",
+      "enforcementStartsAt": "L’aplicacion comença a",
+      "dateTimePlaceholder": "AAAA-MM-JJTHH:mm",
+      "createTermsVersion": "Crear una version de las condicions",
+      "createFailed": "Impossible de crear la version de las condicions",
+      "updateFailed": "Impossible de metre a jorn la version de las condicions",
+      "titleRequired": "Lo títol es obligatòri",
+      "versionKeyRequired": "La clau de version es obligatòria",
+      "contentTextEnUsRequired": "Lo contengut de las condicions (en-US) es obligatòri",
+      "contentTextEsRequired": "Lo contengut de las condicions (es) es obligatòri",
+      "enforcementStartsAtRequired": "Lo començament de l’aplicacion es obligatòri",
+      "invalidDateTime": "Picatz una data e una ora validas"
+    },
+    "confirmDeleteTermsVersion": {
+      "message": "La suppression de las versions de las condicions es pas presa en carga.",
+      "fallbackName": "aquesta version de las condicions"
+    },
+    "addAdmin": "Apondre un administrator",
+    "addRoleTitle": "Apondre un ròtle",
+    "viewAdminTitle": "Veire l’administrator : {name}",
+    "viewAdminSuperAdminNote": "Aquò es lo compte super administrator. Las permissions pòdon pas èsser modificadas.",
+    "editAdminTitle": "Modificar l’administrator : {name}",
+    "adminForm": {
+      "loadingRoles": "Cargament dels ròtles…",
+      "roleSelectLabel": "Ròtle",
+      "passwordEditHint": "Senhal (daissar void per conservar l’actual)",
+      "permissions": "Permissions",
+      "adminsCrud": "CRUD dels administrators",
+      "usersCrud": "CRUD dels utilizaires",
+      "bucketsCrud": "CRUD dels buckets",
+      "bucketMessagesCrud": "CRUD dels messatges de bucket",
+      "bucketAdminsCrud": "CRUD dels administrators de bucket",
+      "billingPricesCrud": "CRUD dels prèses de facturacion",
+      "eventVisibility": "Visibilitat dels eveniments",
+      "eventVisibilityOwn": "Eveniments personals sonque",
+      "eventVisibilityAllAdmins": "Totes los eveniments dels administrators",
+      "eventVisibilityAll": "Totes los eveniments (inclusent lo super administrator)",
+      "crudCreate": "Crear",
+      "crudRead": "Legir",
+      "crudUpdate": "Metre a jorn",
+      "crudDelete": "Suprimir",
+      "createAdmin": "Crear un administrator",
+      "createFailed": "Impossible de crear l’administrator",
+      "updateFailed": "Impossible de metre a jorn l’administrator",
+      "displayNameRequired": "Lo nom afichat es obligatòri",
+      "usernameInvalid": "Lo nom d’utilizaire deu aver entre 1 e 50 caractèrs"
+    },
+    "confirmDeleteAdmin": {
+      "message": "Volètz vertadièrament suprimir {name} ? Aquesta accion es irreversibla.",
+      "fallbackName": "aqueste administrator"
+    },
+    "users": "Utilizaires",
+    "buckets": "Buckets",
+    "loadingBuckets": "Cargament dels buckets…",
+    "noBuckets": "Cap de bucket trobat.",
+    "failedToLoadBuckets": "Impossible de cargar los buckets",
+    "bucketsTable": {
+      "isPublic": "Public"
+    },
+    "addBucket": "Apondre un bucket",
+    "confirmDeleteBucket": {
+      "message": "Volètz vertadièrament suprimir {name} ? Totes los messatges d’aqueste bucket seràn tanben suprimits. Aquesta accion es irreversibla.",
+      "fallbackName": "aqueste bucket"
+    },
+    "bucketDetail": {
+      "isPublic": "Public",
+      "publicYes": "Òc",
+      "publicNo": "Non",
+      "publicPage": "Pagina publica",
+      "editBucket": "Modificar lo bucket",
+      "lastMessage": "Darrièr messatge",
+      "created": "Creat",
+      "addBucket": "Apondre un bucket",
+      "noBucketsYet": "Cap de bucket pel moment.",
+      "valueDetails": {
+        "heading": "Detalhs de la valor"
+      },
+      "messageMeta": {
+        "amount": "Montant",
+        "currency": "Devisa",
+        "amountUnit": "Unitat del montant",
+        "appName": "Nom de l’aplicacion",
+        "senderGuid": "GUID de l’expedidor",
+        "bitcoin": "Bitcoin",
+        "satoshis": "satoshis"
+      }
+    },
+    "bucketForm": {
+      "nameRequired": "Lo nom es obligatòri",
+      "ownerRequired": "Lo proprietari es obligatòri",
+      "noUsersAvailable": "Cap d’utilizaire disponible. Creatz d’en primièr un utilizaire.",
+      "messageBodyMaxLengthInvalid": "Picatz un nombre entièr entre 140 e 2500",
+      "publicBoostDisplayMinimumMinorInvalid": "Picatz un nombre entièr entre 0 e 2147483647",
+      "isPublic": "Public",
+      "publicTooltip": "Buckets publics : totes los messatges son visibles per totes. Non publics : sonque lo proprietari e los administrators del bucket pòdon veire los messatges.",
+      "messageBodyMaxLength": "Longor maximala del còs del messatge",
+      "messageBodyMaxLengthPlaceholder": "140 a 2500",
+      "baselineCurrencyLabel": "Devisa de referéncia",
+      "publicBoostDisplayMinimumMinor": "Lindal de la lista publica dels messatges ({currency} {unit})",
+      "publicBoostDisplayMinimumMinorPlaceholder": "0 a 2147483647",
+      "publicBoostDisplayMinimumMinorHelp": "Amaga los messatges de boost dins las listas publicas quand lor instantanèu de valor enregistrat es inferior a aqueste montant dins la devisa raiç (0 mòstra tot). Lo paramètre d’URL facultatiu minimumAmountMinor utiliza lo maximum amb aquesta valor.",
+      "currencyMinorUnits": {
+        "cents": "centaus",
+        "satoshis": "satoshis",
+        "pence": "pence",
+        "yen": "iens",
+        "rappen": "rappen",
+        "ore": "öre",
+        "paise": "paise",
+        "centavos": "centavos",
+        "won": "wons"
+      },
+      "derivedBucketNameNotice": "Lo nom es derivat de las metadonadas RSS pels buckets de canal e d’element.",
+      "applySettingsScopePrompt": "Aplicar aquestes cambiaments de paramètres sonque a aqueste bucket, o tanben a totes los jos-buckets ?",
+      "applySettingsScopeThisBucketOnly": "Aqueste bucket sonque",
+      "applySettingsScopeAllSubBuckets": "Aplicar a totes los jos-buckets",
+      "createBucket": "Crear un bucket",
+      "createFailed": "Impossible de crear lo bucket",
+      "updateFailed": "Impossible de metre a jorn lo bucket"
+    },
+    "editBucketTitle": "Modificar lo bucket : {name}",
+    "bucketMessages": {
+      "addMessage": "Apondre un messatge",
+      "body": "Còs del messatge",
+      "isPublic": "Public",
+      "createMessage": "Crear lo messatge",
+      "senderNameRequired": "Lo nom de l’expedidor es obligatòri",
+      "bodyRequired": "Lo còs del messatge es obligatòri",
+      "createFailed": "Impossible de crear lo messatge",
+      "deleteFailed": "Impossible de suprimir lo messatge"
+    },
+    "loadingUsers": "Cargament dels utilizaires…",
+    "noUsers": "Cap d’utilizaire trobat.",
+    "failedToLoadUsers": "Impossible de cargar los utilizaires",
+    "usersTable": {
+      "visibilityYes": "Òc",
+      "visibilityNo": "Non"
+    },
+    "addUser": "Apondre un utilizaire",
+    "viewUserTitle": "Veire l’utilizaire : {name}",
+    "editUserTitle": "Modificar l’utilizaire : {name}",
+    "userForm": {
+      "displayNameOptional": "Nom afichat (facultatiu)",
+      "createUser": "Crear un utilizaire",
+      "createFailed": "Impossible de crear l’utilizaire",
+      "updateFailed": "Impossible de metre a jorn l’utilizaire",
+      "changePasswordFailed": "Impossible de cambiar lo senhal",
+      "createUserWith": "Crear l’utilizaire amb",
+      "createModeEmailPassword": "Corrièl e senhal",
+      "createModeUsernameOnly": "Nom d’utilizaire sonque (ligam de definicion del senhal)",
+      "emailOptional": "Corrièl (facultatiu)",
+      "usernameOptional": "Nom d’utilizaire (facultatiu)",
+      "emailOrUsernameRequired": "Picatz almens un dels dos : corrièl o nom d’utilizaire",
+      "emailOrUsernameHint": "Almens un corrièl o un nom d’utilizaire es obligatòri.",
+      "passwordOptional": "Senhal (facultatiu)",
+      "passwordInviteHint": "Se daissatz lo senhal void, l’utilizaire recep un ligam d’invitacion que podètz partejar per que definisca son senhal.",
+      "initialBucketAdmins": "Apondre coma administrator als buckets (facultatiu)",
+      "setPasswordLinkLabel": "Ligam d’invitacion (de partejar amb l’utilizaire)",
+      "copyLink": "Copiar lo ligam",
+      "linkCopied": "Ligam copiat",
+      "backToList": "Tornar als utilizaires",
+      "userCreatedWithLink": "Utilizaire creat. Partegjatz lo ligam d’invitacion amb el.",
+      "membershipTierLabel": "Estat d’adesion",
+      "membershipTierTrial": "Ensaj",
+      "membershipTierPremium": "Premium",
+      "membershipTierTrialHelp": "L’ensaj plaça los utilizaires per defaut en non fisables, amb de limits mai estrictes fins a lor passatge a un nivèl superior.",
+      "membershipTierPremiumHelp": "Premium plaça los utilizaires per defaut en fisables, amb un accès mai larg e la gestion de l’adesion.",
+      "membershipStatusMembership": "Adesion",
+      "membershipStatusLabel": "Estat afichat a l’utilizaire",
+      "membershipTrialLimitations": "L’ensaj a un accès redusit a las foncionalitats fins que lo compte siá mes a nivèl.",
+      "premiumBillingCadenceLabel": "Periodicitat de facturacion Premium",
+      "premiumBillingCadenceMonthly": "Mensuala",
+      "premiumBillingCadenceAnnual": "Annala",
+      "premiumBillingCadenceHint": "Utilizada amb Premium per suggerir la data de fin d’adesion (+1 mes contra +12 meses a partir d’uèi).",
+      "membershipExpiresAtLabel": "L’adesion expira lo",
+      "autoRenewLabel": "Renovelament automatic",
+      "trustTierLabel": "Nivèl de fisança",
+      "trustTierUntrusted": "Non fisable",
+      "trustTierTrusted": "Fisable"
+    },
+    "confirmDeleteUser": {
+      "message": "Volètz vertadièrament suprimir {name} ? Aquesta accion es irreversibla.",
+      "fallbackName": "aqueste utilizaire"
+    }
+  },
+  "dashboard": {
+    "hello": "Bonjorn, {name}.",
+    "signedInAs": "Connectat coma {email}",
+    "links": {
+      "admins": {
+        "description": "Gerir los administrators de gestion e las permissions."
+      },
+      "globalBlockedApps": {
+        "description": "Consultar e gerir los ID d’aplicacions blocadas globalament."
+      },
+      "events": {
+        "description": "Consultar l’activitat de gestion e los jornals d’eveniments."
+      },
+      "termsVersions": {
+        "description": "Gerir las condicions publicadas e l’istoric de las versions."
+      },
+      "users": {
+        "description": "Percórrer los utilizaires e inspectar los detalhs dels comptes."
+      },
+      "buckets": {
+        "description": "Gerir los buckets, los administrators, los ròtles e los messatges."
+      },
+      "productsMembership": {
+        "description": "Consultar las valors per defaut d’adesion, las fenèstras de prètz, los cambiaments planificats e l’istoric d’audit."
+      }
+    }
+  },
+  "billingGovernance": {
+    "resolvedMembership": "Tarificacion d’adesion resolguda",
+    "freeTrialSeconds": "Durada de l’ensaj gratuit (segondas)",
+    "premiumMonthly": "Premium mensual (devisa de lista)",
+    "premiumAnnual": "Premium annal (devisa de lista)",
+    "priceWindows": "Fenèstras de prètz",
+    "auditLog": "Audit dels cambiaments de prètz",
+    "columnCurrency": "Devisa",
+    "columnCadence": "Periodicitat",
+    "columnAmount": "Montant",
+    "columnEffectiveFrom": "En vigor a partir del",
+    "columnEffectiveTo": "En vigor fins al",
+    "columnSource": "Font",
+    "columnWhen": "Quand",
+    "columnReason": "Motiu",
+    "columnActor": "Actor",
+    "statusActive": "Actiu",
+    "statusScheduled": "Planificat",
+    "statusHistorical": "Istoric",
+    "scheduleHeading": "Planificar o aplicar un cambiament de prètz",
+    "currencyCode": "Còdi de devisa",
+    "billingCadence": "Periodicitat de facturacion",
+    "amountDollars": "Montant (unitats principalas)",
+    "effectiveFrom": "En vigor a partir del (local)",
+    "changeReasonOptional": "Motiu (facultatiu)",
+    "scheduleSubmit": "Planificar lo cambiament",
+    "deprecate": "Tampar la fenèstra ara",
+    "deprecateReasonOptional": "Motiu de tampadura (facultatiu)",
+    "loadError": "Impossible de cargar las donadas de facturacion.",
+    "validationAmount": "Picatz un montant non negatiu valid.",
+    "validationEffective": "Causissètz una data e una ora d’entrada en vigor.",
+    "scheduleSuccess": "Cambiament de prètz enregistrat.",
+    "deprecateSuccess": "Fenèstra de prètz tampada.",
+    "unknownCurrency": "—"
+  },
+  "profile": {
+    "profileInformation": "Infos",
+    "currentPassword": "Senhal actual",
+    "updateProfile": "Metre a jorn lo perfil",
+    "profileUpdated": "Perfil mes a jorn",
+    "passwordChanged": "Senhal cambiat"
+  },
+  "settings": {
+    "generalTab": "General",
+    "preferences": "Preferéncias",
+    "theme": "Tèma",
+    "currentTheme": "Tèma actual : {theme}",
+    "languages": {
+      "language": "Lenga",
+      "languagePlaceholder": "Lo selector de lenga serà disponible dins una mesa a jorn ulteriora.",
+      "en-US": "Anglés",
+      "es": "Espanhòl",
+      "fr": "Francés",
+      "el-GR": "Grèc",
+      "da": "Danés",
+      "de": "Alemand",
+      "ia": "Interlingua",
+      "it": "Italian",
+      "ja": "Japonés",
+      "lt": "Lituanian",
+      "nb": "Norvegian bokmål",
+      "nl": "Neerlandés",
+      "oc": "Occitan",
+      "pt": "Portugués",
+      "pt-BR": "Portugués brasilièr",
+      "ru": "Rus",
+      "sv": "Suedés",
+      "ta": "Tamol",
+      "tr": "Turc"
+    }
+  },
+  "errors": {
+    "signupFailed": "Fracàs de l’inscripcion",
+    "requestFailed": "Fracàs de la requèsta",
+    "resetFailed": "Fracàs de la reïnicializacion",
+    "passwordsDoNotMatch": "Los senhals correspondon pas",
+    "resetTokenRequired": "Lo geton de reïnicializacion es obligatòri",
+    "loginFailed": "Fracàs de la connexion",
+    "failedToLoadAdmins": "Impossible de cargar los administrators",
+    "failedToLoadEvents": "Impossible de cargar los eveniments",
+    "deleteFailed": "Fracàs de la suppression",
+    "boundary_title": "Una error s’es produsida",
+    "boundary_message": "Una error imprevista s’es produsida. Tornatz ensajar.",
+    "global_title": "Error de l’aplicacion",
+    "global_message": "Una error critica s’es produsida. Actualizatz la pagina.",
+    "details_development_only": "Detalhs de l’error (desvolopament sonque)",
+    "try_again": "Tornar ensajar",
+    "reload_page": "Tornar cargar la pagina",
+    "return_to_home_page": "Anar a l’acuèlh"
+  },
+  "ui": {
+    "auth": {
+      "login": {
+        "placeholderUsername": "nomdutilizaire",
+        "forgotPassword": "Senhal oblidat ?"
+      },
+      "signup": {
+        "displayName": "Nom afichat (facultatiu)",
+        "confirmPassword": "Confirmar lo senhal",
+        "prefix": "Avètz ja un compte ? "
+      },
+      "forgotPassword": {
+        "title": "Senhal oblidat",
+        "submit": "Mandar lo ligam de reïnicializacion",
+        "successTitle": "Consultatz vòstre corrièl",
+        "successMessage": "Se un compte existís per aqueste corrièl, avèm mandat un ligam de reïnicializacion."
+      },
+      "resetPassword": {
+        "token": "Geton de reïnicializacion",
+        "tokenPlaceholder": "Pegatz lo geton recebut per corrièl"
+      }
+    },
+    "header": {
+      "userMenuAria": "Menú utilizaire",
+      "emptyUserLabel": "—"
+    },
+    "themeSelector": {
+      "groupAriaLabel": "Tèma",
+      "useThemeAriaLabel": "Utilizar lo tèma {theme}",
+      "graphite": "Graphite",
+      "graphite-light": "Graphite clar",
+      "dracula": "Dracula"
+    },
+    "passwordStrength": {
+      "hint": "Utilizatz almens {minLength} caractèrs e mesclatz letras, chifras e simbòls",
+      "requireLength": "Almens {count} caractèrs",
+      "requireMix": "Mescla de letras, de chifras e de simbòls",
+      "tooShort": "Tròp cort",
+      "weak": "Feble",
+      "fair": "Mejan",
+      "good": "Bon",
+      "strong": "Fòrt"
+    },
+    "loadingSpinner": {
+      "ariaLabel": "Cargament"
+    },
+    "modal": {
+      "ariaClose": "Tampar"
+    },
+    "rateLimitModal": {
+      "title": "Tròp de temptativas",
+      "bodyWithTime": "Poiretz tornar ensajar dins {time}.",
+      "bodyFallback": "Poiretz tornar ensajar dins qualques minutas.",
+      "timeMinutes": "{count, plural, one {# minuta} other {# minutas}}",
+      "timeSeconds": "{count, plural, one {# segonda} other {# segondas}}"
+    },
+    "tableFilterBar": {
+      "placeholder": "Filtrar…",
+      "filterColumnsLabel": "Cercar dins las colomnas",
+      "funnelButtonLabel": "Causir las colomnas de cercar"
+    },
+    "table": {
+      "emptyCell": "—"
+    },
+    "tabs": {
+      "navAriaLabel": "Navigacion de las seccions"
+    },
+    "formLinks": {
+      "separator": " • "
+    },
+    "validation": {
+      "emailRequired": "Lo corrièl es obligatòri",
+      "invalidEmail": "Picatz una adreça de corrièl valida",
+      "fieldRequired": "{field} es obligatòri",
+      "passwordMinLength": "Lo senhal deu aver almens {count} caractèrs",
+      "passwordMaxLength": "Lo senhal deu pas despassar {count} caractèrs"
+    },
+    "pagination": {
+      "previous": "Precedent",
+      "next": "Seguent",
+      "goToPage": "Anar a la pagina",
+      "ariaPagination": "Paginacion",
+      "ariaFirstPage": "Primièra pagina",
+      "ariaPreviousPage": "Pagina precedenta",
+      "ariaNextPage": "Pagina seguenta",
+      "ariaLastPage": "Darrièra pagina",
+      "pagesRangeOf": "Paginas 1 a {max} sus 500+",
+      "goToPageModal": {
+        "pageLabel": "Pagina",
+        "submitLabel": "Anar",
+        "closeLabel": "Tampar",
+        "pagesRange": "Paginas 1 a {totalPages}",
+        "pagesRangeSingle": "Paginas 1 a 1",
+        "pageBetween": "Picatz una pagina entre 1 e {totalPages}",
+        "placeholder": "1–{max}"
+      }
+    }
+  }
+}

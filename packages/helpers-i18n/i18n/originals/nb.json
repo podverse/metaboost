@@ -1,0 +1,19 @@
+{
+  "password": {
+    "required": "Passord er påkrevd",
+    "minLength": "Passordet må være minst {min} tegn",
+    "maxLength": "Passordet kan være høyst {max} tegn",
+    "requirements": "Bruk minst 8 tegn, og bland bokstaver, tall og symboler"
+  },
+  "email": {
+    "verifySubject": "Bekreft e-posten din — {brand}",
+    "verifyText": "Du bekrefter en konto hos {brand}. Åpne denne lenken: {link}",
+    "verifyHtml": "<p>Du bekrefter en konto hos <strong>{brand}</strong>.</p><p><a href=\"{link}\">Bekreft e-posten din</a>.</p>",
+    "resetSubject": "Tilbakestill passordet ditt — {brand}",
+    "resetText": "Du ba om å tilbakestille passordet for {brand}. Åpne denne lenken: {link}",
+    "resetHtml": "<p>Du ba om å tilbakestille passordet for <strong>{brand}</strong>.</p><p><a href=\"{link}\">Tilbakestill passordet ditt</a>.</p>",
+    "confirmEmailChangeSubject": "Bekreft den nye e-posten din — {brand}",
+    "confirmEmailChangeText": "Bekreft den nye e-postadressen din for {brand} ved å åpne denne lenken: {link}",
+    "confirmEmailChangeHtml": "<p>Bekreft den nye e-posten din for <strong>{brand}</strong>.</p><p><a href=\"{link}\">Bekreft den nye e-posten din</a>.</p>"
+  }
+}

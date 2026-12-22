@@ -100,8 +100,8 @@ export function EditBucketAdminFormClient({
     crudRead: t('crudRead'),
     crudUpdate: t('crudUpdate'),
     crudDelete: t('crudDelete'),
-    save: t('save'),
-    cancel: t('cancel'),
+    save: tCommon('save'),
+    cancel: tCommon('cancel'),
   };
 
   const handleSubmit = async (payload: EditBucketAdminFormPayload) => {

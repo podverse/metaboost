@@ -1,58 +1,8 @@
 {
   "auth": {
-    "checkEmailVerification": "Revisa tu correo para ver el email de verificación y poder iniciar sesión.",
-    "login": {
-      "title": "Iniciar sesión",
-      "email": "Correo electrónico",
-      "password": "Contraseña",
-      "placeholderEmail": "tú@ejemplo.com",
-      "placeholderPassword": "",
-      "submit": "Iniciar sesión",
-      "signUp": "Registrarse",
-      "forgotPassword": "¿Olvidaste tu contraseña?"
-    },
-    "signup": {
-      "title": "Registrarse",
-      "email": "Correo electrónico",
-      "username": "Nombre de usuario",
-      "placeholderUsername": "usuario",
-      "usernameRequired": "El nombre de usuario es obligatorio",
-      "usernameMaxLength": "El nombre de usuario debe tener como máximo {max} caracteres",
-      "usernameInvalidChars": "",
-      "usernameAlreadyInUse": "Nombre de usuario ya en uso",
-      "displayName": "Nombre para mostrar (opcional)",
-      "placeholderEmail": "tú@ejemplo.com",
-      "placeholderDisplayName": "Tu nombre",
-      "password": "Contraseña",
-      "confirmPassword": "Confirmar contraseña",
-      "placeholderPassword": "",
-      "submit": "Registrarse",
-      "logIn": "Iniciar sesión",
-      "prefix": "¿Ya tienes cuenta? "
-    },
-    "forgotPassword": {
-      "title": "Recuperar contraseña",
-      "email": "Correo electrónico",
-      "placeholderEmail": "tú@ejemplo.com",
-      "submit": "Enviar enlace",
-      "successTitle": "Revisa tu correo",
-      "successMessage": "Si existe una cuenta con ese correo, enviamos un enlace para restablecer.",
-      "backToLogin": "Volver a iniciar sesión"
-    },
-    "resetPassword": {
-      "title": "Restablecer contraseña",
-      "token": "Token de restablecimiento",
-      "tokenPlaceholder": "Pega el token del correo",
-      "newPassword": "Nueva contraseña",
-      "confirmPassword": "Confirmar nueva contraseña",
-      "placeholderPassword": "",
-      "submit": "Restablecer contraseña",
-      "backToLogin": "Volver a iniciar sesión"
-    }
+    "checkEmailVerification": "Revisa tu correo para ver el email de verificación y poder iniciar sesión."
   },
   "buckets": {
-    "title": "Cubos",
-    "addBucket": "Añadir cubo",
     "addRssChannel": "Añadir canal RSS",
     "noBuckets": "Aún no hay cubos. Crea uno para empezar.",
     "bucketTypeLabel": "Tipo de cubo",
@@ -65,14 +15,13 @@
     "bucketTypeCustomDescription": "Crea un cubo {brand_name} personalizado sin integración RSS. Puedes anidar hasta tres niveles.",
     "bucketTypeMbMidDescription": "Añade un cubo personalizado de segundo nivel bajo esta raíz.",
     "bucketTypeMbLeafDescription": "Añade un cubo personalizado de tercer nivel bajo este cubo intermedio.",
-    "endpointTab": "",
+    "endpointTab": "Endpoint",
     "endpointTabDescription": "Envía cargas boost y stream a esta URL HTTPS con un AppAssertion válido. El cuerpo sigue el esquema OpenAPI mb-v1 (sin campos de identidad RSS).",
     "endpointPostUrlLabel": "URL de ingesta boost",
     "endpointOpenApiIntro": "Esquemas completos de petición y respuesta:",
-    "mbV1OpenApiLink": "OpenAPI mb-v1",
     "addNestedCustomBucket": "Añadir cubo anidado",
     "rssFeedUrl": "URL del feed RSS",
-    "rssFeedUrlPlaceholder": "",
+    "rssFeedUrlPlaceholder": "https://example.com/feed.xml",
     "addToRss": "Añadir a RSS",
     "addToRssDescription": "Usa esta pestaña para confirmar la URL de tu feed RSS y el estado de verificación antes de añadir la etiqueta de valor de MetaBoost al feed.",
     "addToRssInstructions": "Pega la etiqueta metaBoost canónica dentro del elemento RSS channel y luego verifica.",
@@ -91,13 +40,13 @@
     "rssItemOrphanedWarning": "Item bucket huérfano (elemento eliminado del análisis más reciente del feed)",
     "notAvailable": "No disponible",
     "name": "Nombre",
-    "slug": "",
+    "slug": "Slug",
     "type": "Tipo",
     "isPublic": "Público",
     "publicTooltip": "Cubos públicos: todos los mensajes visibles para todos. No públicos: solo tú y los administradores del cubo podéis ver los mensajes.",
     "messagePublicTooltip": "Este mensaje será visible para todos, no solo para el destinatario.",
-    "charCount": "",
-    "charCountNoMax": "",
+    "charCount": "{current}/{max}",
+    "charCountNoMax": "{current}",
     "messageBodyMaxLengthInvalid": "Introduce un número entero entre 140 y 2500",
     "messageBodyMaxLengthLabel": "Longitud máxima del cuerpo del mensaje",
     "messageBodyMaxLengthPlaceholder": "140 a 2500",
@@ -108,14 +57,14 @@
     "publicBoostDisplayMinimumMinorHelp": "Oculta mensajes de boost en listas públicas si el valor guardado está por debajo de este monto en la moneda raíz (0 muestra todos). minimumAmountMinor en la URL usa el máximo con este valor.",
     "currencyMinorUnits": {
       "cents": "centavos",
-      "satoshis": "",
+      "satoshis": "satoshis",
       "pence": "peniques",
       "yen": "yenes",
-      "rappen": "",
+      "rappen": "rappen",
       "ore": "öre",
-      "paise": "",
-      "centavos": "",
-      "won": ""
+      "paise": "paise",
+      "centavos": "centavos",
+      "won": "won"
     },
     "derivedBucketNameNotice": "El nombre se deriva de los metadatos RSS para los buckets de canal e item.",
     "applySettingsScopePrompt": "¿Aplicar estos cambios de configuración solo a este bucket o también a todos los sub-buckets?",
@@ -129,19 +78,16 @@
     "notificationDisableFailed": "No se pudo actualizar la preferencia de notificaciones.",
     "bodyLabel": "Cuerpo",
     "messageLabel": "Mensaje",
-    "yourName": "Tu nombre",
     "submit": "Enviar",
     "sendMessage": "Enviar mensaje",
     "submitMessageTitle": "Enviar un mensaje",
     "publicYes": "Sí",
-    "publicNo": "",
+    "publicNo": "No",
     "publicLabel": "Público",
     "publicPage": "Página pública",
     "privateLabel": "Privado",
-    "buckets": "Cubos",
     "lastMessage": "Último mensaje",
     "created": "Creado",
-    "actions": "Acciones",
     "messages": "Mensajes",
     "status": "Estado",
     "messagesSort": {
@@ -164,18 +110,14 @@
     "openAddToRssTab": "Abrir pestaña Añadir a RSS",
     "admins": "Administradores",
     "noAdmins": "Ninguno",
-    "edit": "Editar",
     "editAdminTitle": "Editar administrador",
     "cannotEditBucketOwnerAdmin": "No puedes editar la configuración de administrador del propietario de un bucket.",
-    "view": "Ver",
-    "delete": "Eliminar",
     "detail": "Detalle del cubo",
     "newTitle": "Nuevo cubo",
     "editTitle": "Editar cubo",
     "failedToLoad": "Error al cargar los cubos",
     "owner": "Propietario",
-    "guid": "",
-    "blockedNameAnonymous": "Anónimo",
+    "guid": "GUID",
     "blockedSendersDateColumn": "Bloqueado el",
     "blockedSendersDescription": "Los remitentes de Boost que aparecen aquí están bloqueados para enviar y quedan excluidos de las listas de mensajes de este cubo y de todos los subcubos.",
     "blockedSendersEmpty": "No hay remitentes bloqueados.",
@@ -183,16 +125,13 @@
     "blockedSendersGuidColumn": "ID del remitente",
     "blockedSendersHeading": "Remitentes bloqueados",
     "blockedSendersNameColumn": "Nombre al bloquear",
-    "blockedSendersTab": "Remitentes bloqueados",
     "blockedAppsTab": "Apps bloqueadas",
-    "blockedAppsHeading": "Apps bloqueadas",
     "blockedAppsDescription": "Las apps están permitidas por defecto cuando están registradas. Desmarca para bloquear una app en este cubo y en todos sus descendientes. Los bloqueos de todo el sitio aparecen abajo como referencia; solo un administrador del servidor puede cambiarlos en la página Apps bloqueadas globalmente en administración.",
     "blockedAppsControllableAllSiteWide": "Cada app del registro está bloqueada en todo el sitio. Puedes revisar la lista en «Apps bloqueadas en todo el sitio». Las reglas de permiso por cubo no aplican hasta que se quite un bloqueo de todo el sitio.",
     "blockedAppsEmpty": "No se encontraron apps del registro.",
-    "blockedAppsNameColumn": "",
+    "blockedAppsNameColumn": "App",
     "blockedAppsStatusColumn": "Estado del registro",
     "blockedAppsAllowedColumn": "Permitida",
-    "blockedAppsAllowedLabel": "Permitida",
     "blockedAppsGlobalDisabledTooltip": "Esta app está bloqueada en todo este servidor.",
     "blockedAppsGlobalBlockedLabel": "Bloqueada en todo el sitio",
     "blockedAppsRegistryDisabledTooltip": "Esta app está suspendida o revocada en el registro y está bloqueada en todo este servidor.",
@@ -205,20 +144,14 @@
     "removeFromBlockedList": "Quitar bloqueo",
     "anonymous": "Anónimo",
     "admin": "Administrador",
-    "cancel": "Cancelar",
-    "save": "Guardar",
-    "settings": "Ajustes",
     "bucketSettings": "Ajustes del cubo",
-    "general": "",
+    "general": "General",
     "currency": "Moneda",
     "deleteSettingsTab": "Eliminar",
     "settingsDeleteIntro": "Elimina permanentemente este cubo y todo su contenido, incluidos cubos anidados y mensajes. Esta acción no se puede deshacer.",
-    "settingsDeleteButton": "Eliminar cubo",
     "settingsDeleteFailed": "No se pudo eliminar este cubo. Inténtalo de nuevo.",
     "settingsDeleteConfirm": {
       "message": "¿Seguro que quieres eliminar {name}? Se eliminarán permanentemente todos los cubos anidados y sus datos. Esta acción no se puede deshacer.",
-      "fallbackName": "este cubo",
-      "cancel": "Cancelar",
       "delete": "Eliminar cubo"
     },
     "backToBucket": "Volver al cubo",
@@ -239,19 +172,15 @@
     "expires": "Caduca",
     "copy": "Copiar",
     "copied": "Copiado",
-    "roles": "",
+    "roles": "Roles",
     "roleName": "Nombre del rol",
     "createRole": "Crear rol",
     "editRole": "Editar rol",
-    "deleteRole": "Eliminar",
     "deleteConfirmRole": "¿Eliminar este rol?",
     "noCustomRolesYet": "Aún no hay roles personalizados.",
     "predefinedRoles": "Roles predefinidos",
     "customRoles": "Roles personalizados",
     "customRole": "Rol personalizado",
-    "roleDescriptionBucketFull": "Otorga permisos completos de crear, leer, actualizar y eliminar para cubos, mensajes y administradores.",
-    "roleDescriptionBucketRead": "Otorga permisos de solo lectura para buckets y mensajes.",
-    "roleDescriptionCustomRole": "Usa un rol personalizado cuando necesites permisos que no coincidan con una opción predefinida.",
     "messageMeta": {
       "amount": "Cantidad",
       "currency": "Moneda",
@@ -259,28 +188,28 @@
       "appName": "Nombre de la app",
       "senderName": "Nombre del remitente",
       "senderGuid": "GUID del remitente",
-      "bitcoin": "",
-      "satoshis": ""
+      "bitcoin": "Bitcoin",
+      "satoshis": "satoshis"
     },
     "mbrssV1Section": {
       "identity": "ID del mensaje",
       "sender": "Remitente",
       "value": "Valor",
-      "app": "",
+      "app": "App",
       "rssFeed": "Feed RSS",
       "playback": "Reproducción"
     },
     "mbrssV1Field": {
-      "message_guid": "",
-      "sender_name": "",
-      "sender_guid": "",
-      "currency": "",
-      "amount": "",
-      "amount_unit": "",
-      "app_name": "",
-      "app_version": "",
-      "podcast_index_feed_id": "",
-      "time_position": ""
+      "message_guid": "message_guid",
+      "sender_name": "sender_name",
+      "sender_guid": "sender_guid",
+      "currency": "currency",
+      "amount": "amount",
+      "amount_unit": "amount_unit",
+      "app_name": "app_name",
+      "app_version": "app_version",
+      "podcast_index_feed_id": "podcast_index_feed_id",
+      "time_position": "time_position"
     }
   },
   "roles": {
@@ -303,39 +232,48 @@
     "settings": "Ajustes",
     "buckets": "Cubos",
     "addBucket": "Añadir cubo",
-    "bucketsTable": {
-      "actions": "Acciones",
-      "view": "Ver",
-      "edit": "Editar",
-      "delete": "Eliminar"
-    },
     "confirmDeleteBucket": {
       "message": "¿Seguro que quieres eliminar {name}? Esta acción no se puede deshacer.",
-      "fallbackName": "este cubo",
-      "cancel": "Cancelar",
-      "delete": "Eliminar"
+      "fallbackName": "este cubo"
     },
     "confirmDeleteUser": {
       "message": "¿Seguro que quieres eliminar {name}? Esta acción no se puede deshacer.",
       "fallbackName": "esta cuenta",
-      "cancel": "Cancelar",
       "delete": "Eliminar mi cuenta"
     },
     "logout": "Cerrar sesión",
     "logIn": "Iniciar sesión",
     "signUp": "Registrarse",
-    "backToLogin": "Volver a iniciar sesión"
+    "backToLogin": "Volver a iniciar sesión",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "view": "Ver",
+    "actions": "Acciones",
+    "save": "Guardar",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "username": "Nombre de usuario",
+    "changePassword": "Cambiar contraseña",
+    "resetPassword": "Restablecer contraseña",
+    "newPassword": "Nueva contraseña",
+    "confirmNewPassword": "Confirmar nueva contraseña",
+    "placeholderEmail": "tú@ejemplo.com",
+    "placeholderPassword": "••••••••",
+    "placeholderDisplayName": "Tu nombre",
+    "termsOfService": "Términos de servicio",
+    "mbrssV1OpenApi": "OpenAPI mbrss-v1",
+    "mbV1OpenApi": "OpenAPI mb-v1"
   },
   "dashboard": {
-    "title": "Panel",
     "hello": "Hola, {name}.",
     "signedInAs": "Conectado como {email}"
   },
   "dashboardSummary": {
     "title": "Resumen de cubos",
-    "range24h": "",
-    "range7d": "",
-    "range30d": "",
+    "range24h": "24h",
+    "range7d": "7d",
+    "range30d": "30d",
     "range1y": "1a",
     "rangeAllTime": "Todo el tiempo",
     "rangeCustom": "Personalizado",
@@ -355,44 +293,25 @@
     "includeBlockedSenderMessages": "Incluir mensajes de remitentes bloqueados"
   },
   "profile": {
-    "title": "Perfil",
-    "profileInformation": "Perfil",
     "displayName": "Nombre para mostrar",
-    "displayNamePlaceholder": "Tu nombre",
-    "email": "Correo electrónico",
-    "username": "Nombre de usuario",
     "usernameNotAvailable": "Nombre de usuario no disponible",
-    "changePassword": "Cambiar contraseña",
     "currentPassword": "Contraseña actual",
-    "newPassword": "Nueva contraseña",
-    "confirmNewPassword": "Confirmar nueva contraseña",
-    "placeholderPassword": "",
     "updateProfile": "Actualizar perfil",
-    "changePasswordSubmit": "Cambiar contraseña",
     "requestEmailChange": "Solicitar cambio de correo",
     "newEmail": "Nuevo correo",
     "requestEmailChangeSubmit": "Enviar correo de verificación",
     "profileUpdated": "Perfil actualizado",
     "passwordChanged": "Contraseña cambiada",
-    "emailChangeRequested": "Correo de verificación enviado a la nueva dirección",
-    "errors": {
-      "requestFailed": "Error en la solicitud",
-      "passwordsDoNotMatch": "Las contraseñas no coinciden"
-    }
+    "emailChangeRequested": "Correo de verificación enviado a la nueva dirección"
   },
   "settings": {
-    "title": "Ajustes",
-    "generalTab": "",
-    "profileTab": "Perfil",
-    "passwordTab": "Cambiar contraseña",
+    "generalTab": "General",
     "emailTab": "Cambiar correo",
     "currencyTab": "Moneda",
-    "deleteAccountTab": "",
+    "deleteAccountTab": "Eliminar cuenta",
     "preferences": "Preferencias",
     "deleteAccountSectionTitle": "Eliminar cuenta",
     "deleteAccountDescription": "Elimina tu cuenta permanentemente si ya no quieres usar {brand_name}.",
-    "deleteAccountButton": "Eliminar mi cuenta",
-    "deleteAccountFallbackName": "esta cuenta",
     "savePreferences": "Guardar preferencias",
     "baselineCurrencyLabel": "Moneda base para resúmenes",
     "baselineCurrencyPlaceholder": "USD o BTC",
@@ -403,7 +322,24 @@
       "language": "Idioma",
       "languagePlaceholder": "El selector de idioma estará disponible en una actualización futura.",
       "en-US": "Inglés",
-      "es": "Español"
+      "es": "Español",
+      "fr": "Francés",
+      "el-GR": "Griego",
+      "da": "Danés",
+      "de": "Alemán",
+      "ia": "Interlingua",
+      "it": "Italiano",
+      "ja": "Japonés",
+      "lt": "Lituano",
+      "nb": "Noruego bokmål",
+      "nl": "Neerlandés",
+      "oc": "Occitano",
+      "pt": "Portugués",
+      "pt-BR": "Portugués de Brasil",
+      "ru": "Ruso",
+      "sv": "Sueco",
+      "ta": "Tamil",
+      "tr": "Turco"
     }
   },
   "termsGate": {
@@ -419,9 +355,7 @@
     "moreOptionsTitle": "Más opciones",
     "moreOptionsExpand": "Mostrar más opciones",
     "moreOptionsCollapse": "Ocultar más opciones",
-    "deleteDescription": "Si no estás de acuerdo, puedes eliminar tu cuenta permanentemente.",
-    "deleteButton": "Eliminar mi cuenta",
-    "deleteFallbackName": "esta cuenta"
+    "deleteDescription": "Si no estás de acuerdo, puedes eliminar tu cuenta permanentemente."
   },
   "termsContent": {
     "siteOwnerFallback": "la persona propietaria del sitio",
@@ -460,54 +394,29 @@
   "ui": {
     "auth": {
       "login": {
-        "title": "Iniciar sesión",
-        "email": "Correo electrónico",
         "emailOrUsername": "Correo o nombre de usuario",
-        "placeholderEmail": "tú@ejemplo.com",
         "placeholderEmailOrUsername": "tú@ejemplo.com o nombre de usuario",
-        "password": "Contraseña",
-        "placeholderPassword": "",
-        "submit": "Iniciar sesión",
-        "signUp": "Registrarse",
         "forgotPassword": "¿Olvidaste tu contraseña?"
       },
       "signup": {
-        "title": "Registrarse",
-        "email": "Correo electrónico",
-        "username": "Nombre de usuario",
         "placeholderUsername": "usuario",
         "usernameRequired": "El nombre de usuario es obligatorio",
         "usernameMaxLength": "El nombre de usuario debe tener como máximo {max} caracteres",
-        "usernameInvalidChars": "",
+        "usernameInvalidChars": "El nombre de usuario solo puede contener letras, números, guiones bajos y guiones",
         "usernameAlreadyInUse": "Nombre de usuario ya en uso",
         "displayName": "Nombre para mostrar (opcional)",
-        "placeholderEmail": "tú@ejemplo.com",
-        "placeholderDisplayName": "Tu nombre",
-        "password": "Contraseña",
         "confirmPassword": "Confirmar contraseña",
-        "placeholderPassword": "",
-        "submit": "Registrarse",
-        "logIn": "Iniciar sesión",
         "prefix": "¿Ya tienes cuenta? "
       },
       "forgotPassword": {
         "title": "Recuperar contraseña",
-        "email": "Correo electrónico",
-        "placeholderEmail": "tú@ejemplo.com",
         "submit": "Enviar enlace",
         "successTitle": "Revisa tu correo",
-        "successMessage": "Si existe una cuenta con ese correo, enviamos un enlace para restablecer.",
-        "backToLogin": "Volver a iniciar sesión"
+        "successMessage": "Si existe una cuenta con ese correo, enviamos un enlace para restablecer."
       },
       "resetPassword": {
-        "title": "Restablecer contraseña",
         "token": "Token de restablecimiento",
-        "tokenPlaceholder": "Pega el token del correo",
-        "newPassword": "Nueva contraseña",
-        "confirmPassword": "Confirmar nueva contraseña",
-        "placeholderPassword": "",
-        "submit": "Restablecer contraseña",
-        "backToLogin": "Volver a iniciar sesión"
+        "tokenPlaceholder": "Pega el token del correo"
       },
       "verifyEmail": {
         "title": "Verificar correo",
@@ -519,8 +428,6 @@
       }
     },
     "header": {
-      "logout": "Cerrar sesión",
-      "logIn": "Iniciar sesión",
       "userMenuAria": "Menú de usuario",
       "emptyUserLabel": "—"
     },
@@ -566,13 +473,12 @@
       "navAriaLabel": "Navegación de sección"
     },
     "formLinks": {
-      "separator": ""
+      "separator": " • "
     },
     "validation": {
       "emailRequired": "El correo electrónico es obligatorio",
       "invalidEmail": "Introduce una dirección de correo válida",
       "fieldRequired": "{field} es obligatorio",
-      "defaultPasswordLabel": "Contraseña",
       "passwordMinLength": "La contraseña debe tener al menos {count} caracteres",
       "passwordMaxLength": "La contraseña no puede tener más de {count} caracteres"
     },
@@ -587,14 +493,13 @@
       "ariaLastPage": "Última página",
       "pagesRangeOf": "Páginas 1 a {max} de 500+",
       "goToPageModal": {
-        "title": "Ir a la página",
         "pageLabel": "Página",
         "submitLabel": "Ir",
         "closeLabel": "Cerrar",
         "pagesRange": "Páginas 1 a {totalPages}",
         "pagesRangeSingle": "Páginas 1 a 1",
         "pageBetween": "Introduce una página entre 1 y {totalPages}",
-        "placeholder": ""
+        "placeholder": "1–{max}"
       }
     }
   },
@@ -609,12 +514,9 @@
     "step3Body": "Elige si el bucket es público (los mensajes pueden aparecer en URLs públicas) o está limitado a ti y a administradores. Comparte los enlaces del bucket según necesites. Los boosts habituales aparecen en las vistas de mensajes; otra telemetría puede guardarse pero no mostrarse en esas listas.",
     "policyTitle": "Enlaces importantes de política",
     "policyPrefix": "Consulta los",
-    "termsLinkLabel": "Términos de servicio",
     "policyMiddle": "para avisos sobre pagos y reembolsos. Los detalles de integración para desarrolladores están en",
-    "developersLinkLabel": "Guía para desarrolladores",
     "policyAnd": "y los detalles de API están en",
-    "apiSpecLinkLabel": "OpenAPI mbrss-v1",
-    "policySuffix": ""
+    "policySuffix": "."
   },
   "howToDevelopers": {
     "title": "Guía para desarrolladores",
@@ -627,14 +529,10 @@
     "step3Body": "Si la visibilidad pública está activada, usa los endpoints de mensajes públicos por bucket, canal o ítem. Representa importes y unidades según el esquema; gestiona validación y límites sin reintentos agresivos.",
     "policyTitle": "Notas de política y responsabilidad",
     "policyPrefix": "Revisa los",
-    "termsLinkLabel": "Términos de servicio",
     "policyMiddle": "para avisos sobre pagos/reembolsos y responsabilidades entre remitente, creador y proveedor de servicios de pago. La guía para creadores está en",
-    "creatorsLinkLabel": "Guía para creadores",
     "policyAnd": "y los esquemas de endpoint están en",
-    "apiSpecLinkLabel": "OpenAPI mbrss-v1",
     "policyBetweenSpecs": "y",
-    "mbV1ApiSpecLinkLabel": "OpenAPI mb-v1",
-    "policySuffix": ""
+    "policySuffix": "."
   },
   "exchangeRatesPage": {
     "title": "Tipos de cambio",
@@ -660,7 +558,6 @@
     "title": "Invitación a administrador del cubo",
     "invitedTo": "Te han invitado a ser administrador del cubo",
     "loginRequired": "Debes iniciar sesión para aceptar o rechazar esta invitación.",
-    "loginButton": "Iniciar sesión",
     "accept": "Aceptar",
     "reject": "Rechazar",
     "accepted": "Has sido añadido como administrador. Redirigiendo…",
@@ -670,7 +567,6 @@
     "linkInvalidAfterReject": "Este enlace ya no es válido.",
     "acceptFailed": "Error al aceptar la invitación.",
     "rejectFailed": "Error al rechazar la invitación.",
-    "loading": "Cargando invitación…",
-    "goHome": "Ir al inicio"
+    "loading": "Cargando invitación…"
   }
 }

@@ -27,7 +27,7 @@ export default async function NewUserPage() {
   const tCommon = await getTranslations('common');
   const breadcrumbItems: BreadcrumbItem[] = withDashboardBreadcrumb(tCommon('dashboard'), [
     { label: tCommon('users'), href: ROUTES.USERS },
-    { label: tCommon('addUserTitle'), href: undefined },
+    { label: tCommon('addUser'), href: undefined },
   ]);
 
   return (
@@ -35,7 +35,7 @@ export default async function NewUserPage() {
       breadcrumbs={<Breadcrumbs items={breadcrumbItems} LinkComponent={ManagementBreadcrumbLink} />}
       contentMaxWidth="form"
     >
-      <ResourcePageCard title={tCommon('addUserTitle')} skipContainer>
+      <ResourcePageCard title={tCommon('addUser')} skipContainer>
         <UserForm mode="create" />
       </ResourcePageCard>
     </ContentPageLayout>

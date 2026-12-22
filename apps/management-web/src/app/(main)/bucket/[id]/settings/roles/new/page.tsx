@@ -48,6 +48,7 @@ export default async function NewBucketRolePage({
   const cancelHref = successHref;
 
   const t = await getTranslations('buckets');
+  const tCommon = await getTranslations('common');
 
   const labels = {
     roleName: t('roleName'),
@@ -59,8 +60,8 @@ export default async function NewBucketRolePage({
     crudRead: t('crudRead'),
     crudUpdate: t('crudUpdate'),
     crudDelete: t('crudDelete'),
-    save: t('save'),
-    cancel: t('cancel'),
+    save: tCommon('save'),
+    cancel: tCommon('cancel'),
   };
 
   async function handleSubmit(payload: {

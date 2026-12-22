@@ -188,6 +188,8 @@ export default tseslint.config(
       'packages/helpers-requests/src/request.ts',
       'packages/helpers/src/http/fetchWithTimeout.ts',
       'apps/api/src/lib/rss-safe-fetch.ts',
+      'scripts/i18n/weblate/configure.mjs',
+      'scripts/i18n/weblate/seed-originals.mjs',
     ],
     rules: {
       'no-restricted-globals': [

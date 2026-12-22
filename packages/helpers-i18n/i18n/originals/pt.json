@@ -1,0 +1,19 @@
+{
+  "password": {
+    "required": "A palavra-passe é obrigatória",
+    "minLength": "A palavra-passe deve ter pelo menos {min} caracteres",
+    "maxLength": "A palavra-passe não pode ter mais de {max} caracteres",
+    "requirements": "Usa pelo menos 8 caracteres e inclui uma mistura de letras, números e símbolos"
+  },
+  "email": {
+    "verifySubject": "Verifica o teu email — {brand}",
+    "verifyText": "Estás a verificar uma conta em {brand}. Abre esta ligação: {link}",
+    "verifyHtml": "<p>Estás a verificar uma conta em <strong>{brand}</strong>.</p><p>Por favor, <a href=\"{link}\">verifica o teu email</a>.</p>",
+    "resetSubject": "Repõe a tua palavra-passe — {brand}",
+    "resetText": "Pediste a reposição da palavra-passe para {brand}. Abre esta ligação: {link}",
+    "resetHtml": "<p>Pediste a reposição da palavra-passe para <strong>{brand}</strong>.</p><p><a href=\"{link}\">Repõe a tua palavra-passe</a>.</p>",
+    "confirmEmailChangeSubject": "Confirma o teu novo email — {brand}",
+    "confirmEmailChangeText": "Confirma o teu novo endereço de email para {brand} abrindo esta ligação: {link}",
+    "confirmEmailChangeHtml": "<p>Confirma o teu novo email para <strong>{brand}</strong>.</p><p><a href=\"{link}\">Confirma o teu novo email</a>.</p>"
+  }
+}

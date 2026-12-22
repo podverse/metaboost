@@ -79,17 +79,17 @@ export function AdminsTableWithFilter({
   const labels: ResourceTableWithFilterLabels = {
     ...shared,
     add: tCommon('addAdmin'),
-    actions: tCommon('adminsTable.actions'),
-    view: tCommon('adminsTable.view'),
-    edit: tCommon('adminsTable.edit'),
-    delete: tCommon('adminsTable.delete'),
+    actions: tCommon('actions'),
+    view: tCommon('view'),
+    edit: tCommon('edit'),
+    delete: tCommon('delete'),
     deleteFailed: tErrors('deleteFailed'),
     confirmDelete: (displayName: string) => {
       const shownName = displayName !== '' ? displayName : tDelete('fallbackName');
       return {
         message: tDelete('message', { name: shownName }),
-        cancel: tDelete('cancel'),
-        delete: tDelete('delete'),
+        cancel: tCommon('cancel'),
+        delete: tCommon('delete'),
         closeAriaLabel: tModal('ariaClose'),
       };
     },

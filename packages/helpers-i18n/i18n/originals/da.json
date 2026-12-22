@@ -1,0 +1,19 @@
+{
+  "password": {
+    "required": "Adgangskode er påkrævet",
+    "minLength": "Adgangskoden skal være mindst {min} tegn",
+    "maxLength": "Adgangskoden må højst være {max} tegn",
+    "requirements": "Brug mindst 8 tegn, og bland bogstaver, tal og symboler"
+  },
+  "email": {
+    "verifySubject": "Bekræft din e-mail — {brand}",
+    "verifyText": "Du bekræfter en konto hos {brand}. Åbn dette link: {link}",
+    "verifyHtml": "<p>Du bekræfter en konto hos <strong>{brand}</strong>.</p><p><a href=\"{link}\">Bekræft din e-mail</a>.</p>",
+    "resetSubject": "Nulstil din adgangskode — {brand}",
+    "resetText": "Du har bedt om at nulstille adgangskoden til {brand}. Åbn dette link: {link}",
+    "resetHtml": "<p>Du har bedt om at nulstille adgangskoden til <strong>{brand}</strong>.</p><p><a href=\"{link}\">Nulstil din adgangskode</a>.</p>",
+    "confirmEmailChangeSubject": "Bekræft din nye e-mail — {brand}",
+    "confirmEmailChangeText": "Bekræft din nye e-mailadresse til {brand} ved at åbne dette link: {link}",
+    "confirmEmailChangeHtml": "<p>Bekræft din nye e-mail til <strong>{brand}</strong>.</p><p><a href=\"{link}\">Bekræft din nye e-mail</a>.</p>"
+  }
+}

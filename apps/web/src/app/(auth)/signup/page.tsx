@@ -22,6 +22,7 @@ export default function SignupPage() {
   const locale = useLocale();
   const tErrors = useTranslations('errors');
   const tSignup = useTranslations('ui.auth.signup');
+  const tCommon = useTranslations('common');
   const tFormLinks = useTranslations('ui.formLinks');
   const passwordStrengthLabels = usePasswordStrengthLabels();
   const { validateEmail, validatePassword } = useAuthValidation();
@@ -130,18 +131,18 @@ export default function SignupPage() {
       />
       <SignupForm
         labels={{
-          title: tSignup('title'),
-          emailLabel: tSignup('email'),
-          emailPlaceholder: tSignup('placeholderEmail'),
-          usernameLabel: tSignup('username'),
+          title: tCommon('signUp'),
+          emailLabel: tCommon('email'),
+          emailPlaceholder: tCommon('placeholderEmail'),
+          usernameLabel: tCommon('username'),
           usernamePlaceholder: tSignup('placeholderUsername'),
           displayNameLabel: tSignup('displayName'),
-          displayNamePlaceholder: tSignup('placeholderDisplayName'),
-          passwordLabel: tSignup('password'),
-          passwordPlaceholder: tSignup('placeholderPassword'),
+          displayNamePlaceholder: tCommon('placeholderDisplayName'),
+          passwordLabel: tCommon('password'),
+          passwordPlaceholder: tCommon('placeholderPassword'),
           confirmPasswordLabel: tSignup('confirmPassword'),
-          submitLabel: tSignup('submit'),
-          logInLabel: tSignup('logIn'),
+          submitLabel: tCommon('signUp'),
+          logInLabel: tCommon('logIn'),
           prefix: tSignup('prefix'),
         }}
         separatorLabel={tFormLinks('separator')}

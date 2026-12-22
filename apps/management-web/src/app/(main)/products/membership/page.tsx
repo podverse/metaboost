@@ -26,15 +26,14 @@ export default async function ProductsMembershipPage() {
 
   const crud = getCrudFlags(user.isSuperAdmin === true, user.permissions, 'billingPricesCrud');
   const tCommon = await getTranslations('common');
-  const t = await getTranslations('billingGovernance');
   const breadcrumbItems: BreadcrumbItem[] = withDashboardBreadcrumb(tCommon('dashboard'), [
-    { label: t('pageTitle'), href: undefined },
+    { label: tCommon('productsMembership'), href: undefined },
   ]);
 
   return (
     <ContentPageLayout
       breadcrumbs={<Breadcrumbs items={breadcrumbItems} LinkComponent={ManagementBreadcrumbLink} />}
-      title={t('pageTitle')}
+      title={tCommon('productsMembership')}
       contentMaxWidth="readable"
     >
       <ProductsMembershipClient crudFlags={crud} />

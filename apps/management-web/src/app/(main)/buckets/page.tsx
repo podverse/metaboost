@@ -115,7 +115,7 @@ export default async function BucketsPage({ searchParams }: PageProps) {
   }));
 
   const columns = [
-    { id: 'name', label: tCommon('bucketsTable.name'), defaultSortOrder: 'asc' as const },
+    { id: 'name', label: tCommon('name'), defaultSortOrder: 'asc' as const },
     { id: 'isPublic', label: tCommon('bucketsTable.isPublic'), defaultSortOrder: 'asc' as const },
   ];
 

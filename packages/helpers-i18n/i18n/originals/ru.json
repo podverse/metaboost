@@ -1,0 +1,19 @@
+{
+  "password": {
+    "required": "Пароль обязателен",
+    "minLength": "Пароль должен содержать не менее {min} символов",
+    "maxLength": "Пароль должен содержать не более {max} символов",
+    "requirements": "Используйте не менее 8 символов и сочетайте буквы, цифры и знаки"
+  },
+  "email": {
+    "verifySubject": "Подтвердите эл. почту — {brand}",
+    "verifyText": "Вы подтверждаете учётную запись в {brand}. Откройте эту ссылку: {link}",
+    "verifyHtml": "<p>Вы подтверждаете учётную запись в <strong>{brand}</strong>.</p><p>Пожалуйста, <a href=\"{link}\">подтвердите эл. почту</a>.</p>",
+    "resetSubject": "Сбросьте пароль — {brand}",
+    "resetText": "Вы запросили сброс пароля для {brand}. Откройте эту ссылку: {link}",
+    "resetHtml": "<p>Вы запросили сброс пароля для <strong>{brand}</strong>.</p><p><a href=\"{link}\">Сбросьте пароль</a>.</p>",
+    "confirmEmailChangeSubject": "Подтвердите новую эл. почту — {brand}",
+    "confirmEmailChangeText": "Подтвердите новый адрес эл. почты для {brand}, открыв эту ссылку: {link}",
+    "confirmEmailChangeHtml": "<p>Подтвердите новую эл. почту для <strong>{brand}</strong>.</p><p><a href=\"{link}\">Подтвердите новую эл. почту</a>.</p>"
+  }
+}

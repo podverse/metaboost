@@ -1,55 +1,8 @@
 {
-  "auth": {
-    "login": {
-      "title": "Iniciar sesión",
-      "email": "Correo electrónico",
-      "password": "Contraseña",
-      "placeholderEmail": "tú@ejemplo.com",
-      "placeholderPassword": "",
-      "submit": "Iniciar sesión",
-      "signUp": "Registrarse",
-      "forgotPassword": "¿Olvidaste tu contraseña?"
-    },
-    "signup": {
-      "title": "Registrarse",
-      "email": "Correo electrónico",
-      "displayName": "Nombre para mostrar (opcional)",
-      "placeholderEmail": "tú@ejemplo.com",
-      "placeholderDisplayName": "Tu nombre",
-      "password": "Contraseña",
-      "confirmPassword": "Confirmar contraseña",
-      "placeholderPassword": "",
-      "submit": "Registrarse",
-      "logIn": "Iniciar sesión",
-      "prefix": "¿Ya tienes cuenta? "
-    },
-    "forgotPassword": {
-      "title": "Recuperar contraseña",
-      "email": "Correo electrónico",
-      "placeholderEmail": "tú@ejemplo.com",
-      "submit": "Enviar enlace",
-      "successTitle": "Revisa tu correo",
-      "successMessage": "Si existe una cuenta con ese correo, enviamos un enlace para restablecer.",
-      "backToLogin": "Volver a iniciar sesión"
-    },
-    "resetPassword": {
-      "title": "Restablecer contraseña",
-      "token": "Token de restablecimiento",
-      "tokenPlaceholder": "Pega el token del correo",
-      "newPassword": "Nueva contraseña",
-      "confirmPassword": "Confirmar nueva contraseña",
-      "placeholderPassword": "",
-      "submit": "Restablecer contraseña",
-      "backToLogin": "Volver a iniciar sesión"
-    }
-  },
   "buckets": {
-    "edit": "Editar",
-    "delete": "Eliminar",
     "publicLabel": "Público",
     "privateLabel": "Privado",
-    "messages": "Mensajes",
-    "messageMenuAriaLabel": "",
+    "messageMenuAriaLabel": "Abrir menú de acciones del mensaje",
     "messageDetails": {
       "show": "Mostrar detalles",
       "hide": "Ocultar detalles"
@@ -57,21 +10,17 @@
     "blockSender": "Bloquear remitente",
     "anonymous": "Anónimo",
     "noMessagesYet": "Aún no hay mensajes.",
-    "bucketSettings": "Ajustes",
-    "general": "",
+    "messages": "Mensajes",
+    "general": "General",
     "currency": "Moneda",
-    "admins": "Administradores",
-    "roles": "",
+    "roles": "Roles",
     "blockedAppsTab": "Apps bloqueadas",
-    "blockedAppsTreeHeading": "Apps bloqueadas",
     "blockedAppsTreeDescription": "Las apps están permitidas por defecto cuando están registradas. Desmarca para bloquear una app en este bucket y en los anidados. Puedes añadir bloqueos de todo el sitio en la página Apps bloqueadas globalmente; cualquier bloqueo de todo el sitio aparece al final de esta sección como referencia.",
-    "blockedAppsGlobalPageHeading": "Apps bloqueadas globalmente",
     "blockedAppsGlobalPageDescription": "Bloquea apps en todo este servidor. Las apps suspendidas o revocadas en el registro siempre están bloqueadas y no se pueden cambiar aquí.",
     "blockedAppsEmpty": "No se encontraron apps del registro.",
-    "blockedAppsNameColumn": "",
+    "blockedAppsNameColumn": "App",
     "blockedAppsStatusColumn": "Estado del registro",
     "blockedAppsAllowedColumn": "Permitida",
-    "blockedAppsAllowedLabel": "Permitida",
     "blockedAppsGlobalBlockedColumn": "Bloqueada globalmente",
     "blockedAppsGlobalBlockedLabel": "Bloqueada en todo el sitio",
     "blockedAppsGlobalDisabledTooltip": "Esta app está bloqueada en todo este servidor.",
@@ -81,7 +30,6 @@
     "blockedAppsSiteWideSectionDescription": "Estas apps están bloqueadas para todos los cubos en este servidor. Esta lista es informativa; cambia la política de todo el sitio en la página Apps bloqueadas globalmente.",
     "blockedAppsSiteWideSectionSummary": "Apps bloqueadas en todo el sitio ({count})",
     "blockedAppsSiteWideTableAria": "Apps bloqueadas en todo el sitio por administradores del servidor",
-    "addAdmin": "Añadir administrador",
     "addAdminDescription": "Crea un enlace de invitación y compártelo. Quien lo use podrá aceptar y ser administrador del bucket con los permisos indicados.",
     "adminPermissionsLabel": "Permisos de administrador",
     "bucketPermissions": "Permisos de bucket",
@@ -92,21 +40,17 @@
     "crudUpdate": "Actualizar",
     "crudDelete": "Eliminar",
     "noAdminsYet": "Aún no hay administradores del bucket.",
-    "owner": "Propietario",
     "pendingInvitations": "Invitaciones pendientes",
     "invitationLink": "Enlace de invitación",
     "expires": "Caduca",
     "inviteLinkCopy": "Copiar enlace de invitación",
     "copy": "Copiar",
     "copied": "Copiado",
-    "save": "Guardar",
-    "cancel": "Cancelar",
     "editAdminTitle": "Editar administrador",
     "cannotEditBucketOwnerAdmin": "No puedes editar la configuración de administrador del propietario de un bucket.",
     "createRole": "Crear rol",
     "editRole": "Editar rol",
     "roleName": "Nombre del rol",
-    "deleteRole": "Eliminar",
     "deleteConfirmRole": "¿Eliminar este rol?",
     "noCustomRolesYet": "Aún no hay roles personalizados. Crea uno para asignar a los administradores.",
     "customRoleLabel": "Personalizado (sin rol coincidente)",
@@ -140,6 +84,29 @@
     "logIn": "Iniciar sesión",
     "signUp": "Registrarse",
     "backToLogin": "Volver a iniciar sesión",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "view": "Ver",
+    "actions": "Acciones",
+    "save": "Guardar",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "username": "Nombre de usuario",
+    "displayName": "Nombre para mostrar",
+    "changePassword": "Cambiar contraseña",
+    "resetPassword": "Restablecer contraseña",
+    "newPassword": "Nueva contraseña",
+    "confirmNewPassword": "Confirmar nueva contraseña",
+    "placeholderEmail": "tú@ejemplo.com",
+    "placeholderPassword": "••••••••",
+    "placeholderDisplayName": "Tu nombre",
+    "saveChanges": "Guardar cambios",
+    "name": "Nombre",
+    "owner": "Propietario",
+    "status": "Estado",
+    "passwordRequired": "La contraseña es obligatoria",
+    "usernameRequired": "El nombre de usuario es obligatorio",
+    "passwordInsecure": "La contraseña debe incluir una combinación de letras, números y símbolos",
     "admins": "Administradores",
     "edit": "Editar",
     "events": "Eventos",
@@ -150,7 +117,7 @@
     "eventsTable": {
       "timestamp": "Fecha y hora",
       "actorType": "Tipo de actor",
-      "actor": "",
+      "actor": "Actor",
       "action": "Acción",
       "target": "Objetivo",
       "details": "Detalles"
@@ -170,32 +137,14 @@
       "columnsLabel": "Buscar en columnas",
       "funnelButtonLabel": "Elegir columnas para buscar"
     },
-    "adminsTable": {
-      "username": "Nombre de usuario",
-      "displayName": "Nombre para mostrar",
-      "actions": "Acciones",
-      "view": "Ver",
-      "edit": "Editar",
-      "delete": "Eliminar"
-    },
     "termsVersions": "Versiones de términos",
     "termsVersionsTable": {
-      "versionKey": "Clave de versión",
-      "title": "Título",
-      "status": "Estado",
       "contentHash": "Hash de contenido",
       "contentHashAutoNote": "Se calcula al guardar: SHA-256 en hexadecimal del texto en-US, salto de línea, \"---\", salto de línea y el texto en es.",
-      "contentTextEnUs": "Contenido de términos (en-US)",
-      "contentTextEs": "Contenido de términos (es)",
       "announcementStartsAt": "Inicio de anuncio",
-      "enforcementStartsAt": "Inicio de aplicación",
-      "actions": "Acciones",
-      "view": "Ver",
-      "edit": "Editar",
-      "delete": "Eliminar"
+      "enforcementStartsAt": "Inicio de aplicación"
     },
     "addTermsVersion": "Agregar versión de términos",
-    "addTermsVersionTitle": "Agregar versión de términos",
     "viewTermsVersionTitle": "Ver versión de términos: {name}",
     "editTermsVersionTitle": "Editar versión de términos: {name}",
     "failedToLoadTermsVersions": "Error al cargar versiones de términos",
@@ -225,11 +174,8 @@
       "scheduleDateTimeTimezoneNoteShort": "Los tiempos de anuncio y aplicación usan la zona horaria local del navegador ({timeZone}). Se guardan en UTC en el servidor.",
       "announcementStartsAt": "Inicio de anuncio",
       "enforcementStartsAt": "Inicio de aplicación",
-      "status": "Estado",
       "dateTimePlaceholder": "AAAA-MM-DDTHH:mm",
       "createTermsVersion": "Crear versión de términos",
-      "saveChanges": "Guardar cambios",
-      "cancel": "Cancelar",
       "createFailed": "Error al crear la versión de términos",
       "updateFailed": "Error al actualizar la versión de términos",
       "titleRequired": "El título es obligatorio",
@@ -241,26 +187,16 @@
     },
     "confirmDeleteTermsVersion": {
       "message": "Eliminar versiones de términos no está permitido.",
-      "fallbackName": "esta versión de términos",
-      "cancel": "Cancelar",
-      "delete": "Eliminar"
+      "fallbackName": "esta versión de términos"
     },
     "addAdmin": "Añadir administrador",
     "addRoleTitle": "Añadir rol",
-    "addAdminTitle": "Añadir administrador",
     "viewAdminTitle": "Ver administrador: {name}",
     "viewAdminSuperAdminNote": "Esta es la cuenta super administrador. Los permisos no se pueden cambiar.",
     "editAdminTitle": "Editar administrador: {name}",
     "adminForm": {
-      "roleName": "Nombre del rol",
-      "createRole": "Crear rol",
       "loadingRoles": "Cargando roles…",
       "roleSelectLabel": "Rol",
-      "customRoleOptionLabel": "Rol personalizado",
-      "customRoleLabel": "Personalizado (sin rol coincidente)",
-      "displayName": "Nombre para mostrar",
-      "username": "Nombre de usuario",
-      "password": "Contraseña",
       "passwordEditHint": "Contraseña (déjala en blanco para mantener la actual)",
       "permissions": "Permisos",
       "adminsCrud": "CRUD de administradores",
@@ -278,23 +214,14 @@
       "crudUpdate": "Actualizar",
       "crudDelete": "Eliminar",
       "createAdmin": "Crear administrador",
-      "saveChanges": "Guardar cambios",
-      "cancel": "Cancelar",
       "createFailed": "Error al crear administrador",
       "updateFailed": "Error al actualizar administrador",
       "displayNameRequired": "El nombre para mostrar es obligatorio",
-      "usernameRequired": "El nombre de usuario es obligatorio",
-      "usernameInvalid": "El nombre de usuario debe tener entre 1 y 50 caracteres",
-      "passwordRequired": "La contraseña es obligatoria",
-      "passwordMinLength": "La contraseña debe tener al menos {count} caracteres",
-      "passwordMaxLength": "La contraseña no puede tener más de {count} caracteres",
-      "passwordInsecure": "La contraseña debe incluir una combinación de letras, números y símbolos"
+      "usernameInvalid": "El nombre de usuario debe tener entre 1 y 50 caracteres"
     },
     "confirmDeleteAdmin": {
       "message": "¿Estás seguro de que quieres eliminar a {name}? Esta acción no se puede deshacer.",
-      "fallbackName": "este administrador",
-      "cancel": "Cancelar",
-      "delete": "Eliminar"
+      "fallbackName": "este administrador"
     },
     "users": "Usuarios",
     "buckets": "Cubos",
@@ -302,40 +229,23 @@
     "noBuckets": "No se encontraron buckets.",
     "failedToLoadBuckets": "Error al cargar buckets",
     "bucketsTable": {
-      "name": "Nombre",
-      "isPublic": "Público",
-      "actions": "Acciones",
-      "view": "Ver",
-      "edit": "Editar",
-      "delete": "Eliminar"
+      "isPublic": "Público"
     },
     "addBucket": "Añadir bucket",
-    "addBucketTitle": "Añadir bucket",
     "confirmDeleteBucket": {
       "message": "¿Estás seguro de que quieres eliminar {name}? Todos los mensajes de este bucket también se eliminarán. Esta acción no se puede deshacer.",
-      "fallbackName": "este bucket",
-      "cancel": "Cancelar",
-      "delete": "Eliminar"
+      "fallbackName": "este bucket"
     },
     "bucketDetail": {
       "isPublic": "Público",
       "publicYes": "Sí",
-      "publicNo": "",
-      "owner": "Propietario",
-      "messages": "Mensajes",
+      "publicNo": "No",
       "publicPage": "Página pública",
       "editBucket": "Editar bucket",
-      "settings": "Ajustes",
-      "buckets": "Cubos",
-      "name": "Nombre",
       "lastMessage": "Último mensaje",
       "created": "Creado",
-      "actions": "Acciones",
-      "view": "Ver",
-      "edit": "Editar",
       "addBucket": "Añadir cubo",
       "noBucketsYet": "Aún no hay cubos.",
-      "noMessagesYet": "Aún no hay mensajes.",
       "valueDetails": {
         "heading": "Detalles de valor"
       },
@@ -344,16 +254,13 @@
         "currency": "Moneda",
         "amountUnit": "Unidad de cantidad",
         "appName": "Nombre de la app",
-        "senderName": "Nombre del remitente",
         "senderGuid": "GUID del remitente",
-        "bitcoin": "",
-        "satoshis": ""
+        "bitcoin": "Bitcoin",
+        "satoshis": "satoshis"
       }
     },
     "bucketForm": {
-      "name": "Nombre",
       "nameRequired": "El nombre es obligatorio",
-      "owner": "Propietario",
       "ownerRequired": "El propietario es obligatorio",
       "noUsersAvailable": "No hay usuarios disponibles. Crea un usuario primero.",
       "messageBodyMaxLengthInvalid": "Introduce un número entero entre 140 y 2500",
@@ -368,77 +275,47 @@
       "publicBoostDisplayMinimumMinorHelp": "Oculta mensajes de boost en listas públicas si el valor guardado está por debajo de este monto en la moneda raíz (0 muestra todos). minimumAmountMinor en la URL usa el máximo con este valor.",
       "currencyMinorUnits": {
         "cents": "centavos",
-        "satoshis": "",
+        "satoshis": "satoshis",
         "pence": "peniques",
         "yen": "yenes",
-        "rappen": "",
+        "rappen": "rappen",
         "ore": "öre",
-        "paise": "",
-        "centavos": "",
-        "won": ""
+        "paise": "paise",
+        "centavos": "centavos",
+        "won": "won"
       },
       "derivedBucketNameNotice": "El nombre se deriva de los metadatos RSS para los buckets de canal e item.",
       "applySettingsScopePrompt": "¿Aplicar estos cambios de configuración solo a este bucket o también a todos los sub-buckets?",
       "applySettingsScopeThisBucketOnly": "Solo este bucket",
       "applySettingsScopeAllSubBuckets": "Aplicar a todos los sub-buckets",
       "createBucket": "Crear bucket",
-      "saveChanges": "Guardar cambios",
-      "cancel": "Cancelar",
       "createFailed": "Error al crear el bucket",
       "updateFailed": "Error al actualizar el bucket"
     },
     "editBucketTitle": "Editar bucket: {name}",
     "bucketMessages": {
       "addMessage": "Añadir mensaje",
-      "senderName": "Nombre del remitente",
       "body": "Cuerpo del mensaje",
       "isPublic": "Público",
-      "noMessagesYet": "Aún no hay mensajes.",
-      "delete": "Eliminar",
-      "edit": "Editar",
       "createMessage": "Crear mensaje",
       "senderNameRequired": "El nombre del remitente es obligatorio",
       "bodyRequired": "El cuerpo del mensaje es obligatorio",
       "createFailed": "Error al crear el mensaje",
-      "deleteFailed": "Error al eliminar el mensaje",
-      "cancel": "Cancelar",
-      "saveChanges": "Guardar cambios"
+      "deleteFailed": "Error al eliminar el mensaje"
     },
     "loadingUsers": "Cargando usuarios…",
     "noUsers": "No se encontraron usuarios.",
     "failedToLoadUsers": "Error al cargar usuarios",
     "usersTable": {
-      "email": "Correo electrónico",
-      "username": "Nombre de usuario",
-      "displayName": "Nombre para mostrar",
       "visibilityYes": "Sí",
-      "visibilityNo": "",
-      "actions": "Acciones",
-      "view": "Ver",
-      "edit": "Editar",
-      "delete": "Eliminar"
+      "visibilityNo": "No"
     },
     "addUser": "Añadir usuario",
-    "addUserTitle": "Añadir usuario",
     "viewUserTitle": "Ver usuario: {name}",
     "editUserTitle": "Editar usuario: {name}",
     "userForm": {
-      "profileTab": "Perfil",
-      "email": "Correo electrónico",
       "displayNameOptional": "Nombre para mostrar (opcional)",
-      "password": "Contraseña",
-      "newPassword": "Nueva contraseña",
-      "changePassword": "Cambiar contraseña",
-      "changePasswordButton": "Cambiar contraseña",
-      "emailRequired": "El correo electrónico es obligatorio",
-      "emailInvalid": "Introduce una dirección de correo válida",
-      "passwordRequired": "La contraseña es obligatoria",
-      "passwordMinLength": "La contraseña debe tener al menos {count} caracteres",
-      "passwordMaxLength": "La contraseña no puede tener más de {count} caracteres",
-      "passwordInsecure": "La contraseña debe incluir una combinación de letras, números y símbolos",
       "createUser": "Crear usuario",
-      "saveChanges": "Guardar cambios",
-      "cancel": "Cancelar",
       "createFailed": "Error al crear usuario",
       "updateFailed": "Error al actualizar usuario",
       "changePasswordFailed": "Error al cambiar la contraseña",
@@ -451,8 +328,6 @@
       "emailOrUsernameHint": "Es obligatorio indicar al menos correo o nombre de usuario. Si dejas la contraseña en blanco, se generará un enlace para establecerla.",
       "passwordOptional": "Contraseña (opcional)",
       "passwordInviteHint": "Si dejas la contraseña en blanco, el usuario recibe un enlace de invitación que puedes compartir para que establezca su contraseña.",
-      "username": "Nombre de usuario",
-      "usernameRequired": "El nombre de usuario es obligatorio",
       "initialBucketAdmins": "Añadir como administrador a buckets (opcional)",
       "setPasswordLinkLabel": "Enlace para establecer contraseña (compartir con el usuario)",
       "copyLink": "Copiar enlace",
@@ -461,7 +336,7 @@
       "userCreatedWithLink": "Usuario creado. Comparte con ellos el enlace para establecer la contraseña.",
       "membershipTierLabel": "Estado de membresía",
       "membershipTierTrial": "Prueba",
-      "membershipTierPremium": "",
+      "membershipTierPremium": "Premium",
       "membershipTierTrialHelp": "Prueba asigna por defecto nivel no confiable y límites más ajustados.",
       "membershipTierPremiumHelp": "Premium asigna por defecto nivel confiable y acceso más amplio.",
       "membershipStatusMembership": "Membresía",
@@ -479,24 +354,10 @@
     },
     "confirmDeleteUser": {
       "message": "¿Estás seguro de que quieres eliminar a {name}? Esta acción no se puede deshacer.",
-      "fallbackName": "este usuario",
-      "cancel": "Cancelar",
-      "delete": "Eliminar"
-    },
-    "pagination": {
-      "previous": "Anterior",
-      "next": "Siguiente",
-      "goToPage": "Ir a página",
-      "goToPageModal": {
-        "title": "Ir a página",
-        "pageLabel": "Página",
-        "submitLabel": "Ir",
-        "closeLabel": "Cerrar"
-      }
+      "fallbackName": "este usuario"
     }
   },
   "dashboard": {
-    "title": "Panel",
     "hello": "Hola, {name}.",
     "signedInAs": "Conectado como {email}",
     "links": {
@@ -524,14 +385,12 @@
     }
   },
   "billingGovernance": {
-    "pageTitle": "Facturación de membresía",
     "resolvedMembership": "Precios de membresía resueltos",
     "freeTrialSeconds": "Duración de prueba gratuita (segundos)",
     "premiumMonthly": "Premium mensual (moneda de lista)",
     "premiumAnnual": "Premium anual (moneda de lista)",
     "priceWindows": "Ventanas de precio",
     "auditLog": "Auditoría de cambios de precio",
-    "columnStatus": "Estado",
     "columnCurrency": "Moneda",
     "columnCadence": "Cadencia",
     "columnAmount": "Importe",
@@ -541,8 +400,6 @@
     "columnWhen": "Cuándo",
     "columnReason": "Motivo",
     "columnActor": "Actor",
-    "cadenceMonthly": "Mensual",
-    "cadenceAnnual": "Anual",
     "statusActive": "Activo",
     "statusScheduled": "Programado",
     "statusHistorical": "Histórico",
@@ -560,35 +417,17 @@
     "validationEffective": "Elige una fecha y hora de vigencia.",
     "scheduleSuccess": "Cambio de precio registrado.",
     "deprecateSuccess": "Ventana de precio cerrada.",
-    "columnActions": "Acciones",
     "unknownCurrency": "—"
   },
   "profile": {
-    "title": "Perfil",
     "profileInformation": "Información",
-    "username": "Nombre de usuario",
-    "displayName": "Nombre para mostrar",
-    "displayNamePlaceholder": "Tu nombre",
-    "email": "Correo electrónico",
-    "placeholderPassword": "",
-    "changePassword": "Cambiar contraseña",
     "currentPassword": "Contraseña actual",
-    "newPassword": "Nueva contraseña",
-    "confirmNewPassword": "Confirmar nueva contraseña",
     "updateProfile": "Actualizar perfil",
-    "changePasswordSubmit": "Cambiar contraseña",
     "profileUpdated": "Perfil actualizado",
-    "passwordChanged": "Contraseña cambiada",
-    "errors": {
-      "requestFailed": "Error en la solicitud",
-      "passwordsDoNotMatch": "Las contraseñas no coinciden"
-    }
+    "passwordChanged": "Contraseña cambiada"
   },
   "settings": {
-    "title": "Ajustes",
-    "generalTab": "",
-    "profileTab": "Perfil",
-    "passwordTab": "Cambiar contraseña",
+    "generalTab": "General",
     "preferences": "Preferencias",
     "theme": "Tema",
     "currentTheme": "Tema actual: {theme}",
@@ -596,7 +435,24 @@
       "language": "Idioma",
       "languagePlaceholder": "El selector de idioma estará disponible en una actualización futura.",
       "en-US": "Inglés",
-      "es": "Español"
+      "es": "Español",
+      "fr": "Francés",
+      "el-GR": "Griego",
+      "da": "Danés",
+      "de": "Alemán",
+      "ia": "Interlingua",
+      "it": "Italiano",
+      "ja": "Japonés",
+      "lt": "Lituano",
+      "nb": "Noruego bokmål",
+      "nl": "Neerlandés",
+      "oc": "Occitano",
+      "pt": "Portugués",
+      "pt-BR": "Portugués de Brasil",
+      "ru": "Ruso",
+      "sv": "Sueco",
+      "ta": "Tamil",
+      "tr": "Turco"
     }
   },
   "errors": {
@@ -621,55 +477,26 @@
   "ui": {
     "auth": {
       "login": {
-        "title": "Iniciar sesión",
-        "email": "Correo electrónico",
-        "emailOrUsername": "Nombre de usuario",
-        "placeholderEmailOrUsername": "nombre de usuario",
-        "username": "Nombre de usuario",
         "placeholderUsername": "nombre de usuario",
-        "password": "Contraseña",
-        "placeholderEmail": "tú@ejemplo.com",
-        "placeholderPassword": "",
-        "submit": "Iniciar sesión",
-        "signUp": "Registrarse",
         "forgotPassword": "¿Olvidaste tu contraseña?"
       },
       "signup": {
-        "title": "Registrarse",
-        "email": "Correo electrónico",
         "displayName": "Nombre para mostrar (opcional)",
-        "placeholderEmail": "tú@ejemplo.com",
-        "placeholderDisplayName": "Tu nombre",
-        "password": "Contraseña",
         "confirmPassword": "Confirmar contraseña",
-        "placeholderPassword": "",
-        "submit": "Registrarse",
-        "logIn": "Iniciar sesión",
         "prefix": "¿Ya tienes cuenta? "
       },
       "forgotPassword": {
         "title": "Recuperar contraseña",
-        "email": "Correo electrónico",
-        "placeholderEmail": "tú@ejemplo.com",
         "submit": "Enviar enlace",
         "successTitle": "Revisa tu correo",
-        "successMessage": "Si existe una cuenta con ese correo, enviamos un enlace para restablecer.",
-        "backToLogin": "Volver a iniciar sesión"
+        "successMessage": "Si existe una cuenta con ese correo, enviamos un enlace para restablecer."
       },
       "resetPassword": {
-        "title": "Restablecer contraseña",
         "token": "Token de restablecimiento",
-        "tokenPlaceholder": "Pega el token del correo",
-        "newPassword": "Nueva contraseña",
-        "confirmPassword": "Confirmar nueva contraseña",
-        "placeholderPassword": "",
-        "submit": "Restablecer contraseña",
-        "backToLogin": "Volver a iniciar sesión"
+        "tokenPlaceholder": "Pega el token del correo"
       }
     },
     "header": {
-      "logout": "Cerrar sesión",
-      "logIn": "Iniciar sesión",
       "userMenuAria": "Menú de usuario",
       "emptyUserLabel": "—"
     },
@@ -715,13 +542,12 @@
       "navAriaLabel": "Navegación de sección"
     },
     "formLinks": {
-      "separator": ""
+      "separator": " • "
     },
     "validation": {
       "emailRequired": "El correo electrónico es obligatorio",
       "invalidEmail": "Introduce una dirección de correo válida",
       "fieldRequired": "{field} es obligatorio",
-      "defaultPasswordLabel": "Contraseña",
       "passwordMinLength": "La contraseña debe tener al menos {count} caracteres",
       "passwordMaxLength": "La contraseña no puede tener más de {count} caracteres"
     },
@@ -736,14 +562,13 @@
       "ariaLastPage": "Última página",
       "pagesRangeOf": "Páginas 1 a {max} de 500+",
       "goToPageModal": {
-        "title": "Ir a la página",
         "pageLabel": "Página",
         "submitLabel": "Ir",
         "closeLabel": "Cerrar",
         "pagesRange": "Páginas 1 a {totalPages}",
         "pagesRangeSingle": "Páginas 1 a 1",
         "pageBetween": "Introduce una página entre 1 y {totalPages}",
-        "placeholder": ""
+        "placeholder": "1–{max}"
       }
     }
   }

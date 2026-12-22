@@ -1,0 +1,19 @@
+{
+  "password": {
+    "required": "Lösenord krävs",
+    "minLength": "Lösenordet måste vara minst {min} tecken",
+    "maxLength": "Lösenordet får vara högst {max} tecken",
+    "requirements": "Använd minst 8 tecken och blanda bokstäver, siffror och symboler"
+  },
+  "email": {
+    "verifySubject": "Verifiera din e-post — {brand}",
+    "verifyText": "Du verifierar ett konto hos {brand}. Öppna den här länken: {link}",
+    "verifyHtml": "<p>Du verifierar ett konto hos <strong>{brand}</strong>.</p><p><a href=\"{link}\">Verifiera din e-post</a>.</p>",
+    "resetSubject": "Återställ ditt lösenord — {brand}",
+    "resetText": "Du begärde att återställa lösenordet för {brand}. Öppna den här länken: {link}",
+    "resetHtml": "<p>Du begärde att återställa lösenordet för <strong>{brand}</strong>.</p><p><a href=\"{link}\">Återställ ditt lösenord</a>.</p>",
+    "confirmEmailChangeSubject": "Bekräfta din nya e-post — {brand}",
+    "confirmEmailChangeText": "Bekräfta din nya e-postadress för {brand} genom att öppna den här länken: {link}",
+    "confirmEmailChangeHtml": "<p>Bekräfta din nya e-post för <strong>{brand}</strong>.</p><p><a href=\"{link}\">Bekräfta din nya e-post</a>.</p>"
+  }
+}

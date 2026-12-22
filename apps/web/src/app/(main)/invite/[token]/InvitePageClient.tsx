@@ -29,6 +29,7 @@ export function InvitePageClient() {
   const token = typeof params?.token === 'string' ? params.token : '';
   const { user, login } = useAuth();
   const t = useTranslations('invite');
+  const tCommon = useTranslations('common');
   const tErrors = useTranslations('errors');
 
   const [invitation, setInvitation] = useState<PublicAdminInvitation | null>(null);
@@ -177,7 +178,7 @@ export function InvitePageClient() {
             {invitationError}
           </Text>
           <Button variant="secondary" onClick={() => router.push(ROUTES.HOME)}>
-            {t('goHome')}
+            {tErrors('return_to_home_page')}
           </Button>
         </Stack>
       </CenterInViewport>
@@ -208,7 +209,7 @@ export function InvitePageClient() {
               </Text>
               {!showLoginForm ? (
                 <Button variant="primary" onClick={() => setShowLoginForm(true)}>
-                  {t('loginButton')}
+                  {tCommon('logIn')}
                 </Button>
               ) : (
                 <LoginForm
