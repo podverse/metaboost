@@ -65,6 +65,7 @@ export function UserForm({ mode, userId, initialValues, activeEditTab }: UserFor
   const router = useRouter();
   const t = useTranslations('common.userForm');
   const tCommon = useTranslations('common');
+  const tValidation = useTranslations('ui.validation');
   const passwordStrengthLabels = usePasswordStrengthLabels();
   const apiBaseUrl = getManagementApiBaseUrl();
 
@@ -193,20 +194,20 @@ export function UserForm({ mode, userId, initialValues, activeEditTab }: UserFor
   const passwordValidation =
     mode === 'create' || password !== ''
       ? validatePassword(password, {
-          required: t('passwordRequired'),
-          minLength: (min) => t('passwordMinLength', { count: min }),
-          maxLength: (max) => t('passwordMaxLength', { count: max }),
-          requirements: t('passwordInsecure'),
+          required: tCommon('passwordRequired'),
+          minLength: (min) => tValidation('passwordMinLength', { count: min }),
+          maxLength: (max) => tValidation('passwordMaxLength', { count: max }),
+          requirements: tCommon('passwordInsecure'),
         })
       : { valid: true as const };
 
   const newPasswordValidation =
     newPassword !== ''
       ? validatePassword(newPassword, {
-          required: t('passwordRequired'),
-          minLength: (min) => t('passwordMinLength', { count: min }),
-          maxLength: (max) => t('passwordMaxLength', { count: max }),
-          requirements: t('passwordInsecure'),
+          required: tCommon('passwordRequired'),
+          minLength: (min) => tValidation('passwordMinLength', { count: min }),
+          maxLength: (max) => tValidation('passwordMaxLength', { count: max }),
+          requirements: tCommon('passwordInsecure'),
         })
       : { valid: true as const };
 
@@ -217,7 +218,7 @@ export function UserForm({ mode, userId, initialValues, activeEditTab }: UserFor
   const emailError =
     emailTouched && email.trim() !== ''
       ? !isValidEmail(email.trim())
-        ? t('emailInvalid')
+        ? tValidation('invalidEmail')
         : null
       : null;
 
@@ -475,7 +476,7 @@ export function UserForm({ mode, userId, initialValues, activeEditTab }: UserFor
         {mode === 'edit' && (activeEditTab === undefined || activeEditTab === 'profile') && (
           <>
             <Input
-              label={t('email')}
+              label={tCommon('email')}
               type="email"
               value={email}
               onChange={setEmail}
@@ -537,10 +538,10 @@ export function UserForm({ mode, userId, initialValues, activeEditTab }: UserFor
               onClick={() => router.push(ROUTES.USERS)}
               disabled={loading}
             >
-              {t('cancel')}
+              {tCommon('cancel')}
             </Button>
             <Button type="submit" variant="primary" loading={loading}>
-              {mode === 'create' ? t('createUser') : t('saveChanges')}
+              {mode === 'create' ? t('createUser') : tCommon('saveChanges')}
             </Button>
           </FormActions>
         )}
@@ -551,7 +552,7 @@ export function UserForm({ mode, userId, initialValues, activeEditTab }: UserFor
           (activeEditTab === 'password' ? (
             <Stack>
               <Input
-                label={t('newPassword')}
+                label={tCommon('newPassword')}
                 type="password"
                 value={newPassword}
                 onChange={setNewPassword}
@@ -572,13 +573,13 @@ export function UserForm({ mode, userId, initialValues, activeEditTab }: UserFor
                 loading={changePasswordLoading}
                 disabled={newPassword === '' || !newPasswordValidation.valid}
               >
-                {t('changePasswordButton')}
+                {tCommon('changePassword')}
               </Button>
             </Stack>
           ) : (
-            <FormSection title={t('changePassword')}>
+            <FormSection title={tCommon('changePassword')}>
               <Input
-                label={t('newPassword')}
+                label={tCommon('newPassword')}
                 type="password"
                 value={newPassword}
                 onChange={setNewPassword}
@@ -599,7 +600,7 @@ export function UserForm({ mode, userId, initialValues, activeEditTab }: UserFor
                 loading={changePasswordLoading}
                 disabled={newPassword === '' || !newPasswordValidation.valid}
               >
-                {t('changePasswordButton')}
+                {tCommon('changePassword')}
               </Button>
             </FormSection>
           ))}

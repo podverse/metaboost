@@ -29,7 +29,7 @@ export default async function NewAdminPage() {
   const tCommon = await getTranslations('common');
   const breadcrumbItems: BreadcrumbItem[] = withDashboardBreadcrumb(tCommon('dashboard'), [
     { label: tCommon('admins'), href: ROUTES.ADMINS },
-    { label: tCommon('addAdminTitle'), href: undefined },
+    { label: tCommon('addAdmin'), href: undefined },
   ]);
 
   return (
@@ -37,7 +37,7 @@ export default async function NewAdminPage() {
       breadcrumbs={<Breadcrumbs items={breadcrumbItems} LinkComponent={ManagementBreadcrumbLink} />}
       contentMaxWidth="form"
     >
-      <ResourcePageCard title={tCommon('addAdminTitle')} skipContainer>
+      <ResourcePageCard title={tCommon('addAdmin')} skipContainer>
         <AdminForm mode="create" canEditPermissions={canEditPermissions} />
       </ResourcePageCard>
     </ContentPageLayout>

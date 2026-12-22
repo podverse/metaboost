@@ -30,6 +30,7 @@ type RssChannelFormProps = {
 
 export function RssChannelForm({ parentBucketId, cancelHref }: RssChannelFormProps) {
   const t = useTranslations('buckets');
+  const tCommon = useTranslations('common');
   const brandName = getWebBrandName() ?? 'metaboost-web';
   const router = useRouter();
   const [rssFeedUrl, setRssFeedUrl] = useState('');
@@ -102,11 +103,11 @@ export function RssChannelForm({ parentBucketId, cancelHref }: RssChannelFormPro
         <FormActions>
           <Link href={cancelHref}>
             <Button type="button" variant="secondary" disabled={loading}>
-              {t('cancel')}
+              {tCommon('cancel')}
             </Button>
           </Link>
           <Button type="submit" variant="primary" loading={loading} disabled={loading}>
-            {t('addBucket')}
+            {tCommon('addBucket')}
           </Button>
         </FormActions>
       </Stack>

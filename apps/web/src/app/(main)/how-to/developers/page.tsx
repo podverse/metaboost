@@ -7,6 +7,8 @@ import { ROUTES } from '../../../../lib/routes';
 
 export default async function HowToDevelopersPage() {
   const t = await getTranslations('howToDevelopers');
+  const tCommon = await getTranslations('common');
+  const tCreators = await getTranslations('howToCreators');
   const mbrssV1OpenApiSpecUrl = getMbrssV1OpenApiSpecUrl();
   const mbV1OpenApiSpecUrl = getMbV1OpenApiSpecUrl();
 
@@ -29,11 +31,11 @@ export default async function HowToDevelopersPage() {
 
         <SectionWithHeading title={t('policyTitle')}>
           <Text>
-            {t('policyPrefix')} <Link href={ROUTES.TERMS}>{t('termsLinkLabel')}</Link>{' '}
-            {t('policyMiddle')} <Link href={ROUTES.HOW_TO_CREATORS}>{t('creatorsLinkLabel')}</Link>
-            {t('policyAnd')} <Link href={mbrssV1OpenApiSpecUrl}>{t('apiSpecLinkLabel')}</Link>{' '}
+            {t('policyPrefix')} <Link href={ROUTES.TERMS}>{tCommon('termsOfService')}</Link>{' '}
+            {t('policyMiddle')} <Link href={ROUTES.HOW_TO_CREATORS}>{tCreators('title')}</Link>
+            {t('policyAnd')} <Link href={mbrssV1OpenApiSpecUrl}>{tCommon('mbrssV1OpenApi')}</Link>{' '}
             {t('policyBetweenSpecs')}{' '}
-            <Link href={mbV1OpenApiSpecUrl}>{t('mbV1ApiSpecLinkLabel')}</Link>
+            <Link href={mbV1OpenApiSpecUrl}>{tCommon('mbV1OpenApi')}</Link>
             {t('policySuffix')}
           </Text>
         </SectionWithHeading>

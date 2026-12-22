@@ -63,17 +63,17 @@ export function BucketsTableWithFilter({
   const labels: ResourceTableWithFilterLabels = {
     ...shared,
     add: tCommon('addBucket'),
-    actions: tCommon('bucketsTable.actions'),
-    view: tCommon('bucketsTable.view'),
-    edit: tCommon('bucketsTable.edit'),
-    delete: tCommon('bucketsTable.delete'),
+    actions: tCommon('actions'),
+    view: tCommon('view'),
+    edit: tCommon('edit'),
+    delete: tCommon('delete'),
     deleteFailed: tErrors('deleteFailed'),
     confirmDelete: (displayName: string) => {
       const shownName = displayName !== '' ? displayName : tDelete('fallbackName');
       return {
         message: tDelete('message', { name: shownName }),
-        cancel: tDelete('cancel'),
-        delete: tDelete('delete'),
+        cancel: tCommon('cancel'),
+        delete: tCommon('delete'),
         closeAriaLabel: tModal('ariaClose'),
       };
     },

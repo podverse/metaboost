@@ -49,8 +49,9 @@ export default async function NewChildBucketPage({ params }: { params: Promise<{
     notFound();
   }
 
-  const [t, ancestors] = await Promise.all([
+  const [t, tCommon, ancestors] = await Promise.all([
     getTranslations('buckets'),
+    getTranslations('common'),
     fetchBucketAncestry(bucket),
   ]);
   const bucketHref = bucketDetailRssNetworkAfterAddCancelRoute(bucketId);
@@ -65,7 +66,7 @@ export default async function NewChildBucketPage({ params }: { params: Promise<{
       <Breadcrumbs
         items={breadcrumbItems}
         LinkComponent={BreadcrumbLink}
-        ariaLabel={t('buckets')}
+        ariaLabel={tCommon('buckets')}
       />
       <SectionWithHeading title={t('addRssChannel')}>
         <RssChannelForm parentBucketId={bucketId} cancelHref={bucketHref} />

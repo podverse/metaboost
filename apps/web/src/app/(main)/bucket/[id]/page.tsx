@@ -243,9 +243,10 @@ export default async function BucketDetailPage({
   }
 
   const t = await getTranslations('buckets');
+  const tCommon = await getTranslations('common');
   const labels: BucketMessageListLabels = {
     emptyMessage: t('noMessagesYet'),
-    deleteLabel: t('delete'),
+    deleteLabel: tCommon('delete'),
     blockSenderLabel: t('blockSender'),
     card: {
       anonymousLabel: t('anonymous'),
@@ -316,7 +317,7 @@ export default async function BucketDetailPage({
   const tabItems = [
     { href: bucketDetailRoute(id), label: t('messages'), itemKey: 'tab-messages' },
     ...(showBucketsTab
-      ? [{ href: bucketDetailRoute(id), label: t('buckets'), itemKey: 'tab-buckets' }]
+      ? [{ href: bucketDetailRoute(id), label: tCommon('buckets'), itemKey: 'tab-buckets' }]
       : []),
     ...(bucket.type === 'rss-channel'
       ? [{ href: bucketDetailRoute(id), label: t('addToRss'), itemKey: 'tab-add-to-rss' }]
@@ -324,7 +325,7 @@ export default async function BucketDetailPage({
     ...(bucket.type === 'mb-root' || bucket.type === 'mb-mid' || bucket.type === 'mb-leaf'
       ? [{ href: bucketDetailRoute(id), label: t('endpointTab'), itemKey: 'tab-endpoint' }]
       : []),
-    { href: bucketSettingsRoute(id), label: t('settings'), itemKey: 'tab-settings' },
+    { href: bucketSettingsRoute(id), label: tCommon('settings'), itemKey: 'tab-settings' },
   ];
 
   const messagesListItems = mapBucketMessagesToListItems(messagesResult.messages, t, locale, {
@@ -403,7 +404,7 @@ export default async function BucketDetailPage({
           </SectionWithHeading>
         }
         rssChannelBucketsPanel={
-          <SectionWithHeading title={t('buckets')}>
+          <SectionWithHeading title={tCommon('buckets')}>
             {showRssItemsVerificationGuidance ? (
               <Stack>
                 <Text as="p" size="sm">
@@ -482,7 +483,7 @@ export default async function BucketDetailPage({
         publicLabel={t('publicPage')}
         showSettingsLink={false}
         settingsHref={undefined}
-        settingsLabel={t('settings')}
+        settingsLabel={tCommon('settings')}
         preActionAreaSlot={
           <BucketSummaryPanel
             key={id}
@@ -493,7 +494,7 @@ export default async function BucketDetailPage({
             initialPref={bucketSummaryInitialPref}
           />
         }
-        bucketsTitle={t('buckets')}
+        bucketsTitle={tCommon('buckets')}
         showBucketActionsColumn={false}
         createBucketHref={
           bucket.type === 'rss-network' || bucket.type === 'mb-root' || bucket.type === 'mb-mid'
@@ -502,7 +503,7 @@ export default async function BucketDetailPage({
         }
         createBucketLabel={
           bucket.type === 'rss-network' || bucket.type === 'mb-root' || bucket.type === 'mb-mid'
-            ? t('addBucket')
+            ? tCommon('addBucket')
             : undefined
         }
         bucketsColumnName={t('name')}

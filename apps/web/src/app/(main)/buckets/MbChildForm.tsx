@@ -31,6 +31,7 @@ type MbChildFormProps = {
 
 export function MbChildForm({ parentBucketId, parentType, cancelHref }: MbChildFormProps) {
   const t = useTranslations('buckets');
+  const tCommon = useTranslations('common');
   const router = useRouter();
   const [name, setName] = useState('');
   const [isPublic, setIsPublic] = useState(true);
@@ -108,11 +109,11 @@ export function MbChildForm({ parentBucketId, parentType, cancelHref }: MbChildF
         <FormActions>
           <Link href={cancelHref}>
             <Button type="button" variant="secondary" disabled={loading}>
-              {t('cancel')}
+              {tCommon('cancel')}
             </Button>
           </Link>
           <Button type="submit" variant="primary" loading={loading} disabled={loading}>
-            {t('addBucket')}
+            {tCommon('addBucket')}
           </Button>
         </FormActions>
       </Stack>

@@ -32,6 +32,7 @@ export type TermsAcceptanceFlowProps = {
 
 export function TermsAcceptanceFlow({ terms }: TermsAcceptanceFlowProps) {
   const t = useTranslations('termsGate');
+  const tCommon = useTranslations('common');
   const tErrors = useTranslations('errors');
   const { user, hydrate, logout, setSession } = useAuth();
   const router = useRouter();
@@ -53,8 +54,8 @@ export function TermsAcceptanceFlow({ terms }: TermsAcceptanceFlowProps) {
     if (user?.email !== null && user?.email !== undefined && user.email !== '') {
       return user.email;
     }
-    return t('deleteFallbackName');
-  }, [t, user?.displayName, user?.email, user?.username]);
+    return tCommon('confirmDeleteUser.fallbackName');
+  }, [tCommon, user?.displayName, user?.email, user?.username]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -141,7 +142,7 @@ export function TermsAcceptanceFlow({ terms }: TermsAcceptanceFlowProps) {
                 onClick={() => setConfirmDeleteOpen(true)}
                 disabled={saving || deleteLoading}
               >
-                {t('deleteButton')}
+                {tCommon('confirmDeleteUser.delete')}
               </Button>
             </Stack>
           )}

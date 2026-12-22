@@ -109,7 +109,7 @@ export function BucketAdminsClient({ bucketId, ownerId }: { bucketId: string; ow
   }, [load]);
 
   const labels = {
-    addAdmin: t('addAdmin'),
+    addAdmin: tCommon('addAdmin'),
     addAdminDescription: t('addAdminDescription'),
     bucketPermissions: t('bucketPermissions'),
     bucketPermissionsInfo: t('bucketPermissionsInfo'),
@@ -120,19 +120,19 @@ export function BucketAdminsClient({ bucketId, ownerId }: { bucketId: string; ow
     crudUpdate: t('crudUpdate'),
     crudDelete: t('crudDelete'),
     noAdminsYet: t('noAdminsYet'),
-    edit: t('edit'),
-    delete: t('delete'),
-    deleteConfirmAdmin: t('delete') + ' this admin?',
-    deleteConfirmInvitation: t('delete') + ' this invitation?',
-    owner: t('owner'),
+    edit: tCommon('edit'),
+    delete: tCommon('delete'),
+    deleteConfirmAdmin: tCommon('delete') + ' this admin?',
+    deleteConfirmInvitation: tCommon('delete') + ' this invitation?',
+    owner: tCommon('owner'),
     pendingInvitations: t('pendingInvitations'),
     invitationLink: t('invitationLink'),
     expires: t('expires'),
     inviteLinkCopy: t('inviteLinkCopy'),
     copy: t('copy'),
     copied: t('copied'),
-    save: t('save'),
-    cancel: t('cancel'),
+    save: tCommon('save'),
+    cancel: tCommon('cancel'),
   };
 
   const handleCreateInvitation = useCallback(

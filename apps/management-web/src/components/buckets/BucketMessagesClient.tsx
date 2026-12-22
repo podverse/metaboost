@@ -27,7 +27,8 @@ export function BucketMessagesClient({
   canDelete,
 }: BucketMessagesClientProps) {
   const router = useRouter();
-  const t = useTranslations('common.bucketMessages');
+  const tBuckets = useTranslations('buckets');
+  const tCommon = useTranslations('common');
   const apiBaseUrl = getManagementApiBaseUrl();
 
   const [messages, setMessages] = useState<ManagementBucketMessage[]>(initialMessages);
@@ -39,7 +40,7 @@ export function BucketMessagesClient({
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const handleDelete = async (messageId: string) => {
-    if (!canDelete || !confirm(t('delete') + '?')) return;
+    if (!canDelete || !confirm(tCommon('delete') + '?')) return;
     setDeletingId(messageId);
     try {
       const res = await managementWebBucketMessages.deleteBucketMessage(
@@ -59,7 +60,7 @@ export function BucketMessagesClient({
   return (
     <Stack>
       {messages.length === 0 ? (
-        <Text variant="muted">{t('noMessagesYet')}</Text>
+        <Text variant="muted">{tBuckets('noMessagesYet')}</Text>
       ) : (
         <ul className={styles.messageList}>
           {messages.map((m) => (
@@ -74,7 +75,7 @@ export function BucketMessagesClient({
                     onClick={() => void handleDelete(m.id)}
                     loading={deletingId === m.id}
                   >
-                    {t('delete')}
+                    {tCommon('delete')}
                   </Button>
                 </div>
               )}

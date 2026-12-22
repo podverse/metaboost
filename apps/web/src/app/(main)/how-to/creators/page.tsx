@@ -7,6 +7,8 @@ import { ROUTES } from '../../../../lib/routes';
 
 export default async function HowToCreatorsPage() {
   const t = await getTranslations('howToCreators');
+  const tCommon = await getTranslations('common');
+  const tDevelopers = await getTranslations('howToDevelopers');
   const brandName = getWebBrandName() ?? 'metaboost-web';
   const mbrssV1OpenApiSpecUrl = getMbrssV1OpenApiSpecUrl();
 
@@ -29,10 +31,9 @@ export default async function HowToCreatorsPage() {
 
         <SectionWithHeading title={t('policyTitle')}>
           <Text>
-            {t('policyPrefix')} <Link href={ROUTES.TERMS}>{t('termsLinkLabel')}</Link>{' '}
-            {t('policyMiddle')}{' '}
-            <Link href={ROUTES.HOW_TO_DEVELOPERS}>{t('developersLinkLabel')}</Link>
-            {t('policyAnd')} <Link href={mbrssV1OpenApiSpecUrl}>{t('apiSpecLinkLabel')}</Link>
+            {t('policyPrefix')} <Link href={ROUTES.TERMS}>{tCommon('termsOfService')}</Link>{' '}
+            {t('policyMiddle')} <Link href={ROUTES.HOW_TO_DEVELOPERS}>{tDevelopers('title')}</Link>
+            {t('policyAnd')} <Link href={mbrssV1OpenApiSpecUrl}>{tCommon('mbrssV1OpenApi')}</Link>
             {t('policySuffix')}
           </Text>
         </SectionWithHeading>

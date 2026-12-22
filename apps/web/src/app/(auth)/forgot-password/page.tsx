@@ -20,6 +20,7 @@ export default function ForgotPasswordPage() {
   const router = useRouter();
   const tErrors = useTranslations('errors');
   const tForgot = useTranslations('ui.auth.forgotPassword');
+  const tCommon = useTranslations('common');
   const tFormLinks = useTranslations('ui.formLinks');
   const { validateEmail } = useAuthValidation();
   const [email, setEmail] = useState('');
@@ -79,12 +80,12 @@ export default function ForgotPasswordPage() {
       <ForgotPasswordForm
         labels={{
           title: tForgot('title'),
-          emailLabel: tForgot('email'),
-          emailPlaceholder: tForgot('placeholderEmail'),
+          emailLabel: tCommon('email'),
+          emailPlaceholder: tCommon('placeholderEmail'),
           submitLabel: tForgot('submit'),
           successTitle: tForgot('successTitle'),
           successMessage: tForgot('successMessage'),
-          backToLoginLabel: tForgot('backToLogin'),
+          backToLoginLabel: tCommon('backToLogin'),
         }}
         separatorLabel={tFormLinks('separator')}
         email={email}

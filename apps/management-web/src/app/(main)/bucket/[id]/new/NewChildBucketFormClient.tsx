@@ -34,6 +34,7 @@ export function NewChildBucketFormClient({
 }: NewChildBucketFormClientProps) {
   const tBucketForm = useTranslations('common.bucketForm');
   const tBucketDetail = useTranslations('common.bucketDetail');
+  const tCommon = useTranslations('common');
   const router = useRouter();
   const [name, setName] = useState('');
   const [isPublic, setIsPublic] = useState(true);
@@ -65,7 +66,7 @@ export function NewChildBucketFormClient({
     <FormContainer onSubmit={handleSubmit}>
       <Stack>
         <Input
-          label={tBucketForm('name')}
+          label={tCommon('name')}
           type="text"
           value={name}
           onChange={setName}
@@ -91,7 +92,7 @@ export function NewChildBucketFormClient({
         <FormActions>
           <Link href={cancelHref}>
             <Button type="button" variant="secondary" disabled={loading}>
-              {tBucketForm('cancel')}
+              {tCommon('cancel')}
             </Button>
           </Link>
           <Button type="submit" variant="primary" loading={loading} disabled={loading}>

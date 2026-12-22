@@ -15,6 +15,7 @@ export default function LoginPage() {
   const t = useTranslations('ui.rateLimitModal');
   const tModal = useTranslations('ui.modal');
   const tLogin = useTranslations('ui.auth.login');
+  const tCommon = useTranslations('common');
   const tFormLinks = useTranslations('ui.formLinks');
   const { user, loading: authLoading, login } = useAuth();
   const router = useRouter();
@@ -81,13 +82,13 @@ export default function LoginPage() {
       />
       <LoginForm
         labels={{
-          title: tLogin('title'),
-          identifierLabel: tLogin('username'),
+          title: tCommon('logIn'),
+          identifierLabel: tCommon('username'),
           identifierPlaceholder: tLogin('placeholderUsername'),
-          passwordLabel: tLogin('password'),
-          passwordPlaceholder: tLogin('placeholderPassword'),
-          submitLabel: tLogin('submit'),
-          signUpLabel: tLogin('signUp'),
+          passwordLabel: tCommon('password'),
+          passwordPlaceholder: tCommon('placeholderPassword'),
+          submitLabel: tCommon('logIn'),
+          signUpLabel: tCommon('signUp'),
           forgotPasswordLabel: tLogin('forgotPassword'),
         }}
         separatorLabel={tFormLinks('separator')}

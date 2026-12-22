@@ -21,6 +21,7 @@ export function BucketSettingsDeleteClient({
   redirectAfterDeleteHref,
 }: BucketSettingsDeleteClientProps) {
   const t = useTranslations('buckets');
+  const tCommon = useTranslations('common');
   const tDelete = useTranslations('buckets.settingsDeleteConfirm');
   const tModal = useTranslations('ui.modal');
   const router = useRouter();
@@ -42,7 +43,7 @@ export function BucketSettingsDeleteClient({
     router.push(redirectAfterDeleteHref);
   };
 
-  const shownName = bucketName !== '' ? bucketName : tDelete('fallbackName');
+  const shownName = bucketName !== '' ? bucketName : tCommon('confirmDeleteBucket.fallbackName');
 
   return (
     <>
@@ -52,7 +53,7 @@ export function BucketSettingsDeleteClient({
           {error !== null && error !== '' ? <Text role="alert">{error}</Text> : null}
           <div>
             <Button type="button" variant="danger" onClick={() => setModalOpen(true)}>
-              {t('settingsDeleteButton')}
+              {tDelete('delete')}
             </Button>
           </div>
         </Stack>
@@ -61,7 +62,7 @@ export function BucketSettingsDeleteClient({
         open={modalOpen}
         labels={{
           message: tDelete('message', { name: shownName }),
-          cancel: tDelete('cancel'),
+          cancel: tCommon('cancel'),
           delete: tDelete('delete'),
           closeAriaLabel: tModal('ariaClose'),
         }}

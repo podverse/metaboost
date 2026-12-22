@@ -26,9 +26,9 @@ import { useRateLimitModalLabels } from '../../../lib/useRateLimitModalLabels';
 export default function SetPasswordPage() {
   const locale = useLocale();
   const tErrors = useTranslations('errors');
-  const tUi = useTranslations('ui');
   const tSignup = useTranslations('ui.auth.signup');
   const tReset = useTranslations('ui.auth.resetPassword');
+  const tCommon = useTranslations('common');
   const tFormLinks = useTranslations('ui.formLinks');
   const passwordStrengthLabels = usePasswordStrengthLabels();
   const { validateEmail, validatePassword } = useAuthValidation();
@@ -84,7 +84,7 @@ export default function SetPasswordPage() {
     const confirmValidationError =
       password !== confirmPassword
         ? tErrors('passwordsDoNotMatch')
-        : validatePassword(confirmPassword, tUi('auth.signup.confirmPassword'));
+        : validatePassword(confirmPassword, tSignup('confirmPassword'));
     setTokenError(tokenValidationError);
     setEmailError(emailValidationError);
     setUsernameError(usernameValidationError);
@@ -137,7 +137,7 @@ export default function SetPasswordPage() {
         onClose={() => setShowRateLimitModal(false)}
         labels={rateLimitLabels}
       />
-      <Form title={tReset('title')} submitError={submitError} onSubmit={handleSubmit}>
+      <Form title={tCommon('resetPassword')} submitError={submitError} onSubmit={handleSubmit}>
         <Input
           label={tReset('token')}
           type="text"
@@ -149,18 +149,18 @@ export default function SetPasswordPage() {
         />
         {requiresEmail && (
           <Input
-            label={tSignup('email')}
+            label={tCommon('email')}
             type="email"
             value={email}
             onChange={setEmail}
-            placeholder={tSignup('placeholderEmail')}
+            placeholder={tCommon('placeholderEmail')}
             error={emailError}
             autoComplete="email"
             disabled={loading}
           />
         )}
         <Input
-          label={tSignup('username')}
+          label={tCommon('username')}
           type="text"
           value={username}
           onChange={setUsername}
@@ -170,22 +170,22 @@ export default function SetPasswordPage() {
           disabled={loading}
         />
         <Input
-          label={tReset('newPassword')}
+          label={tCommon('newPassword')}
           type="password"
           value={password}
           onChange={setPassword}
-          placeholder={tReset('placeholderPassword')}
+          placeholder={tCommon('placeholderPassword')}
           error={passwordError}
           autoComplete="new-password"
           disabled={loading}
         />
         <PasswordStrengthMeter password={password} labels={passwordStrengthLabels} />
         <Input
-          label={tReset('confirmPassword')}
+          label={tCommon('confirmNewPassword')}
           type="password"
           value={confirmPassword}
           onChange={setConfirmPassword}
-          placeholder={tReset('placeholderPassword')}
+          placeholder={tCommon('placeholderPassword')}
           error={confirmError}
           autoComplete="new-password"
           disabled={loading}
@@ -196,10 +196,10 @@ export default function SetPasswordPage() {
           loading={loading}
           disabled={loading || !isPasswordValid(password)}
         >
-          {tReset('submit')}
+          {tCommon('resetPassword')}
         </Button>
         <FormLinks
-          items={[{ href: ROUTES.LOGIN, children: tReset('backToLogin') }]}
+          items={[{ href: ROUTES.LOGIN, children: tCommon('backToLogin') }]}
           separatorLabel={tFormLinks('separator')}
         />
       </Form>

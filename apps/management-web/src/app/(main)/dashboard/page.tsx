@@ -41,7 +41,7 @@ export default async function DashboardPage() {
 
   return (
     <Container>
-      <h1>{tDashboard('title')}</h1>
+      <h1>{tCommon('dashboard')}</h1>
       <Text>{tDashboard('hello', { name: displayName })}</Text>
       <NavCardGrid cards={cards} LinkComponent={Link} />
     </Container>

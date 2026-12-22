@@ -64,17 +64,17 @@ export function UsersTableWithFilter({
   const labels: ResourceTableWithFilterLabels = {
     ...shared,
     add: tCommon('addUser'),
-    actions: tCommon('usersTable.actions'),
-    view: tCommon('usersTable.view'),
-    edit: tCommon('usersTable.edit'),
-    delete: tCommon('usersTable.delete'),
+    actions: tCommon('actions'),
+    view: tCommon('view'),
+    edit: tCommon('edit'),
+    delete: tCommon('delete'),
     deleteFailed: tErrors('deleteFailed'),
     confirmDelete: (displayName: string) => {
       const shownName = displayName !== '' ? displayName : tDelete('fallbackName');
       return {
         message: tDelete('message', { name: shownName }),
-        cancel: tDelete('cancel'),
-        delete: tDelete('delete'),
+        cancel: tCommon('cancel'),
+        delete: tCommon('delete'),
         closeAriaLabel: tModal('ariaClose'),
       };
     },

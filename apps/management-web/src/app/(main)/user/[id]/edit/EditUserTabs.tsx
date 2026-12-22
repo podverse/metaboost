@@ -15,14 +15,14 @@ export function EditUserTabs({
   activeTab: 'profile' | 'password';
 }) {
   const pathname = usePathname();
-  const t = useTranslations('common.userForm');
+  const tCommon = useTranslations('common');
   const tTabs = useTranslations('ui.tabs');
 
   const profileHref = userEditRoute(userId);
   const passwordHref = userEditRoute(userId, 'password');
   const tabItems = [
-    { href: profileHref, label: t('profileTab') },
-    { href: passwordHref, label: t('changePassword') },
+    { href: profileHref, label: tCommon('profile') },
+    { href: passwordHref, label: tCommon('changePassword') },
   ];
   const currentHref = activeTab === 'password' ? passwordHref : profileHref;
 

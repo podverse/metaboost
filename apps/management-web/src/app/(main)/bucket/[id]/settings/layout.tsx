@@ -57,8 +57,7 @@ export default async function BucketSettingsLayout({
   const bucket = await fetchBucket(id);
   if (bucket === null) notFound();
 
-  const [t, tCommon, ancestors] = await Promise.all([
-    getTranslations('buckets'),
+  const [tCommon, ancestors] = await Promise.all([
     getTranslations('common'),
     fetchBucketAncestry(bucket),
   ]);
@@ -72,7 +71,7 @@ export default async function BucketSettingsLayout({
     <BucketSettingsLayoutClient
       bucketId={id}
       bucketName={bucket.name}
-      bucketSettingsTitle={t('bucketSettings')}
+      bucketSettingsTitle={tCommon('settings')}
       leadingBreadcrumbItems={leadingBreadcrumbItems}
       ancestorItems={ancestorItems}
     >

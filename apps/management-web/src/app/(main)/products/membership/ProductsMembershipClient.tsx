@@ -111,8 +111,8 @@ export function ProductsMembershipClient({ crudFlags }: ProductsMembershipClient
   }, [load]);
 
   const cadenceOptions = [
-    { value: 'monthly', label: t('cadenceMonthly') },
-    { value: 'annual', label: t('cadenceAnnual') },
+    { value: 'monthly', label: tCommon('userForm.premiumBillingCadenceMonthly') },
+    { value: 'annual', label: tCommon('userForm.premiumBillingCadenceAnnual') },
   ];
 
   const scheduleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -224,7 +224,7 @@ export function ProductsMembershipClient({ crudFlags }: ProductsMembershipClient
           <Table>
             <Table.Head>
               <Table.Row>
-                <Table.HeaderCell>{t('columnStatus')}</Table.HeaderCell>
+                <Table.HeaderCell>{tCommon('status')}</Table.HeaderCell>
                 <Table.HeaderCell>{t('columnCurrency')}</Table.HeaderCell>
                 <Table.HeaderCell>{t('columnCadence')}</Table.HeaderCell>
                 <Table.HeaderCell>{t('columnAmount')}</Table.HeaderCell>
@@ -232,7 +232,7 @@ export function ProductsMembershipClient({ crudFlags }: ProductsMembershipClient
                 <Table.HeaderCell>{t('columnEffectiveTo')}</Table.HeaderCell>
                 <Table.HeaderCell>{t('columnSource')}</Table.HeaderCell>
                 {crudFlags.update ? (
-                  <Table.HeaderCell>{t('columnActions')}</Table.HeaderCell>
+                  <Table.HeaderCell>{tCommon('actions')}</Table.HeaderCell>
                 ) : null}
               </Table.Row>
             </Table.Head>
@@ -245,7 +245,9 @@ export function ProductsMembershipClient({ crudFlags }: ProductsMembershipClient
                       ? t('statusScheduled')
                       : t('statusHistorical');
                 const cadenceLabel =
-                  w.billingCadence === 'monthly' ? t('cadenceMonthly') : t('cadenceAnnual');
+                  w.billingCadence === 'monthly'
+                    ? tCommon('userForm.premiumBillingCadenceMonthly')
+                    : tCommon('userForm.premiumBillingCadenceAnnual');
                 return (
                   <Table.Row key={w.id}>
                     <Table.Cell>{statusLabel}</Table.Cell>
@@ -323,8 +325,8 @@ export function ProductsMembershipClient({ crudFlags }: ProductsMembershipClient
                       {a.billingCadence === null
                         ? '—'
                         : a.billingCadence === 'monthly'
-                          ? t('cadenceMonthly')
-                          : t('cadenceAnnual')}
+                          ? tCommon('userForm.premiumBillingCadenceMonthly')
+                          : tCommon('userForm.premiumBillingCadenceAnnual')}
                     </Table.Cell>
                     <Table.Cell>{displayAmount}</Table.Cell>
                     <Table.Cell>{a.changeReason ?? '—'}</Table.Cell>

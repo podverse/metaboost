@@ -56,7 +56,7 @@ export default async function NewBucketPage() {
 
   const breadcrumbItems: BreadcrumbItem[] = withDashboardBreadcrumb(tCommon('dashboard'), [
     { label: tCommon('buckets'), href: ROUTES.BUCKETS },
-    { label: tCommon('addBucketTitle'), href: undefined },
+    { label: tCommon('addBucket'), href: undefined },
   ]);
 
   return (
@@ -64,7 +64,7 @@ export default async function NewBucketPage() {
       breadcrumbs={<Breadcrumbs items={breadcrumbItems} LinkComponent={ManagementBreadcrumbLink} />}
       contentMaxWidth="form"
     >
-      <ResourcePageCard title={tCommon('addBucketTitle')} skipContainer>
+      <ResourcePageCard title={tCommon('addBucket')} skipContainer>
         <BucketForm mode="create" ownerOptions={ownerOptions} />
       </ResourcePageCard>
     </ContentPageLayout>

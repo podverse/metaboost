@@ -70,7 +70,7 @@ export default async function NewChildBucketPage({ params }: { params: Promise<{
       <Breadcrumbs
         items={breadcrumbItems}
         LinkComponent={ManagementBreadcrumbLink}
-        ariaLabel={tCommon('bucketDetail.buckets')}
+        ariaLabel={tCommon('buckets')}
       />
       <SectionWithHeading title={tCommon('bucketDetail.addBucket')}>
         <NewChildBucketFormClient
