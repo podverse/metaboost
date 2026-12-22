@@ -1,19 +1,19 @@
 {
   "password": {
-    "required": "Password is required",
-    "minLength": "Password must be at least {min} characters",
-    "maxLength": "Password must be no more than {max} characters",
-    "requirements": "Use at least 8 characters and include a mix of letters, numbers, and symbols"
+    "required": "Lösenord krävs",
+    "minLength": "Lösenordet måste vara minst {min} tecken",
+    "maxLength": "Lösenordet får vara högst {max} tecken",
+    "requirements": "Använd minst 8 tecken och blanda bokstäver, siffror och symboler"
   },
   "email": {
-    "verifySubject": "Verify your email — {brand}",
-    "verifyText": "You are verifying an account with {brand}. Open this link: {link}",
-    "verifyHtml": "<p>You are verifying an account with <strong>{brand}</strong>.</p><p>Please <a href=\"{link}\">verify your email</a>.</p>",
-    "resetSubject": "Reset your password — {brand}",
-    "resetText": "You requested a password reset for {brand}. Open this link: {link}",
-    "resetHtml": "<p>You requested a password reset for <strong>{brand}</strong>.</p><p><a href=\"{link}\">Reset your password</a>.</p>",
-    "confirmEmailChangeSubject": "Confirm your new email — {brand}",
-    "confirmEmailChangeText": "Confirm your new email address for {brand} by opening this link: {link}",
-    "confirmEmailChangeHtml": "<p>Confirm your new email for <strong>{brand}</strong>.</p><p><a href=\"{link}\">Confirm your new email</a>.</p>"
+    "verifySubject": "Verifiera din e-post — {brand}",
+    "verifyText": "Du verifierar ett konto hos {brand}. Öppna den här länken: {link}",
+    "verifyHtml": "<p>Du verifierar ett konto hos <strong>{brand}</strong>.</p><p><a href=\"{link}\">Verifiera din e-post</a>.</p>",
+    "resetSubject": "Återställ ditt lösenord — {brand}",
+    "resetText": "Du begärde att återställa lösenordet för {brand}. Öppna den här länken: {link}",
+    "resetHtml": "<p>Du begärde att återställa lösenordet för <strong>{brand}</strong>.</p><p><a href=\"{link}\">Återställ ditt lösenord</a>.</p>",
+    "confirmEmailChangeSubject": "Bekräfta din nya e-post — {brand}",
+    "confirmEmailChangeText": "Bekräfta din nya e-postadress för {brand} genom att öppna den här länken: {link}",
+    "confirmEmailChangeHtml": "<p>Bekräfta din nya e-post för <strong>{brand}</strong>.</p><p><a href=\"{link}\">Bekräfta din nya e-post</a>.</p>"
   }
 }
