@@ -9,12 +9,14 @@ import {
   isRecord,
   joinUrl,
   listPaginatedResults,
+  weblateDeleteAllow404,
   weblateGetAllow404,
   weblateJson,
 } from './api.mjs';
 import {
   assertMetaboostProject,
   assertMetaboostWorkspace,
+  DEFAULT_WEBLATE_PROJECT,
   LIBRE_WORKSPACE_NEEDED,
   redactSecret,
   resolveWeblateConfig,
@@ -77,6 +79,9 @@ export const COMPONENTS = [
     linked: true,
   },
 ];
+
+// Delete linked children first, then the GitHub parent. Leave helpers-i18n and glossary.
+export const LEGACY_COMPONENT_SLUGS = ['management-web', 'web'];
 
 const CREATE_WAIT_MS = 600_000;
 const WAIT_LOG_MS = 15_000;
@@ -179,7 +184,7 @@ export function linkedCreatePayload(slug, project) {
   };
 }
 
-function componentPatchPayload(component, existingVcs) {
+function componentPatchPayload(component, existingVcs, project) {
   const payload = {
     name: component.name,
     filemask: componentFilemask(component),
@@ -203,8 +208,37 @@ function componentPatchPayload(component, existingVcs) {
     payload.vcs_params = { create_merge_request: true };
     payload.push_on_commit = true;
     payload.push_on_update = false;
+  } else {
+    payload.repo = `weblate://${project}/shared`;
   }
   return payload;
+}
+
+function assertSafeLegacyDelete(project, slug) {
+  if (project !== DEFAULT_WEBLATE_PROJECT) {
+    throw new Error(
+      `Refusing to delete Weblate components outside project ${DEFAULT_WEBLATE_PROJECT}`
+    );
+  }
+  if (COMPONENTS.some((component) => component.slug === slug)) {
+    throw new Error(`Refusing to delete current Weblate component ${slug}`);
+  }
+  if (!LEGACY_COMPONENT_SLUGS.includes(slug)) {
+    throw new Error(`Refusing to delete Weblate component ${slug}`);
+  }
+}
+
+function legacyComponentUrl(config, slug) {
+  assertSafeLegacyDelete(config.project, slug);
+  const url = joinUrl(
+    config.url,
+    `/api/components/${encodeURIComponent(config.project)}/${encodeURIComponent(slug)}/`
+  );
+  const expectedPath = `/api/components/${config.project}/${slug}/`;
+  if (!url.includes(expectedPath) || url.includes('/api/components/podverse/')) {
+    throw new Error(`Refusing to delete Weblate component at ${url}`);
+  }
+  return url;
 }
 
 function emptyToString(value) {
@@ -614,7 +648,7 @@ async function ensureComponent(config, fetchImpl, component, log) {
   const patched = await weblateJson(componentUrl, {
     ...apiOptions(config, fetchImpl, log),
     method: 'PATCH',
-    json: componentPatchPayload(component, existingVcs),
+    json: componentPatchPayload(component, existingVcs, config.project),
   });
 
   const addonsUrl = joinUrl(componentUrl, '/addons/');
@@ -658,6 +692,34 @@ async function ensureComponent(config, fetchImpl, component, log) {
   log(`Component ${component.slug} unlocked`);
 }
 
+async function retireLegacyComponent(config, fetchImpl, slug, log) {
+  const componentUrl = legacyComponentUrl(config, slug);
+  const existing = await getComponentAllow404(componentUrl, config, fetchImpl, log);
+  if (existing === undefined) {
+    log(`Legacy component ${slug} is already gone`);
+    return;
+  }
+  log(`Deleting legacy component ${slug} from project ${config.project}`);
+  await unlockCatalogComponent(componentUrl, config, fetchImpl, log);
+  await weblateDeleteAllow404(componentUrl, apiOptions(config, fetchImpl, log));
+  const remaining = await getComponentAllow404(componentUrl, config, fetchImpl, log);
+  if (remaining !== undefined) {
+    throw new Error(`Legacy component ${slug} is still present after delete`);
+  }
+  log(`Legacy component ${slug} deleted`);
+}
+
+async function retireLegacyComponents(config, fetchImpl, log) {
+  if (config.project !== DEFAULT_WEBLATE_PROJECT) {
+    throw new Error(
+      `Refusing to delete Weblate components outside project ${DEFAULT_WEBLATE_PROJECT}`
+    );
+  }
+  for (const slug of LEGACY_COMPONENT_SLUGS) {
+    await retireLegacyComponent(config, fetchImpl, slug, log);
+  }
+}
+
 export function plannedConfigure(options = {}) {
   const connection = resolveWeblateConnection(options);
   assertMetaboostProject(connection.project);
@@ -686,6 +748,7 @@ export function plannedConfigure(options = {}) {
           ? linkedCreatePayload(component.slug, connection.project)
           : sharedCreatePayload(),
     })),
+    retire: [...LEGACY_COMPONENT_SLUGS],
   };
 }
 
@@ -704,6 +767,7 @@ export async function configureWeblate(options = {}) {
   for (const component of COMPONENTS) {
     await ensureComponent(config, fetchImpl, component, log);
   }
+  await retireLegacyComponents(config, fetchImpl, log);
   return plan;
 }
 
@@ -724,6 +788,9 @@ async function main() {
       }
       for (const component of plan.components) {
         console.info(`- ${component.name} (${component.slug}): ${component.filemask}`);
+      }
+      for (const slug of plan.retire) {
+        console.info(`- delete legacy component ${slug} from project ${plan.project}`);
       }
       return;
     }

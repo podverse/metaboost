@@ -98,6 +98,19 @@ export async function weblateGetAllow404(url, options) {
   return payload;
 }
 
+export async function weblateDeleteAllow404(url, options) {
+  const response = await weblateRequest(url, { ...options, method: 'DELETE' });
+  if (response.status === 204 || response.status === 404) {
+    return response.status;
+  }
+  if (!response.ok) {
+    throw new Error(
+      `Weblate request failed (${response.status}) for ${url}: ${await readErrorText(response, options.token)}`
+    );
+  }
+  return response.status;
+}
+
 export async function inspectTask(taskUrl, token, fetchImpl) {
   const response = await fetchImpl(taskUrl, {
     headers: {
