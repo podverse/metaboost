@@ -1,10 +1,13 @@
 import { headers } from 'next/headers';
 
-import { request } from '@metaboost/helpers-requests';
+import { managementWebAuth } from '@metaboost/helpers-requests';
 
 import { getServerManagementApiBaseUrl } from '../config/env';
-import type { ManagementUserPermissions } from '../types/management-api';
-import { type ManagementSessionUser, parseManagementMeEnvelope } from './management-me-envelope';
+import {
+  type ManagementSessionUser,
+  parseManagementMeEnvelope,
+  parseManagementSessionUser,
+} from './management-me-envelope';
 import { getCookieHeader } from './server-request';
 
 import 'server-only';
@@ -20,23 +23,8 @@ function getServerApiBaseUrl(): string {
 function parseAuthUserHeader(value: string | null): ServerUser | null {
   if (value === null || value === '') return null;
   try {
-    const parsed = JSON.parse(value) as {
-      id?: string;
-      username?: string;
-      displayName?: string | null;
-      isSuperAdmin?: boolean;
-      permissions?: ManagementUserPermissions | null;
-    };
-    if (typeof parsed.id !== 'string' || typeof parsed.username !== 'string') {
-      return null;
-    }
-    return {
-      id: parsed.id,
-      username: parsed.username,
-      displayName: parsed.displayName ?? null,
-      isSuperAdmin: parsed.isSuperAdmin === true,
-      permissions: parsed.permissions ?? null,
-    };
+    const parsed: unknown = JSON.parse(value);
+    return parseManagementSessionUser(parsed);
   } catch {
     return null;
   }
@@ -65,10 +53,7 @@ export async function getServerUser(): Promise<ServerUser | null> {
   const baseUrl = getServerApiBaseUrl();
 
   try {
-    const res = await request(baseUrl, '/auth/me', {
-      headers: { Cookie: cookieHeader },
-      cache: 'no-store',
-    });
+    const res = await managementWebAuth.me(baseUrl, undefined, cookieHeader);
 
     if (!res.ok || res.data === undefined) {
       return null;

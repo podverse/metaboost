@@ -3,7 +3,11 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
 
-import { type BucketRoleItem, buildBucketAdminRoleOptions } from '@metaboost/helpers-requests';
+import {
+  buildBucketAdminRoleOptions,
+  webBucketAdmins,
+  webBuckets,
+} from '@metaboost/helpers-requests';
 import {
   type BucketAdminInvitationRow,
   type BucketAdminRoleOption,
@@ -51,16 +55,12 @@ export function BucketAdminsClient({
   const loadRoles = useCallback(async () => {
     setLoadingRoles(true);
     const baseUrl = getApiBaseUrl();
-    const res = await fetch(`${baseUrl}/buckets/${bucketId}/roles`, {
-      credentials: 'include',
-      cache: 'no-store',
-    });
+    const res = await webBuckets.reqListBucketRoles(baseUrl, bucketId);
     if (!res.ok) {
       setLoadingRoles(false);
       return;
     }
-    const data = await res.json().catch(() => ({}));
-    const roleList = Array.isArray(data?.roles) ? (data.roles as BucketRoleItem[]) : [];
+    const roleList = res.data?.roles ?? [];
     setRoles(
       buildBucketAdminRoleOptions(roleList, {
         getLabel(role) {
@@ -115,25 +115,14 @@ export function BucketAdminsClient({
     bucketAdminsCrud: number;
   }): Promise<{ token: string } | { error: string }> => {
     const baseUrl = getApiBaseUrl();
-    const res = await fetch(`${baseUrl}/buckets/${bucketId}/admin-invitations`, {
-      method: 'POST',
-      credentials: 'include',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    });
-    const data = await res.json().catch(() => ({}));
+    const res = await webBucketAdmins.reqPostBucketAdminInvitation(baseUrl, bucketId, body);
     if (!res.ok) {
       return {
-        error: typeof data?.message === 'string' ? data.message : 'Failed to create invitation',
+        error: res.error.message !== '' ? res.error.message : 'Failed to create invitation',
       };
     }
-    const inv = data.invitation;
-    if (
-      inv !== undefined &&
-      typeof inv.token === 'string' &&
-      typeof inv.id === 'string' &&
-      typeof inv.expiresAt === 'string'
-    ) {
+    const inv = res.data?.invitation;
+    if (inv !== undefined) {
       setPendingInvitations((prev) => [...prev, inv]);
       return { token: inv.token };
     }
@@ -142,35 +131,31 @@ export function BucketAdminsClient({
 
   const handleDeleteAdmin = async (adminUserId: string) => {
     const baseUrl = getApiBaseUrl();
-    const res = await fetch(`${baseUrl}/buckets/${bucketId}/admins/${adminUserId}`, {
-      method: 'DELETE',
-      credentials: 'include',
-    });
+    const res = await webBucketAdmins.reqDeleteBucketAdmin(baseUrl, bucketId, adminUserId);
     if (res.ok) {
       setAdmins((prev) => prev.filter((a) => (a.user?.idText ?? a.userId) !== adminUserId));
       return { ok: true as const };
     }
-    const data = await res.json().catch(() => ({}));
     return {
       ok: false as const,
-      error: typeof data?.message === 'string' ? data.message : 'Failed to remove admin',
+      error: res.error.message !== '' ? res.error.message : 'Failed to remove admin',
     };
   };
 
   const handleDeleteInvitation = async (invitationId: string) => {
     const baseUrl = getApiBaseUrl();
-    const res = await fetch(`${baseUrl}/buckets/${bucketId}/admin-invitations/${invitationId}`, {
-      method: 'DELETE',
-      credentials: 'include',
-    });
+    const res = await webBucketAdmins.reqDeleteBucketAdminInvitation(
+      baseUrl,
+      bucketId,
+      invitationId
+    );
     if (res.ok) {
       setPendingInvitations((prev) => prev.filter((i) => i.id !== invitationId));
       return { ok: true as const };
     }
-    const data = await res.json().catch(() => ({}));
     return {
       ok: false as const,
-      error: typeof data?.message === 'string' ? data.message : 'Failed to remove invitation',
+      error: res.error.message !== '' ? res.error.message : 'Failed to remove invitation',
     };
   };
 

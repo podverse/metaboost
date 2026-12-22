@@ -4,7 +4,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { coerceFirstQueryString } from '@metaboost/helpers';
 import type { ListBucketsData } from '@metaboost/helpers-requests';
-import { request } from '@metaboost/helpers-requests';
+import { managementWebBuckets } from '@metaboost/helpers-requests';
 import type { BreadcrumbItem } from '@metaboost/ui';
 import {
   Breadcrumbs,
@@ -33,22 +33,22 @@ async function fetchBuckets(
 ): Promise<{ data: ListBucketsData | null; error: string | null }> {
   const cookieHeader = await getCookieHeader();
   const baseUrl = getServerManagementApiBaseUrl();
-  const params = new URLSearchParams();
-  params.set('page', String(page));
-  params.set('limit', String(limit));
-  if (search !== undefined && search.trim() !== '') params.set('search', search.trim());
-  if (sortBy !== undefined && sortBy.trim() !== '') params.set('sortBy', sortBy.trim());
-  if (sortOrder === 'asc' || sortOrder === 'desc') params.set('sortOrder', sortOrder);
-  const path = `/buckets?${params.toString()}`;
   try {
-    const res = await request(baseUrl, path, {
-      headers: { Cookie: cookieHeader },
-      cache: 'no-store',
-    });
+    const res = await managementWebBuckets.listBuckets(
+      baseUrl,
+      {
+        page,
+        limit,
+        search,
+        sortBy,
+        sortOrder: sortOrder === 'asc' || sortOrder === 'desc' ? sortOrder : undefined,
+      },
+      undefined,
+      cookieHeader
+    );
     if (!res.ok) return { data: null, error: 'Failed to load buckets' };
-    const data = res.data as ListBucketsData | undefined;
-    if (data === undefined || !Array.isArray(data.buckets)) return { data: null, error: null };
-    return { data, error: null };
+    if (res.data === undefined) return { data: null, error: null };
+    return { data: res.data, error: null };
   } catch {
     return { data: null, error: 'Failed to load buckets' };
   }

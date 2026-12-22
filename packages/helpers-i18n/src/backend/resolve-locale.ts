@@ -8,6 +8,7 @@
 import {
   ALL_AVAILABLE_LOCALES,
   DEFAULT_LOCALE,
+  isLocale,
   type Locale,
   matchSupportedLocale,
 } from '@metaboost/helpers';
@@ -41,7 +42,7 @@ export function resolveLocale(acceptLanguageHeader: string | undefined): string 
 function getDefaultLocale(): string {
   const v = process.env.DEFAULT_LOCALE?.trim();
   if (v === undefined || v === '') return DEFAULT_LOCALE;
-  return ALL_AVAILABLE_LOCALES.includes(v as Locale) ? v : DEFAULT_LOCALE;
+  return isLocale(v) ? v : DEFAULT_LOCALE;
 }
 
 function getSupportedLocales(): string[] {
@@ -52,6 +53,6 @@ function getSupportedLocales(): string[] {
   const list = v
     .split(',')
     .map((s) => s.trim())
-    .filter((s): s is Locale => s !== '' && ALL_AVAILABLE_LOCALES.includes(s as Locale));
+    .filter((s): s is Locale => s !== '' && isLocale(s));
   return list.length > 0 ? list : [getDefaultLocale()];
 }

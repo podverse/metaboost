@@ -20,7 +20,7 @@ function domainAttribute(cookieDomain: string | undefined): string {
  * Set HTTP-only session (access) and refresh cookies. Never send tokens in response body for browser clients.
  */
 export function setSessionCookies(
-  res: Response,
+  res: Pick<Response, 'setHeader'>,
   accessToken: string,
   refreshToken: string,
   options: CookieOptions
@@ -39,7 +39,10 @@ export function setSessionCookies(
 /**
  * Clear session and refresh cookies (e.g. on logout or invalid refresh).
  */
-export function clearSessionCookies(res: Response, options: SessionCookieOptions): void {
+export function clearSessionCookies(
+  res: Pick<Response, 'setHeader'>,
+  options: SessionCookieOptions
+): void {
   const sameSite = options.cookieSameSite;
   const secure = options.cookieSecure;
   const domain = domainAttribute(options.cookieDomain);

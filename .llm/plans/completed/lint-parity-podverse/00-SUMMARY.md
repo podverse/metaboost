@@ -1,6 +1,6 @@
 # Lint parity with Podverse
 
-Sweep date: Dec 21, 2026. This file records the recommendation. The pull requests live in the `lint-*` directories named in `.llm/plans/active/lint-follow-ups.md`.
+Sweep date: Dec 21, 2026. This file records the recommendation. The pull requests live in the `lint-*` directories named in `.llm/plans/completed/lint-follow-ups.md`.
 
 ## What Podverse finished
 
@@ -49,6 +49,6 @@ Keep the existing five type-assertion pull requests. MetaBoost has no mobile, wo
 
 ## org-shared
 
-Shared prose for a commented rule comes out only after both products have enabled it. Podverse has enabled the three rules. MetaBoost has not. Leave the skills in place until the MetaBoost pull requests land, then run `org-shared/.llm/plans/active/lint-guidance-after-metaboost/`.
+Shared prose for a commented rule comes out only after both products have enabled it. Podverse has enabled the three rules. MetaBoost has not. Leave the skills in place until the MetaBoost pull requests land, then run `org-shared/.llm/plans/completed/lint-guidance-after-metaboost/`.
 
 `config-type-safety` stays. The lint rule covers defaults in `config/index.ts`. The skill still covers the `!` assertion and startup validation.

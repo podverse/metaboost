@@ -1,4 +1,4 @@
-import { normalizeBaseUrl } from '@metaboost/helpers';
+import { fetchWithTimeout, normalizeBaseUrl } from '@metaboost/helpers';
 
 type RegistryAppStatus = 'active' | 'suspended' | 'revoked';
 
@@ -10,6 +10,11 @@ type RegistryAppRecord = {
 
 const DEFAULT_STANDARD_ENDPOINT_REGISTRY_URL =
   'https://raw.githubusercontent.com/v4v-io/metaboost-registry/main/registry/apps';
+
+const REGISTRY_HEADERS = {
+  Accept: 'application/json',
+  'User-Agent': 'metaboost-management-api',
+};
 
 function getRegistryBaseUrl(): string {
   const envValue = process.env.STANDARD_ENDPOINT_REGISTRY_URL;
@@ -38,16 +43,21 @@ function resolveGithubContentsUrl(registryBaseUrl: string): string | null {
   return `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodedPath}?ref=${encodeURIComponent(ref)}`;
 }
 
+function isObjectRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+
+function isRegistryAppStatus(value: unknown): value is RegistryAppStatus {
+  return value === 'active' || value === 'suspended' || value === 'revoked';
+}
+
 async function listRegistryAppIds(): Promise<string[]> {
   const registryBaseUrl = getRegistryBaseUrl();
   const githubContentsUrl = resolveGithubContentsUrl(registryBaseUrl);
   if (githubContentsUrl === null) {
     const base = registryBaseUrl.replace(/\/$/, '');
-    const listJsonRes = await fetch(`${base}/list.json`, {
-      headers: {
-        Accept: 'application/json',
-        'User-Agent': 'metaboost-management-api',
-      },
+    const listJsonRes = await fetchWithTimeout(`${base}/list.json`, {
+      headers: REGISTRY_HEADERS,
     });
     if (listJsonRes.ok) {
       const listParsed: unknown = await listJsonRes.json();
@@ -58,7 +68,7 @@ async function listRegistryAppIds(): Promise<string[]> {
         return [...new Set(listParsed)].sort((a, b) => a.localeCompare(b));
       }
     }
-    const res = await fetch(registryBaseUrl, {
+    const res = await fetchWithTimeout(registryBaseUrl, {
       headers: {
         Accept: 'text/html,application/json',
         'User-Agent': 'metaboost-management-api',
@@ -81,29 +91,26 @@ async function listRegistryAppIds(): Promise<string[]> {
       .sort((a, b) => a.localeCompare(b));
     return [...new Set(appIds)];
   }
-  const res = await fetch(githubContentsUrl, {
-    headers: {
-      Accept: 'application/json',
-      'User-Agent': 'metaboost-management-api',
-    },
+  const res = await fetchWithTimeout(githubContentsUrl, {
+    headers: REGISTRY_HEADERS,
   });
   if (!res.ok) {
     return [];
   }
-  const parsed = (await res.json()) as unknown;
+  const parsed: unknown = await res.json();
   if (!Array.isArray(parsed)) {
     return [];
   }
   return parsed
     .map((entry) => {
-      if (typeof entry !== 'object' || entry === null) {
+      if (
+        !isObjectRecord(entry) ||
+        typeof entry.name !== 'string' ||
+        !entry.name.endsWith('.app.json')
+      ) {
         return null;
       }
-      const name = (entry as { name?: unknown }).name;
-      if (typeof name !== 'string' || !name.endsWith('.app.json')) {
-        return null;
-      }
-      return name.slice(0, -'.app.json'.length);
+      return entry.name.slice(0, -'.app.json'.length);
     })
     .filter((id): id is string => id !== null && id !== '')
     .sort((a, b) => a.localeCompare(b));
@@ -111,35 +118,27 @@ async function listRegistryAppIds(): Promise<string[]> {
 
 async function loadRegistryAppRecord(appId: string): Promise<RegistryAppRecord | null> {
   const registryBaseUrl = getRegistryBaseUrl();
-  const res = await fetch(`${registryBaseUrl}/${encodeURIComponent(appId)}.app.json`, {
-    headers: {
-      Accept: 'application/json',
-      'User-Agent': 'metaboost-management-api',
-    },
+  const res = await fetchWithTimeout(`${registryBaseUrl}/${encodeURIComponent(appId)}.app.json`, {
+    headers: REGISTRY_HEADERS,
   });
   if (!res.ok) {
     return null;
   }
-  const parsed = (await res.json()) as unknown;
-  if (typeof parsed !== 'object' || parsed === null) {
+  const parsed: unknown = await res.json();
+  if (!isObjectRecord(parsed)) {
     return null;
   }
-  const record = parsed as {
-    app_id?: unknown;
-    display_name?: unknown;
-    status?: unknown;
-  };
   if (
-    typeof record.app_id !== 'string' ||
-    typeof record.display_name !== 'string' ||
-    (record.status !== 'active' && record.status !== 'suspended' && record.status !== 'revoked')
+    typeof parsed.app_id !== 'string' ||
+    typeof parsed.display_name !== 'string' ||
+    !isRegistryAppStatus(parsed.status)
   ) {
     return null;
   }
   return {
-    app_id: record.app_id,
-    display_name: record.display_name,
-    status: record.status,
+    app_id: parsed.app_id,
+    display_name: parsed.display_name,
+    status: parsed.status,
   };
 }
 

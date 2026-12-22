@@ -22,7 +22,7 @@ export function parseAppAssertionToken(authorizationHeader: string | undefined):
   return m?.[1] ?? null;
 }
 
-export function requestPathname(req: Request): string {
+export function requestPathname(req: Pick<Request, 'originalUrl' | 'url'>): string {
   const raw = req.originalUrl ?? req.url ?? '';
   const pathOnly = raw.split('?')[0] ?? '';
   if (pathOnly.startsWith('/')) {
@@ -36,7 +36,7 @@ function isActiveOkpKey(k: RegistrySigningKey): boolean {
 }
 
 export async function verifyAppAssertionForPostRequest(options: {
-  req: Request;
+  req: Pick<Request, 'headers' | 'method' | 'originalUrl' | 'url' | 'rawBody'>;
   registry: AppRegistryService;
 }): Promise<
   | { ok: true; appId: string }

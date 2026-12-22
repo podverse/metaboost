@@ -27,7 +27,7 @@ export class BucketMessageService {
   static isSummaryTimeBucket(
     value: string
   ): value is (typeof BucketMessageService.SUMMARY_TIME_BUCKETS)[number] {
-    return (BucketMessageService.SUMMARY_TIME_BUCKETS as readonly string[]).includes(value);
+    return BucketMessageService.SUMMARY_TIME_BUCKETS.some((item) => item === value);
   }
 
   private static hydrateMessage(message: BucketMessage): BucketMessage {

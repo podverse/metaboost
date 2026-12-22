@@ -1,7 +1,8 @@
 import type { ResolvedProductMembership } from '@metaboost/helpers';
 
+import { parseResolvedProductMembership } from '../parseJson.js';
 import type { ApiResponse } from '../request.js';
-import { request } from '../request.js';
+import { managementAuthOptions, mapOkData, request } from '../request.js';
 
 export type ResolvedProductMembershipResponse = {
   data: ResolvedProductMembership;
@@ -12,7 +13,10 @@ export async function getResolvedProductMembership(
   baseUrl: string,
   token?: string | null
 ): Promise<ApiResponse<ResolvedProductMembershipResponse>> {
-  return request<ResolvedProductMembershipResponse>(baseUrl, '/product/membership', {
-    token: token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, '/product/membership', {
+      ...managementAuthOptions(token),
+    }),
+    parseResolvedProductMembership
+  );
 }

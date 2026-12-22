@@ -25,7 +25,20 @@ export function loadMessages(locale: string): Record<string, unknown> {
   const pathToTry = path.join(compiledDir, `${locale}.json`);
   if (fs.existsSync(pathToTry)) {
     const raw = fs.readFileSync(pathToTry, 'utf8');
-    const data = JSON.parse(raw) as Record<string, unknown>;
+    const parsed: unknown = JSON.parse(raw);
+    if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+      if (locale === DEFAULT_LOCALE) {
+        cache.set(locale, {});
+        return {};
+      }
+      const fallback = loadMessages(DEFAULT_LOCALE);
+      cache.set(locale, fallback);
+      return fallback;
+    }
+    const data: Record<string, unknown> = {};
+    for (const [key, entry] of Object.entries(parsed)) {
+      data[key] = entry;
+    }
     cache.set(locale, data);
     return data;
   }

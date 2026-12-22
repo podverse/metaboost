@@ -6,7 +6,8 @@ import { BucketAdminService, UserService } from '@metaboost/orm';
 
 import { normalizeBucketMessageCrud } from '../lib/bucket-admin-permissions.js';
 import { getBucketResolved } from '../lib/bucket-context.js';
-import type { UpdateBucketAdminBody } from '../schemas/buckets.js';
+import { isUserWithRelations } from '../lib/isUserWithRelations.js';
+import { readOptionalNumber, readParam, readRequestBody } from '../lib/requestFields.js';
 
 const ADMIN_CRUD_READ = CRUD_BITS.read;
 
@@ -64,19 +65,14 @@ export async function listBucketAdmins(req: Request, res: Response): Promise<voi
   const { effectiveBucket } = resolved;
   const bucketAdmins = await BucketAdminService.findByBucketId(effectiveBucket.id);
   const withUser = bucketAdmins.map((bucketAdmin) => {
-    const u =
-      bucketAdmin.user !== undefined &&
-      bucketAdmin.user !== null &&
-      'credentials' in bucketAdmin.user
-        ? (bucketAdmin.user as UserWithRelations)
-        : null;
+    const u = isUserWithRelations(bucketAdmin.user) ? bucketAdmin.user : null;
     return bucketAdminToJson(bucketAdmin, u);
   });
   res.status(200).json({ admins: withUser });
 }
 
 export async function getBucketAdmin(req: Request, res: Response): Promise<void> {
-  const userIdParam = req.params.userId as string;
+  const userIdParam = readParam(req, 'userId');
   const resolved = await getBucketResolved(req, res);
   if (resolved === null) return;
   const { effectiveBucket } = resolved;
@@ -94,7 +90,7 @@ export async function getBucketAdmin(req: Request, res: Response): Promise<void>
 }
 
 export async function updateBucketAdmin(req: Request, res: Response): Promise<void> {
-  const userIdParam = req.params.userId as string;
+  const userIdParam = readParam(req, 'userId');
   const resolved = await getBucketResolved(req, res, {
     requireRoot: true,
     requireRootMessage: 'Admins are managed on the root bucket only.',
@@ -115,19 +111,22 @@ export async function updateBucketAdmin(req: Request, res: Response): Promise<vo
     res.status(403).json({ message: 'Bucket owner cannot be edited' });
     return;
   }
-  const body = req.body as UpdateBucketAdminBody;
+  const raw = readRequestBody(req);
+  const bodyBucketCrud = readOptionalNumber(raw, 'bucketCrud');
+  const bodyBucketMessagesCrud = readOptionalNumber(raw, 'bucketMessagesCrud');
+  const bodyBucketAdminsCrud = readOptionalNumber(raw, 'bucketAdminsCrud');
   const update: { bucketCrud?: number; bucketMessagesCrud?: number; bucketAdminsCrud?: number } =
     {};
-  if (body.bucketCrud !== undefined || body.bucketMessagesCrud !== undefined) {
+  if (bodyBucketCrud !== undefined || bodyBucketMessagesCrud !== undefined) {
     const { bucketCrud, bucketMessagesCrud } = normalizeBucketMessageCrud(
-      body.bucketCrud ?? existing.bucketCrud,
-      body.bucketMessagesCrud ?? existing.bucketMessagesCrud
+      bodyBucketCrud ?? existing.bucketCrud,
+      bodyBucketMessagesCrud ?? existing.bucketMessagesCrud
     );
     update.bucketCrud = bucketCrud;
     update.bucketMessagesCrud = bucketMessagesCrud;
   }
-  if (body.bucketAdminsCrud !== undefined)
-    update.bucketAdminsCrud = body.bucketAdminsCrud | ADMIN_CRUD_READ;
+  if (bodyBucketAdminsCrud !== undefined)
+    update.bucketAdminsCrud = bodyBucketAdminsCrud | ADMIN_CRUD_READ;
   if (Object.keys(update).length > 0) {
     await BucketAdminService.update(effectiveBucket.id, targetUser.id, update);
   }
@@ -140,7 +139,7 @@ export async function updateBucketAdmin(req: Request, res: Response): Promise<vo
 }
 
 export async function deleteBucketAdmin(req: Request, res: Response): Promise<void> {
-  const userIdParam = req.params.userId as string;
+  const userIdParam = readParam(req, 'userId');
   const resolved = await getBucketResolved(req, res, {
     requireRoot: true,
     requireRootMessage: 'Admins are managed on the root bucket only.',

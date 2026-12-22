@@ -47,6 +47,10 @@ type ManagementAdminRoleOption = {
 const ADMIN_FORM_CREATE_ROLE_ID = '__create_role__';
 const ADMIN_FORM_CUSTOM_ROLE_ID = '__custom__';
 
+function isEventVisibility(value: string): value is EventVisibility {
+  return value === 'own' || value === 'all_admins' || value === 'all';
+}
+
 export type AdminFormInitialValues = {
   displayName: string;
   username: string;
@@ -192,10 +196,10 @@ export function AdminForm({
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
-  const eventVisibilityOptions = [
-    { value: 'own' as EventVisibility, label: t('eventVisibilityOwn') },
-    { value: 'all_admins' as EventVisibility, label: t('eventVisibilityAllAdmins') },
-    { value: 'all' as EventVisibility, label: t('eventVisibilityAll') },
+  const eventVisibilityOptions: { value: EventVisibility; label: string }[] = [
+    { value: 'own', label: t('eventVisibilityOwn') },
+    { value: 'all_admins', label: t('eventVisibilityAllAdmins') },
+    { value: 'all', label: t('eventVisibilityAll') },
   ];
 
   useEffect(() => {
@@ -531,7 +535,11 @@ export function AdminForm({
             <Select
               label={t('eventVisibility')}
               value={eventVisibility}
-              onChange={(v) => setEventVisibility(v as EventVisibility)}
+              onChange={(v) => {
+                if (isEventVisibility(v)) {
+                  setEventVisibility(v);
+                }
+              }}
               options={eventVisibilityOptions}
               disabled
             />

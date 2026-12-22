@@ -21,6 +21,7 @@ import {
   getExchangeRates,
   getSupportedBaselineCurrencies,
 } from '../lib/exchangeRates.js';
+import { readParam } from '../lib/requestFields.js';
 
 const MAJOR_RATIO_PRECISION = 16;
 
@@ -170,7 +171,7 @@ export async function getPublicExchangeRates(req: Request, res: Response): Promi
 
 /** Public: return conversion ratio metadata for bucket preferred currency (clients convert locally). */
 export async function getPublicBucketConversionRatios(req: Request, res: Response): Promise<void> {
-  const id = req.params.id as string;
+  const id = readParam(req, 'id');
   const resolved = await getBucketAndEffective(id);
   if (resolved === null || !resolved.bucket.isPublic) {
     res.status(404).json({ message: 'Bucket not found' });

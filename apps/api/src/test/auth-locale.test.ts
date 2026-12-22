@@ -10,11 +10,11 @@ import { vi } from 'vitest';
 const { captured } = vi.hoisted(() => ({
   captured: {
     verifyEmail: '',
-    verifyLocale: '' as string,
+    verifyLocale: '',
     passwordReset: '',
-    passwordResetLocale: '' as string,
+    passwordResetLocale: '',
     emailChange: '',
-    emailChangeLocale: '' as string,
+    emailChangeLocale: '',
   },
 }));
 

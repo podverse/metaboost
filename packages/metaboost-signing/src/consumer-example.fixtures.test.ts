@@ -13,9 +13,17 @@ describe('consumer example fixtures (docs/api/STANDARD-ENDPOINT-CONSUMER-EXAMPLE
   it('post body UTF-8 bytes match documented bh claim', () => {
     const raw = readFileSync(join(fixturesDir, 'consumer-example-post-body.json'), 'utf8');
     const body = Buffer.from(raw, 'utf8');
-    const meta = JSON.parse(
-      readFileSync(join(fixturesDir, 'consumer-example-meta.json'), 'utf8') as string
-    ) as { bh: string };
-    expect(hashRequestBody(body)).toBe(meta.bh);
+    const parsed: unknown = JSON.parse(
+      readFileSync(join(fixturesDir, 'consumer-example-meta.json'), 'utf8')
+    );
+    if (
+      typeof parsed !== 'object' ||
+      parsed === null ||
+      !('bh' in parsed) ||
+      typeof parsed.bh !== 'string'
+    ) {
+      throw new Error('consumer-example-meta.json is missing bh');
+    }
+    expect(hashRequestBody(body)).toBe(parsed.bh);
   });
 });

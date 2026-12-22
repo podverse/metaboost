@@ -5,7 +5,7 @@ import type {
   ManagementTermsVersion,
   TermsVersionLifecycleStatus,
 } from '@metaboost/helpers-requests';
-import { request } from '@metaboost/helpers-requests';
+import { managementWebTermsVersions } from '@metaboost/helpers-requests';
 import type { BreadcrumbItem } from '@metaboost/ui';
 import { Breadcrumbs, FilterTablePageLayout, Stack } from '@metaboost/ui';
 
@@ -38,18 +38,18 @@ async function fetchTermsVersions(): Promise<{
   const cookieHeader = await getCookieHeader();
   const baseUrl = getServerManagementApiBaseUrl();
   try {
-    const res = await request(baseUrl, '/terms-versions', {
-      headers: { Cookie: cookieHeader },
-      cache: 'no-store',
-    });
+    const res = await managementWebTermsVersions.reqListTermsVersions(
+      baseUrl,
+      undefined,
+      cookieHeader
+    );
     if (!res.ok) {
       return { data: null, error: 'Failed to load terms versions' };
     }
-    const data = res.data as TermsVersionsResponse | undefined;
-    if (data === undefined || !Array.isArray(data.termsVersions)) {
+    if (res.data === undefined) {
       return { data: null, error: null };
     }
-    return { data, error: null };
+    return { data: res.data, error: null };
   } catch {
     return { data: null, error: 'Failed to load terms versions' };
   }

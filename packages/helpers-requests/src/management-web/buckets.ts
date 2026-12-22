@@ -1,7 +1,15 @@
 import { isAscDescSortOrder } from '@metaboost/helpers';
 
+import {
+  parseListBucketsData,
+  parseManagementBucketBlockedAppEnvelope,
+  parseManagementBucketEnvelope,
+  parseManagementBucketsEnvelope,
+  parseRegistryAppsEnvelope,
+  parseVoid,
+} from '../parseJson.js';
 import type { ApiResponse, RequestOptions } from '../request.js';
-import { request } from '../request.js';
+import { managementAuthOptions, mapOkData, request } from '../request.js';
 import type { RegistryBucketAppPolicyItem } from '../types/bucket-types.js';
 
 export type ManagementBucket = {
@@ -34,27 +42,43 @@ export type ListBucketsData = {
 /** Token optional; omit for cookie auth (credentials: 'include'). */
 export async function listBuckets(
   baseUrl: string,
-  params?: { page?: number; limit?: number; search?: string },
-  token?: string | null
+  params?: {
+    page?: number;
+    limit?: number;
+    search?: string;
+    sortBy?: string;
+    sortOrder?: 'asc' | 'desc';
+  },
+  token?: string | null,
+  cookieHeader?: string
 ): Promise<ApiResponse<ListBucketsData>> {
   const searchParams = new URLSearchParams();
   if (params?.page !== undefined) searchParams.set('page', String(params.page));
   if (params?.limit !== undefined) searchParams.set('limit', String(params.limit));
   if (params?.search !== undefined && params.search.trim() !== '')
     searchParams.set('search', params.search.trim());
+  if (params?.sortBy !== undefined && params.sortBy.trim() !== '')
+    searchParams.set('sortBy', params.sortBy.trim());
+  if (params?.sortOrder === 'asc' || params?.sortOrder === 'desc')
+    searchParams.set('sortOrder', params.sortOrder);
   const query = searchParams.toString();
   const path = query !== '' ? `/buckets?${query}` : '/buckets';
-  return request<ListBucketsData>(baseUrl, path, { token: token ?? undefined });
+  return mapOkData(
+    await request(baseUrl, path, managementAuthOptions(token, cookieHeader)),
+    parseListBucketsData
+  );
 }
 
 export async function getBucket(
   baseUrl: string,
   id: string,
-  token?: string | null
+  token?: string | null,
+  cookieHeader?: string
 ): Promise<ApiResponse<{ bucket: ManagementBucket }>> {
-  return request<{ bucket: ManagementBucket }>(baseUrl, `/buckets/${id}`, {
-    token: token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, `/buckets/${id}`, managementAuthOptions(token, cookieHeader)),
+    parseManagementBucketEnvelope
+  );
 }
 
 /**
@@ -88,7 +112,7 @@ export async function getChildBuckets(
   }
   const qs = params.toString();
   const path = qs !== '' ? `/buckets/${bucketId}/buckets?${qs}` : `/buckets/${bucketId}/buckets`;
-  return request<{ buckets: ManagementBucket[] }>(baseUrl, path, reqOpts);
+  return mapOkData(await request(baseUrl, path, reqOpts), parseManagementBucketsEnvelope);
 }
 
 export type CreateBucketBody = { name: string; isPublic?: boolean; ownerId: string };
@@ -108,11 +132,14 @@ export async function createBucket(
   body: CreateBucketBody,
   token?: string | null
 ): Promise<ApiResponse<{ bucket: ManagementBucket }>> {
-  return request<{ bucket: ManagementBucket }>(baseUrl, '/buckets', {
-    method: 'POST',
-    body: JSON.stringify(body),
-    token: token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, '/buckets', {
+      method: 'POST',
+      body: JSON.stringify(body),
+      token: token ?? undefined,
+    }),
+    parseManagementBucketEnvelope
+  );
 }
 
 export async function createChildBucket(
@@ -121,11 +148,14 @@ export async function createChildBucket(
   body: CreateChildBucketBody,
   options?: RequestOptions
 ): Promise<ApiResponse<{ bucket: ManagementBucket }>> {
-  return request<{ bucket: ManagementBucket }>(baseUrl, `/buckets/${parentId}/buckets`, {
-    method: 'POST',
-    body: JSON.stringify(body),
-    ...options,
-  });
+  return mapOkData(
+    await request(baseUrl, `/buckets/${parentId}/buckets`, {
+      method: 'POST',
+      body: JSON.stringify(body),
+      ...options,
+    }),
+    parseManagementBucketEnvelope
+  );
 }
 
 export async function updateBucket(
@@ -134,11 +164,14 @@ export async function updateBucket(
   body: UpdateBucketBody,
   token?: string | null
 ): Promise<ApiResponse<{ bucket: ManagementBucket }>> {
-  return request<{ bucket: ManagementBucket }>(baseUrl, `/buckets/${id}`, {
-    method: 'PATCH',
-    body: JSON.stringify(body),
-    token: token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, `/buckets/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify(body),
+      token: token ?? undefined,
+    }),
+    parseManagementBucketEnvelope
+  );
 }
 
 export async function deleteBucket(
@@ -146,10 +179,13 @@ export async function deleteBucket(
   id: string,
   token?: string | null
 ): Promise<ApiResponse<void>> {
-  return request<void>(baseUrl, `/buckets/${id}`, {
-    method: 'DELETE',
-    token: token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, `/buckets/${id}`, {
+      method: 'DELETE',
+      token: token ?? undefined,
+    }),
+    parseVoid
+  );
 }
 
 /**
@@ -160,10 +196,12 @@ export async function getRegistryAppPolicyForManagementBucket(
   bucketId: string,
   options?: RequestOptions
 ): Promise<ApiResponse<{ apps: RegistryBucketAppPolicyItem[] }>> {
-  return request<{ apps: RegistryBucketAppPolicyItem[] }>(
-    baseUrl,
-    `/buckets/${encodeURIComponent(bucketId)}/registry-apps`,
-    { cache: 'no-store', ...options }
+  return mapOkData(
+    await request(baseUrl, `/buckets/${encodeURIComponent(bucketId)}/registry-apps`, {
+      cache: 'no-store',
+      ...options,
+    }),
+    parseRegistryAppsEnvelope
   );
 }
 
@@ -183,11 +221,14 @@ export async function addManagementBucketBlockedApp(
     };
   }>
 > {
-  return request(baseUrl, `/buckets/${encodeURIComponent(bucketId)}/blocked-apps`, {
-    method: 'POST',
-    body: JSON.stringify(body),
-    ...options,
-  });
+  return mapOkData(
+    await request(baseUrl, `/buckets/${encodeURIComponent(bucketId)}/blocked-apps`, {
+      method: 'POST',
+      body: JSON.stringify(body),
+      ...options,
+    }),
+    parseManagementBucketBlockedAppEnvelope
+  );
 }
 
 export async function removeManagementBucketBlockedApp(
@@ -196,9 +237,12 @@ export async function removeManagementBucketBlockedApp(
   blockedAppRowId: string,
   options?: RequestOptions
 ): Promise<ApiResponse<void>> {
-  return request<void>(
-    baseUrl,
-    `/buckets/${encodeURIComponent(bucketId)}/blocked-apps/${encodeURIComponent(blockedAppRowId)}`,
-    { method: 'DELETE', ...options }
+  return mapOkData(
+    await request(
+      baseUrl,
+      `/buckets/${encodeURIComponent(bucketId)}/blocked-apps/${encodeURIComponent(blockedAppRowId)}`,
+      { method: 'DELETE', ...options }
+    ),
+    parseVoid
   );
 }

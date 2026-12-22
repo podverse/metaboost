@@ -7,12 +7,31 @@ import {
 import type { ManagementAdminRole } from '@metaboost/management-orm';
 import { ManagementAdminRoleService } from '@metaboost/management-orm';
 
-import type {
-  CreateManagementAdminRoleBody,
-  UpdateManagementAdminRoleBody,
-} from '../schemas/admins.js';
+import {
+  readOptionalNumber,
+  readOptionalString,
+  readParam,
+  readRequestBody,
+  readRequiredString,
+} from '../lib/requestFields.js';
 
-function predefinedRoleToJson(role: (typeof PREDEFINED_MANAGEMENT_ADMIN_ROLES)[number]) {
+function isEventVisibility(value: unknown): value is 'own' | 'all_admins' | 'all' {
+  return value === 'own' || value === 'all_admins' || value === 'all';
+}
+
+function predefinedRoleToJson(role: (typeof PREDEFINED_MANAGEMENT_ADMIN_ROLES)[number]): {
+  id: string;
+  nameKey: string;
+  adminsCrud: number;
+  usersCrud: number;
+  bucketsCrud: number;
+  bucketMessagesCrud: number;
+  bucketAdminsCrud: number;
+  billingPricesCrud: number;
+  eventVisibility: string;
+  isPredefined: true;
+  createdAt: string | null;
+} {
   return {
     id: role.id,
     nameKey: role.nameKey,
@@ -24,7 +43,7 @@ function predefinedRoleToJson(role: (typeof PREDEFINED_MANAGEMENT_ADMIN_ROLES)[n
     billingPricesCrud: role.billingPricesCrud,
     eventVisibility: role.eventVisibility,
     isPredefined: true as const,
-    createdAt: null as string | null,
+    createdAt: null,
   };
 }
 
@@ -52,28 +71,29 @@ export async function listManagementAdminRoles(_req: Request, res: Response): Pr
 }
 
 export async function createManagementAdminRole(req: Request, res: Response): Promise<void> {
-  const body = req.body as CreateManagementAdminRoleBody;
+  const raw = readRequestBody(req);
+  const eventVisibilityRaw = raw.eventVisibility;
   const role = await ManagementAdminRoleService.create({
-    name: body.name.trim(),
-    adminsCrud: body.adminsCrud,
-    usersCrud: body.usersCrud,
-    bucketsCrud: body.bucketsCrud,
-    bucketMessagesCrud: body.bucketMessagesCrud,
-    bucketAdminsCrud: body.bucketAdminsCrud,
-    billingPricesCrud: body.billingPricesCrud,
-    eventVisibility: body.eventVisibility,
+    name: readRequiredString(raw, 'name').trim(),
+    adminsCrud: readOptionalNumber(raw, 'adminsCrud') ?? 0,
+    usersCrud: readOptionalNumber(raw, 'usersCrud') ?? 0,
+    bucketsCrud: readOptionalNumber(raw, 'bucketsCrud') ?? 0,
+    bucketMessagesCrud: readOptionalNumber(raw, 'bucketMessagesCrud') ?? 0,
+    bucketAdminsCrud: readOptionalNumber(raw, 'bucketAdminsCrud') ?? 0,
+    billingPricesCrud: readOptionalNumber(raw, 'billingPricesCrud') ?? 0,
+    eventVisibility: isEventVisibility(eventVisibilityRaw) ? eventVisibilityRaw : 'all_admins',
   });
   res.status(201).json({ role: customRoleToJson(role) });
 }
 
 export async function updateManagementAdminRole(req: Request, res: Response): Promise<void> {
-  const roleId = req.params.roleId as string;
+  const roleId = readParam(req, 'roleId');
   const existing = await ManagementAdminRoleService.findById(roleId);
   if (existing === null) {
     res.status(404).json({ message: 'Role not found' });
     return;
   }
-  const body = req.body as UpdateManagementAdminRoleBody;
+  const raw = readRequestBody(req);
   const updates: {
     name?: string;
     adminsCrud?: number;
@@ -84,14 +104,21 @@ export async function updateManagementAdminRole(req: Request, res: Response): Pr
     billingPricesCrud?: number;
     eventVisibility?: 'own' | 'all_admins' | 'all';
   } = {};
-  if (body.name !== undefined) updates.name = body.name.trim();
-  if (body.adminsCrud !== undefined) updates.adminsCrud = body.adminsCrud;
-  if (body.usersCrud !== undefined) updates.usersCrud = body.usersCrud;
-  if (body.bucketsCrud !== undefined) updates.bucketsCrud = body.bucketsCrud;
-  if (body.bucketMessagesCrud !== undefined) updates.bucketMessagesCrud = body.bucketMessagesCrud;
-  if (body.bucketAdminsCrud !== undefined) updates.bucketAdminsCrud = body.bucketAdminsCrud;
-  if (body.billingPricesCrud !== undefined) updates.billingPricesCrud = body.billingPricesCrud;
-  if (body.eventVisibility !== undefined) updates.eventVisibility = body.eventVisibility;
+  const name = readOptionalString(raw, 'name');
+  if (name !== undefined) updates.name = name.trim();
+  const adminsCrud = readOptionalNumber(raw, 'adminsCrud');
+  if (adminsCrud !== undefined) updates.adminsCrud = adminsCrud;
+  const usersCrud = readOptionalNumber(raw, 'usersCrud');
+  if (usersCrud !== undefined) updates.usersCrud = usersCrud;
+  const bucketsCrud = readOptionalNumber(raw, 'bucketsCrud');
+  if (bucketsCrud !== undefined) updates.bucketsCrud = bucketsCrud;
+  const bucketMessagesCrud = readOptionalNumber(raw, 'bucketMessagesCrud');
+  if (bucketMessagesCrud !== undefined) updates.bucketMessagesCrud = bucketMessagesCrud;
+  const bucketAdminsCrud = readOptionalNumber(raw, 'bucketAdminsCrud');
+  if (bucketAdminsCrud !== undefined) updates.bucketAdminsCrud = bucketAdminsCrud;
+  const billingPricesCrud = readOptionalNumber(raw, 'billingPricesCrud');
+  if (billingPricesCrud !== undefined) updates.billingPricesCrud = billingPricesCrud;
+  if (isEventVisibility(raw.eventVisibility)) updates.eventVisibility = raw.eventVisibility;
   if (Object.keys(updates).length > 0) {
     await ManagementAdminRoleService.update(roleId, updates);
   }
@@ -104,7 +131,7 @@ export async function updateManagementAdminRole(req: Request, res: Response): Pr
 }
 
 export async function deleteManagementAdminRole(req: Request, res: Response): Promise<void> {
-  const roleId = req.params.roleId as string;
+  const roleId = readParam(req, 'roleId');
   const existing = await ManagementAdminRoleService.findById(roleId);
   if (existing === null) {
     res.status(404).json({ message: 'Role not found' });

@@ -61,7 +61,11 @@ export function Dropdown({
   useEffect(() => {
     if (!open) return;
     const handlePointerDownOutside = (e: PointerEvent) => {
-      if (wrapperRef.current !== null && !wrapperRef.current.contains(e.target as Node)) {
+      if (
+        wrapperRef.current !== null &&
+        e.target instanceof Node &&
+        !wrapperRef.current.contains(e.target)
+      ) {
         close();
       }
     };
@@ -96,7 +100,7 @@ export function Dropdown({
     }
     const list = Array.from(panelRef.current.querySelectorAll<HTMLElement>(focusableSelector));
     const current = document.activeElement;
-    const idx = current !== null ? list.indexOf(current as HTMLElement) : -1;
+    const idx = current instanceof HTMLElement ? list.indexOf(current) : -1;
 
     if (e.key === 'ArrowDown' && idx < list.length - 1) {
       e.preventDefault();

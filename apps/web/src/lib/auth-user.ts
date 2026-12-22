@@ -183,7 +183,8 @@ export function parseAuthUserHeaderJson(value: string | null): AuthUserPayload |
     return null;
   }
   try {
-    return parseAuthUser(JSON.parse(value));
+    const parsed: unknown = JSON.parse(value);
+    return parseAuthUser(parsed);
   } catch {
     return null;
   }

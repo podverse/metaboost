@@ -2,7 +2,7 @@ import { notFound, redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 
 import type { ManagementBucket } from '@metaboost/helpers-requests';
-import { request } from '@metaboost/helpers-requests';
+import { managementWebBuckets } from '@metaboost/helpers-requests';
 import type { BreadcrumbItem } from '@metaboost/ui';
 
 import { getServerManagementApiBaseUrl } from '../../../../../config/env';
@@ -17,13 +17,9 @@ import { BucketSettingsLayoutClient } from './BucketSettingsLayoutClient';
 async function fetchBucket(id: string): Promise<ManagementBucket | null> {
   const cookieHeader = await getCookieHeader();
   const baseUrl = getServerManagementApiBaseUrl();
-  const res = await request(baseUrl, `/buckets/${id}`, {
-    headers: { Cookie: cookieHeader },
-    cache: 'no-store',
-  });
+  const res = await managementWebBuckets.getBucket(baseUrl, id, undefined, cookieHeader);
   if (!res.ok || res.data === undefined) return null;
-  const data = res.data as { bucket?: ManagementBucket };
-  return data.bucket ?? null;
+  return res.data.bucket;
 }
 
 async function fetchBucketAncestry(bucket: ManagementBucket): Promise<ManagementBucket[]> {

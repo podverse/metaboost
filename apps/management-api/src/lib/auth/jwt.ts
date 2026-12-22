@@ -35,30 +35,34 @@ function claimsPayload(user: ManagementUser): Record<string, unknown> {
   };
 }
 
-/** Sign a JWT. Caller must pass expiresIn (seconds or string e.g. "7d"). */
+/** Sign a JWT. Caller must pass expiresIn (seconds or a duration such as "7d"). */
 export function signManagementToken(
   user: ManagementUser,
   secret: string,
-  expiresIn: number | string
+  expiresIn: SignOptions['expiresIn']
 ): string {
-  const options = { expiresIn } as SignOptions;
-  return jwt.sign(claimsPayload(user) as jwt.JwtPayload, secret, options);
+  const options: SignOptions = { expiresIn };
+  return jwt.sign(claimsPayload(user), secret, options);
 }
 
 export function verifyManagementToken(token: string, secret: string): ManagementJwtPayload | null {
   try {
-    const decoded = jwt.verify(token, secret) as ManagementJwtPayload;
+    const decoded: unknown = jwt.verify(token, secret);
+    if (decoded === null || typeof decoded !== 'object') {
+      return null;
+    }
+    const sub = Reflect.get(decoded, 'sub');
+    const idText = Reflect.get(decoded, 'id_text');
     if (
-      decoded === null ||
-      typeof decoded.sub !== 'string' ||
-      typeof decoded.id_text !== 'string' ||
-      !isValidManagementJwtIdText(decoded.id_text)
+      typeof sub !== 'string' ||
+      typeof idText !== 'string' ||
+      !isValidManagementJwtIdText(idText)
     ) {
       return null;
     }
     return {
-      sub: decoded.sub,
-      id_text: decoded.id_text,
+      sub,
+      id_text: idText,
       ver: authGenerationFromStored(Reflect.get(decoded, 'ver')),
     };
   } catch {
@@ -72,6 +76,6 @@ export function signManagementAccessToken(
   secret: string,
   expiration: number
 ): string {
-  const options = { expiresIn: expiration } as SignOptions;
-  return jwt.sign(claimsPayload(user) as jwt.JwtPayload, secret, options);
+  const options: SignOptions = { expiresIn: expiration };
+  return jwt.sign(claimsPayload(user), secret, options);
 }

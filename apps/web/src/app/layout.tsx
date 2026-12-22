@@ -12,7 +12,7 @@ import {
 } from '@metaboost/ui';
 
 import { AuthWrapper } from '../components/AuthWrapper';
-import RuntimeConfigScript from '../components/Head/RuntimeConfigScript';
+import { RuntimeConfigScript } from '../components/Head/RuntimeConfigScript';
 import { fetchWebRuntimeConfigFromSidecar } from '../config/runtime-config.server';
 import { getRuntimeConfig, setRuntimeConfig } from '../config/runtime-config-store';
 import { getServerUser } from '../lib/server-auth';

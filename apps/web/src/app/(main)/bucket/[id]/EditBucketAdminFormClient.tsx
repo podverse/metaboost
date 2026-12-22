@@ -4,7 +4,11 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
 
-import { type BucketRoleItem, buildBucketAdminRoleOptions } from '@metaboost/helpers-requests';
+import {
+  buildBucketAdminRoleOptions,
+  webBucketAdmins,
+  webBuckets,
+} from '@metaboost/helpers-requests';
 import type { EditBucketAdminFormPayload } from '@metaboost/ui';
 import type { BucketAdminRoleOption } from '@metaboost/ui';
 import { EditBucketAdminForm } from '@metaboost/ui';
@@ -49,16 +53,12 @@ export function EditBucketAdminFormClient({
   const loadRoles = useCallback(async () => {
     setLoading(true);
     const baseUrl = getApiBaseUrl();
-    const res = await fetch(`${baseUrl}/buckets/${bucketId}/roles`, {
-      credentials: 'include',
-      cache: 'no-store',
-    });
+    const res = await webBuckets.reqListBucketRoles(baseUrl, bucketId);
     if (!res.ok) {
       setLoading(false);
       return;
     }
-    const data = await res.json().catch(() => ({}));
-    const roleList = Array.isArray(data?.roles) ? (data.roles as BucketRoleItem[]) : [];
+    const roleList = res.data?.roles ?? [];
     setRoleOptions(
       buildBucketAdminRoleOptions(roleList, {
         getLabel(role) {
@@ -97,15 +97,9 @@ export function EditBucketAdminFormClient({
 
   const handleSubmit = async (payload: EditBucketAdminFormPayload) => {
     const baseUrl = getApiBaseUrl();
-    const res = await fetch(`${baseUrl}/buckets/${bucketId}/admins/${userId}`, {
-      method: 'PATCH',
-      credentials: 'include',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
+    const res = await webBucketAdmins.reqPatchBucketAdmin(baseUrl, bucketId, userId, payload);
     if (!res.ok) {
-      const data = await res.json().catch(() => ({}));
-      throw new Error(typeof data?.message === 'string' ? data.message : 'Failed to update admin');
+      throw new Error(res.error.message !== '' ? res.error.message : 'Failed to update admin');
     }
   };
 

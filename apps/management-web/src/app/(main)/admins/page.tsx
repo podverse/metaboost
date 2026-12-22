@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 
 import { DEFAULT_PAGE_LIMIT } from '@metaboost/helpers';
-import { request } from '@metaboost/helpers-requests';
+import { managementWebAdmins } from '@metaboost/helpers-requests';
 import type { BreadcrumbItem } from '@metaboost/ui';
 import {
   Breadcrumbs,
@@ -42,36 +42,29 @@ async function fetchAdmins(
 ): Promise<{ data: AdminsResponse | null; error: string | null }> {
   const cookieHeader = await getCookieHeader();
   const baseUrl = getServerManagementApiBaseUrl();
-  const params = new URLSearchParams();
-  if (page > 1) params.set('page', String(page));
-  if (limit !== DEFAULT_PAGE_LIMIT) params.set('limit', String(limit));
-  if (search !== undefined && search !== '') params.set('search', search);
-  if (sortBy !== undefined && sortBy.trim() !== '') params.set('sortBy', sortBy.trim());
-  if (sortOrder === 'asc' || sortOrder === 'desc') params.set('sortOrder', sortOrder);
-  const query = params.toString();
-  const path = query ? `${ROUTES.ADMINS}?${query}` : ROUTES.ADMINS;
 
   try {
-    const res = await request(baseUrl, path, {
-      headers: { Cookie: cookieHeader },
-      cache: 'no-store',
-    });
+    const res = await managementWebAdmins.list(
+      baseUrl,
+      undefined,
+      {
+        page,
+        limit,
+        search,
+        sortBy,
+        sortOrder: sortOrder === 'asc' || sortOrder === 'desc' ? sortOrder : undefined,
+      },
+      cookieHeader
+    );
 
     if (!res.ok) {
       return { data: null, error: 'Failed to load admins' };
     }
 
-    const data = res.data as AdminsResponse | undefined;
-    if (
-      data === undefined ||
-      !Array.isArray(data.admins) ||
-      typeof data.total !== 'number' ||
-      typeof data.page !== 'number' ||
-      typeof data.totalPages !== 'number'
-    ) {
+    if (res.data === undefined) {
       return { data: null, error: null };
     }
-    return { data, error: null };
+    return { data: res.data, error: null };
   } catch {
     return { data: null, error: 'Failed to load admins' };
   }

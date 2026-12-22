@@ -20,11 +20,14 @@ import {
 import { getBucketResolved } from '../lib/bucket-context.js';
 import { bucketToJson } from '../lib/bucketToJson.js';
 import { recomputeRootThresholdSnapshots } from '../lib/recompute-threshold-snapshots.js';
-import type {
-  CreateBucketBody,
-  CreateChildBucketBody,
-  UpdateBucketBody,
-} from '../schemas/buckets.js';
+import {
+  readOptionalBoolean,
+  readOptionalNumber,
+  readOptionalString,
+  readParam,
+  readRequestBody,
+  readRequiredString,
+} from '../lib/requestFields.js';
 
 const DERIVED_NAME_BUCKET_TYPES: Bucket['type'][] = ['rss-channel', 'rss-item'];
 
@@ -111,16 +114,17 @@ export async function getBucket(req: Request, res: Response): Promise<void> {
 }
 
 export async function createBucket(req: Request, res: Response): Promise<void> {
-  const body = req.body as CreateBucketBody;
-  const owner = await UserService.findById(body.ownerId);
+  const raw = readRequestBody(req);
+  const ownerId = readRequiredString(raw, 'ownerId');
+  const owner = await UserService.findById(ownerId);
   if (owner === null) {
     res.status(400).json({ message: 'Owner not found' });
     return;
   }
   const createdBucket = await BucketService.create({
-    ownerId: body.ownerId,
-    name: body.name,
-    isPublic: body.isPublic ?? true,
+    ownerId,
+    name: readRequiredString(raw, 'name'),
+    isPublic: readOptionalBoolean(raw, 'isPublic') ?? true,
     parentBucketId: null,
   });
   const bucket = await BucketService.findById(createdBucket.id);
@@ -134,7 +138,15 @@ export async function updateBucket(req: Request, res: Response): Promise<void> {
   const resolved = await getBucketResolved(req, res);
   if (resolved === null) return;
   const { bucket, effectiveBucket } = resolved;
-  const body = req.body as UpdateBucketBody;
+  const raw = readRequestBody(req);
+  const body = {
+    name: readOptionalString(raw, 'name'),
+    isPublic: readOptionalBoolean(raw, 'isPublic'),
+    messageBodyMaxLength: readOptionalNumber(raw, 'messageBodyMaxLength'),
+    preferredCurrency: readOptionalString(raw, 'preferredCurrency'),
+    publicBoostDisplayMinimumMinor: readOptionalNumber(raw, 'publicBoostDisplayMinimumMinor'),
+    applyToDescendants: readOptionalBoolean(raw, 'applyToDescendants'),
+  };
   if (body.name !== undefined && DERIVED_NAME_BUCKET_TYPES.includes(bucket.type)) {
     res.status(400).json({
       message: 'Name is derived for RSS channel and item buckets and cannot be edited manually.',
@@ -205,7 +217,7 @@ export async function updateBucket(req: Request, res: Response): Promise<void> {
 }
 
 export async function deleteBucket(req: Request, res: Response): Promise<void> {
-  const id = req.params.id as string;
+  const id = readParam(req, 'id');
   const bucket = await resolveBucket(id);
   if (bucket === null) {
     res.status(404).json({ message: 'Bucket not found' });
@@ -273,11 +285,11 @@ export async function createChildBucket(req: Request, res: Response): Promise<vo
   const resolved = await getBucketResolved(req, res);
   if (resolved === null) return;
   const { bucket: parent, effectiveBucket } = resolved;
-  const body = req.body as CreateChildBucketBody;
+  const raw = readRequestBody(req);
   const childBucket = await BucketService.create({
     ownerId: effectiveBucket.ownerId,
-    name: body.name,
-    isPublic: body.isPublic ?? true,
+    name: readRequiredString(raw, 'name'),
+    isPublic: readOptionalBoolean(raw, 'isPublic') ?? true,
     parentBucketId: parent.id,
   });
   const overrides = {

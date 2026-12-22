@@ -1,16 +1,39 @@
+import {
+  parseUsernameAvailable,
+  parseVoid,
+  parseWebPushSubscriptionEnvelope,
+  parseWebPushSubscriptions,
+} from '../parseJson.js';
 import type { ApiError, ApiResponse } from '../request.js';
-import { request } from '../request.js';
+import { cookieHeaderToHeaders, mapOkData, request } from '../request.js';
 
 export type AuthResponse = Promise<{
   ok: boolean;
   status: number;
   data?: unknown;
   error?: ApiError;
+  headers: Headers;
 }>;
 
+type AuthRequestOptions = {
+  locale?: string;
+  token?: string | null;
+  cookieHeader?: string;
+};
+
 /** Call /auth/me. Use token for Bearer (e.g. non-browser); omit for cookie auth. */
-export async function me(baseUrl: string, token?: string | null): AuthResponse {
-  return request(baseUrl, '/auth/me', { token: token ?? undefined });
+export async function me(
+  baseUrl: string,
+  token?: string | null,
+  cookieHeader?: string,
+  locale?: string | null
+): AuthResponse {
+  return request(baseUrl, '/auth/me', {
+    token: token ?? undefined,
+    locale: locale ?? undefined,
+    cache: 'no-store',
+    ...cookieHeaderToHeaders(cookieHeader),
+  });
 }
 
 export async function login(baseUrl: string, email: string, password: string): AuthResponse {
@@ -21,8 +44,12 @@ export async function login(baseUrl: string, email: string, password: string): A
 }
 
 /** Call /auth/refresh to rotate cookies. No body; uses refresh cookie. */
-export async function refresh(baseUrl: string): AuthResponse {
-  return request(baseUrl, '/auth/refresh', { method: 'POST' });
+export async function refresh(baseUrl: string, cookieHeader?: string): AuthResponse {
+  return request(baseUrl, '/auth/refresh', {
+    method: 'POST',
+    cache: 'no-store',
+    ...cookieHeaderToHeaders(cookieHeader),
+  });
 }
 
 export async function logout(baseUrl: string): AuthResponse {
@@ -82,7 +109,7 @@ export async function setPassword(
 export async function changePassword(
   baseUrl: string,
   body: { currentPassword: string; newPassword: string },
-  options?: { locale?: string; token?: string | null }
+  options?: AuthRequestOptions
 ): AuthResponse {
   return request(baseUrl, '/auth/change-password', {
     method: 'POST',
@@ -160,12 +187,11 @@ export async function reqListWebPushSubscriptions(
   baseUrl: string,
   options?: { token?: string | null }
 ): Promise<ApiResponse<{ subscriptions: WebPushSubscriptionDto[] }>> {
-  return request<{ subscriptions: WebPushSubscriptionDto[] }>(
-    baseUrl,
-    '/auth/web-push-subscriptions',
-    {
+  return mapOkData(
+    await request(baseUrl, '/auth/web-push-subscriptions', {
       token: options?.token ?? undefined,
-    }
+    }),
+    parseWebPushSubscriptions
   );
 }
 
@@ -175,14 +201,13 @@ export async function reqUpsertWebPushSubscription(
   body: UpsertWebPushSubscriptionBody,
   options?: { token?: string | null }
 ): Promise<ApiResponse<{ subscription: WebPushSubscriptionDto }>> {
-  return request<{ subscription: WebPushSubscriptionDto }>(
-    baseUrl,
-    '/auth/web-push-subscriptions',
-    {
+  return mapOkData(
+    await request(baseUrl, '/auth/web-push-subscriptions', {
       method: 'POST',
       body: JSON.stringify(body),
       token: options?.token ?? undefined,
-    }
+    }),
+    parseWebPushSubscriptionEnvelope
   );
 }
 
@@ -193,14 +218,13 @@ export async function reqUpdateWebPushSubscription(
   body: UpdateWebPushSubscriptionBody,
   options?: { token?: string | null }
 ): Promise<ApiResponse<{ subscription: WebPushSubscriptionDto }>> {
-  return request<{ subscription: WebPushSubscriptionDto }>(
-    baseUrl,
-    `/auth/web-push-subscriptions/${subscriptionId}`,
-    {
+  return mapOkData(
+    await request(baseUrl, `/auth/web-push-subscriptions/${subscriptionId}`, {
       method: 'PATCH',
       body: JSON.stringify(body),
       token: options?.token ?? undefined,
-    }
+    }),
+    parseWebPushSubscriptionEnvelope
   );
 }
 
@@ -210,10 +234,13 @@ export async function reqDeleteWebPushSubscription(
   subscriptionId: string,
   options?: { token?: string | null }
 ): Promise<ApiResponse<void>> {
-  return request<void>(baseUrl, `/auth/web-push-subscriptions/${subscriptionId}`, {
-    method: 'DELETE',
-    token: options?.token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, `/auth/web-push-subscriptions/${subscriptionId}`, {
+      method: 'DELETE',
+      token: options?.token ?? undefined,
+    }),
+    parseVoid
+  );
 }
 
 export type UsernameAvailableData = { available: boolean };
@@ -225,9 +252,12 @@ export async function usernameAvailable(
   options?: { token?: string | null }
 ): Promise<ApiResponse<UsernameAvailableData>> {
   const encoded = encodeURIComponent(username.trim());
-  return request<UsernameAvailableData>(baseUrl, `/auth/username-available?username=${encoded}`, {
-    token: options?.token ?? undefined,
-  });
+  return mapOkData(
+    await request(baseUrl, `/auth/username-available?username=${encoded}`, {
+      token: options?.token ?? undefined,
+    }),
+    parseUsernameAvailable
+  );
 }
 
 /** Call POST /auth/request-email-change (authenticated). Sends verification email. */

@@ -1,11 +1,11 @@
 # Clean console.log, console.info, and console.debug
 
-- [ ] **01 — Clean console calls**
+- [x] **01 — Clean console calls**
 
 **Cursor model:** Cursor Grok 4.7 · **Reasoning:** medium
 
 ```
-Read `.llm/plans/active/lint-clean-console-calls/00-SUMMARY.md` and `.llm/plans/active/lint-clean-console-calls/01-enable.md`, then do that work.
+Read `.llm/plans/completed/lint-clean-console-calls/00-SUMMARY.md` and `.llm/plans/completed/lint-clean-console-calls/01-enable.md`, then do that work.
 
 This directory is one pull request. Do not combine it with another `lint-` plan directory.
 

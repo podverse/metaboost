@@ -3,6 +3,12 @@ import type { Request, Response } from 'express';
 import { GlobalBlockedAppService } from '@metaboost/orm';
 
 import { listRegistryApps } from '../lib/registryApps.js';
+import {
+  readOptionalNullableString,
+  readParam,
+  readRequestBody,
+  readRequiredString,
+} from '../lib/requestFields.js';
 
 export async function listGlobalBlockedApps(_req: Request, res: Response): Promise<void> {
   const [registryApps, globalBlockedRows] = await Promise.all([
@@ -34,14 +40,11 @@ export async function listGlobalBlockedApps(_req: Request, res: Response): Promi
 }
 
 export async function addGlobalBlockedApp(req: Request, res: Response): Promise<void> {
-  const body = req.body as { appId: string; note?: string | null };
-  const appId = body.appId.trim();
+  const raw = readRequestBody(req);
+  const appId = readRequiredString(raw, 'appId').trim();
+  const noteRaw = readOptionalNullableString(raw, 'note');
   const note =
-    body.note === undefined
-      ? null
-      : body.note === null || body.note.trim() === ''
-        ? null
-        : body.note;
+    noteRaw === undefined ? null : noteRaw === null || noteRaw.trim() === '' ? null : noteRaw;
   const row = await GlobalBlockedAppService.addOrUpdate(appId, note);
   res.status(201).json({
     blockedApp: {
@@ -54,7 +57,7 @@ export async function addGlobalBlockedApp(req: Request, res: Response): Promise<
 }
 
 export async function removeGlobalBlockedApp(req: Request, res: Response): Promise<void> {
-  const appIdRaw = req.params.appId as string;
+  const appIdRaw = readParam(req, 'appId');
   const appId = typeof appIdRaw === 'string' ? appIdRaw.trim() : '';
   if (appId === '') {
     res.status(400).json({ message: 'Invalid appId' });

@@ -133,7 +133,7 @@ export function BucketsTableWithFilter({
       canUpdate={canUpdateBucket}
       canDelete={canDeleteBucket}
       apiBaseUrl={apiBaseUrl}
-      getDisplayName={(row) => (row.cells['name'] as string) ?? ''}
+      getDisplayName={(row) => row.cells['name'] ?? ''}
       labels={labels}
     />
   );

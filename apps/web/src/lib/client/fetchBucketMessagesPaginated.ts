@@ -1,7 +1,7 @@
 'use client';
 
 import type { BucketMessage } from '@metaboost/helpers-requests';
-import { request } from '@metaboost/helpers-requests';
+import { webBuckets } from '@metaboost/helpers-requests';
 
 import { getApiBaseUrl } from '../api-client';
 
@@ -22,24 +22,13 @@ export async function fetchBucketMessagesPaginatedClient(
     includeBlockedSenderMessages?: boolean;
   }
 ): Promise<FetchBucketMessagesPaginatedClientResult> {
-  const params = new URLSearchParams();
-  if (options.page > 1) params.set('page', String(options.page));
-  if (options.limit > 0) params.set('limit', String(options.limit));
-  if (options.sort === 'oldest') params.set('sort', 'oldest');
-  if (options.includeBlockedSenderMessages === true) {
-    params.set('includeBlockedSenderMessages', 'true');
-  }
-  const query = params.toString();
-  const path =
-    query !== '' ? `/buckets/${bucketId}/messages?${query}` : `/buckets/${bucketId}/messages`;
-  const res = await request<{
-    messages?: BucketMessage[];
-    page: number;
-    limit: number;
-    total: number;
-    totalPages: number;
-  }>(getApiBaseUrl(), path, {});
-  if (!res.ok || res.data === undefined) {
+  const res = await webBuckets.reqFetchBucketMessages(getApiBaseUrl(), bucketId, undefined, {
+    page: options.page,
+    limit: options.limit,
+    sort: options.sort,
+    includeBlockedSenderMessages: options.includeBlockedSenderMessages,
+  });
+  if (!res.ok || res.data === undefined || res.data.messages === undefined) {
     return {
       messages: [],
       page: 1,
@@ -48,13 +37,11 @@ export async function fetchBucketMessagesPaginatedClient(
       totalPages: 1,
     };
   }
-  const data = res.data;
-  const messages = Array.isArray(data.messages) ? data.messages : [];
   return {
-    messages,
-    page: typeof data.page === 'number' ? data.page : 1,
-    limit: typeof data.limit === 'number' ? data.limit : options.limit,
-    total: typeof data.total === 'number' ? data.total : 0,
-    totalPages: typeof data.totalPages === 'number' ? data.totalPages : 1,
+    messages: res.data.messages,
+    page: res.data.page,
+    limit: res.data.limit,
+    total: res.data.total,
+    totalPages: res.data.totalPages,
   };
 }

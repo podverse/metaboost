@@ -136,9 +136,11 @@ export function normalizeCurrencyCode(value: string | null | undefined): Support
   if (upper === '') {
     return null;
   }
-  return CURRENCY_DENOMINATION_SPECS.some((spec) => spec.code === (upper as SupportedCurrency))
-    ? (upper as SupportedCurrency)
-    : null;
+  return isSupportedCurrency(upper) ? upper : null;
+}
+
+function isSupportedCurrency(value: string): value is SupportedCurrency {
+  return CURRENCY_DENOMINATION_SPECS.some((spec) => spec.code === value);
 }
 
 export function getCurrencyDenominationSpec(

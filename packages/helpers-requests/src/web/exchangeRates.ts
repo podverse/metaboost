@@ -1,8 +1,9 @@
+import { parsePublicExchangeRates } from '../parseJson.js';
 import type { ApiResponse } from '../request.js';
-import { request } from '../request.js';
+import { mapOkData, request } from '../request.js';
 import type { PublicExchangeRatesConversion } from '../types/bucket-types.js';
 
-const SERVER_OPTIONS = { cache: 'no-store' as RequestCache } as const;
+const SERVER_OPTIONS = { cache: 'no-store' } as const;
 
 export async function reqFetchPublicExchangeRates(
   baseUrl: string,
@@ -16,7 +17,10 @@ export async function reqFetchPublicExchangeRates(
   params.set('source_currency', input.sourceCurrency);
   params.set('source_amount', String(input.sourceAmountMinor));
   params.set('amount_unit', input.amountUnit);
-  return request<PublicExchangeRatesConversion>(baseUrl, `/exchange-rates?${params.toString()}`, {
-    ...SERVER_OPTIONS,
-  });
+  return mapOkData(
+    await request(baseUrl, `/exchange-rates?${params.toString()}`, {
+      ...SERVER_OPTIONS,
+    }),
+    parsePublicExchangeRates
+  );
 }

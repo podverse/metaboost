@@ -13,6 +13,7 @@ import {
 
 import { hashPassword } from '../lib/auth/hash.js';
 import { restoreDefaultApiTestProcessEnv } from './helpers/apiTestAuthEnv.js';
+import { readQueryRows } from './helpers/responseBody.js';
 import { createApiTestApp, destroyApiTestDataSources } from './helpers/setup.js';
 
 const FILE_PREFIX = 'billing-renewal';
@@ -69,7 +70,7 @@ describe('BillingRenewalOrchestratorService', () => {
       nearExpiry.getTime()
     );
 
-    const events = (await appDataSourceReadWrite.query(
+    const eventsRaw: unknown = await appDataSourceReadWrite.query(
       `
       SELECT event_type
       FROM billing_domain_event
@@ -78,8 +79,10 @@ describe('BillingRenewalOrchestratorService', () => {
       LIMIT 5
       `,
       [user.id]
-    )) as Array<{ event_type: string }>;
-    const types = events.map((row) => row.event_type);
+    );
+    const types = readQueryRows(eventsRaw)
+      .map((row) => row.event_type)
+      .filter((value): value is string => typeof value === 'string');
     expect(types).toContain('renewal_succeeded');
   });
 
@@ -113,7 +116,7 @@ describe('BillingRenewalOrchestratorService', () => {
     const lookaheadHours = 24;
     const horizon = new Date(now.getTime() + lookaheadHours * 60 * 60 * 1000);
 
-    const eligible = (await appDataSourceReadWrite.query(
+    const eligibleRaw: unknown = await appDataSourceReadWrite.query(
       `
       SELECT user_id
       FROM user_membership
@@ -126,9 +129,9 @@ describe('BillingRenewalOrchestratorService', () => {
         AND membership_expires_at <= $5
       `,
       [user.id, MembershipTier.Premium, 'on', now, horizon]
-    )) as Array<{ user_id: string }>;
+    );
 
-    expect(eligible.length).toBe(0);
+    expect(readQueryRows(eligibleRaw).length).toBe(0);
   });
 
   it('records renewal_failed and schedules retry when the adapter returns failed', async () => {
@@ -174,24 +177,21 @@ describe('BillingRenewalOrchestratorService', () => {
 
     expect(summary.failed).toBeGreaterThanOrEqual(1);
 
-    const membershipRows = (await appDataSourceReadWrite.query(
+    const membershipRaw: unknown = await appDataSourceReadWrite.query(
       `
       SELECT renewal_retry_count, next_renewal_attempt_at, last_renewal_status
       FROM user_membership
       WHERE user_id = $1
       `,
       [user.id]
-    )) as Array<{
-      renewal_retry_count: number;
-      next_renewal_attempt_at: Date | null;
-      last_renewal_status: string;
-    }>;
+    );
+    const membershipRow = readQueryRows(membershipRaw)[0];
+    const retryCount = membershipRow?.renewal_retry_count;
+    expect(typeof retryCount === 'number' && retryCount >= 1).toBe(true);
+    expect(membershipRow?.next_renewal_attempt_at).not.toBeNull();
+    expect(membershipRow?.last_renewal_status).toBe('failed');
 
-    expect(membershipRows[0]?.renewal_retry_count).toBeGreaterThanOrEqual(1);
-    expect(membershipRows[0]?.next_renewal_attempt_at).not.toBeNull();
-    expect(membershipRows[0]?.last_renewal_status).toBe('failed');
-
-    const failEvents = (await appDataSourceReadWrite.query(
+    const failEventsRaw: unknown = await appDataSourceReadWrite.query(
       `
       SELECT event_type
       FROM billing_domain_event
@@ -200,7 +200,11 @@ describe('BillingRenewalOrchestratorService', () => {
       LIMIT 5
       `,
       [user.id]
-    )) as Array<{ event_type: string }>;
-    expect(failEvents.map((row) => row.event_type)).toContain('renewal_failed');
+    );
+    expect(
+      readQueryRows(failEventsRaw)
+        .map((row) => row.event_type)
+        .filter((value): value is string => typeof value === 'string')
+    ).toContain('renewal_failed');
   });
 });

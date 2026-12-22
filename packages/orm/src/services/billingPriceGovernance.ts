@@ -3,6 +3,15 @@ import type { DataSource } from 'typeorm';
 import { BILLING_PRODUCT_CODE_MEMBERSHIP_PREMIUM } from '@metaboost/helpers';
 
 import { appDataSourceRead, appDataSourceReadWrite } from '../data-source.js';
+import {
+  queryResultRows,
+  readQueryDate,
+  readQueryDateOrNull,
+  readQueryNumber,
+  readQueryNumberOrNull,
+  readQueryString,
+  readQueryStringOrNull,
+} from '../lib/queryRows.js';
 
 const USD = 'USD';
 
@@ -48,6 +57,207 @@ export type BillingPriceChangeAuditRow = {
   productCode: string | null;
 };
 
+function parseActiveBillingPriceRow(row: unknown): ActiveBillingPriceRow | undefined {
+  const id = readQueryNumber(row, 'id');
+  const billingProductId = readQueryNumber(row, 'billingProductId');
+  const productCode = readQueryString(row, 'productCode');
+  const currencyCode = readQueryString(row, 'currencyCode');
+  const billingCadence = readQueryString(row, 'billingCadence');
+  const amountCents = readQueryNumber(row, 'amountCents');
+  const effectiveFrom = readQueryDate(row, 'effectiveFrom');
+  const effectiveTo = readQueryDateOrNull(row, 'effectiveTo');
+  const source = readQueryString(row, 'source');
+  if (
+    id === undefined ||
+    billingProductId === undefined ||
+    productCode === undefined ||
+    currencyCode === undefined ||
+    (billingCadence !== 'monthly' && billingCadence !== 'annual') ||
+    amountCents === undefined ||
+    effectiveFrom === undefined ||
+    effectiveTo === undefined ||
+    source === undefined
+  ) {
+    return undefined;
+  }
+  return {
+    id,
+    billingProductId,
+    productCode,
+    currencyCode,
+    billingCadence,
+    amountCents,
+    effectiveFrom,
+    effectiveTo,
+    source,
+  };
+}
+
+function parseActiveBillingPriceRows(result: unknown): ActiveBillingPriceRow[] {
+  const rows: ActiveBillingPriceRow[] = [];
+  for (const row of queryResultRows(result)) {
+    const parsed = parseActiveBillingPriceRow(row);
+    if (parsed !== undefined) {
+      rows.push(parsed);
+    }
+  }
+  return rows;
+}
+
+function parseBillingPriceChangeAuditRow(row: unknown): BillingPriceChangeAuditRow | undefined {
+  const id = readQueryNumber(row, 'id');
+  const billingPriceId = readQueryNumberOrNull(row, 'billingPriceId');
+  const changedByManagementUserId = readQueryStringOrNull(row, 'changedByManagementUserId');
+  const changeReason = readQueryStringOrNull(row, 'changeReason');
+  const previousAmountCents = readQueryNumberOrNull(row, 'previousAmountCents');
+  const newAmountCents = readQueryNumberOrNull(row, 'newAmountCents');
+  const previousEffectiveFrom = readQueryDateOrNull(row, 'previousEffectiveFrom');
+  const previousEffectiveTo = readQueryDateOrNull(row, 'previousEffectiveTo');
+  const newEffectiveFrom = readQueryDateOrNull(row, 'newEffectiveFrom');
+  const newEffectiveTo = readQueryDateOrNull(row, 'newEffectiveTo');
+  const createdAt = readQueryDate(row, 'createdAt');
+  const currencyCode = readQueryStringOrNull(row, 'currencyCode');
+  const billingCadenceRaw = readQueryStringOrNull(row, 'billingCadence');
+  const productCode = readQueryStringOrNull(row, 'productCode');
+  if (
+    id === undefined ||
+    billingPriceId === undefined ||
+    changedByManagementUserId === undefined ||
+    changeReason === undefined ||
+    previousAmountCents === undefined ||
+    newAmountCents === undefined ||
+    previousEffectiveFrom === undefined ||
+    previousEffectiveTo === undefined ||
+    newEffectiveFrom === undefined ||
+    newEffectiveTo === undefined ||
+    createdAt === undefined ||
+    currencyCode === undefined ||
+    billingCadenceRaw === undefined ||
+    productCode === undefined
+  ) {
+    return undefined;
+  }
+  const billingCadence =
+    billingCadenceRaw === 'monthly' || billingCadenceRaw === 'annual' ? billingCadenceRaw : null;
+  if (billingCadenceRaw !== null && billingCadence === null) {
+    return undefined;
+  }
+  return {
+    id,
+    billingPriceId,
+    changedByManagementUserId,
+    changeReason,
+    previousAmountCents,
+    newAmountCents,
+    previousEffectiveFrom,
+    previousEffectiveTo,
+    newEffectiveFrom,
+    newEffectiveTo,
+    createdAt,
+    currencyCode,
+    billingCadence,
+    productCode,
+  };
+}
+
+function parseBillingPriceChangeAuditRows(result: unknown): BillingPriceChangeAuditRow[] {
+  const rows: BillingPriceChangeAuditRow[] = [];
+  for (const row of queryResultRows(result)) {
+    const parsed = parseBillingPriceChangeAuditRow(row);
+    if (parsed !== undefined) {
+      rows.push(parsed);
+    }
+  }
+  return rows;
+}
+
+function parseIdRow(row: unknown): { id: number } | undefined {
+  const id = readQueryNumber(row, 'id');
+  return id === undefined ? undefined : { id };
+}
+
+function parseIdRows(result: unknown): Array<{ id: number }> {
+  const rows: Array<{ id: number }> = [];
+  for (const row of queryResultRows(result)) {
+    const parsed = parseIdRow(row);
+    if (parsed !== undefined) {
+      rows.push(parsed);
+    }
+  }
+  return rows;
+}
+
+function parseOpenPriceRow(row: unknown): OpenPriceRow | undefined {
+  const id = readQueryNumber(row, 'id');
+  const amountCents = readQueryNumber(row, 'amount_cents');
+  const effectiveFrom = readQueryDate(row, 'effective_from');
+  const effectiveTo = readQueryDateOrNull(row, 'effective_to');
+  if (
+    id === undefined ||
+    amountCents === undefined ||
+    effectiveFrom === undefined ||
+    effectiveTo === undefined
+  ) {
+    return undefined;
+  }
+  return {
+    id,
+    amount_cents: amountCents,
+    effective_from: effectiveFrom,
+    effective_to: effectiveTo,
+  };
+}
+
+function parseOpenPriceRows(result: unknown): OpenPriceRow[] {
+  const rows: OpenPriceRow[] = [];
+  for (const row of queryResultRows(result)) {
+    const parsed = parseOpenPriceRow(row);
+    if (parsed !== undefined) {
+      rows.push(parsed);
+    }
+  }
+  return rows;
+}
+
+type DeprecatePriceRow = {
+  id: number;
+  amount_cents: number;
+  effective_from: Date;
+  effective_to: Date | null;
+};
+
+function parseDeprecatePriceRow(row: unknown): DeprecatePriceRow | undefined {
+  const id = readQueryNumber(row, 'id');
+  const amountCents = readQueryNumber(row, 'amount_cents');
+  const effectiveFrom = readQueryDate(row, 'effective_from');
+  const effectiveTo = readQueryDateOrNull(row, 'effective_to');
+  if (
+    id === undefined ||
+    amountCents === undefined ||
+    effectiveFrom === undefined ||
+    effectiveTo === undefined
+  ) {
+    return undefined;
+  }
+  return {
+    id,
+    amount_cents: amountCents,
+    effective_from: effectiveFrom,
+    effective_to: effectiveTo,
+  };
+}
+
+function parseDeprecatePriceRows(result: unknown): DeprecatePriceRow[] {
+  const rows: DeprecatePriceRow[] = [];
+  for (const row of queryResultRows(result)) {
+    const parsed = parseDeprecatePriceRow(row);
+    if (parsed !== undefined) {
+      rows.push(parsed);
+    }
+  }
+  return rows;
+}
+
 function classifyPriceWindow(
   effectiveFrom: Date,
   effectiveTo: Date | null,
@@ -75,8 +285,9 @@ export class BillingPriceGovernanceService {
   }
 
   async listActivePrices(now = new Date()): Promise<ActiveBillingPriceRow[]> {
-    const rows = (await this.read.query(
-      `
+    return parseActiveBillingPriceRows(
+      await this.read.query(
+        `
       SELECT
         p.id,
         p.billing_product_id AS "billingProductId",
@@ -95,9 +306,9 @@ export class BillingPriceGovernanceService {
         AND (p.effective_to IS NULL OR p.effective_to > $1)
       ORDER BY bp.product_code, p.currency_code, p.billing_cadence, p.effective_from DESC
       `,
-      [now, BILLING_PRODUCT_CODE_MEMBERSHIP_PREMIUM]
-    )) as ActiveBillingPriceRow[];
-    return rows;
+        [now, BILLING_PRODUCT_CODE_MEMBERSHIP_PREMIUM]
+      )
+    );
   }
 
   /**
@@ -105,8 +316,9 @@ export class BillingPriceGovernanceService {
    * (active, scheduled future windows, closed historical rows).
    */
   async listPriceWindows(now = new Date()): Promise<BillingPriceWindowRow[]> {
-    const rows = (await this.read.query(
-      `
+    const rows = parseActiveBillingPriceRows(
+      await this.read.query(
+        `
       SELECT
         p.id,
         p.billing_product_id AS "billingProductId",
@@ -122,8 +334,9 @@ export class BillingPriceGovernanceService {
       WHERE bp.product_code = $1
       ORDER BY p.currency_code, p.billing_cadence, p.effective_from DESC
       `,
-      [BILLING_PRODUCT_CODE_MEMBERSHIP_PREMIUM]
-    )) as ActiveBillingPriceRow[];
+        [BILLING_PRODUCT_CODE_MEMBERSHIP_PREMIUM]
+      )
+    );
 
     return rows.map((row) => ({
       ...row,
@@ -134,8 +347,9 @@ export class BillingPriceGovernanceService {
   /** Recent price governance audit rows (newest first). */
   async listPriceChangeAudit(limit: number): Promise<BillingPriceChangeAuditRow[]> {
     const capped = Number.isFinite(limit) && limit > 0 ? Math.min(Math.floor(limit), 200) : 100;
-    const rows = (await this.read.query(
-      `
+    return parseBillingPriceChangeAuditRows(
+      await this.read.query(
+        `
       SELECT
         a.id,
         a.billing_price_id AS "billingPriceId",
@@ -157,9 +371,9 @@ export class BillingPriceGovernanceService {
       ORDER BY a.created_at DESC
       LIMIT $1
       `,
-      [capped]
-    )) as BillingPriceChangeAuditRow[];
-    return rows;
+        [capped]
+      )
+    );
   }
 
   async schedulePriceChange(params: {
@@ -175,18 +389,18 @@ export class BillingPriceGovernanceService {
     const productCode = BILLING_PRODUCT_CODE_MEMBERSHIP_PREMIUM;
 
     return this.readWrite.transaction(async (manager) => {
-      const productRows = (await manager.query(
-        `SELECT id FROM billing_product WHERE product_code = $1`,
-        [productCode]
-      )) as Array<{ id: number }>;
+      const productRows = parseIdRows(
+        await manager.query(`SELECT id FROM billing_product WHERE product_code = $1`, [productCode])
+      );
       const productRow = productRows[0];
       if (productRow === undefined) {
         throw new Error('BillingPriceGovernanceService.schedulePriceChange: product missing');
       }
       const billingProductId = productRow.id;
 
-      const openRows = (await manager.query(
-        `
+      const openRows = parseOpenPriceRows(
+        await manager.query(
+          `
         SELECT id, amount_cents, effective_from, effective_to
         FROM billing_price
         WHERE billing_product_id = $1
@@ -194,8 +408,9 @@ export class BillingPriceGovernanceService {
           AND billing_cadence = $3
           AND effective_to IS NULL
         `,
-        [billingProductId, params.currencyCode, params.billingCadence]
-      )) as OpenPriceRow[];
+          [billingProductId, params.currencyCode, params.billingCadence]
+        )
+      );
 
       const prevOpen = openRows[0];
       const effectiveFrom = params.effectiveFrom;
@@ -207,8 +422,9 @@ export class BillingPriceGovernanceService {
         );
       }
 
-      const inserted = (await manager.query(
-        `
+      const inserted = parseIdRows(
+        await manager.query(
+          `
         INSERT INTO billing_price (
           billing_product_id,
           currency_code,
@@ -221,15 +437,16 @@ export class BillingPriceGovernanceService {
         VALUES ($1, $2, $3, $4, $5, NULL, $6)
         RETURNING id
         `,
-        [
-          billingProductId,
-          params.currencyCode,
-          params.billingCadence,
-          params.amountCents,
-          effectiveFrom,
-          source,
-        ]
-      )) as Array<{ id: number }>;
+          [
+            billingProductId,
+            params.currencyCode,
+            params.billingCadence,
+            params.amountCents,
+            effectiveFrom,
+            source,
+          ]
+        )
+      );
 
       const newId = inserted[0]?.id;
       if (newId === undefined) {
@@ -277,8 +494,9 @@ export class BillingPriceGovernanceService {
     const now = params.now ?? new Date();
 
     await this.readWrite.transaction(async (manager) => {
-      const rows = (await manager.query(
-        `
+      const rows = parseDeprecatePriceRows(
+        await manager.query(
+          `
         SELECT
           p.id,
           p.amount_cents,
@@ -287,13 +505,9 @@ export class BillingPriceGovernanceService {
         FROM billing_price p
         WHERE p.id = $1
         `,
-        [params.priceId]
-      )) as Array<{
-        id: number;
-        amount_cents: number;
-        effective_from: Date;
-        effective_to: Date | null;
-      }>;
+          [params.priceId]
+        )
+      );
 
       const row = rows[0];
       if (row === undefined) {

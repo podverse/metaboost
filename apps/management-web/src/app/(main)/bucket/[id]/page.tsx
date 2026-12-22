@@ -4,9 +4,8 @@ import { getLocale, getTranslations } from 'next-intl/server';
 
 import { DEFAULT_PAGE_LIMIT } from '@metaboost/helpers';
 import { formatDateTimeReadable } from '@metaboost/helpers-i18n/client';
-import type { ListBucketMessagesResponse } from '@metaboost/helpers-requests';
 import type { ManagementBucket, ManagementBucketMessage } from '@metaboost/helpers-requests';
-import { managementWebBuckets, request } from '@metaboost/helpers-requests';
+import { managementWebBucketMessages, managementWebBuckets } from '@metaboost/helpers-requests';
 import type { BreadcrumbItem, BucketDetailNavTab, BucketMessageListLabels } from '@metaboost/ui';
 import {
   Breadcrumbs,
@@ -37,18 +36,12 @@ import { getCookieHeader } from '../../../../lib/server-request';
 import { BucketDetailTabShell } from './BucketDetailTabShell';
 import { BucketMessagesSectionClient } from './BucketMessagesSectionClient';
 
-const requestOptions = { cache: 'no-store' as RequestCache } as const;
-
 async function fetchBucket(id: string): Promise<ManagementBucket | null> {
   const cookieHeader = await getCookieHeader();
   const baseUrl = getServerManagementApiBaseUrl();
-  const res = await request(baseUrl, `/buckets/${id}`, {
-    headers: { Cookie: cookieHeader },
-    ...requestOptions,
-  });
+  const res = await managementWebBuckets.getBucket(baseUrl, id, undefined, cookieHeader);
   if (!res.ok || res.data === undefined) return null;
-  const data = res.data as { bucket?: ManagementBucket };
-  return data.bucket ?? null;
+  return res.data.bucket;
 }
 
 async function fetchChildBuckets(bucketId: string): Promise<ManagementBucket[]> {
@@ -56,11 +49,10 @@ async function fetchChildBuckets(bucketId: string): Promise<ManagementBucket[]> 
   const baseUrl = getServerManagementApiBaseUrl();
   const res = await managementWebBuckets.getChildBuckets(baseUrl, bucketId, {
     headers: { Cookie: cookieHeader },
-    ...requestOptions,
+    cache: 'no-store',
   });
   if (!res.ok || res.data === undefined) return [];
-  const data = res.data;
-  return Array.isArray(data.buckets) ? data.buckets : [];
+  return res.data.buckets;
 }
 
 function BreadcrumbLink({
@@ -107,17 +99,13 @@ async function fetchMessagesPaginated(
 }> {
   const cookieHeader = await getCookieHeader();
   const baseUrl = getServerManagementApiBaseUrl();
-  const params = new URLSearchParams();
-  if (page > 1) params.set('page', String(page));
-  if (limit !== DEFAULT_PAGE_LIMIT) params.set('limit', String(limit));
-  if (sort === 'oldest') params.set('sort', 'oldest');
-  const query = params.toString();
-  const path =
-    query !== '' ? `/buckets/${bucketId}/messages?${query}` : `/buckets/${bucketId}/messages`;
-  const res = await request<ListBucketMessagesResponse>(baseUrl, path, {
-    headers: { Cookie: cookieHeader },
-    ...requestOptions,
-  });
+  const res = await managementWebBucketMessages.listBucketMessages(
+    baseUrl,
+    bucketId,
+    { page, limit, sort },
+    undefined,
+    cookieHeader
+  );
   if (!res.ok || res.data === undefined) {
     return {
       messages: [],
@@ -127,15 +115,7 @@ async function fetchMessagesPaginated(
       totalPages: 1,
     };
   }
-  const data = res.data;
-  const messages = Array.isArray(data.messages) ? data.messages : [];
-  return {
-    messages,
-    page: typeof data.page === 'number' ? data.page : 1,
-    limit: typeof data.limit === 'number' ? data.limit : limit,
-    total: typeof data.total === 'number' ? data.total : 0,
-    totalPages: typeof data.totalPages === 'number' ? data.totalPages : 1,
-  };
+  return res.data;
 }
 
 const BUCKETS_DEFAULT_SORT_BY = 'name';

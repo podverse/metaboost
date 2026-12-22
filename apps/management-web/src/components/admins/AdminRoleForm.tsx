@@ -21,6 +21,10 @@ import {
 
 import { getManagementApiBaseUrl } from '../../config/env';
 
+function isEventVisibility(value: string): value is EventVisibility {
+  return value === 'own' || value === 'all_admins' || value === 'all';
+}
+
 export function AdminRoleForm({
   returnUrl,
   cancelUrl,
@@ -122,7 +126,11 @@ export function AdminRoleForm({
         <Select
           label={t('eventVisibility')}
           value={eventVisibility}
-          onChange={(value) => setEventVisibility(value as EventVisibility)}
+          onChange={(value) => {
+            if (isEventVisibility(value)) {
+              setEventVisibility(value);
+            }
+          }}
           options={[
             { value: 'own', label: t('eventVisibilityOwn') },
             { value: 'all_admins', label: t('eventVisibilityAllAdmins') },

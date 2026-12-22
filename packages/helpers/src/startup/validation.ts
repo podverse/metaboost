@@ -1,5 +1,3 @@
-/* eslint-disable no-console -- startup validation output to console */
-
 /**
  * Shared startup environment validation. Used by API and web-sidecar.
  * Pattern aligned with Podverse monorepo (helpers-config / lib/startup/validation).
@@ -10,7 +8,7 @@ import {
   isAccountSignupModeValue,
   normalizedAccountSignupMode,
 } from '../auth/auth-mode-constants.js';
-import { ALL_AVAILABLE_LOCALES, type Locale } from '../locale/constants.js';
+import { ALL_AVAILABLE_LOCALES, isLocale } from '../locale/constants.js';
 import { normalizeVersionPath } from './version-path.js';
 
 export type ValidationResult = {
@@ -186,7 +184,7 @@ export function validateLocale(
   }
 
   const trimmedValue = value.trim();
-  if (!ALL_AVAILABLE_LOCALES.includes(trimmedValue as Locale)) {
+  if (!isLocale(trimmedValue)) {
     return {
       name: varName,
       isSet: true,
@@ -254,9 +252,7 @@ export function validateSupportedLocalesList(varName: string, category: string):
     };
   }
 
-  const invalidLocales = locales.filter(
-    (locale) => !ALL_AVAILABLE_LOCALES.includes(locale as Locale)
-  );
+  const invalidLocales = locales.filter((locale) => !isLocale(locale));
   if (invalidLocales.length > 0) {
     return {
       name: varName,
@@ -529,7 +525,7 @@ export function buildSummary(results: ValidationResult[]): ValidationSummary {
  * Displays validation results by category with checkmarks, then summary (Podverse format).
  */
 export function displayValidationResults(summary: ValidationSummary): void {
-  console.log('=== Environment Variable Validation ===');
+  console.warn('=== Environment Variable Validation ===');
 
   const byCategory: Record<string, ValidationResult[]> = {};
   for (const result of summary.results) {
@@ -540,7 +536,7 @@ export function displayValidationResults(summary: ValidationSummary): void {
 
   const categories = Object.keys(byCategory).sort();
   for (const category of categories) {
-    console.log(`[${category}]`);
+    console.warn(`[${category}]`);
     const list = byCategory[category] ?? [];
     for (const r of list) {
       const status = r.isValid ? '✓' : '✗';
@@ -551,21 +547,21 @@ export function displayValidationResults(summary: ValidationSummary): void {
       } else if (!r.isSet && !r.isRequired) {
         console.warn(msg);
       } else {
-        console.log(msg);
+        console.warn(msg);
       }
     }
   }
 
-  console.log('=== Validation Summary ===');
-  console.log(`Total: ${summary.total}`);
+  console.warn('=== Validation Summary ===');
+  console.warn(`Total: ${summary.total}`);
   const passedText =
     summary.defaultsUsed > 0
       ? `Passed: ${summary.passed} (${summary.defaultsUsed} using defaults)`
       : `Passed: ${summary.passed}`;
-  console.log(passedText);
-  console.log(`Skipped: ${summary.skipped}`);
-  console.log(`Failed: ${summary.failed}`);
-  console.log(`Required Missing: ${summary.requiredMissing}`);
+  console.warn(passedText);
+  console.warn(`Skipped: ${summary.skipped}`);
+  console.warn(`Failed: ${summary.failed}`);
+  console.warn(`Required Missing: ${summary.requiredMissing}`);
 
   if (summary.failed > 0) {
     console.error('The following environment variables failed validation:');
@@ -578,10 +574,10 @@ export function displayValidationResults(summary: ValidationSummary): void {
   }
 
   if (summary.skipped > 0) {
-    console.log('Skipped optional variables (not set):');
+    console.warn('Skipped optional variables (not set):');
     summary.results
       .filter((r) => !r.isRequired && !r.isSet)
-      .forEach((r) => console.log(`  - ${r.name}`));
+      .forEach((r) => console.warn(`  - ${r.name}`));
   }
 }
 
@@ -597,5 +593,5 @@ export function validateStartupRequirements(results: ValidationResult[]): void {
       `FATAL: ${summary.failed} environment variable validation error(s). Please check the validation output above for details.`
     );
   }
-  console.log('Startup validation completed successfully.');
+  console.warn('Startup validation completed successfully.');
 }

@@ -3,7 +3,7 @@ import { getTranslations } from 'next-intl/server';
 
 import type { CrudBit } from '@metaboost/helpers';
 import { bitmaskToFlags } from '@metaboost/helpers';
-import { request } from '@metaboost/helpers-requests';
+import { managementWebAdmins } from '@metaboost/helpers-requests';
 import type { BreadcrumbItem } from '@metaboost/ui';
 import {
   Breadcrumbs,
@@ -32,14 +32,9 @@ async function fetchAdmin(id: string): Promise<{ admin: ManagementUser } | null>
   const cookieHeader = await getCookieHeader();
   const baseUrl = getServerManagementApiBaseUrl();
   try {
-    const res = await request(baseUrl, `/admins/${id}`, {
-      headers: { Cookie: cookieHeader },
-      cache: 'no-store',
-    });
+    const res = await managementWebAdmins.getAdmin(baseUrl, id, undefined, cookieHeader);
     if (!res.ok || res.data === undefined) return null;
-    const data = res.data as { admin?: ManagementUser };
-    if (data.admin === undefined) return null;
-    return { admin: data.admin };
+    return { admin: res.data.admin };
   } catch {
     return null;
   }
@@ -78,11 +73,18 @@ export default async function ViewAdminPage({ params }: ViewAdminPageProps) {
     delete: tForm('crudDelete'),
   };
 
+  function isCrudBit(value: string): value is CrudBit {
+    return value === 'create' || value === 'read' || value === 'update' || value === 'delete';
+  }
+
   function formatCrudFlags(mask: number): string {
     const flags = bitmaskToFlags(mask);
-    const set = (Object.entries(flags) as [CrudBit, boolean][])
-      .filter(([, v]) => v)
-      .map(([k]) => crudLabels[k]);
+    const set: string[] = [];
+    for (const [key, enabled] of Object.entries(flags)) {
+      if (enabled && isCrudBit(key)) {
+        set.push(crudLabels[key]);
+      }
+    }
     return set.length > 0 ? set.join(', ') : '—';
   }
 

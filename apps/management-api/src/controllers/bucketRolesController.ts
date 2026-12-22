@@ -6,9 +6,23 @@ import { BucketRoleService } from '@metaboost/orm';
 
 import { normalizeBucketMessageCrud } from '../lib/bucket-admin-permissions.js';
 import { getBucketResolved } from '../lib/bucket-context.js';
-import type { CreateBucketRoleBody, UpdateBucketRoleBody } from '../schemas/buckets.js';
+import {
+  readOptionalNumber,
+  readOptionalString,
+  readParam,
+  readRequestBody,
+  readRequiredString,
+} from '../lib/requestFields.js';
 
-function predefinedToJson(role: (typeof PREDEFINED_BUCKET_ROLES)[number]) {
+function predefinedToJson(role: (typeof PREDEFINED_BUCKET_ROLES)[number]): {
+  id: string;
+  nameKey: string;
+  bucketCrud: number;
+  bucketMessagesCrud: number;
+  bucketAdminsCrud: number;
+  isPredefined: true;
+  createdAt: string | null;
+} {
   return {
     id: role.id,
     nameKey: role.nameKey,
@@ -16,7 +30,7 @@ function predefinedToJson(role: (typeof PREDEFINED_BUCKET_ROLES)[number]) {
     bucketMessagesCrud: role.bucketMessagesCrud,
     bucketAdminsCrud: role.bucketAdminsCrud,
     isPredefined: true as const,
-    createdAt: null as string | null,
+    createdAt: null,
   };
 }
 
@@ -51,23 +65,23 @@ export async function createBucketRole(req: Request, res: Response): Promise<voi
   });
   if (resolved === null) return;
   const { effectiveBucket } = resolved;
-  const body = req.body as CreateBucketRoleBody;
+  const raw = readRequestBody(req);
   const { bucketCrud, bucketMessagesCrud } = normalizeBucketMessageCrud(
-    body.bucketCrud,
-    body.bucketMessagesCrud
+    readOptionalNumber(raw, 'bucketCrud') ?? 0,
+    readOptionalNumber(raw, 'bucketMessagesCrud') ?? 0
   );
   const role = await BucketRoleService.create({
     bucketId: effectiveBucket.id,
-    name: body.name,
+    name: readRequiredString(raw, 'name'),
     bucketCrud,
     bucketMessagesCrud,
-    bucketAdminsCrud: body.bucketAdminsCrud,
+    bucketAdminsCrud: readOptionalNumber(raw, 'bucketAdminsCrud') ?? 0,
   });
   res.status(201).json({ role: customRoleToJson(role) });
 }
 
 export async function updateBucketRole(req: Request, res: Response): Promise<void> {
-  const roleId = req.params.roleId as string;
+  const roleId = readParam(req, 'roleId');
   const resolved = await getBucketResolved(req, res, {
     requireRoot: true,
     requireRootMessage: 'Roles are managed on the root bucket only.',
@@ -79,23 +93,27 @@ export async function updateBucketRole(req: Request, res: Response): Promise<voi
     res.status(404).json({ message: 'Role not found' });
     return;
   }
-  const body = req.body as UpdateBucketRoleBody;
+  const raw = readRequestBody(req);
+  const bodyName = readOptionalString(raw, 'name');
+  const bodyBucketCrud = readOptionalNumber(raw, 'bucketCrud');
+  const bodyBucketMessagesCrud = readOptionalNumber(raw, 'bucketMessagesCrud');
+  const bodyBucketAdminsCrud = readOptionalNumber(raw, 'bucketAdminsCrud');
   const update: {
     name?: string;
     bucketCrud?: number;
     bucketMessagesCrud?: number;
     bucketAdminsCrud?: number;
   } = {};
-  if (body.name !== undefined) update.name = body.name;
-  if (body.bucketCrud !== undefined || body.bucketMessagesCrud !== undefined) {
+  if (bodyName !== undefined) update.name = bodyName;
+  if (bodyBucketCrud !== undefined || bodyBucketMessagesCrud !== undefined) {
     const { bucketCrud, bucketMessagesCrud } = normalizeBucketMessageCrud(
-      body.bucketCrud ?? role.bucketCrud,
-      body.bucketMessagesCrud ?? role.bucketMessagesCrud
+      bodyBucketCrud ?? role.bucketCrud,
+      bodyBucketMessagesCrud ?? role.bucketMessagesCrud
     );
     update.bucketCrud = bucketCrud;
     update.bucketMessagesCrud = bucketMessagesCrud;
   }
-  if (body.bucketAdminsCrud !== undefined) update.bucketAdminsCrud = body.bucketAdminsCrud;
+  if (bodyBucketAdminsCrud !== undefined) update.bucketAdminsCrud = bodyBucketAdminsCrud;
   if (Object.keys(update).length > 0) {
     await BucketRoleService.update(roleId, update);
   }
@@ -108,7 +126,7 @@ export async function updateBucketRole(req: Request, res: Response): Promise<voi
 }
 
 export async function deleteBucketRole(req: Request, res: Response): Promise<void> {
-  const roleId = req.params.roleId as string;
+  const roleId = readParam(req, 'roleId');
   const resolved = await getBucketResolved(req, res, {
     requireRoot: true,
     requireRootMessage: 'Roles are managed on the root bucket only.',

@@ -12,6 +12,10 @@ export const E2E_MANAGEMENT_ADMIN_NO_BUCKET_ADMINS_USERNAME = 'e2e-admin-no-buck
 export const nextFixtureName = (prefix: string): string =>
   `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
+function isObjectRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+
 /** Returns a Cookie header string from the page context for use in same-origin API requests. */
 export async function getCookieHeaderFromPage(page: Page): Promise<string> {
   const cookies = await page.context().cookies();
@@ -97,11 +101,12 @@ export async function createChildBucketFixture(
       `Failed to create child bucket fixture at ${endpoint}: ${response.status()} ${response.statusText()}${responseText !== '' ? ` | ${responseText.slice(0, 300)}` : ''}`
     );
   }
-  const data = (await response.json()) as {
-    bucket?: { id: string; idText?: string; name?: string };
-  };
+  const data: unknown = await response.json();
+  if (!isObjectRecord(data) || !('bucket' in data) || !isObjectRecord(data.bucket)) {
+    throw new Error('Child bucket fixture response missing bucket id');
+  }
   const bucket = data.bucket;
-  if (bucket === undefined || typeof bucket.id !== 'string') {
+  if (typeof bucket.id !== 'string') {
     throw new Error('Child bucket fixture response missing bucket id');
   }
   return {
@@ -126,9 +131,12 @@ export async function createBucketRoleFixture(
       `Failed to create bucket role fixture at ${endpoint}: ${response.status()} ${response.statusText()}${responseText !== '' ? ` | ${responseText.slice(0, 300)}` : ''}`
     );
   }
-  const data = (await response.json()) as { role?: { id: string; name?: string } };
+  const data: unknown = await response.json();
+  if (!isObjectRecord(data) || !('role' in data) || !isObjectRecord(data.role)) {
+    throw new Error('Bucket role fixture response missing role id');
+  }
   const role = data.role;
-  if (role === undefined || typeof role.id !== 'string') {
+  if (typeof role.id !== 'string') {
     throw new Error('Bucket role fixture response missing role id');
   }
   return { id: role.id, name: typeof role.name === 'string' ? role.name : name };
@@ -153,9 +161,12 @@ export async function createBucketMessageFixture(
       `Failed to create bucket message fixture at ${endpoint}: ${response.status()} ${response.statusText()}${responseText !== '' ? ` | ${responseText.slice(0, 300)}` : ''}`
     );
   }
-  const data = (await response.json()) as { message?: { id: string } };
+  const data: unknown = await response.json();
+  if (!isObjectRecord(data) || !('message' in data) || !isObjectRecord(data.message)) {
+    throw new Error('Bucket message fixture response missing message id');
+  }
   const message = data.message;
-  if (message === undefined || typeof message.id !== 'string') {
+  if (typeof message.id !== 'string') {
     throw new Error('Bucket message fixture response missing message id');
   }
   return { id: message.id };
@@ -184,9 +195,12 @@ export async function createAdminRoleFixture(
       `Failed to create admin role fixture at ${endpoint}: ${response.status()} ${response.statusText()}${responseText !== '' ? ` | ${responseText.slice(0, 300)}` : ''}`
     );
   }
-  const data = (await response.json()) as { role?: { id: string; name?: string } };
+  const data: unknown = await response.json();
+  if (!isObjectRecord(data) || !('role' in data) || !isObjectRecord(data.role)) {
+    throw new Error('Admin role fixture response missing role id');
+  }
   const role = data.role;
-  if (role === undefined || typeof role.id !== 'string') {
+  if (typeof role.id !== 'string') {
     throw new Error('Admin role fixture response missing role id');
   }
   return { id: role.id, name: typeof role.name === 'string' ? role.name : name };

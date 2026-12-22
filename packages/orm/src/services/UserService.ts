@@ -11,8 +11,10 @@ import { UserBio } from '../entities/UserBio.js';
 import { UserCredentials } from '../entities/UserCredentials.js';
 import { UserMembership } from '../entities/UserMembership.js';
 import { resolveDefaultMembershipExpiresAt } from '../lib/defaultMembershipExpiresAt.js';
+import { isPgUniqueViolation } from '../lib/pgError.js';
 import type { UserWithRelations } from '../types/UserWithRelations.js';
 import { RefreshTokenService } from './RefreshTokenService.js';
+
 const USER_RELATIONS = {
   credentials: true,
   bio: true,
@@ -40,35 +42,49 @@ function authGenerationFromUpdate(result: unknown): number {
   return numeric;
 }
 
+function isUserWithRelations(user: User): user is UserWithRelations {
+  const credentials: unknown = Reflect.get(user, 'credentials');
+  return typeof credentials === 'object' && credentials !== null;
+}
+
+function userWithRelationsOrNull(user: User | null): UserWithRelations | null {
+  if (user === null) {
+    return null;
+  }
+  return isUserWithRelations(user) ? user : null;
+}
+
 export class UserService {
   static async findById(id: string): Promise<UserWithRelations | null> {
     const repo = appDataSourceRead.getRepository(User);
-    return repo.findOne({
+    const user = await repo.findOne({
       where: { id },
       relations: USER_RELATIONS,
-    }) as Promise<UserWithRelations | null>;
+    });
+    return userWithRelationsOrNull(user);
   }
 
   static async findByIdText(idText: string): Promise<UserWithRelations | null> {
     const repo = appDataSourceRead.getRepository(User);
-    return repo.findOne({
+    const user = await repo.findOne({
       where: { idText },
       relations: USER_RELATIONS,
-    }) as Promise<UserWithRelations | null>;
+    });
+    return userWithRelationsOrNull(user);
   }
 
   static async findByEmail(email: string): Promise<UserWithRelations | null> {
     const credRepo = appDataSourceRead.getRepository(UserCredentials);
     const cred = await credRepo.findOne({ where: { email } });
     if (cred === null) return null;
-    return this.findById(cred.userId) as Promise<UserWithRelations | null>;
+    return this.findById(cred.userId);
   }
 
   static async findByUsername(username: string): Promise<UserWithRelations | null> {
     const credRepo = appDataSourceRead.getRepository(UserCredentials);
     const cred = await credRepo.findOne({ where: { username } });
     if (cred === null) return null;
-    return this.findById(cred.userId) as Promise<UserWithRelations | null>;
+    return this.findById(cred.userId);
   }
 
   /**
@@ -157,16 +173,12 @@ export class UserService {
           where: { id: savedUser.id },
           relations: USER_RELATIONS,
         });
-        if (withRelations !== null) return withRelations as UserWithRelations;
+        const loaded = userWithRelationsOrNull(withRelations);
+        if (loaded !== null) return loaded;
         throw new Error('User created but failed to load with relations');
       } catch (e) {
         await qr.rollbackTransaction();
-        const isUniqueViolation =
-          e !== null &&
-          typeof e === 'object' &&
-          'code' in e &&
-          (e as { code: string }).code === '23505';
-        if (!isUniqueViolation || attempt === maxRetries - 1) {
+        if (!isPgUniqueViolation(e) || attempt === maxRetries - 1) {
           throw e;
         }
       } finally {

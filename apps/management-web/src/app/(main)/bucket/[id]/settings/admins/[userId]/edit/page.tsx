@@ -4,7 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import { CRUD_BITS } from '@metaboost/helpers';
 import { formatUserLabel } from '@metaboost/helpers';
 import type { ManagementBucket } from '@metaboost/helpers-requests';
-import { request } from '@metaboost/helpers-requests';
+import { managementWebBucketAdmins, managementWebBuckets } from '@metaboost/helpers-requests';
 import { PageHeader, Text } from '@metaboost/ui';
 
 import { getServerManagementApiBaseUrl } from '../../../../../../../../config/env';
@@ -35,13 +35,9 @@ type AdminRow = {
 async function fetchBucket(id: string): Promise<ManagementBucket | null> {
   const cookieHeader = await getCookieHeader();
   const baseUrl = getServerManagementApiBaseUrl();
-  const res = await request(baseUrl, `/buckets/${id}`, {
-    headers: { Cookie: cookieHeader },
-    cache: 'no-store',
-  });
+  const res = await managementWebBuckets.getBucket(baseUrl, id, undefined, cookieHeader);
   if (!res.ok || res.data === undefined) return null;
-  const data = res.data as { bucket?: ManagementBucket };
-  return data.bucket ?? null;
+  return res.data.bucket;
 }
 
 async function fetchAdmin(
@@ -50,23 +46,15 @@ async function fetchAdmin(
 ): Promise<{ admin: AdminRow } | null> {
   const cookieHeader = await getCookieHeader();
   const baseUrl = getServerManagementApiBaseUrl();
-  const res = await request(baseUrl, `/buckets/${bucketId}/admins/${userIdParam}`, {
-    headers: { Cookie: cookieHeader },
-    cache: 'no-store',
-  });
+  const res = await managementWebBucketAdmins.getBucketAdmin(
+    baseUrl,
+    bucketId,
+    userIdParam,
+    undefined,
+    cookieHeader
+  );
   if (!res.ok || res.data === undefined) return null;
-  const data = res.data as { admin?: AdminRow };
-  const bucketAdmin = data.admin;
-  if (
-    bucketAdmin === undefined ||
-    typeof bucketAdmin.bucketCrud !== 'number' ||
-    typeof bucketAdmin.bucketMessagesCrud !== 'number'
-  ) {
-    return null;
-  }
-  const bucketAdminsCrud =
-    typeof bucketAdmin.bucketAdminsCrud === 'number' ? bucketAdmin.bucketAdminsCrud : 2;
-  return { admin: { ...bucketAdmin, bucketAdminsCrud } };
+  return { admin: res.data.admin };
 }
 
 export default async function EditBucketAdminPage({

@@ -8,7 +8,7 @@ const serialize = (config: ManagementWebRuntimeConfig): string =>
 const buildScript = (config: ManagementWebRuntimeConfig): string =>
   `globalThis.__METABOOST_MANAGEMENT_RUNTIME_CONFIG__ = ${serialize(config)};`;
 
-export default function RuntimeConfigScript({
+export function RuntimeConfigScript({
   runtimeConfig,
 }: {
   runtimeConfig: ManagementWebRuntimeConfig;

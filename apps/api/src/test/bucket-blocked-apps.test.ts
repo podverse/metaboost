@@ -16,6 +16,7 @@ import { setAppRegistryServiceForTests } from '../lib/appRegistry/singleton.js';
 import { hashPassword } from '../lib/auth/hash.js';
 import { signAppAssertionForTests } from './helpers/appAssertionSign.js';
 import { createApiLoginAgent } from './helpers/login-agent.js';
+import { readBodyRecordArray, readNestedBodyString } from './helpers/responseBody.js';
 import { createApiTestApp, destroyApiTestDataSources } from './helpers/setup.js';
 
 const API = config.apiVersionPath;
@@ -345,7 +346,7 @@ describe('bucket blocked apps', () => {
         .post(`${API}/buckets/${rootBucketId}/blocked-apps`)
         .send({ appId: APP_ID, appNameSnapshot: 'Blocked Apps Test' })
         .expect(201);
-      const blockedAppId = (addRes.body.blockedApp as { id: string }).id;
+      const blockedAppId = readNestedBodyString(addRes.body, 'blockedApp', 'id');
 
       const body = {
         currency: 'BTC',
@@ -386,7 +387,7 @@ describe('bucket blocked apps', () => {
         .post(`${API}/buckets/${rootBucketId}/blocked-apps`)
         .send({ appId: APP_ID, appNameSnapshot: 'Blocked Apps Test' })
         .expect(201);
-      const blockedAppId = (addRes.body.blockedApp as { id: string }).id;
+      const blockedAppId = readNestedBodyString(addRes.body, 'blockedApp', 'id');
 
       const body = {
         currency: 'BTC',
@@ -427,7 +428,7 @@ describe('bucket blocked apps', () => {
         .post(`${API}/buckets/${rootBucketId}/blocked-apps`)
         .send({ appId: APP_ID, appNameSnapshot: 'Blocked Apps Test' })
         .expect(201);
-      const blockedAppId = (addRes.body.blockedApp as { id: string }).id;
+      const blockedAppId = readNestedBodyString(addRes.body, 'blockedApp', 'id');
 
       const res = await request(app)
         .get(`${API}/standard/mb-v1/boost/${childBucketIdText}`)
@@ -455,7 +456,7 @@ describe('bucket blocked apps', () => {
         .post(`${API}/buckets/${rssRootId}/blocked-apps`)
         .send({ appId: APP_ID, appNameSnapshot: 'Blocked Apps Test' })
         .expect(201);
-      const blockedAppId = (addRes.body.blockedApp as { id: string }).id;
+      const blockedAppId = readNestedBodyString(addRes.body, 'blockedApp', 'id');
 
       const body = {
         currency: 'BTC',
@@ -498,7 +499,7 @@ describe('bucket blocked apps', () => {
         .post(`${API}/buckets/${rootBucketId}/blocked-apps`)
         .send({ appId: APP_ID, appNameSnapshot: 'Blocked Apps Test' })
         .expect(201);
-      const blockedAppId = (addRes.body.blockedApp as { id: string }).id;
+      const blockedAppId = readNestedBodyString(addRes.body, 'blockedApp', 'id');
 
       const blockedPathname = `${API}/standard/mb-v1/boost/${rootBucketIdText}`;
       const blockedBody = {
@@ -719,7 +720,11 @@ describe('bucket blocked apps', () => {
     expect(blockedRes.body.code).toBe('app_bucket_blocked');
 
     const blockedList = await agent.get(`${API}/buckets/${rootBucketId}/blocked-apps`).expect(200);
-    const rowId = (blockedList.body.blockedApps[0] as { id: string }).id;
+    const rowId = readBodyRecordArray(blockedList.body, 'blockedApps')[0]?.id;
+    expect(typeof rowId).toBe('string');
+    if (typeof rowId !== 'string') {
+      throw new Error('expected blocked app id');
+    }
     await agent.delete(`${API}/buckets/${rootBucketId}/blocked-apps/${rowId}`).expect(204);
 
     await GlobalBlockedAppService.addOrUpdate(APP_ID, 'global ban');

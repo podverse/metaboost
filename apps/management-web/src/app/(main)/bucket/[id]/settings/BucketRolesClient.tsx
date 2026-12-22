@@ -16,12 +16,16 @@ import { bucketSettingsRoleEditRoute, bucketSettingsRoleNewRoute } from '../../.
 
 import styles from './BucketRolesClient.module.scss';
 
+function isCustomBucketRole(role: BucketRoleItem): role is CustomBucketRoleItem {
+  return !role.isPredefined;
+}
+
 function getRoleDisplayName(role: BucketRoleItem, tRoles: (key: string) => string): string {
-  if (role.isPredefined && 'nameKey' in role) {
+  if (role.isPredefined) {
     const key = role.nameKey.split('.').pop();
     return key !== undefined ? tRoles(key) : role.nameKey;
   }
-  return (role as CustomBucketRoleItem).name;
+  return role.name;
 }
 
 function formatCrud(mask: number, t: (key: string) => string): string {
@@ -79,7 +83,7 @@ export function BucketRolesClient({ bucketId }: { bucketId: string }) {
   }
 
   const predefined = roles.filter((r) => r.isPredefined);
-  const custom = roles.filter((r) => !r.isPredefined);
+  const custom = roles.filter(isCustomBucketRole);
   const bucketsLabel = 'Buckets';
   const messagesLabel = 'Messages';
   const adminsLabel = 'Admins';
@@ -131,7 +135,7 @@ export function BucketRolesClient({ bucketId }: { bucketId: string }) {
               </Text>
             ) : null}
             <ul className={styles.roleList}>
-              {(custom as CustomBucketRoleItem[]).map((role) => (
+              {custom.map((role) => (
                 <li key={role.id} className={styles.roleItem}>
                   <span className={styles.roleName}>{role.name}</span>
                   <div>

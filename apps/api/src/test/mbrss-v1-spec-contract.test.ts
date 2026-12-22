@@ -16,7 +16,9 @@ import { config } from '../config/index.js';
 import { AppRegistryService } from '../lib/appRegistry/AppRegistryService.js';
 import { setAppRegistryServiceForTests } from '../lib/appRegistry/singleton.js';
 import { hashPassword } from '../lib/auth/hash.js';
+import { isRecord } from '../lib/requestFields.js';
 import { signAppAssertionForTests } from './helpers/appAssertionSign.js';
+import { readBodyRecordArray, readBodyString, readMessageBodies } from './helpers/responseBody.js';
 import { createApiTestApp, destroyApiTestDataSources } from './helpers/setup.js';
 
 const API = config.apiVersionPath;
@@ -380,8 +382,9 @@ describe('mbrss-v1 spec contract routes', () => {
     const listRes = await request(app)
       .get(`${API}/standard/mbrss-v1/messages/public/${publicBucketIdText}`)
       .expect(200);
-    const target = (listRes.body.messages as Array<Record<string, unknown>>).find(
-      (message) => message.id === created.body.message_guid
+    const createdMessageGuid = readBodyString(created.body, 'message_guid');
+    const target = readBodyRecordArray(listRes.body, 'messages').find(
+      (message) => message.id === createdMessageGuid
     );
     expect(target).toBeDefined();
     expect(target?.body).toBe('Immediate public message');
@@ -417,28 +420,24 @@ describe('mbrss-v1 spec contract routes', () => {
     const listRes = await request(app)
       .get(`${API}/standard/mbrss-v1/messages/public/${publicBucketIdText}/channel/${channelGuid}`)
       .expect(200);
-    const target = (listRes.body.messages as Array<Record<string, unknown>>).find(
-      (message) => message.id === created.body.message_guid
+    const createdMessageGuid = readBodyString(created.body, 'message_guid');
+    const target = readBodyRecordArray(listRes.body, 'messages').find(
+      (message) => message.id === createdMessageGuid
     );
     expect(target).toBeDefined();
     expect(target?.senderGuid).toBeUndefined();
-    expect((target?.breadcrumbContext as { level?: string } | undefined)?.level).toBe('item');
-    expect((target?.breadcrumbContext as { isSubBucket?: boolean } | undefined)?.isSubBucket).toBe(
-      true
-    );
-    expect((target?.breadcrumbContext as { itemGuid?: string } | undefined)?.itemGuid).toBe(
-      itemGuid
-    );
-    expect((target?.breadcrumbContext as { podcastGuid?: string } | undefined)?.podcastGuid).toBe(
-      channelGuid
-    );
+    const breadcrumb = target?.breadcrumbContext;
+    expect(isRecord(breadcrumb) ? breadcrumb.level : undefined).toBe('item');
+    expect(isRecord(breadcrumb) ? breadcrumb.isSubBucket : undefined).toBe(true);
+    expect(isRecord(breadcrumb) ? breadcrumb.itemGuid : undefined).toBe(itemGuid);
+    expect(isRecord(breadcrumb) ? breadcrumb.podcastGuid : undefined).toBe(channelGuid);
   });
 
   it('GET /standard/mbrss-v1/messages/public/:bucketIdText/item/:itemGuid returns item rows with null breadcrumbContext', async () => {
     const itemRes = await request(app)
       .get(`${API}/standard/mbrss-v1/messages/public/${publicBucketIdText}/item/${itemGuid}`)
       .expect(200);
-    const rows = itemRes.body.messages as Array<Record<string, unknown>>;
+    const rows = readBodyRecordArray(itemRes.body, 'messages');
     expect(rows.length).toBeGreaterThan(0);
     for (const row of rows) {
       expect(row.senderGuid).toBeUndefined();
@@ -466,7 +465,7 @@ describe('mbrss-v1 spec contract routes', () => {
       .send(priv.raw)
       .expect(201);
 
-    const messageId = created.body.message_guid as string;
+    const messageId = readBodyString(created.body, 'message_guid');
     const stored = await BucketMessageService.findById(messageId, { actions: ['boost'] });
     expect(stored).not.toBeNull();
     const owningBucket = await BucketService.findById(stored!.bucketId);
@@ -517,7 +516,7 @@ describe('mbrss-v1 spec contract routes', () => {
     const res = await request(app)
       .get(`${API}/standard/mbrss-v1/messages/public/${publicBucketIdText}`)
       .expect(200);
-    const hasStream = (res.body.messages as Array<{ action?: string }>).some(
+    const hasStream = readBodyRecordArray(res.body, 'messages').some(
       (message) => message.action === 'stream'
     );
     expect(hasStream).toBe(false);
@@ -599,9 +598,7 @@ describe('mbrss-v1 spec contract routes', () => {
     const rootList = await request(app)
       .get(`${API}/standard/mbrss-v1/messages/public/${channelBucket.idText}`)
       .expect(200);
-    const rootBodies = (rootList.body.messages as Array<{ body: string | null }>).map(
-      (message) => message.body
-    );
+    const rootBodies = readMessageBodies(rootList.body);
     expect(rootBodies).toContain(channelHighBody);
     expect(rootBodies).toContain(itemBody);
     expect(rootBodies).not.toContain(channelLowBody);
@@ -611,9 +608,7 @@ describe('mbrss-v1 spec contract routes', () => {
         `${API}/standard/mbrss-v1/messages/public/${channelBucket.idText}/channel/${thresholdChannelGuid}?minimumAmountMinor=260`
       )
       .expect(200);
-    const channelBodies = (channelTightened.body.messages as Array<{ body: string | null }>).map(
-      (message) => message.body
-    );
+    const channelBodies = readMessageBodies(channelTightened.body);
     expect(channelBodies).toContain(channelHighBody);
     expect(channelBodies).not.toContain(itemBody);
     expect(channelBodies).not.toContain(channelLowBody);
@@ -623,9 +618,7 @@ describe('mbrss-v1 spec contract routes', () => {
         `${API}/standard/mbrss-v1/messages/public/${channelBucket.idText}/item/${thresholdItemGuid}`
       )
       .expect(200);
-    const itemBodies = (itemList.body.messages as Array<{ body: string | null }>).map(
-      (message) => message.body
-    );
+    const itemBodies = readMessageBodies(itemList.body);
     expect(itemBodies).toContain(itemBody);
 
     const itemTightened = await request(app)

@@ -108,8 +108,7 @@ export class BucketService {
   ): Promise<Bucket[]> {
     const repo = appDataSourceRead.getRepository(Bucket);
     const orderBy =
-      options?.sortBy !== undefined &&
-      (BucketService.LIST_PAGINATED_SORT_FIELDS as readonly string[]).includes(options.sortBy)
+      options?.sortBy !== undefined && isListPaginatedSortField(options.sortBy)
         ? options.sortBy
         : 'name';
     const orderDir: SqlSortDirection =
@@ -209,7 +208,7 @@ export class BucketService {
    * The root bucket ID itself is not included.
    */
   static async findDescendantIds(rootBucketId: string): Promise<string[]> {
-    const rows = await appDataSourceRead.query(
+    const rows: unknown = await appDataSourceRead.query(
       `
         WITH RECURSIVE bucket_tree AS (
           SELECT id
@@ -225,9 +224,20 @@ export class BucketService {
       `,
       [rootBucketId]
     );
-    return rows
-      .map((row: { id?: string }) => row.id)
-      .filter((id: string | undefined): id is string => typeof id === 'string');
+    const ids: string[] = [];
+    if (!Array.isArray(rows)) {
+      return ids;
+    }
+    for (const row of rows) {
+      if (typeof row !== 'object' || row === null) {
+        continue;
+      }
+      const id: unknown = Reflect.get(row, 'id');
+      if (typeof id === 'string') {
+        ids.push(id);
+      }
+    }
+    return ids;
   }
 
   /**
@@ -299,11 +309,7 @@ export class BucketService {
     sortOrder?: AscDescSortOrder
   ): Promise<{ buckets: Bucket[]; total: number }> {
     const repo = appDataSourceRead.getRepository(Bucket);
-    const orderBy =
-      sortBy !== undefined &&
-      (BucketService.LIST_PAGINATED_SORT_FIELDS as readonly string[]).includes(sortBy)
-        ? sortBy
-        : 'name';
+    const orderBy = sortBy !== undefined && isListPaginatedSortField(sortBy) ? sortBy : 'name';
     const orderDir: SqlSortDirection =
       sortOrder === 'asc'
         ? 'ASC'
@@ -650,4 +656,10 @@ export class BucketService {
     const repo = appDataSourceReadWrite.getRepository(Bucket);
     await repo.delete(id);
   }
+}
+
+function isListPaginatedSortField(
+  value: string
+): value is (typeof BucketService.LIST_PAGINATED_SORT_FIELDS)[number] {
+  return BucketService.LIST_PAGINATED_SORT_FIELDS.some((item) => item === value);
 }

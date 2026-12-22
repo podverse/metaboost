@@ -2,17 +2,6 @@ import type { Request, Response } from 'express';
 
 import { AUTH_MESSAGE_INVALID_CREDENTIALS, validatePassword } from '@metaboost/helpers';
 import { getPasswordValidationMessages, resolveLocale } from '@metaboost/helpers-i18n';
-import type {
-  AcceptLatestTermsBody,
-  ChangePasswordBody,
-  ForgotPasswordBody,
-  LoginBody,
-  RequestEmailChangeBody,
-  ResetPasswordBody,
-  SetPasswordBody,
-  SignupBody,
-  UpdateProfileBody,
-} from '@metaboost/helpers-requests';
 import type { UserWithRelations } from '@metaboost/orm';
 import {
   RefreshTokenService,
@@ -38,6 +27,12 @@ import {
   sendPasswordResetEmail,
   sendVerificationEmail,
 } from '../lib/mailer/send.js';
+import {
+  readOptionalNullableString,
+  readOptionalString,
+  readRequestBody,
+  readRequiredString,
+} from '../lib/requestFields.js';
 import { evaluateTermsPolicyForUser } from '../lib/terms-policy/index.js';
 import { userToJson } from '../lib/userToJson.js';
 
@@ -130,7 +125,9 @@ async function buildAuthUserJson(user: UserWithRelations, locale: string) {
 
 export async function login(req: Request, res: Response): Promise<void> {
   const locale = resolveLocale(req.get('Accept-Language'));
-  const { email: identifier, password } = req.body as LoginBody;
+  const loginBody = readRequestBody(req);
+  const identifier = readRequiredString(loginBody, 'email');
+  const password = readRequiredString(loginBody, 'password');
 
   const user = await UserService.findByEmailOrUsername(identifier);
   if (user === null) {
@@ -210,7 +207,9 @@ export async function changePassword(req: Request, res: Response): Promise<void>
     return;
   }
 
-  const { currentPassword, newPassword } = req.body as ChangePasswordBody;
+  const changePasswordBody = readRequestBody(req);
+  const currentPassword = readRequiredString(changePasswordBody, 'currentPassword');
+  const newPassword = readRequiredString(changePasswordBody, 'newPassword');
 
   const locale = resolveLocale(req.get('Accept-Language'));
   const passwordCheck = validatePassword(newPassword, getPasswordValidationMessages(locale));
@@ -234,7 +233,13 @@ export async function changePassword(req: Request, res: Response): Promise<void>
 }
 
 export async function signup(req: Request, res: Response): Promise<void> {
-  const body = req.body as SignupBody;
+  const signupBody = readRequestBody(req);
+  const body = {
+    email: readRequiredString(signupBody, 'email'),
+    username: readRequiredString(signupBody, 'username'),
+    password: readRequiredString(signupBody, 'password'),
+    displayName: readOptionalNullableString(signupBody, 'displayName'),
+  };
 
   const locale = resolveLocale(req.get('Accept-Language'));
   const passwordCheck = validatePassword(body.password, getPasswordValidationMessages(locale));
@@ -284,8 +289,8 @@ export async function signup(req: Request, res: Response): Promise<void> {
 }
 
 export async function verifyEmail(req: Request, res: Response): Promise<void> {
-  const token = (req.body as { token?: unknown }).token;
-  if (token === undefined || typeof token !== 'string' || token === '') {
+  const token = readOptionalString(readRequestBody(req), 'token');
+  if (token === undefined || token === '') {
     res.status(400).json({ message: 'Invalid or expired link' });
     return;
   }
@@ -300,7 +305,7 @@ export async function verifyEmail(req: Request, res: Response): Promise<void> {
 }
 
 export async function forgotPassword(req: Request, res: Response): Promise<void> {
-  const { email } = req.body as ForgotPasswordBody;
+  const email = readRequiredString(readRequestBody(req), 'email');
   const locale = resolveLocale(req.get('Accept-Language'));
   const user = await UserService.findByEmail(email);
   if (user !== null) {
@@ -328,7 +333,9 @@ export async function forgotPassword(req: Request, res: Response): Promise<void>
 }
 
 export async function resetPassword(req: Request, res: Response): Promise<void> {
-  const { token, newPassword } = req.body as ResetPasswordBody;
+  const resetBody = readRequestBody(req);
+  const token = readRequiredString(resetBody, 'token');
+  const newPassword = readRequiredString(resetBody, 'newPassword');
   const tokenHash = hashToken(token);
   const consumed = await VerificationTokenService.consumeToken(tokenHash, 'password_reset');
   if (consumed === null) {
@@ -347,7 +354,11 @@ export async function resetPassword(req: Request, res: Response): Promise<void> 
 }
 
 export async function setPassword(req: Request, res: Response): Promise<void> {
-  const { token, newPassword, username, email } = req.body as SetPasswordBody;
+  const setPasswordBody = readRequestBody(req);
+  const token = readRequiredString(setPasswordBody, 'token');
+  const newPassword = readRequiredString(setPasswordBody, 'newPassword');
+  const username = readOptionalString(setPasswordBody, 'username');
+  const email = readOptionalString(setPasswordBody, 'email');
   const tokenHash = hashToken(token);
   const tokenRecord = await VerificationTokenService.findValidToken(tokenHash, 'set_password');
   if (tokenRecord === null) {
@@ -420,7 +431,7 @@ export async function requestEmailChange(req: Request, res: Response): Promise<v
     res.status(401).json({ message: 'Authentication required' });
     return;
   }
-  const { newEmail } = req.body as RequestEmailChangeBody;
+  const newEmail = readRequiredString(readRequestBody(req), 'newEmail');
   if (newEmail === user.credentials.email) {
     res.status(400).json({ message: 'New email must differ from current' });
     return;
@@ -450,8 +461,8 @@ export async function requestEmailChange(req: Request, res: Response): Promise<v
 }
 
 export async function confirmEmailChange(req: Request, res: Response): Promise<void> {
-  const token = (req.body as { token?: unknown }).token;
-  if (token === undefined || typeof token !== 'string' || token === '') {
+  const token = readOptionalString(readRequestBody(req), 'token');
+  if (token === undefined || token === '') {
     res.status(400).json({ message: 'Invalid or expired link' });
     return;
   }
@@ -480,7 +491,12 @@ export async function updateProfile(req: Request, res: Response): Promise<void> 
     res.status(401).json({ message: 'Authentication required' });
     return;
   }
-  const body = req.body as UpdateProfileBody;
+  const profileBody = readRequestBody(req);
+  const body = {
+    displayName: readOptionalNullableString(profileBody, 'displayName'),
+    username: readOptionalNullableString(profileBody, 'username'),
+    preferredCurrency: readOptionalNullableString(profileBody, 'preferredCurrency'),
+  };
   if (body.username !== undefined) {
     const normalizedUsername =
       body.username === null || body.username === '' ? null : body.username.trim();
@@ -538,8 +554,8 @@ export async function acceptLatestTerms(req: Request, res: Response): Promise<vo
     return;
   }
 
-  const body = req.body as AcceptLatestTermsBody;
-  if (body.agreeToTerms !== true) {
+  const agreeToTerms = readRequestBody(req).agreeToTerms;
+  if (agreeToTerms !== true) {
     res.status(400).json({ message: 'agreeToTerms must be true' });
     return;
   }

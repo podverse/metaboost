@@ -4,6 +4,12 @@ import { BucketBlockedSenderService, BucketService } from '@metaboost/orm';
 
 import { getBucketContext } from '../lib/bucket-context.js';
 import { canDeleteMessage } from '../lib/bucket-policy.js';
+import {
+  readOptionalNullableString,
+  readParam,
+  readRequestBody,
+  readRequiredString,
+} from '../lib/requestFields.js';
 
 function toJson(row: {
   id: string;
@@ -47,19 +53,24 @@ export async function addBlockedSender(req: Request, res: Response): Promise<voi
   if (ctx === null) {
     return;
   }
-  const body = req.body as { senderGuid: string; labelSnapshot?: string | null };
+  const raw = readRequestBody(req);
   const rootId = await BucketService.resolveRootBucketId(ctx.resolved.bucket.id);
   if (rootId === null) {
     res.status(404).json({ message: 'Bucket not found' });
     return;
   }
+  const labelSnapshot = readOptionalNullableString(raw, 'labelSnapshot');
   const label =
-    body.labelSnapshot === undefined
+    labelSnapshot === undefined
       ? null
-      : body.labelSnapshot === null || body.labelSnapshot === ''
+      : labelSnapshot === null || labelSnapshot === ''
         ? null
-        : body.labelSnapshot;
-  const row = await BucketBlockedSenderService.add(rootId, body.senderGuid, label);
+        : labelSnapshot;
+  const row = await BucketBlockedSenderService.add(
+    rootId,
+    readRequiredString(raw, 'senderGuid'),
+    label
+  );
   res.status(201).json({ blockedSender: toJson(row) });
 }
 
@@ -68,7 +79,7 @@ export async function removeBlockedSender(req: Request, res: Response): Promise<
   if (ctx === null) {
     return;
   }
-  const blockedSenderId = req.params.blockedSenderId as string;
+  const blockedSenderId = readParam(req, 'blockedSenderId');
   if (typeof blockedSenderId !== 'string' || blockedSenderId === '') {
     res.status(400).json({ message: 'Invalid id' });
     return;

@@ -3,6 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { config } from '../config/index.js';
 import { createManagementLoginAgent } from './helpers/login-agent.js';
+import { readBodyRecordArray, readNestedBodyString } from './helpers/responseBody.js';
 import { retryTransientNetwork } from './helpers/retry-transient-network.js';
 import {
   createManagementApiTestAppWithSuperAdmin,
@@ -37,7 +38,7 @@ describe('management-api bucket-scoped blocked apps', () => {
         displayName: 'Bucket Blocked Apps Owner',
       })
       .expect(201);
-    ownerUserId = userRes.body.user.id as string;
+    ownerUserId = readNestedBodyString(userRes.body, 'user', 'id');
 
     const createRes = await superAdminAgent
       .post(`${API}/buckets`)
@@ -47,7 +48,7 @@ describe('management-api bucket-scoped blocked apps', () => {
         isPublic: true,
       })
       .expect(201);
-    rootBucketId = createRes.body.bucket.id as string;
+    rootBucketId = readNestedBodyString(createRes.body, 'bucket', 'id');
   });
 
   afterAll(async () => {
@@ -69,13 +70,13 @@ describe('management-api bucket-scoped blocked apps', () => {
       .post(`${API}/buckets/${rootBucketId}/blocked-apps`)
       .send({ appId, appNameSnapshot: 'E2E Block' })
       .expect(201);
-    const rowId = postRes.body.blockedApp.id as string;
+    const rowId = readNestedBodyString(postRes.body, 'blockedApp', 'id');
     expect(postRes.body.blockedApp.appId).toBe(appId);
 
     const listRes = await superAdminAgent
       .get(`${API}/buckets/${rootBucketId}/blocked-apps`)
       .expect(200);
-    const rows = listRes.body.blockedApps as { id: string; appId: string }[];
+    const rows = readBodyRecordArray(listRes.body, 'blockedApps');
     expect(rows.some((r) => r.id === rowId && r.appId === appId)).toBe(true);
 
     await superAdminAgent

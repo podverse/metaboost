@@ -72,7 +72,12 @@ export {
   BUCKET_ADMIN_INVITATION_EXPIRY_DAYS,
   BUCKET_ADMIN_INVITATION_TOKEN_BYTES,
 } from './invitation/constants.js';
-export { ALL_AVAILABLE_LOCALES, DEFAULT_LOCALE, type Locale } from './locale/constants.js';
+export {
+  ALL_AVAILABLE_LOCALES,
+  DEFAULT_LOCALE,
+  isLocale,
+  type Locale,
+} from './locale/constants.js';
 export { matchSupportedLocale } from './locale/matchSupportedLocale.js';
 export {
   DEFAULT_BUCKET_PREFERRED_CURRENCY,
@@ -140,6 +145,8 @@ export {
 } from './startup/validation.js';
 export type { ValidationResult, ValidationSummary } from './startup/validation.js';
 export { TEST_JWT_SECRET_API, TEST_JWT_SECRET_MANAGEMENT_API } from './startup/test-jwt-secrets.js';
+export { fetchWithTimeout } from './http/fetchWithTimeout.js';
+export type { FetchWithTimeoutOptions } from './http/fetchWithTimeout.js';
 export { formatUserLabel } from './userLabel.js';
 export type { UserLabelInput } from './userLabel.js';
 export {

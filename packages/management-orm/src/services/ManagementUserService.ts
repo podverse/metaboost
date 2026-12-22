@@ -119,11 +119,7 @@ export class ManagementUserService {
     const repo = managementDataSource.getRepository(ManagementUser);
     const searchTrim = search?.trim();
     const hasSearch = searchTrim !== undefined && searchTrim !== '';
-    const orderBy =
-      sortBy !== undefined &&
-      (ManagementUserService.LIST_ADMINS_SORT_FIELDS as readonly string[]).includes(sortBy)
-        ? sortBy
-        : 'username';
+    const orderBy = sortBy !== undefined && isListAdminsSortField(sortBy) ? sortBy : 'username';
     const orderDir: SqlSortDirection =
       sortOrder === 'asc'
         ? 'ASC'
@@ -344,4 +340,10 @@ export class ManagementUserService {
     const repo = managementDataSource.getRepository(ManagementUserCredentials);
     await repo.update({ managementUserId }, { username: username.trim() });
   }
+}
+
+function isListAdminsSortField(
+  value: string
+): value is (typeof ManagementUserService.LIST_ADMINS_SORT_FIELDS)[number] {
+  return ManagementUserService.LIST_ADMINS_SORT_FIELDS.some((item) => item === value);
 }

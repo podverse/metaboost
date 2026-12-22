@@ -10,6 +10,13 @@ import {
 
 import { appDataSourceReadWrite } from '../data-source.js';
 import { UserMembership } from '../entities/UserMembership.js';
+import {
+  queryResultRows,
+  readQueryDate,
+  readQueryNumber,
+  readQueryString,
+  readQueryStringOrNull,
+} from '../lib/queryRows.js';
 import { BillingDomainEventLogService } from './billingDomainEventLog.js';
 import { MembershipPeriodExtensionService } from './membershipPeriodExtension.js';
 
@@ -20,6 +27,53 @@ function parseCadence(raw: string | null): BillingCadence | null {
     return raw;
   }
   return null;
+}
+
+type DueRenewalRow = {
+  userId: string;
+  membershipExpiresAt: Date;
+  billingCadence: string;
+  lastRenewalIdempotencyKey: string | null;
+  lastRenewalStatus: string;
+  renewalRetryCount: number;
+};
+
+function parseDueRenewalRow(row: unknown): DueRenewalRow | undefined {
+  const userId = readQueryString(row, 'userId');
+  const membershipExpiresAt = readQueryDate(row, 'membershipExpiresAt');
+  const billingCadence = readQueryString(row, 'billingCadence');
+  const lastRenewalIdempotencyKey = readQueryStringOrNull(row, 'lastRenewalIdempotencyKey');
+  const lastRenewalStatus = readQueryString(row, 'lastRenewalStatus');
+  const renewalRetryCount = readQueryNumber(row, 'renewalRetryCount');
+  if (
+    userId === undefined ||
+    membershipExpiresAt === undefined ||
+    billingCadence === undefined ||
+    lastRenewalIdempotencyKey === undefined ||
+    lastRenewalStatus === undefined ||
+    renewalRetryCount === undefined
+  ) {
+    return undefined;
+  }
+  return {
+    userId,
+    membershipExpiresAt,
+    billingCadence,
+    lastRenewalIdempotencyKey,
+    lastRenewalStatus,
+    renewalRetryCount,
+  };
+}
+
+function parseDueRenewalRows(result: unknown): DueRenewalRow[] {
+  const rows: DueRenewalRow[] = [];
+  for (const row of queryResultRows(result)) {
+    const parsed = parseDueRenewalRow(row);
+    if (parsed !== undefined) {
+      rows.push(parsed);
+    }
+  }
+  return rows;
 }
 
 function renewalIdempotencyKey(userId: string, membershipExpiresAt: Date): string {
@@ -53,8 +107,9 @@ export class BillingRenewalOrchestratorService {
     const lookaheadMs = lookaheadHours * 60 * 60 * 1000;
     const horizon = new Date(now.getTime() + lookaheadMs);
 
-    const rows = (await appDataSourceReadWrite.query(
-      `
+    const rows = parseDueRenewalRows(
+      await appDataSourceReadWrite.query(
+        `
       SELECT
         user_id AS "userId",
         membership_expires_at AS "membershipExpiresAt",
@@ -72,15 +127,9 @@ export class BillingRenewalOrchestratorService {
         AND (renewal_retry_backoff_until IS NULL OR renewal_retry_backoff_until <= $3)
         AND (next_renewal_attempt_at IS NULL OR next_renewal_attempt_at <= $3)
       `,
-      [MembershipTier.Premium, 'on', now, horizon]
-    )) as Array<{
-      userId: string;
-      membershipExpiresAt: Date;
-      billingCadence: string;
-      lastRenewalIdempotencyKey: string | null;
-      lastRenewalStatus: string;
-      renewalRetryCount: number;
-    }>;
+        [MembershipTier.Premium, 'on', now, horizon]
+      )
+    );
 
     const summary: ProcessDueRenewalsSummary = {
       scanned: rows.length,

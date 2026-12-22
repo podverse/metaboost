@@ -14,10 +14,37 @@ import { getDefaultLocaleEnv, getSupportedLocalesEnv } from '../config/env';
 
 const SETTINGS_COOKIE_NAME = 'web-settings';
 
+function isLocale(value: string): value is Locale {
+  return ALL_AVAILABLE_LOCALES.some((locale) => locale === value);
+}
+
+function isObjectRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isAbstractIntlMessages(value: unknown): value is AbstractIntlMessages {
+  return typeof value === 'object' && value !== null;
+}
+
+function compiledMessagesFromModule(mod: unknown): Record<string, unknown> {
+  if (!isObjectRecord(mod)) {
+    return {};
+  }
+  const source: unknown = 'default' in mod ? mod.default : mod;
+  if (!isObjectRecord(source)) {
+    return {};
+  }
+  const data: Record<string, unknown> = {};
+  for (const [key, entry] of Object.entries(source)) {
+    data[key] = entry;
+  }
+  return data;
+}
+
 function getDefaultLocale(): string {
   const v = getDefaultLocaleEnv();
   if (!v) return DEFAULT_LOCALE;
-  return ALL_AVAILABLE_LOCALES.includes(v as Locale) ? v : DEFAULT_LOCALE;
+  return isLocale(v) ? v : DEFAULT_LOCALE;
 }
 
 function getSupportedLocales(): string[] {
@@ -28,7 +55,7 @@ function getSupportedLocales(): string[] {
   const list = v
     .split(',')
     .map((s) => s.trim())
-    .filter((s): s is Locale => s !== '' && ALL_AVAILABLE_LOCALES.includes(s as Locale));
+    .filter((s): s is Locale => s !== '' && isLocale(s));
   return list.length > 0 ? list : [getDefaultLocale()];
 }
 
@@ -72,16 +99,19 @@ async function detectLocale(): Promise<string> {
 async function loadCompiledMessages(locale: string): Promise<Record<string, unknown>> {
   const fallbackLocale = getDefaultLocale();
   try {
-    const mod = await import(`../../i18n/compiled/${locale}.json`);
-    return (mod.default ?? mod) as Record<string, unknown>;
+    const mod: unknown = await import(`../../i18n/compiled/${locale}.json`);
+    return compiledMessagesFromModule(mod);
   } catch {
-    const mod = await import(`../../i18n/compiled/${fallbackLocale}.json`);
-    return (mod.default ?? mod) as Record<string, unknown>;
+    const mod: unknown = await import(`../../i18n/compiled/${fallbackLocale}.json`);
+    return compiledMessagesFromModule(mod);
   }
 }
 
 export default getRequestConfig(async () => {
   const locale = await detectLocale();
-  const messages = (await loadCompiledMessages(locale)) as AbstractIntlMessages;
-  return { locale, messages };
+  const loaded: unknown = await loadCompiledMessages(locale);
+  if (!isAbstractIntlMessages(loaded)) {
+    return { locale, messages: {} };
+  }
+  return { locale, messages: loaded };
 });
