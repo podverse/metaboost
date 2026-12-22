@@ -1,19 +1,19 @@
 {
   "password": {
-    "required": "Password is required",
-    "minLength": "Password must be at least {min} characters",
-    "maxLength": "Password must be no more than {max} characters",
-    "requirements": "Use at least 8 characters and include a mix of letters, numbers, and symbols"
+    "required": "パスワードは必須です",
+    "minLength": "パスワードは {min} 文字以上にしてください",
+    "maxLength": "パスワードは {max} 文字以内にしてください",
+    "requirements": "8 文字以上で、英字、数字、記号を組み合わせてください"
   },
   "email": {
-    "verifySubject": "Verify your email — {brand}",
-    "verifyText": "You are verifying an account with {brand}. Open this link: {link}",
-    "verifyHtml": "<p>You are verifying an account with <strong>{brand}</strong>.</p><p>Please <a href=\"{link}\">verify your email</a>.</p>",
-    "resetSubject": "Reset your password — {brand}",
-    "resetText": "You requested a password reset for {brand}. Open this link: {link}",
-    "resetHtml": "<p>You requested a password reset for <strong>{brand}</strong>.</p><p><a href=\"{link}\">Reset your password</a>.</p>",
-    "confirmEmailChangeSubject": "Confirm your new email — {brand}",
-    "confirmEmailChangeText": "Confirm your new email address for {brand} by opening this link: {link}",
-    "confirmEmailChangeHtml": "<p>Confirm your new email for <strong>{brand}</strong>.</p><p><a href=\"{link}\">Confirm your new email</a>.</p>"
+    "verifySubject": "メールアドレスを確認してください — {brand}",
+    "verifyText": "{brand} のアカウントを確認しています。このリンクを開いてください: {link}",
+    "verifyHtml": "<p><strong>{brand}</strong> のアカウントを確認しています。</p><p><a href=\"{link}\">メールアドレスを確認</a>してください。</p>",
+    "resetSubject": "パスワードを再設定してください — {brand}",
+    "resetText": "{brand} のパスワード再設定がリクエストされました。このリンクを開いてください: {link}",
+    "resetHtml": "<p><strong>{brand}</strong> のパスワード再設定がリクエストされました。</p><p><a href=\"{link}\">パスワードを再設定</a>してください。</p>",
+    "confirmEmailChangeSubject": "新しいメールアドレスを確認してください — {brand}",
+    "confirmEmailChangeText": "{brand} の新しいメールアドレスを確認するには、このリンクを開いてください: {link}",
+    "confirmEmailChangeHtml": "<p><strong>{brand}</strong> の新しいメールアドレスを確認してください。</p><p><a href=\"{link}\">新しいメールアドレスを確認</a>してください。</p>"
   }
 }
