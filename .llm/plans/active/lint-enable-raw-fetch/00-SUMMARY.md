@@ -8,26 +8,11 @@ Uncomment the "Raw fetch()" block in `eslint.config.mjs`.
 
 The block ignores `packages/helpers-requests/src/request.ts`. Keep that ignore.
 
-`eslint.config.mjs` mentions `fetch(` in a comment. That is not a call site.
+`apps/api/src/lib/rss-safe-fetch.ts` is the RSS outbound helper. Ignore that file after confirming it is still the wrapper.
 
-Classify each file before editing it. A wrapper that is the shared helper stays ignored. A caller switches to the shared helper. `apps/api/src/lib/rss-safe-fetch.ts` needs that classification.
+Web and management-web callers of this repo's APIs switch to `@metaboost/helpers-requests`. Server outbound calls to a third party go through one timeout helper, then that helper file is ignored.
 
-Call sites found on Dec 12, 2026:
-
-- `apps/management-api/src/lib/registryApps.ts` (4)
-- `apps/web/src/app/(main)/bucket/[id]/BucketAdminsClient.tsx` (4)
-- `apps/web/src/app/(main)/invite/[token]/InvitePageClient.tsx` (3)
-- `apps/api/src/lib/exchangeRates.ts` (2)
-- `apps/management-api/src/lib/exchangeRates.ts` (2)
-- `apps/management-web/src/proxy.ts` (2)
-- `apps/web/src/app/(main)/bucket/[id]/BucketRolesClient.tsx` (2)
-- `apps/web/src/app/(main)/bucket/[id]/EditBucketAdminFormClient.tsx` (2)
-- `apps/web/src/app/(main)/buckets/BucketForm.tsx` (2)
-- `apps/web/src/proxy.ts` (2)
-- `apps/api/src/controllers/bucketsController.ts`
-- `apps/api/src/lib/rss-safe-fetch.ts`
-- `apps/web/src/app/(main)/bucket/[id]/BucketMessagesPanel.tsx`
-- `apps/web/src/app/(main)/bucket/[id]/messages/BucketMessagesPageClient.tsx`
+A Dec 21, 2026 ESLint dry-run found 14 files. `apps/api/src/controllers/bucketsController.ts` is no longer one of them.
 
 Delete the commented block once the rule is on and lint is clean. Leave every other commented block in place.
 
