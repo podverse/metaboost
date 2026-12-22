@@ -21,6 +21,10 @@ function jsonResponse(status, payload) {
   });
 }
 
+function emptyResponse(status) {
+  return new Response(null, { status });
+}
+
 function projectPayload(overrides = {}) {
   return {
     slug: PROJECT,
@@ -77,11 +81,36 @@ function componentPayload(slug) {
   };
 }
 
+function legacyLinkedPayload(slug) {
+  if (slug === 'helpers-i18n') {
+    return {
+      ...componentPayload('helpers-i18n'),
+      repo: `weblate://${PROJECT}/web`,
+      linked_component: `https://hosted.weblate.org/api/components/${PROJECT}/web/`,
+    };
+  }
+  const catalogPath = slug === 'management-web' ? 'apps/management-web/i18n' : 'apps/web/i18n';
+  return {
+    ...componentPayload('shared'),
+    slug,
+    filemask: `${catalogPath}/overrides/*.json`,
+    template: `${catalogPath}/originals/en-US.json`,
+    repo: slug === 'web' ? 'https://github.com/podverse/metaboost.git' : `weblate://${PROJECT}/web`,
+    linked_component:
+      slug === 'web' ? '' : `https://hosted.weblate.org/api/components/${PROJECT}/web/`,
+  };
+}
+
 function createMockFetch(options) {
   const calls = [];
   const created = new Set();
+  const deleted = new Set();
   const installedAddons = new Set();
+  const patchedRepos = new Map();
   let projectExists = options.projectExists === true;
+  const legacySlugs = new Set(
+    options.legacyComponentsExist === true ? ['web', 'management-web', 'helpers-i18n'] : []
+  );
 
   const fetchImpl = async (input, init) => {
     const url = String(input);
@@ -186,17 +215,43 @@ function createMockFetch(options) {
     const componentMatch = url.match(/\/api\/components\/metaboost\/([^/]+)\/$/);
     if (componentMatch !== null) {
       const slug = componentMatch[1] ?? '';
-      if (
-        method === 'GET' &&
-        options.componentsExist !== true &&
-        !created.has(`component:${slug}`)
-      ) {
+      const present =
+        !deleted.has(slug) &&
+        (created.has(`component:${slug}`) ||
+          options.componentsExist === true ||
+          legacySlugs.has(slug));
+      if (method === 'GET' && !present) {
         return jsonResponse(404, { detail: 'Not found' });
+      }
+      if (method === 'DELETE') {
+        if (!present) {
+          return jsonResponse(404, { detail: 'Not found' });
+        }
+        deleted.add(slug);
+        created.delete(`component:${slug}`);
+        return emptyResponse(204);
       }
       if (method === 'PATCH' || method === 'GET') {
         created.add(`component:${slug}`);
+        if (method === 'PATCH' && typeof body?.repo === 'string') {
+          patchedRepos.set(slug, body.repo);
+        }
+        const payload =
+          legacySlugs.has(slug) && !patchedRepos.has(slug)
+            ? legacyLinkedPayload(slug)
+            : componentPayload(slug);
+        const repo = patchedRepos.get(slug);
         return jsonResponse(200, {
-          ...componentPayload(slug),
+          ...payload,
+          ...(typeof repo === 'string'
+            ? {
+                repo,
+                linked_component:
+                  repo === `weblate://${PROJECT}/shared`
+                    ? `https://hosted.weblate.org/api/components/${PROJECT}/shared/`
+                    : payload.linked_component,
+              }
+            : {}),
           addons: installedAddons.has(slug) ? [{ name: 'weblate.cleanup.blank' }] : [],
         });
       }
@@ -246,6 +301,7 @@ test('dry-run configure prints payloads without a token', async () => {
   assert.equal(plan.components[3]?.create.check_flags, 'icu-message-format');
   assert.equal('branch' in (plan.components[1]?.create ?? {}), false);
   assert.equal('push_on_commit' in (plan.components[1]?.create ?? {}), false);
+  assert.deepEqual(plan.retire, ['management-web', 'web']);
 });
 
 test('dry-run configure refuses the Podverse workspace UUID', async () => {
@@ -314,6 +370,49 @@ test('live configure creates shared first, then linked components', async () => 
   assert.equal('push_on_commit' in (componentCreates[3]?.body ?? {}), false);
   assert.equal(
     componentCreates.some((call) => call.body.vcs === 'github-app'),
+    false
+  );
+  assert.equal(
+    mockFetch.calls.some((call) => call.method === 'DELETE'),
+    false
+  );
+});
+
+test('live configure relinks helpers-i18n, then deletes only legacy MetaBoost components', async () => {
+  const mockFetch = createMockFetch({
+    projectExists: true,
+    componentsExist: false,
+    legacyComponentsExist: true,
+  });
+  await configureWeblate({
+    env: { WEBLATE_API_TOKEN: TOKEN, WEBLATE_WORKSPACE: WORKSPACE },
+    fetchImpl: mockFetch.fetchImpl,
+    log: () => undefined,
+  });
+  const helpersPatch = mockFetch.calls.find(
+    (call) =>
+      call.method === 'PATCH' && call.url.endsWith('/api/components/metaboost/helpers-i18n/')
+  );
+  assert.equal(helpersPatch?.body.repo, 'weblate://metaboost/shared');
+  const deletes = mockFetch.calls.filter((call) => call.method === 'DELETE');
+  assert.deepEqual(
+    deletes.map((call) => call.url),
+    [
+      'https://hosted.weblate.org/api/components/metaboost/management-web/',
+      'https://hosted.weblate.org/api/components/metaboost/web/',
+    ]
+  );
+  assert.equal(
+    mockFetch.calls.some(
+      (call) =>
+        call.method === 'DELETE' &&
+        (call.url.includes('/helpers-i18n/') ||
+          call.url.includes('/glossary/') ||
+          call.url.includes('/shared/') ||
+          call.url.includes('/consumer/') ||
+          call.url.includes('/management/') ||
+          call.url.includes('/podverse/'))
+    ),
     false
   );
 });
