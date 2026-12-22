@@ -3,5 +3,12 @@
   "extends": ["github>podverse/renovate-config", ":semanticCommits"],
   "kubernetes": {
     "managerFilePatterns": ["/^infra/k8s/.+\\.ya?ml$/"]
-  }
+  },
+  "packageRules": [
+    {
+      "description": "Keep the typescript dependency on the TypeScript 6 alias. typescript-eslint still needs that compiler API. TypeScript 7 updates go through @typescript/native.",
+      "matchDepNames": ["typescript"],
+      "enabled": false
+    }
+  ]
 }

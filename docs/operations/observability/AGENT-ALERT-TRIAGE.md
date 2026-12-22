@@ -15,17 +15,17 @@ copied into another app's space.
 The operator copies this table into the site file on the computer that runs the
 bot. The alert topic URL is not in the table. It stays in that agent's environment.
 
-| Field | Value |
-| --- | --- |
-| product | metaboost |
-| env | alpha |
-| issue_repo | podverse/metaboost |
-| namespace | metaboost-alpha |
-| role_path | infra/k8s/alpha/examples/alert-triage-read/ |
-| web_origin | https://alpha.metaboost.cc |
-| api_origin | https://api.alpha.metaboost.cc |
-| management_origin | https://management.alpha.metaboost.cc |
-| management_api_origin | https://management-api.alpha.metaboost.cc |
+| Field                 | Value                                       |
+| --------------------- | ------------------------------------------- |
+| product               | metaboost                                   |
+| env                   | alpha                                       |
+| issue_repo            | podverse/metaboost                          |
+| namespace             | metaboost-alpha                             |
+| role_path             | infra/k8s/alpha/examples/alert-triage-read/ |
+| web_origin            | https://alpha.metaboost.cc                  |
+| api_origin            | https://api.alpha.metaboost.cc              |
+| management_origin     | https://management.alpha.metaboost.cc       |
+| management_api_origin | https://management-api.alpha.metaboost.cc   |
 
 Public GitHub issues are alpha only, in `podverse/metaboost`. The labels
 `triage-bot` and `env:alpha` are already on this repository. They are opened by
