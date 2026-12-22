@@ -111,6 +111,10 @@ function createMockFetch(options) {
   const legacySlugs = new Set(
     options.legacyComponentsExist === true ? ['web', 'management-web', 'helpers-i18n'] : []
   );
+  if (options.incompleteSharedLinkedToWeb === true) {
+    legacySlugs.add('shared');
+  }
+  const renamed = new Set();
 
   const fetchImpl = async (input, init) => {
     const url = String(input);
@@ -119,7 +123,12 @@ function createMockFetch(options) {
     calls.push({ method, url, body });
 
     if (url.includes('/api/tasks/')) {
-      return jsonResponse(200, { completed: false });
+      return jsonResponse(200, { completed: true, result: { result: true } });
+    }
+
+    const repositoryMatch = url.match(/\/api\/components\/metaboost\/([^/]+)\/repository\/$/);
+    if (repositoryMatch !== null && method === 'POST') {
+      return jsonResponse(200, { result: true });
     }
 
     if (url.endsWith('/api/projects/') && method === 'POST') {
@@ -218,6 +227,7 @@ function createMockFetch(options) {
       const present =
         !deleted.has(slug) &&
         (created.has(`component:${slug}`) ||
+          renamed.has(slug) ||
           options.componentsExist === true ||
           legacySlugs.has(slug));
       if (method === 'GET' && !present) {
@@ -236,10 +246,28 @@ function createMockFetch(options) {
         if (method === 'PATCH' && typeof body?.repo === 'string') {
           patchedRepos.set(slug, body.repo);
         }
+        if (method === 'PATCH' && slug === 'web' && body?.slug === 'shared') {
+          renamed.add('shared');
+          deleted.add('web');
+          deleted.delete('shared');
+          legacySlugs.delete('web');
+          legacySlugs.delete('shared');
+          created.add('component:shared');
+          return jsonResponse(200, {
+            ...componentPayload('shared'),
+            addons: installedAddons.has('web') ? [{ name: 'weblate.cleanup.blank' }] : [],
+          });
+        }
         const payload =
-          legacySlugs.has(slug) && !patchedRepos.has(slug)
-            ? legacyLinkedPayload(slug)
-            : componentPayload(slug);
+          slug === 'shared' && legacySlugs.has('shared') && !renamed.has('shared')
+            ? {
+                ...componentPayload('shared'),
+                repo: `weblate://${PROJECT}/web`,
+                linked_component: `https://hosted.weblate.org/api/components/${PROJECT}/web/`,
+              }
+            : legacySlugs.has(slug) && !patchedRepos.has(slug) && !renamed.has(slug)
+              ? legacyLinkedPayload(slug)
+              : componentPayload(slug);
         const repo = patchedRepos.get(slug);
         return jsonResponse(200, {
           ...payload,
@@ -394,13 +422,21 @@ test('live configure relinks helpers-i18n, then deletes only legacy MetaBoost co
       call.method === 'PATCH' && call.url.endsWith('/api/components/metaboost/helpers-i18n/')
   );
   assert.equal(helpersPatch?.body.repo, 'weblate://metaboost/shared');
+  const renamePatch = mockFetch.calls.find(
+    (call) => call.method === 'PATCH' && call.url.endsWith('/api/components/metaboost/web/')
+  );
+  assert.equal(renamePatch?.body.slug, 'shared');
+  assert.equal(
+    mockFetch.calls.some(
+      (call) =>
+        call.method === 'POST' && call.url.endsWith('/api/components/metaboost/web/repository/')
+    ),
+    true
+  );
   const deletes = mockFetch.calls.filter((call) => call.method === 'DELETE');
   assert.deepEqual(
     deletes.map((call) => call.url),
-    [
-      'https://hosted.weblate.org/api/components/metaboost/management-web/',
-      'https://hosted.weblate.org/api/components/metaboost/web/',
-    ]
+    ['https://hosted.weblate.org/api/components/metaboost/management-web/']
   );
   assert.equal(
     mockFetch.calls.some(
@@ -415,6 +451,38 @@ test('live configure relinks helpers-i18n, then deletes only legacy MetaBoost co
     ),
     false
   );
+});
+
+test('live configure removes incomplete shared linked to web, then renames web', async () => {
+  const mockFetch = createMockFetch({
+    projectExists: true,
+    componentsExist: false,
+    legacyComponentsExist: true,
+    incompleteSharedLinkedToWeb: true,
+  });
+  await configureWeblate({
+    env: { WEBLATE_API_TOKEN: TOKEN, WEBLATE_WORKSPACE: WORKSPACE },
+    fetchImpl: mockFetch.fetchImpl,
+    log: () => undefined,
+  });
+  const deletes = mockFetch.calls.filter((call) => call.method === 'DELETE');
+  assert.deepEqual(
+    deletes.map((call) => call.url),
+    [
+      'https://hosted.weblate.org/api/components/metaboost/shared/',
+      'https://hosted.weblate.org/api/components/metaboost/management-web/',
+    ]
+  );
+  const renameIndex = mockFetch.calls.findIndex(
+    (call) =>
+      call.method === 'PATCH' &&
+      call.url.endsWith('/api/components/metaboost/web/') &&
+      call.body.slug === 'shared'
+  );
+  const deleteSharedIndex = mockFetch.calls.findIndex(
+    (call) => call.method === 'DELETE' && call.url.endsWith('/api/components/metaboost/shared/')
+  );
+  assert.equal(deleteSharedIndex >= 0 && renameIndex > deleteSharedIndex, true);
 });
 
 test('live configure stops when the Libre workspace has no project slot', async () => {
