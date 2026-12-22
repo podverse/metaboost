@@ -115,6 +115,16 @@ setup (labels, branch protection, default branch), see
 policy and Renovate (npm, Docker, Kubernetes, Actions; Node LTS ≥ 24):
 [docs/repo-management/RENOVATE.md](docs/repo-management/RENOVATE.md).
 
+## Translations
+
+MetaBoost uses [Hosted Weblate](https://hosted.weblate.org/projects/metaboost/) for translations.
+Catalog files live in this repository under `apps/web/i18n/`, `apps/management-web/i18n/`, and
+`packages/helpers-i18n/i18n/`. See [docs/localization/I18N.md](docs/localization/I18N.md).
+
+## License
+
+AGPL-3.0
+
 ## LLM / Cursor
 
 See [.llm/LLM.md](.llm/LLM.md) and [AGENTS.md](AGENTS.md) for history tracking and agent guidelines.
