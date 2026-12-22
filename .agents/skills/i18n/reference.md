@@ -59,6 +59,7 @@ There is **no built-in auto-translate**. Translations for non–en-US locales ca
 - `overrides/<locale>.json` exists for every non–en-US locale. `{}` is valid. `overrides/en-US.json` is rejected.
 - Overrides may be sparse. Missing keys and sparse key order are allowed. Extra keys, empty string values, and non-string leaves are rejected.
 - `{placeholder}` tokens and ICU syntax match `en-US` in originals and in non-empty override leaves. Plural categories may use that locale’s CLDR forms and must keep `other`.
+- XML, HTML, and rich-text tags match `en-US`. A translation must not add `javascript:`, a script tag, an event handler, or a URL that English does not have.
 
 ## Locale list and environment variables
 
@@ -102,8 +103,9 @@ contain only `RUNTIME_CONFIG_URL`.
 
 `.github/workflows/i18n.yml` runs on pull requests that touch i18n originals, i18n overrides,
 `scripts/i18n/validate.mjs`, or the root `package.json`. It runs `npm run i18n:validate`.
-Sync and compile stay local: `npm run i18n:sync`, then `npm run i18n:compile`. Compiled catalogs
-stay gitignored.
+Hosted Weblate pull requests also run `.github/workflows/weblate-review.yml`. Review those
+pull requests with the **weblate-pr-review** rule. Sync and compile stay local:
+`npm run i18n:sync`, then `npm run i18n:compile`. Compiled catalogs stay gitignored.
 
 `.github/workflows/weblate-seed.yml` seeds Hosted Weblate on `workflow_dispatch` and on pushes to
 `develop` that touch `**/i18n/originals/*.json`. It skips cleanly when `WEBLATE_API_TOKEN` is
