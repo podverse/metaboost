@@ -52,6 +52,8 @@ export type SettingsPageContentProps = {
 
 export function SettingsPageContent({ initialUser, activeTab }: SettingsPageContentProps) {
   const t = useTranslations('profile');
+  const tCommon = useTranslations('common');
+  const tErrors = useTranslations('errors');
   const tSettings = useTranslations('settings');
   const tTabs = useTranslations('ui.tabs');
   const tTheme = useTranslations('ui.themeSelector');
@@ -99,9 +101,9 @@ export function SettingsPageContent({ initialUser, activeTab }: SettingsPageCont
 
   const tabItems: TabItem[] = [
     { href: accountSettingsRoute(), label: tSettings('generalTab') },
-    { href: accountSettingsRoute('profile'), label: tSettings('profileTab') },
+    { href: accountSettingsRoute('profile'), label: tCommon('profile') },
     { href: accountSettingsRoute('currency'), label: tSettings('currencyTab') },
-    { href: accountSettingsRoute('password'), label: tSettings('passwordTab') },
+    { href: accountSettingsRoute('password'), label: tCommon('changePassword') },
     ...(showEmailTab
       ? [{ href: accountSettingsRoute('email'), label: tSettings('emailTab') }]
       : []),
@@ -126,7 +128,7 @@ export function SettingsPageContent({ initialUser, activeTab }: SettingsPageCont
     if (u.email !== null && u.email !== undefined && u.email !== '') {
       return u.email;
     }
-    return tSettings('deleteAccountFallbackName');
+    return tCommon('confirmDeleteUser.fallbackName');
   }, [tSettings, u.displayName, u.email, u.username]);
 
   const handleUsernameBlur = useCallback(async () => {
@@ -162,7 +164,7 @@ export function SettingsPageContent({ initialUser, activeTab }: SettingsPageCont
             setProfileMessage(t('profileUpdated'));
           }
         } else {
-          const msg = res.error?.message ?? t('errors.requestFailed');
+          const msg = res.error?.message ?? tErrors('requestFailed');
           setProfileMessage(
             res.status === 409 && msg.toLowerCase().includes('username')
               ? t('usernameNotAvailable')
@@ -170,7 +172,7 @@ export function SettingsPageContent({ initialUser, activeTab }: SettingsPageCont
           );
         }
       } catch {
-        setProfileMessage(t('errors.requestFailed'));
+        setProfileMessage(tErrors('requestFailed'));
       } finally {
         setProfileSaving(false);
       }
@@ -180,7 +182,7 @@ export function SettingsPageContent({ initialUser, activeTab }: SettingsPageCont
 
   const handleConfirmNewPasswordBlur = useCallback(() => {
     if (newPassword !== confirmNewPassword && confirmNewPassword !== '') {
-      setPasswordMatchError(t('errors.passwordsDoNotMatch'));
+      setPasswordMatchError(tErrors('passwordsDoNotMatch'));
     } else {
       setPasswordMatchError(null);
     }
@@ -203,10 +205,10 @@ export function SettingsPageContent({ initialUser, activeTab }: SettingsPageCont
           }
           setPreferredCurrencyMessage(tSettings('baselineCurrencySaved'));
         } else {
-          setPreferredCurrencyMessage(res.error?.message ?? t('errors.requestFailed'));
+          setPreferredCurrencyMessage(res.error?.message ?? tErrors('requestFailed'));
         }
       } catch {
-        setPreferredCurrencyMessage(t('errors.requestFailed'));
+        setPreferredCurrencyMessage(tErrors('requestFailed'));
       } finally {
         setPreferredCurrencySaving(false);
       }
@@ -220,7 +222,7 @@ export function SettingsPageContent({ initialUser, activeTab }: SettingsPageCont
       setPasswordMessage(null);
       setPasswordMatchError(null);
       if (newPassword !== confirmNewPassword) {
-        setPasswordMessage(t('errors.passwordsDoNotMatch'));
+        setPasswordMessage(tErrors('passwordsDoNotMatch'));
         return;
       }
       setPasswordSaving(true);
@@ -237,10 +239,10 @@ export function SettingsPageContent({ initialUser, activeTab }: SettingsPageCont
           setConfirmNewPassword('');
           setPasswordMessage(t('passwordChanged'));
         } else {
-          setPasswordMessage(res.error?.message ?? t('errors.requestFailed'));
+          setPasswordMessage(res.error?.message ?? tErrors('requestFailed'));
         }
       } catch {
-        setPasswordMessage(t('errors.requestFailed'));
+        setPasswordMessage(tErrors('requestFailed'));
       } finally {
         setPasswordSaving(false);
       }
@@ -264,10 +266,10 @@ export function SettingsPageContent({ initialUser, activeTab }: SettingsPageCont
           setNewEmail('');
           setEmailChangeMessage(t('emailChangeRequested'));
         } else {
-          setEmailChangeMessage(res.error?.message ?? t('errors.requestFailed'));
+          setEmailChangeMessage(res.error?.message ?? tErrors('requestFailed'));
         }
       } catch {
-        setEmailChangeMessage(t('errors.requestFailed'));
+        setEmailChangeMessage(tErrors('requestFailed'));
       } finally {
         setEmailChangeSaving(false);
       }
@@ -281,7 +283,7 @@ export function SettingsPageContent({ initialUser, activeTab }: SettingsPageCont
     const baseUrl = getApiBaseUrl();
     const response = await webAuth.deleteMe(baseUrl);
     if (!response.ok) {
-      setDeleteError(response.error?.message ?? t('errors.requestFailed'));
+      setDeleteError(response.error?.message ?? tErrors('requestFailed'));
       setDeleteLoading(false);
       return;
     }
@@ -293,7 +295,7 @@ export function SettingsPageContent({ initialUser, activeTab }: SettingsPageCont
 
   return (
     <ContentPageLayout
-      title={tSettings('title')}
+      title={tCommon('settings')}
       contentMaxWidth="form"
       constrainMainOnly
       fullWidthAboveConstrained={
@@ -346,7 +348,7 @@ export function SettingsPageContent({ initialUser, activeTab }: SettingsPageCont
               disabled={deleteLoading}
               loading={deleteLoading}
             >
-              {tSettings('deleteAccountButton')}
+              {tCommon('confirmDeleteUser.delete')}
             </Button>
           </Stack>
         </SectionWithHeading>
@@ -359,12 +361,12 @@ export function SettingsPageContent({ initialUser, activeTab }: SettingsPageCont
               type="text"
               value={displayName}
               onChange={(value) => setDisplayName(value)}
-              placeholder={t('displayNamePlaceholder')}
+              placeholder={tCommon('placeholderDisplayName')}
               disabled={profileSaving}
               autoComplete="name"
             />
             <Input
-              label={t('username')}
+              label={tCommon('username')}
               type="text"
               value={username}
               onChange={(value) => setUsername(value)}
@@ -374,7 +376,7 @@ export function SettingsPageContent({ initialUser, activeTab }: SettingsPageCont
               autoComplete="username"
             />
             <Input
-              label={t('email')}
+              label={tCommon('email')}
               type="email"
               value={u.email ?? ''}
               onChange={() => {}}
@@ -435,25 +437,25 @@ export function SettingsPageContent({ initialUser, activeTab }: SettingsPageCont
               type="password"
               value={currentPassword}
               onChange={(value) => setCurrentPassword(value)}
-              placeholder={t('placeholderPassword')}
+              placeholder={tCommon('placeholderPassword')}
               disabled={passwordSaving}
               autoComplete="current-password"
             />
             <Input
-              label={t('newPassword')}
+              label={tCommon('newPassword')}
               type="password"
               value={newPassword}
               onChange={(value) => {
                 setNewPassword(value);
                 setPasswordMatchError(null);
               }}
-              placeholder={t('placeholderPassword')}
+              placeholder={tCommon('placeholderPassword')}
               disabled={passwordSaving}
               autoComplete="new-password"
             />
             <PasswordStrengthMeter password={newPassword} labels={passwordStrengthLabels} />
             <Input
-              label={t('confirmNewPassword')}
+              label={tCommon('confirmNewPassword')}
               type="password"
               value={confirmNewPassword}
               onChange={(value) => {
@@ -462,7 +464,7 @@ export function SettingsPageContent({ initialUser, activeTab }: SettingsPageCont
               }}
               onBlur={handleConfirmNewPasswordBlur}
               error={passwordMatchError}
-              placeholder={t('placeholderPassword')}
+              placeholder={tCommon('placeholderPassword')}
               disabled={passwordSaving}
               autoComplete="new-password"
             />
@@ -485,7 +487,7 @@ export function SettingsPageContent({ initialUser, activeTab }: SettingsPageCont
               }
               loading={passwordSaving}
             >
-              {t('changePasswordSubmit')}
+              {tCommon('changePassword')}
             </Button>
           </FormContainer>
         </Stack>

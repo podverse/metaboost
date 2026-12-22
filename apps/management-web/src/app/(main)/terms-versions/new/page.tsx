@@ -23,7 +23,7 @@ export default async function NewTermsVersionPage() {
   const tCommon = await getTranslations('common');
   const breadcrumbItems: BreadcrumbItem[] = withDashboardBreadcrumb(tCommon('dashboard'), [
     { label: tCommon('termsVersions'), href: ROUTES.TERMS_VERSIONS },
-    { label: tCommon('addTermsVersionTitle'), href: undefined },
+    { label: tCommon('addTermsVersion'), href: undefined },
   ]);
 
   return (
@@ -31,7 +31,7 @@ export default async function NewTermsVersionPage() {
       breadcrumbs={<Breadcrumbs items={breadcrumbItems} LinkComponent={ManagementBreadcrumbLink} />}
       contentMaxWidth="form"
     >
-      <ResourcePageCard title={tCommon('addTermsVersionTitle')} skipContainer>
+      <ResourcePageCard title={tCommon('addTermsVersion')} skipContainer>
         <TermsVersionForm mode="create" />
       </ResourcePageCard>
     </ContentPageLayout>

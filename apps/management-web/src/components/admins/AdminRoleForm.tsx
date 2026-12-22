@@ -32,6 +32,8 @@ export function AdminRoleForm({
 }) {
   const router = useRouter();
   const t = useTranslations('common.adminForm');
+  const tCommon = useTranslations('common');
+  const tBuckets = useTranslations('buckets');
   const [name, setName] = useState('');
   const [adminsFlags, setAdminsFlags] = useState<CrudFlags>(bitmaskToFlags(0));
   const [usersFlags, setUsersFlags] = useState<CrudFlags>(bitmaskToFlags(0));
@@ -80,7 +82,7 @@ export function AdminRoleForm({
   return (
     <FormContainer onSubmit={(e) => void handleSubmit(e)}>
       <Stack>
-        <Input label={t('roleName')} value={name} onChange={setName} autoComplete="off" />
+        <Input label={tBuckets('roleName')} value={name} onChange={setName} autoComplete="off" />
         <CrudCheckboxes
           label={t('adminsCrud')}
           labels={crudLabels}
@@ -139,10 +141,10 @@ export function AdminRoleForm({
             onClick={() => router.push(resolvedCancelUrl)}
             disabled={loading}
           >
-            {t('cancel')}
+            {tCommon('cancel')}
           </Button>
           <Button type="submit" variant="primary" loading={loading}>
-            {t('createRole')}
+            {tBuckets('createRole')}
           </Button>
         </FormActions>
       </Stack>

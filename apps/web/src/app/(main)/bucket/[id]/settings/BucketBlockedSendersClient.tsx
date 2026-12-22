@@ -21,6 +21,7 @@ export function BucketBlockedSendersClient({
   initialBlockedSenders,
 }: BucketBlockedSendersClientProps) {
   const t = useTranslations('buckets');
+  const tCommon = useTranslations('common');
   const router = useRouter();
   const [filter, setFilter] = useState('');
   const [removingId, setRemovingId] = useState<string | null>(null);
@@ -52,7 +53,7 @@ export function BucketBlockedSendersClient({
 
   const displayName = (row: BucketBlockedSender): string => {
     const s = row.labelSnapshot;
-    return s !== null && s !== '' ? s : t('blockedNameAnonymous');
+    return s !== null && s !== '' ? s : t('anonymous');
   };
 
   const setFullWidthBelow = useSetBucketSettingsFullWidthBelow();
@@ -70,7 +71,7 @@ export function BucketBlockedSendersClient({
               <Table.HeaderCell>{t('blockedSendersNameColumn')}</Table.HeaderCell>
               <Table.HeaderCell>{t('blockedSendersGuidColumn')}</Table.HeaderCell>
               <Table.HeaderCell>{t('blockedSendersDateColumn')}</Table.HeaderCell>
-              <Table.HeaderCell>{t('actions')}</Table.HeaderCell>
+              <Table.HeaderCell>{tCommon('actions')}</Table.HeaderCell>
             </Table.Row>
           </Table.Head>
           <Table.Body>

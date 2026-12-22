@@ -254,8 +254,8 @@ export default async function BucketDetailPage({
   const tCommon = await getTranslations('common');
   const tBuckets = await getTranslations('buckets');
   const labels: BucketMessageListLabels = {
-    emptyMessage: tCommon('bucketDetail.noMessagesYet'),
-    deleteLabel: tBuckets('delete'),
+    emptyMessage: tBuckets('noMessagesYet'),
+    deleteLabel: tCommon('delete'),
     blockSenderLabel: tBuckets('blockSender'),
     card: {
       anonymousLabel: tBuckets('anonymous'),
@@ -274,7 +274,7 @@ export default async function BucketDetailPage({
       value: bucket.isPublic ? tCommon('bucketDetail.publicYes') : tCommon('bucketDetail.publicNo'),
     },
     {
-      label: tCommon('bucketDetail.owner'),
+      label: tCommon('owner'),
       value: bucket.ownerDisplayName ?? bucket.ownerId,
     },
   ];
@@ -327,18 +327,16 @@ export default async function BucketDetailPage({
       ? [
           {
             href: bucketViewRoute(id),
-            label: tCommon('bucketDetail.messages'),
+            label: tBuckets('messages'),
             itemKey: 'tab-messages',
           },
         ]
       : []),
-    { href: bucketViewRoute(id), label: tCommon('bucketDetail.buckets'), itemKey: 'tab-buckets' },
+    { href: bucketViewRoute(id), label: tCommon('buckets'), itemKey: 'tab-buckets' },
     ...(bucket.isPublic && publicPageHref !== undefined
       ? [{ href: publicPageHref, label: tCommon('bucketDetail.publicPage') }]
       : []),
-    ...(bucketsCrud.update
-      ? [{ href: bucketSettingsRoute(id), label: tCommon('bucketDetail.settings') }]
-      : []),
+    ...(bucketsCrud.update ? [{ href: bucketSettingsRoute(id), label: tCommon('settings') }] : []),
   ];
   const serverInitialTab: BucketDetailNavTab = !showMessagesTab
     ? 'buckets'
@@ -361,7 +359,7 @@ export default async function BucketDetailPage({
         <Breadcrumbs
           items={breadcrumbItems}
           LinkComponent={BreadcrumbLink}
-          ariaLabel={tCommon('bucketDetail.settings')}
+          ariaLabel={tCommon('settings')}
         />
       }
     >
@@ -384,7 +382,7 @@ export default async function BucketDetailPage({
               limit={messagesResult.limit}
               initialSort={sort === 'oldest' ? 'oldest' : 'recent'}
               labels={labels}
-              messagesTitle={tCommon('bucketDetail.messages')}
+              messagesTitle={tBuckets('messages')}
               sortLabel={tCommon('eventsSort.label')}
               sortOptionLabels={{
                 recent: tCommon('eventsSortOptions.recent'),
@@ -401,23 +399,23 @@ export default async function BucketDetailPage({
         detailItems={detailItems}
         showMessagesLink={false}
         messagesHref={undefined}
-        messagesLabel={tCommon('bucketDetail.messages')}
+        messagesLabel={tBuckets('messages')}
         showPublicLink={false}
         publicHref={undefined}
         publicLabel={tCommon('bucketDetail.publicPage')}
         showSettingsLink={false}
         settingsHref={undefined}
-        settingsLabel={tCommon('bucketDetail.settings')}
-        bucketsTitle={tCommon('bucketDetail.buckets')}
-        bucketViewLabel={tCommon('bucketDetail.view')}
-        bucketEditLabel={tCommon('bucketDetail.edit')}
+        settingsLabel={tCommon('settings')}
+        bucketsTitle={tCommon('buckets')}
+        bucketViewLabel={tCommon('view')}
+        bucketEditLabel={tCommon('edit')}
         createBucketHref={createBucketHref}
         createBucketLabel={createBucketLabel}
-        bucketsColumnName={tCommon('bucketDetail.name')}
+        bucketsColumnName={tCommon('name')}
         bucketsColumnLastMessage={tCommon('bucketDetail.lastMessage')}
         bucketsColumnCreated={tCommon('bucketDetail.created')}
         bucketsColumnPublic={tCommon('bucketDetail.isPublic')}
-        bucketsColumnActions={tCommon('bucketDetail.actions')}
+        bucketsColumnActions={tCommon('actions')}
         bucketsEmptyMessage={tCommon('bucketDetail.noBucketsYet')}
         bucketsSortPrefsCookieName={TABLE_SORT_PREFS_COOKIE_NAME}
         wrapInContainer={false}

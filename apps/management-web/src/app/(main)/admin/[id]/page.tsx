@@ -103,10 +103,10 @@ export default async function ViewAdminPage({ params }: ViewAdminPageProps) {
       >
         <Stack>
           <Text>
-            <strong>{tCommon('adminsTable.displayName')}:</strong> {admin.displayName ?? '—'}
+            <strong>{tCommon('displayName')}:</strong> {admin.displayName ?? '—'}
           </Text>
           <Text>
-            <strong>{tCommon('adminsTable.username')}:</strong> {admin.username}
+            <strong>{tCommon('username')}:</strong> {admin.username}
           </Text>
           {admin.isSuperAdmin !== true &&
             admin.permissions !== undefined &&
@@ -128,11 +128,11 @@ export default async function ViewAdminPage({ params }: ViewAdminPageProps) {
           {admin.isSuperAdmin === true && <Text>{tCommon('viewAdminSuperAdminNote')}</Text>}
           <FormActions>
             <ButtonLink href={ROUTES.ADMINS} variant="secondary">
-              {tCommon('adminForm.cancel')}
+              {tCommon('cancel')}
             </ButtonLink>
             {canEdit && (
               <ButtonLink href={adminEditRoute(id)} variant="primary">
-                {tCommon('adminsTable.edit')}
+                {tCommon('edit')}
               </ButtonLink>
             )}
           </FormActions>

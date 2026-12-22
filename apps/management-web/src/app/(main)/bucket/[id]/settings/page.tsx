@@ -75,6 +75,7 @@ export default async function BucketSettingsPage({
   }
 
   const t = await getTranslations('buckets');
+  const tCommon = await getTranslations('common');
   const tTabs = await getTranslations('ui.tabs');
   const generalHref = bucketSettingsRoute(id);
 
@@ -97,7 +98,7 @@ export default async function BucketSettingsPage({
         currencyHref={bucketSettingsRoute(id, 'currency')}
         currencyLabel={t('currency')}
         adminsHref={canUseAdminTabs ? bucketSettingsAdminsRoute(id) : undefined}
-        adminsLabel={canUseAdminTabs ? t('admins') : undefined}
+        adminsLabel={canUseAdminTabs ? tCommon('admins') : undefined}
         rolesHref={canUseAdminTabs ? bucketSettingsRolesRoute(id) : undefined}
         rolesLabel={canUseAdminTabs ? t('roles') : undefined}
         blockedHref={canUseAdminTabs ? bucketSettingsRoute(id, 'blocked') : undefined}

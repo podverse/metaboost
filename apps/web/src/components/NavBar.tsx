@@ -29,8 +29,8 @@ export function NavBar({ brandName }: { brandName: string }) {
       onLogout={handleLogout}
       navItems={[{ href: ROUTES.SETTINGS, label: t('settings') }]}
       labels={{
-        logout: tHeader('logout'),
-        logIn: tHeader('logIn'),
+        logout: t('logout'),
+        logIn: t('logIn'),
         userMenuAria: tHeader('userMenuAria'),
         emptyUserLabel: tHeader('emptyUserLabel'),
       }}

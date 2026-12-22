@@ -152,11 +152,11 @@ export default async function TermsVersionsPage({ searchParams }: PageProps) {
   const columns = [
     {
       id: 'versionKey',
-      label: tCommon('termsVersionsTable.versionKey'),
+      label: tCommon('termsVersionForm.versionKey'),
       defaultSortOrder: 'asc' as const,
     },
-    { id: 'title', label: tCommon('termsVersionsTable.title'), defaultSortOrder: 'asc' as const },
-    { id: 'status', label: tCommon('termsVersionsTable.status'), defaultSortOrder: 'asc' as const },
+    { id: 'title', label: tCommon('termsVersionForm.title'), defaultSortOrder: 'asc' as const },
+    { id: 'status', label: tCommon('status'), defaultSortOrder: 'asc' as const },
     {
       id: 'announcementStartsAt',
       label: tCommon('termsVersionsTable.announcementStartsAt'),

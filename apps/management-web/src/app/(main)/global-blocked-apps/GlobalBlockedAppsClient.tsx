@@ -99,7 +99,7 @@ export function GlobalBlockedAppsClient() {
   }
 
   return (
-    <SectionWithHeading title={t('blockedAppsGlobalPageHeading')}>
+    <SectionWithHeading title={tCommon('globalBlockedApps')}>
       <Stack>
         <Text variant="muted">{t('blockedAppsGlobalPageDescription')}</Text>
         {sortedApps.length === 0 ? (

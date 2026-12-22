@@ -37,8 +37,8 @@ export function NavBar({
       onLogout={handleLogout}
       navItems={navItems}
       labels={{
-        logout: tHeader('logout'),
-        logIn: tHeader('logIn'),
+        logout: t('logout'),
+        logIn: t('logIn'),
         userMenuAria: tHeader('userMenuAria'),
         emptyUserLabel: tHeader('emptyUserLabel'),
       }}

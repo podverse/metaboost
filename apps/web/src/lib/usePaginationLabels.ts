@@ -17,7 +17,7 @@ export function usePaginationLabels(): PaginationLabels {
     ariaLastPage: t('ariaLastPage'),
     pagesRangeOf: (max: number) => t('pagesRangeOf', { max }),
     goToPageModal: {
-      title: tGoTo('title'),
+      title: t('goToPage'),
       pageLabel: tGoTo('pageLabel'),
       submitLabel: tGoTo('submitLabel'),
       closeLabel: tGoTo('closeLabel'),

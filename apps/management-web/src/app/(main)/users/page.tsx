@@ -140,10 +140,10 @@ export default async function UsersPage({ searchParams }: PageProps) {
   }));
 
   const userColumns = [
-    { id: 'email', label: tCommon('usersTable.email'), defaultSortOrder: 'asc' as const },
+    { id: 'email', label: tCommon('email'), defaultSortOrder: 'asc' as const },
     {
       id: 'displayName',
-      label: tCommon('usersTable.displayName'),
+      label: tCommon('displayName'),
       defaultSortOrder: 'asc' as const,
     },
   ];

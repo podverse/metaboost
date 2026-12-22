@@ -109,7 +109,7 @@ export function BucketBlockedAppsClient({ bucketId }: BucketBlockedAppsClientPro
   const hasAnyRegistryApps = registryApps.length > 0;
 
   return (
-    <SectionWithHeading title={t('blockedAppsTreeHeading')}>
+    <SectionWithHeading title={t('blockedAppsTab')}>
       <Stack>
         <Text variant="muted">{t('blockedAppsTreeDescription')}</Text>
         {!hasAnyRegistryApps ? (
@@ -156,7 +156,7 @@ export function BucketBlockedAppsClient({ bucketId }: BucketBlockedAppsClientPro
                           </Table.Cell>
                           <Table.Cell>
                             <CheckboxField
-                              label={t('blockedAppsAllowedLabel')}
+                              label={t('blockedAppsAllowedColumn')}
                               checked={allowed}
                               disabled={registryScopeDisabled}
                               onChange={(checked) => {

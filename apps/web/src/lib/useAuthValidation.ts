@@ -15,13 +15,14 @@ export function useAuthValidation(): {
   validatePassword: (value: string, fieldLabel?: string) => string | null;
 } {
   const t = useTranslations('ui');
+  const tCommon = useTranslations('common');
 
   const authT: AuthValidationTranslations = {
     emailRequired: t('validation.emailRequired'),
     invalidEmail: t('validation.invalidEmail'),
     fieldRequired: (params: { field: string }) =>
       t('validation.fieldRequired', { field: params.field }),
-    defaultPasswordLabel: t('validation.defaultPasswordLabel'),
+    defaultPasswordLabel: tCommon('password'),
     passwordValidationMessages: (fieldLabel: string) => ({
       required: t('validation.fieldRequired', { field: fieldLabel }),
       minLength: (min: number) => t('validation.passwordMinLength', { count: min }),

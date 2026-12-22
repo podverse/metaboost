@@ -1,58 +1,8 @@
 {
   "auth": {
-    "checkEmailVerification": "",
-    "login": {
-      "title": "",
-      "email": "",
-      "password": "",
-      "placeholderEmail": "",
-      "placeholderPassword": "",
-      "submit": "",
-      "signUp": "",
-      "forgotPassword": ""
-    },
-    "signup": {
-      "title": "",
-      "email": "",
-      "username": "",
-      "placeholderUsername": "",
-      "usernameRequired": "",
-      "usernameMaxLength": "",
-      "usernameInvalidChars": "",
-      "usernameAlreadyInUse": "",
-      "displayName": "",
-      "placeholderEmail": "",
-      "placeholderDisplayName": "",
-      "password": "",
-      "confirmPassword": "",
-      "placeholderPassword": "",
-      "submit": "",
-      "logIn": "",
-      "prefix": ""
-    },
-    "forgotPassword": {
-      "title": "",
-      "email": "",
-      "placeholderEmail": "",
-      "submit": "",
-      "successTitle": "",
-      "successMessage": "",
-      "backToLogin": ""
-    },
-    "resetPassword": {
-      "title": "",
-      "token": "",
-      "tokenPlaceholder": "",
-      "newPassword": "",
-      "confirmPassword": "",
-      "placeholderPassword": "",
-      "submit": "",
-      "backToLogin": ""
-    }
+    "checkEmailVerification": ""
   },
   "buckets": {
-    "title": "",
-    "addBucket": "",
     "addRssChannel": "",
     "noBuckets": "",
     "bucketTypeLabel": "",
@@ -69,7 +19,6 @@
     "endpointTabDescription": "",
     "endpointPostUrlLabel": "",
     "endpointOpenApiIntro": "",
-    "mbV1OpenApiLink": "",
     "addNestedCustomBucket": "",
     "rssFeedUrl": "",
     "rssFeedUrlPlaceholder": "",
@@ -129,7 +78,6 @@
     "notificationDisableFailed": "",
     "bodyLabel": "",
     "messageLabel": "",
-    "yourName": "",
     "submit": "",
     "sendMessage": "",
     "submitMessageTitle": "",
@@ -138,10 +86,8 @@
     "publicLabel": "",
     "publicPage": "",
     "privateLabel": "",
-    "buckets": "",
     "lastMessage": "",
     "created": "",
-    "actions": "",
     "messages": "",
     "status": "",
     "messagesSort": {
@@ -164,18 +110,14 @@
     "openAddToRssTab": "",
     "admins": "",
     "noAdmins": "",
-    "edit": "",
     "editAdminTitle": "",
     "cannotEditBucketOwnerAdmin": "",
-    "view": "",
-    "delete": "",
     "detail": "",
     "newTitle": "",
     "editTitle": "",
     "failedToLoad": "",
     "owner": "",
     "guid": "",
-    "blockedNameAnonymous": "",
     "blockedSendersDateColumn": "",
     "blockedSendersDescription": "",
     "blockedSendersEmpty": "",
@@ -183,16 +125,13 @@
     "blockedSendersGuidColumn": "",
     "blockedSendersHeading": "",
     "blockedSendersNameColumn": "",
-    "blockedSendersTab": "",
     "blockedAppsTab": "",
-    "blockedAppsHeading": "",
     "blockedAppsDescription": "",
     "blockedAppsControllableAllSiteWide": "",
     "blockedAppsEmpty": "",
     "blockedAppsNameColumn": "",
     "blockedAppsStatusColumn": "",
     "blockedAppsAllowedColumn": "",
-    "blockedAppsAllowedLabel": "",
     "blockedAppsGlobalDisabledTooltip": "",
     "blockedAppsGlobalBlockedLabel": "",
     "blockedAppsRegistryDisabledTooltip": "",
@@ -205,20 +144,14 @@
     "removeFromBlockedList": "",
     "anonymous": "",
     "admin": "",
-    "cancel": "",
-    "save": "",
-    "settings": "",
     "bucketSettings": "",
     "general": "",
     "currency": "",
     "deleteSettingsTab": "",
     "settingsDeleteIntro": "",
-    "settingsDeleteButton": "",
     "settingsDeleteFailed": "",
     "settingsDeleteConfirm": {
       "message": "",
-      "fallbackName": "",
-      "cancel": "",
       "delete": ""
     },
     "backToBucket": "",
@@ -243,15 +176,11 @@
     "roleName": "",
     "createRole": "",
     "editRole": "",
-    "deleteRole": "",
     "deleteConfirmRole": "",
     "noCustomRolesYet": "",
     "predefinedRoles": "",
     "customRoles": "",
     "customRole": "",
-    "roleDescriptionBucketFull": "",
-    "roleDescriptionBucketRead": "",
-    "roleDescriptionCustomRole": "",
     "messageMeta": {
       "amount": "",
       "currency": "",
@@ -303,31 +232,40 @@
     "settings": "",
     "buckets": "",
     "addBucket": "",
-    "bucketsTable": {
-      "actions": "",
-      "view": "",
-      "edit": "",
-      "delete": ""
-    },
     "confirmDeleteBucket": {
       "message": "",
-      "fallbackName": "",
-      "cancel": "",
-      "delete": ""
+      "fallbackName": ""
     },
     "confirmDeleteUser": {
       "message": "",
       "fallbackName": "",
-      "cancel": "",
       "delete": ""
     },
     "logout": "",
     "logIn": "",
     "signUp": "",
-    "backToLogin": ""
+    "backToLogin": "",
+    "cancel": "",
+    "delete": "",
+    "edit": "",
+    "view": "",
+    "actions": "",
+    "save": "",
+    "email": "",
+    "password": "",
+    "username": "",
+    "changePassword": "",
+    "resetPassword": "",
+    "newPassword": "",
+    "confirmNewPassword": "",
+    "placeholderEmail": "",
+    "placeholderPassword": "",
+    "placeholderDisplayName": "",
+    "termsOfService": "",
+    "mbrssV1OpenApi": "",
+    "mbV1OpenApi": ""
   },
   "dashboard": {
-    "title": "",
     "hello": "",
     "signedInAs": ""
   },
@@ -355,44 +293,25 @@
     "includeBlockedSenderMessages": ""
   },
   "profile": {
-    "title": "",
-    "profileInformation": "",
     "displayName": "",
-    "displayNamePlaceholder": "",
-    "email": "",
-    "username": "",
     "usernameNotAvailable": "",
-    "changePassword": "",
     "currentPassword": "",
-    "newPassword": "",
-    "confirmNewPassword": "",
-    "placeholderPassword": "",
     "updateProfile": "",
-    "changePasswordSubmit": "",
     "requestEmailChange": "",
     "newEmail": "",
     "requestEmailChangeSubmit": "",
     "profileUpdated": "",
     "passwordChanged": "",
-    "emailChangeRequested": "",
-    "errors": {
-      "requestFailed": "",
-      "passwordsDoNotMatch": ""
-    }
+    "emailChangeRequested": ""
   },
   "settings": {
-    "title": "",
     "generalTab": "",
-    "profileTab": "",
-    "passwordTab": "",
     "emailTab": "",
     "currencyTab": "",
     "deleteAccountTab": "",
     "preferences": "",
     "deleteAccountSectionTitle": "",
     "deleteAccountDescription": "",
-    "deleteAccountButton": "",
-    "deleteAccountFallbackName": "",
     "savePreferences": "",
     "baselineCurrencyLabel": "",
     "baselineCurrencyPlaceholder": "",
@@ -419,9 +338,7 @@
     "moreOptionsTitle": "",
     "moreOptionsExpand": "",
     "moreOptionsCollapse": "",
-    "deleteDescription": "",
-    "deleteButton": "",
-    "deleteFallbackName": ""
+    "deleteDescription": ""
   },
   "termsContent": {
     "siteOwnerFallback": "",
@@ -460,54 +377,29 @@
   "ui": {
     "auth": {
       "login": {
-        "title": "",
-        "email": "",
         "emailOrUsername": "",
-        "placeholderEmail": "",
         "placeholderEmailOrUsername": "",
-        "password": "",
-        "placeholderPassword": "",
-        "submit": "",
-        "signUp": "",
         "forgotPassword": ""
       },
       "signup": {
-        "title": "",
-        "email": "",
-        "username": "",
         "placeholderUsername": "",
         "usernameRequired": "",
         "usernameMaxLength": "",
         "usernameInvalidChars": "",
         "usernameAlreadyInUse": "",
         "displayName": "",
-        "placeholderEmail": "",
-        "placeholderDisplayName": "",
-        "password": "",
         "confirmPassword": "",
-        "placeholderPassword": "",
-        "submit": "",
-        "logIn": "",
         "prefix": ""
       },
       "forgotPassword": {
         "title": "",
-        "email": "",
-        "placeholderEmail": "",
         "submit": "",
         "successTitle": "",
-        "successMessage": "",
-        "backToLogin": ""
+        "successMessage": ""
       },
       "resetPassword": {
-        "title": "",
         "token": "",
-        "tokenPlaceholder": "",
-        "newPassword": "",
-        "confirmPassword": "",
-        "placeholderPassword": "",
-        "submit": "",
-        "backToLogin": ""
+        "tokenPlaceholder": ""
       },
       "verifyEmail": {
         "title": "",
@@ -519,8 +411,6 @@
       }
     },
     "header": {
-      "logout": "",
-      "logIn": "",
       "userMenuAria": "",
       "emptyUserLabel": ""
     },
@@ -572,7 +462,6 @@
       "emailRequired": "",
       "invalidEmail": "",
       "fieldRequired": "",
-      "defaultPasswordLabel": "",
       "passwordMinLength": "",
       "passwordMaxLength": ""
     },
@@ -587,7 +476,6 @@
       "ariaLastPage": "",
       "pagesRangeOf": "",
       "goToPageModal": {
-        "title": "",
         "pageLabel": "",
         "submitLabel": "",
         "closeLabel": "",
@@ -609,11 +497,8 @@
     "step3Body": "",
     "policyTitle": "",
     "policyPrefix": "",
-    "termsLinkLabel": "",
     "policyMiddle": "",
-    "developersLinkLabel": "",
     "policyAnd": "",
-    "apiSpecLinkLabel": "",
     "policySuffix": ""
   },
   "howToDevelopers": {
@@ -627,13 +512,9 @@
     "step3Body": "",
     "policyTitle": "",
     "policyPrefix": "",
-    "termsLinkLabel": "",
     "policyMiddle": "",
-    "creatorsLinkLabel": "",
     "policyAnd": "",
-    "apiSpecLinkLabel": "",
     "policyBetweenSpecs": "",
-    "mbV1ApiSpecLinkLabel": "",
     "policySuffix": ""
   },
   "exchangeRatesPage": {
@@ -660,7 +541,6 @@
     "title": "",
     "invitedTo": "",
     "loginRequired": "",
-    "loginButton": "",
     "accept": "",
     "reject": "",
     "accepted": "",
@@ -670,7 +550,6 @@
     "linkInvalidAfterReject": "",
     "acceptFailed": "",
     "rejectFailed": "",
-    "loading": "",
-    "goHome": ""
+    "loading": ""
   }
 }

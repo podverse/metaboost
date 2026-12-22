@@ -149,7 +149,7 @@ export function BucketRolesClient({ bucketId }: { bucketId: string }) {
                     editHref={bucketSettingsRoleEditRoute(bucketId, role.id)}
                     onDelete={() => void handleDelete(role.id)}
                     editLabel={t('editRole')}
-                    deleteLabel={t('deleteRole')}
+                    deleteLabel={tCommon('delete')}
                   />
                 </li>
               ))}

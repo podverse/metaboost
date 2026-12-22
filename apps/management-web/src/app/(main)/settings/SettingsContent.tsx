@@ -62,6 +62,8 @@ export function SettingsContent({
   activeTab,
 }: SettingsContentProps) {
   const t = useTranslations('profile');
+  const tCommon = useTranslations('common');
+  const tErrors = useTranslations('errors');
   const tSettings = useTranslations('settings');
   const tTabs = useTranslations('ui.tabs');
   const tTheme = useTranslations('ui.themeSelector');
@@ -91,8 +93,8 @@ export function SettingsContent({
 
   const tabItems: TabItem[] = [
     { href: accountSettingsRoute(), label: tSettings('generalTab') },
-    { href: accountSettingsRoute('profile'), label: tSettings('profileTab') },
-    { href: accountSettingsRoute('password'), label: tSettings('passwordTab') },
+    { href: accountSettingsRoute('profile'), label: tCommon('profile') },
+    { href: accountSettingsRoute('password'), label: tCommon('changePassword') },
   ];
 
   const localeOptions = ALL_AVAILABLE_LOCALES.map((loc: Locale) => ({
@@ -106,7 +108,7 @@ export function SettingsContent({
       setProfileMessage(null);
       const trimmed = displayName.trim();
       if (trimmed === '') {
-        setProfileMessage(t('errors.requestFailed'));
+        setProfileMessage(tErrors('requestFailed'));
         return;
       }
       setProfileSaving(true);
@@ -120,10 +122,10 @@ export function SettingsContent({
             setProfileMessage(t('profileUpdated'));
           }
         } else {
-          setProfileMessage(res.error?.message ?? t('errors.requestFailed'));
+          setProfileMessage(res.error?.message ?? tErrors('requestFailed'));
         }
       } catch {
-        setProfileMessage(t('errors.requestFailed'));
+        setProfileMessage(tErrors('requestFailed'));
       } finally {
         setProfileSaving(false);
       }
@@ -136,7 +138,7 @@ export function SettingsContent({
       e.preventDefault();
       setPasswordMessage(null);
       if (newPassword !== confirmNewPassword) {
-        setPasswordMessage(t('errors.passwordsDoNotMatch'));
+        setPasswordMessage(tErrors('passwordsDoNotMatch'));
         return;
       }
       setPasswordSaving(true);
@@ -153,10 +155,10 @@ export function SettingsContent({
           setConfirmNewPassword('');
           setPasswordMessage(t('passwordChanged'));
         } else {
-          setPasswordMessage(res.error?.message ?? t('errors.requestFailed'));
+          setPasswordMessage(res.error?.message ?? tErrors('requestFailed'));
         }
       } catch {
-        setPasswordMessage(t('errors.requestFailed'));
+        setPasswordMessage(tErrors('requestFailed'));
       } finally {
         setPasswordSaving(false);
       }
@@ -166,7 +168,7 @@ export function SettingsContent({
 
   return (
     <ContentPageLayout
-      title={tSettings('title')}
+      title={tCommon('settings')}
       contentMaxWidth="form"
       constrainMainOnly
       fullWidthAboveConstrained={
@@ -207,7 +209,7 @@ export function SettingsContent({
         <Stack>
           <FormContainer onSubmit={handleUpdateProfile}>
             <Input
-              label={t('username')}
+              label={tCommon('username')}
               type="text"
               value={u.username}
               onChange={() => {}}
@@ -215,11 +217,11 @@ export function SettingsContent({
               autoComplete="username"
             />
             <Input
-              label={t('displayName')}
+              label={tCommon('displayName')}
               type="text"
               value={displayName}
               onChange={(value) => setDisplayName(value)}
-              placeholder={t('displayNamePlaceholder')}
+              placeholder={tCommon('placeholderDisplayName')}
               disabled={profileSaving}
               autoComplete="name"
             />
@@ -245,26 +247,26 @@ export function SettingsContent({
               type="password"
               value={currentPassword}
               onChange={(value) => setCurrentPassword(value)}
-              placeholder={t('placeholderPassword')}
+              placeholder={tCommon('placeholderPassword')}
               disabled={passwordSaving}
               autoComplete="current-password"
             />
             <Input
-              label={t('newPassword')}
+              label={tCommon('newPassword')}
               type="password"
               value={newPassword}
               onChange={(value) => setNewPassword(value)}
-              placeholder={t('placeholderPassword')}
+              placeholder={tCommon('placeholderPassword')}
               disabled={passwordSaving}
               autoComplete="new-password"
             />
             <PasswordStrengthMeter password={newPassword} labels={passwordStrengthLabels} />
             <Input
-              label={t('confirmNewPassword')}
+              label={tCommon('confirmNewPassword')}
               type="password"
               value={confirmNewPassword}
               onChange={(value) => setConfirmNewPassword(value)}
-              placeholder={t('placeholderPassword')}
+              placeholder={tCommon('placeholderPassword')}
               disabled={passwordSaving}
               autoComplete="new-password"
             />
@@ -277,7 +279,7 @@ export function SettingsContent({
               </Text>
             )}
             <Button type="submit" disabled={passwordSaving} loading={passwordSaving}>
-              {t('changePasswordSubmit')}
+              {tCommon('changePassword')}
             </Button>
           </FormContainer>
         </Stack>

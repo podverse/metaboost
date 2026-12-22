@@ -1,58 +1,8 @@
 {
   "auth": {
-    "checkEmailVerification": "Check your email for a verification email in order to log in.",
-    "login": {
-      "title": "Log in",
-      "email": "Email",
-      "password": "Password",
-      "placeholderEmail": "you@example.com",
-      "placeholderPassword": "••••••••",
-      "submit": "Log in",
-      "signUp": "Sign up",
-      "forgotPassword": "Forgot password?"
-    },
-    "signup": {
-      "title": "Sign up",
-      "email": "Email",
-      "username": "Username",
-      "placeholderUsername": "johndoe",
-      "usernameRequired": "Username is required",
-      "usernameMaxLength": "Username must be at most {max} characters",
-      "usernameInvalidChars": "Username can only contain letters, numbers, underscores, and dashes",
-      "usernameAlreadyInUse": "Username already in use",
-      "displayName": "Display name (optional)",
-      "placeholderEmail": "you@example.com",
-      "placeholderDisplayName": "Your name",
-      "password": "Password",
-      "confirmPassword": "Confirm password",
-      "placeholderPassword": "••••••••",
-      "submit": "Sign up",
-      "logIn": "Log in",
-      "prefix": "Already have an account? "
-    },
-    "forgotPassword": {
-      "title": "Forgot password",
-      "email": "Email",
-      "placeholderEmail": "you@example.com",
-      "submit": "Send reset link",
-      "successTitle": "Check your email",
-      "successMessage": "If an account exists for that email, we sent a reset link.",
-      "backToLogin": "Back to log in"
-    },
-    "resetPassword": {
-      "title": "Reset password",
-      "token": "Reset token",
-      "tokenPlaceholder": "Paste the token from your email",
-      "newPassword": "New password",
-      "confirmPassword": "Confirm new password",
-      "placeholderPassword": "••••••••",
-      "submit": "Reset password",
-      "backToLogin": "Back to log in"
-    }
+    "checkEmailVerification": "Check your email for a verification email in order to log in."
   },
   "buckets": {
-    "title": "Buckets",
-    "addBucket": "Add bucket",
     "addRssChannel": "Add RSS channel",
     "noBuckets": "No buckets yet. Create one to get started.",
     "bucketTypeLabel": "Bucket type",
@@ -69,7 +19,6 @@
     "endpointTabDescription": "POST boost and stream payloads to this HTTPS URL using a valid AppAssertion. The request body follows the mb-v1 OpenAPI schema.",
     "endpointPostUrlLabel": "Boost ingest URL",
     "endpointOpenApiIntro": "Full request and response schemas:",
-    "mbV1OpenApiLink": "mb-v1 OpenAPI",
     "addNestedCustomBucket": "Add nested bucket",
     "rssFeedUrl": "RSS feed URL",
     "rssFeedUrlPlaceholder": "https://example.com/feed.xml",
@@ -129,7 +78,6 @@
     "notificationDisableFailed": "Could not update notification preference.",
     "bodyLabel": "Body",
     "messageLabel": "Message",
-    "yourName": "Your name",
     "submit": "Submit",
     "sendMessage": "Send Message",
     "submitMessageTitle": "Send a message",
@@ -138,10 +86,8 @@
     "publicLabel": "Public",
     "publicPage": "Public page",
     "privateLabel": "Private",
-    "buckets": "Buckets",
     "lastMessage": "Last Message",
     "created": "Created",
-    "actions": "Actions",
     "messages": "Messages",
     "status": "Status",
     "messagesSort": {
@@ -164,18 +110,14 @@
     "openAddToRssTab": "Open Add to RSS tab",
     "admins": "Admins",
     "noAdmins": "None",
-    "edit": "Edit",
     "editAdminTitle": "Edit admin",
     "cannotEditBucketOwnerAdmin": "You cannot edit the admin settings for the owner of a bucket.",
-    "view": "View",
-    "delete": "Delete",
     "detail": "Bucket detail",
     "newTitle": "New bucket",
     "editTitle": "Edit bucket",
     "failedToLoad": "Failed to load buckets",
     "owner": "Owner",
     "guid": "GUID",
-    "blockedNameAnonymous": "Anonymous",
     "blockedSendersDateColumn": "Blocked at",
     "blockedSendersDescription": "Boost senders listed here are blocked from sending and excluded from message lists for this bucket and every sub-bucket.",
     "blockedSendersEmpty": "No blocked senders.",
@@ -183,16 +125,13 @@
     "blockedSendersGuidColumn": "Sender ID",
     "blockedSendersHeading": "Blocked senders",
     "blockedSendersNameColumn": "Name when blocked",
-    "blockedSendersTab": "Blocked senders",
     "blockedAppsTab": "Blocked apps",
-    "blockedAppsHeading": "Blocked apps",
     "blockedAppsDescription": "Apps are allowed by default when registered. Uncheck to block an app for this bucket and all descendants. Site-wide blocks appear below for reference; only a server admin can change them on the Global blocked apps page in management.",
     "blockedAppsControllableAllSiteWide": "Every registry app is blocked site-wide. You can review the list under Site-wide blocked apps. Per-bucket allow rules do not apply until a site-wide block is removed.",
     "blockedAppsEmpty": "No registry apps found.",
     "blockedAppsNameColumn": "App",
     "blockedAppsStatusColumn": "Registry status",
     "blockedAppsAllowedColumn": "Allowed",
-    "blockedAppsAllowedLabel": "Allowed",
     "blockedAppsGlobalDisabledTooltip": "This app is blocked everywhere on this server.",
     "blockedAppsGlobalBlockedLabel": "Blocked site-wide",
     "blockedAppsRegistryDisabledTooltip": "This app is suspended or revoked in the app registry and is blocked everywhere on this server.",
@@ -205,20 +144,14 @@
     "removeFromBlockedList": "Remove block",
     "anonymous": "Anonymous",
     "admin": "Admin",
-    "cancel": "Cancel",
-    "save": "Save",
-    "settings": "Settings",
     "bucketSettings": "Bucket Settings",
     "general": "General",
     "currency": "Currency",
     "deleteSettingsTab": "Delete",
     "settingsDeleteIntro": "Permanently removes this bucket and everything inside it, including nested buckets and messages. You cannot undo this action.",
-    "settingsDeleteButton": "Delete bucket",
     "settingsDeleteFailed": "Could not delete this bucket. Try again.",
     "settingsDeleteConfirm": {
       "message": "Are you sure you want to delete {name}? All nested buckets and their data will be permanently removed. This cannot be undone.",
-      "fallbackName": "this bucket",
-      "cancel": "Cancel",
       "delete": "Delete bucket"
     },
     "backToBucket": "Back to bucket",
@@ -243,15 +176,11 @@
     "roleName": "Role name",
     "createRole": "Create role",
     "editRole": "Edit role",
-    "deleteRole": "Delete",
     "deleteConfirmRole": "Delete this role?",
     "noCustomRolesYet": "No custom roles yet.",
     "predefinedRoles": "Predefined roles",
     "customRoles": "Custom roles",
     "customRole": "Custom Role",
-    "roleDescriptionBucketFull": "Grants full create, read, update, and delete permissions for buckets, messages, and admins.",
-    "roleDescriptionBucketRead": "Grants read-only permissions for buckets and messages.",
-    "roleDescriptionCustomRole": "Use a custom role when you need permissions that do not match a predefined option.",
     "messageMeta": {
       "amount": "Amount",
       "currency": "Currency",
@@ -303,31 +232,40 @@
     "settings": "Settings",
     "buckets": "Buckets",
     "addBucket": "Add bucket",
-    "bucketsTable": {
-      "actions": "Actions",
-      "view": "View",
-      "edit": "Edit",
-      "delete": "Delete"
-    },
     "confirmDeleteBucket": {
       "message": "Are you sure you want to delete {name}? This cannot be undone.",
-      "fallbackName": "this bucket",
-      "cancel": "Cancel",
-      "delete": "Delete"
+      "fallbackName": "this bucket"
     },
     "confirmDeleteUser": {
       "message": "Are you sure you want to delete {name}? This cannot be undone.",
       "fallbackName": "this account",
-      "cancel": "Cancel",
       "delete": "Delete my account"
     },
     "logout": "Logout",
     "logIn": "Log in",
     "signUp": "Sign up",
-    "backToLogin": "Back to log in"
+    "backToLogin": "Back to log in",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "view": "View",
+    "actions": "Actions",
+    "save": "Save",
+    "email": "Email",
+    "password": "Password",
+    "username": "Username",
+    "changePassword": "Change password",
+    "resetPassword": "Reset password",
+    "newPassword": "New password",
+    "confirmNewPassword": "Confirm new password",
+    "placeholderEmail": "you@example.com",
+    "placeholderPassword": "••••••••",
+    "placeholderDisplayName": "Your name",
+    "termsOfService": "Terms of Service",
+    "mbrssV1OpenApi": "mbrss-v1 OpenAPI",
+    "mbV1OpenApi": "mb-v1 OpenAPI"
   },
   "dashboard": {
-    "title": "Dashboard",
     "hello": "Hello, {name}.",
     "signedInAs": "Signed in as {email}"
   },
@@ -355,44 +293,25 @@
     "includeBlockedSenderMessages": "Include blocked sender messages"
   },
   "profile": {
-    "title": "Profile",
-    "profileInformation": "Profile",
     "displayName": "Display name",
-    "displayNamePlaceholder": "Your name",
-    "email": "Email",
-    "username": "Username",
     "usernameNotAvailable": "Username not available",
-    "changePassword": "Change password",
     "currentPassword": "Current password",
-    "newPassword": "New password",
-    "confirmNewPassword": "Confirm new password",
-    "placeholderPassword": "••••••••",
     "updateProfile": "Update profile",
-    "changePasswordSubmit": "Change password",
     "requestEmailChange": "Request email change",
     "newEmail": "New email",
     "requestEmailChangeSubmit": "Send verification email",
     "profileUpdated": "Profile updated",
     "passwordChanged": "Password changed",
-    "emailChangeRequested": "Verification email sent to the new address",
-    "errors": {
-      "requestFailed": "Request failed",
-      "passwordsDoNotMatch": "Passwords do not match"
-    }
+    "emailChangeRequested": "Verification email sent to the new address"
   },
   "settings": {
-    "title": "Settings",
     "generalTab": "General",
-    "profileTab": "Profile",
-    "passwordTab": "Change password",
     "emailTab": "Change email",
     "currencyTab": "Currency",
     "deleteAccountTab": "Delete account",
     "preferences": "Preferences",
     "deleteAccountSectionTitle": "Delete account",
     "deleteAccountDescription": "Permanently delete your account if you no longer want to use {brand_name}.",
-    "deleteAccountButton": "Delete my account",
-    "deleteAccountFallbackName": "this account",
     "savePreferences": "Save preferences",
     "baselineCurrencyLabel": "Summary baseline currency",
     "baselineCurrencyPlaceholder": "USD or BTC",
@@ -419,9 +338,7 @@
     "moreOptionsTitle": "More Options",
     "moreOptionsExpand": "Show more options",
     "moreOptionsCollapse": "Hide more options",
-    "deleteDescription": "If you do not agree, you can permanently delete your account instead.",
-    "deleteButton": "Delete my account",
-    "deleteFallbackName": "this account"
+    "deleteDescription": "If you do not agree, you can permanently delete your account instead."
   },
   "termsContent": {
     "siteOwnerFallback": "the site owner",
@@ -460,54 +377,29 @@
   "ui": {
     "auth": {
       "login": {
-        "title": "Log in",
-        "email": "Email",
         "emailOrUsername": "Email or username",
-        "placeholderEmail": "you@example.com",
         "placeholderEmailOrUsername": "you@example.com or username",
-        "password": "Password",
-        "placeholderPassword": "••••••••",
-        "submit": "Log in",
-        "signUp": "Sign up",
         "forgotPassword": "Forgot password?"
       },
       "signup": {
-        "title": "Sign up",
-        "email": "Email",
-        "username": "Username",
         "placeholderUsername": "johndoe",
         "usernameRequired": "Username is required",
         "usernameMaxLength": "Username must be at most {max} characters",
         "usernameInvalidChars": "Username can only contain letters, numbers, underscores, and dashes",
         "usernameAlreadyInUse": "Username already in use",
         "displayName": "Display name (optional)",
-        "placeholderEmail": "you@example.com",
-        "placeholderDisplayName": "Your name",
-        "password": "Password",
         "confirmPassword": "Confirm password",
-        "placeholderPassword": "••••••••",
-        "submit": "Sign up",
-        "logIn": "Log in",
         "prefix": "Already have an account? "
       },
       "forgotPassword": {
         "title": "Forgot password",
-        "email": "Email",
-        "placeholderEmail": "you@example.com",
         "submit": "Send reset link",
         "successTitle": "Check your email",
-        "successMessage": "If an account exists for that email, we sent a reset link.",
-        "backToLogin": "Back to log in"
+        "successMessage": "If an account exists for that email, we sent a reset link."
       },
       "resetPassword": {
-        "title": "Reset password",
         "token": "Reset token",
-        "tokenPlaceholder": "Paste the token from your email",
-        "newPassword": "New password",
-        "confirmPassword": "Confirm new password",
-        "placeholderPassword": "••••••••",
-        "submit": "Reset password",
-        "backToLogin": "Back to log in"
+        "tokenPlaceholder": "Paste the token from your email"
       },
       "verifyEmail": {
         "title": "Verify email",
@@ -519,8 +411,6 @@
       }
     },
     "header": {
-      "logout": "Logout",
-      "logIn": "Log in",
       "userMenuAria": "User menu",
       "emptyUserLabel": "—"
     },
@@ -572,7 +462,6 @@
       "emailRequired": "Email is required",
       "invalidEmail": "Enter a valid email address",
       "fieldRequired": "{field} is required",
-      "defaultPasswordLabel": "Password",
       "passwordMinLength": "Password must be at least {count} characters",
       "passwordMaxLength": "Password must be no more than {count} characters"
     },
@@ -587,7 +476,6 @@
       "ariaLastPage": "Last page",
       "pagesRangeOf": "Pages 1 to {max} of 500+",
       "goToPageModal": {
-        "title": "Go to page",
         "pageLabel": "Page",
         "submitLabel": "Go",
         "closeLabel": "Close",
@@ -609,11 +497,8 @@
     "step3Body": "Choose whether the bucket is public (messages can appear on public URLs) or limited to you and admins. Share bucket links as needed. Ordinary boost messages appear in message views; other telemetry may be stored but not listed there.",
     "policyTitle": "Important policy links",
     "policyPrefix": "See",
-    "termsLinkLabel": "Terms of Service",
     "policyMiddle": "for payment and refund disclaimers. Developer integration details are in",
-    "developersLinkLabel": "How-To for Developers",
     "policyAnd": "and API details are in",
-    "apiSpecLinkLabel": "mbrss-v1 OpenAPI",
     "policySuffix": "."
   },
   "howToDevelopers": {
@@ -627,13 +512,9 @@
     "step3Body": "When public visibility is enabled, use the public message endpoints for bucket, channel, or item scope. Render amounts and units per schema; handle validation and rate limits without aggressive retries.",
     "policyTitle": "Policy and liability notes",
     "policyPrefix": "Review",
-    "termsLinkLabel": "Terms of Service",
     "policyMiddle": "for payment/refund disclaimers and responsibilities between sender, creator, and payment service provider. Creator onboarding guidance is in",
-    "creatorsLinkLabel": "How-To for Creators",
     "policyAnd": "and endpoint schemas are in",
-    "apiSpecLinkLabel": "mbrss-v1 OpenAPI",
     "policyBetweenSpecs": "and",
-    "mbV1ApiSpecLinkLabel": "mb-v1 OpenAPI",
     "policySuffix": "."
   },
   "exchangeRatesPage": {
@@ -660,7 +541,6 @@
     "title": "Bucket admin invitation",
     "invitedTo": "You have been invited to become an admin for bucket",
     "loginRequired": "You must log in to accept or decline this invitation.",
-    "loginButton": "Log in",
     "accept": "Accept",
     "reject": "Decline",
     "accepted": "You have been added as an admin. Redirecting…",
@@ -670,7 +550,6 @@
     "linkInvalidAfterReject": "This link is no longer valid.",
     "acceptFailed": "Failed to accept invitation.",
     "rejectFailed": "Failed to decline invitation.",
-    "loading": "Loading invitation…",
-    "goHome": "Go to home"
+    "loading": "Loading invitation…"
   }
 }

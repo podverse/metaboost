@@ -19,6 +19,7 @@ function ResetPasswordContent() {
   const locale = useLocale();
   const tErrors = useTranslations('errors');
   const tReset = useTranslations('ui.auth.resetPassword');
+  const tCommon = useTranslations('common');
   const tFormLinks = useTranslations('ui.formLinks');
   const passwordStrengthLabels = usePasswordStrengthLabels();
   const { validatePassword } = useAuthValidation();
@@ -59,7 +60,7 @@ function ResetPasswordContent() {
     const cErr =
       password !== confirmPassword
         ? tErrors('passwordsDoNotMatch')
-        : validatePassword(confirmPassword, tReset('confirmPassword'));
+        : validatePassword(confirmPassword, tCommon('confirmNewPassword'));
     setTokenError(tErr);
     setPasswordError(pErr);
     setConfirmError(cErr);
@@ -98,14 +99,14 @@ function ResetPasswordContent() {
       />
       <ResetPasswordForm
         labels={{
-          title: tReset('title'),
+          title: tCommon('resetPassword'),
           tokenLabel: tReset('token'),
           tokenPlaceholder: tReset('tokenPlaceholder'),
-          newPasswordLabel: tReset('newPassword'),
-          passwordPlaceholder: tReset('placeholderPassword'),
-          confirmPasswordLabel: tReset('confirmPassword'),
-          submitLabel: tReset('submit'),
-          backToLoginLabel: tReset('backToLogin'),
+          newPasswordLabel: tCommon('newPassword'),
+          passwordPlaceholder: tCommon('placeholderPassword'),
+          confirmPasswordLabel: tCommon('confirmNewPassword'),
+          submitLabel: tCommon('resetPassword'),
+          backToLoginLabel: tCommon('backToLogin'),
         }}
         separatorLabel={tFormLinks('separator')}
         passwordStrengthLabels={passwordStrengthLabels}
