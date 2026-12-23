@@ -78,9 +78,12 @@ sets in a worktree is the non-interactive path. There is no `make local_env_work
 ## Plan sets in a worktree
 
 Every plan set runs in its own worktree on its own branch, one set per worktree and one PR per
-set. **abctestall** and **abctestdeferred** also run in a sibling worktree and leave their
-fixes unstaged there. The worktree is opened in its own Cursor window, so the chat that
-answers a stopped run (**abcresume**), and any fix made by hand, works in that worktree.
+set. A plan-only change uses an `llm/<slug>` branch, commits the plan in that worktree, and
+opens a draft PR; never create or edit plan files in the primary checkout. A draft plan PR
+stays draft until the operator asks for implementation. **abctestall** and **abctestdeferred**
+also run in a sibling worktree and leave their fixes unstaged there. The worktree is opened in
+its own Cursor window, so the chat that answers a stopped run (**abcresume**), and any fix
+made by hand, works in that worktree.
 
 The plan-runner run itself does not depend on the window: `run.sh` changes to its own checkout,
 and every agent starts there.
@@ -91,17 +94,20 @@ Lead the commands with a bold **Fresh worktree required** line that names the se
 Then give two blocks, in this order.
 
 **Block 1 — Root tab of the current window.** Create the worktree, allow its `.envrc`, and open
-it in a new window. When the set is not committed on the base (a `00-REQUEST.md` or plan set this
-chat just wrote), move that one folder into the worktree. Nothing else crosses over.
+it in a new window. A plan-only set uses an `llm/<slug>` branch. Plan files are written in that
+worktree, never in the primary checkout. If a plan folder exists in the primary checkout from
+an earlier mistake, move only that folder into the worktree; nothing else crosses over. For
+implementation use a `feature/` or `fix/` branch instead.
 
 ```bash
 git fetch origin develop
-git worktree add -b feature/<slug> ../metaboost_feature_<slug_underscored> origin/develop
-mkdir -p ../metaboost_feature_<slug_underscored>/.llm/plans/active
-mv .llm/plans/active/<slug> ../metaboost_feature_<slug_underscored>/.llm/plans/active/
-direnv allow ../metaboost_feature_<slug_underscored>
-cursor --new-window ../metaboost_feature_<slug_underscored>
+git worktree add -b llm/<slug> ../metaboost_llm_<slug_underscored> origin/develop
+direnv allow ../metaboost_llm_<slug_underscored>
+cursor --new-window ../metaboost_llm_<slug_underscored>
 ```
+
+For implementation, replace the branch with `feature/<slug>` or `fix/<slug>` and use the
+matching `metaboost_feature_<slug>` or `metaboost_fix_<slug>` directory.
 
 Leave out the `mkdir` and `mv` lines when the set is already committed on the base.
 
@@ -187,7 +193,8 @@ Several worktrees are extra path arguments on that same command. Do not paste
 1. Before editing files, confirm **which worktree** matches the user's branch (`git worktree list` or ask). Create one from `origin/develop` if none exists.
 2. Never implement, edit, stage, commit, or switch branches in the primary checkout, including while it is on `develop`. The operator may explicitly tell you to work in the current checkout; otherwise use a sibling worktree.
 3. When the user names a branch, resolve the directory as `metaboost_<branch_slug>` under `repos/pv/`.
-4. Plans for deferred work live under `.llm/plans/active/` in the **worktree** that owns the feature branch.
+4. Plans for deferred work, plan-only work, and plan fragments live under `.llm/plans/active/` in the **worktree** that owns the branch, never in the primary checkout. A plan-only branch uses `llm/<slug>` and opens a draft PR.
+5. Never create, edit, stage, or commit any file, including a plan file, in the primary checkout. If a request is only to save a plan or plan fragment, use a sibling worktree named for the branch and open a draft PR.
 
 ## Related
 
