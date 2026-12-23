@@ -80,7 +80,10 @@ sets in a worktree is the non-interactive path. There is no `make local_env_work
 Every plan set runs in its own worktree on its own branch, one set per worktree and one PR per
 set. A plan-only change uses an `llm/<slug>` branch and commits the plan in that worktree;
 never create or edit plan files in the primary checkout. Keep a PR draft only under the draft
-PR rule in the root `AGENTS.md`. **abctestall** and **abctestdeferred**
+PR rule in the root `AGENTS.md`. When a PR includes plan files with completed work, follow
+**plan-completion** § Plan Files in a PR: move plans to `completed/`, commit and push, then
+delete them from the tree in a second commit and push before marking the PR ready; they stay
+in branch history but not in the final PR. **abctestall** and **abctestdeferred**
 also run in a sibling worktree and leave their fixes unstaged there. The worktree is opened in
 its own Cursor window, so the chat that answers a stopped run (**abcresume**), and any fix
 made by hand, works in that worktree.

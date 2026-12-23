@@ -21,6 +21,12 @@ to the operator and do not leave a safe PR in draft. Ask only on ambiguity, fail
 needing a decision, or an operator-only step. Unless explicitly told to work in the current
 checkout, never edit or commit there.
 
+When a PR includes plan files under `.llm/plans/` along with completed work, the final
+ready-to-merge PR must not add or change those plan files. As the final step before marking
+the PR ready, move the plan files to `.llm/plans/completed/` and commit and push that
+completed state, then delete the plan files from the tree in a second commit and push. They
+stay in branch history but are absent from the final PR.
+
 Never merge, publish, or push a protected branch unless the message or skill says so; the
 harness asks. Protected: `develop`, `staging`, `main`, `master` where trunk. Publish tags come
 from `staging`; do not run Publish (main) or publish `metaboost-signing` unless the active
