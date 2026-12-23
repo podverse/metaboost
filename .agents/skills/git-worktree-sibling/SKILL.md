@@ -5,6 +5,7 @@ description: Use when creating a MetaBoost worktree. It is a sibling directory n
 
 # Git worktree
 
-The primary checkout stays on `develop`. Feature work goes in a sibling directory named `metaboost_<branch_slug>`.
+The primary checkout is read-only for agents and stays on whatever branch the operator has
+open. Feature work goes in a sibling directory named `metaboost_<branch_slug>`.
 
 The layout and the commands are in [reference.md](reference.md).

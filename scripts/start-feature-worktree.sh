@@ -4,6 +4,7 @@
 # Creates a branch in a sibling directory named metaboost_<branch_slug> (slashes and hyphens
 # become underscores), inits the org-shared submodule, links home env overrides, and
 # installs dependencies so the window can start work.
+# The primary checkout stays on its current branch.
 #
 # Run from the primary checkout. The new branch must not already be checked out.
 # Directory names match git-worktree-sibling. There is no local_env_worktree_setup target.
@@ -83,8 +84,11 @@ if [[ -d "$WORKTREE_PATH" ]]; then
   exit 1
 fi
 
-read -r -p "Create branch from [develop]: " BASE_BRANCH
-BASE_BRANCH="${BASE_BRANCH:-develop}"
+read -r -p "Create branch from [origin/develop]: " BASE_BRANCH
+BASE_BRANCH="${BASE_BRANCH:-origin/develop}"
+if [[ "$BASE_BRANCH" == origin/* ]]; then
+  (cd "$REPO_ROOT" && git fetch origin "${BASE_BRANCH#origin/}")
+fi
 
 echo ""
 echo -e "${CYAN}Creating work tree at $WORKTREE_PATH (branch: $BRANCH)...${NC}"

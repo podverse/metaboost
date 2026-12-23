@@ -2,15 +2,16 @@
 
 ## When to use
 
-- Starting or continuing work on a **feature branch** without leaving `metaboost` on `develop`.
-- Moving in-progress changes out of the primary checkout into a dedicated directory.
+- Starting or continuing any change in a sibling worktree while the primary checkout stays on
+  whatever branch the operator has open.
+- Keeping writes, commits, and branch changes out of the primary checkout.
 - Telling the agent **which folder** to edit for a given branch.
 
 ## Layout
 
 | Role                                 | Path                                                    |
 | ------------------------------------ | ------------------------------------------------------- |
-| Primary checkout (stay on `develop`) | the `metaboost` directory                               |
+| Primary checkout (read-only for agents) | the `metaboost` directory                            |
 | Parent of all worktrees              | the directory that holds the checkouts                  |
 | Feature worktree                     | `metaboost_<branch_slug>`, next to the primary checkout |
 
@@ -37,11 +38,13 @@ Examples:
 
 ## Create a worktree
 
-Run from the primary repo. The branch must **not** be checked out in `metaboost`.
+Run from the primary checkout. Do not run `git checkout` or `git switch` there. Creating the
+worktree does not change the primary checkout's branch. The new branch must **not** already be
+checked out in any worktree.
 
 ```bash
-git checkout develop
-git worktree add ../metaboost_feature_my_feature feature/my-feature
+git fetch origin develop
+git worktree add -b feature/my-feature ../metaboost_feature_my_feature origin/develop
 ```
 
 A new worktree does not populate the org-shared submodule. The symlinks under `.cursor/` are
@@ -58,7 +61,8 @@ pull in that worktree changes the recorded commit.
 Create a new branch at the same time:
 
 ```bash
-git worktree add -b feature/my-feature ../metaboost_feature_my_feature develop
+git fetch origin develop
+git worktree add -b feature/my-feature ../metaboost_feature_my_feature origin/develop
 cd ../metaboost_feature_my_feature
 git submodule update --init --recursive
 make local_env_setup
@@ -74,10 +78,9 @@ sets in a worktree is the non-interactive path. There is no `make local_env_work
 ## Plan sets in a worktree
 
 Every plan set runs in its own worktree on its own branch, one set per worktree and one PR per
-set. **abctestall** and **abctestdeferred** are the exception: they run in the current checkout
-on the current branch, and their steps leave fixes unstaged. The worktree is opened in its own
-Cursor window, so the chat that answers a stopped run (**abcresume**), and any fix made by hand,
-works in that worktree.
+set. **abctestall** and **abctestdeferred** also run in a sibling worktree and leave their
+fixes unstaged there. The worktree is opened in its own Cursor window, so the chat that
+answers a stopped run (**abcresume**), and any fix made by hand, works in that worktree.
 
 The plan-runner run itself does not depend on the window: `run.sh` changes to its own checkout,
 and every agent starts there.
@@ -92,7 +95,8 @@ it in a new window. When the set is not committed on the base (a `00-REQUEST.md`
 chat just wrote), move that one folder into the worktree. Nothing else crosses over.
 
 ```bash
-git worktree add -b feature/<slug> ../metaboost_feature_<slug_underscored> develop
+git fetch origin develop
+git worktree add -b feature/<slug> ../metaboost_feature_<slug_underscored> origin/develop
 mkdir -p ../metaboost_feature_<slug_underscored>/.llm/plans/active
 mv .llm/plans/active/<slug> ../metaboost_feature_<slug_underscored>/.llm/plans/active/
 direnv allow ../metaboost_feature_<slug_underscored>
@@ -124,9 +128,9 @@ skills that replaced a shared symlink stay in place; the linker reports them as 
 
 ### Base and scope
 
-- The base is `develop` unless the work needs committed but unmerged commits; then name that
-  branch. Work that needs uncommitted changes from another checkout waits until they are
-  committed, and the reply says so.
+- The base is `origin/develop` unless the work needs committed but unmerged commits; then name
+  that branch or commit. Work that needs uncommitted changes from another checkout waits until
+  they are committed, and the reply says so.
 - When a request splits into sets that could ship separately and share no files, recommend one
   worktree per set and give all of block 1 before any block 2.
 
@@ -138,23 +142,16 @@ skills that replaced a shared symlink stay in place; the linker reports them as 
   fixed ports, containers, and test databases, so they run in one worktree at a time.
 - This repo has no mobile app, so there is no device or Maestro lane to share.
 
-## Move WIP from primary checkout into a worktree
+## Primary checkout has uncommitted work
 
-```bash
-git stash push -u -m "feature-name wip"
-git checkout develop
-git worktree add ../metaboost_feature_my_feature feature/my-feature
-cd ../metaboost_feature_my_feature
-git submodule update --init --recursive
-make local_env_setup
-git stash pop
-```
-
-Use `git stash push -u` so **untracked** files (e.g. `.llm/plans/active/...`) move with the stash.
+The primary checkout belongs to the operator. If it is dirty or has a branch checked out, do
+not stash, switch, restore, reset, clean, or commit there. Leave it as it is and ask the
+operator. Start new work in a fresh sibling worktree from `origin/develop`.
 
 ## Daily workflow
 
-- **Edit feature code** in the sibling worktree (`metaboost_*`), not in `metaboost` unless on `develop`.
+- **Edit code and docs** only in a sibling worktree (`metaboost_*`), never in `metaboost` even
+  when it is on `develop`.
 - **Commands** run from that worktree's root: `./scripts/nix/with-env npm run lint`, `make e2e_test_web_report_spec`, etc.
 - **First-time env in a worktree:** `make local_env_setup` (and `make local_env_link` if using home overrides).
 
@@ -166,11 +163,8 @@ git worktree list
 
 ## Remove a worktree
 
-When the operator asks to remove worktrees, the commands run from the primary checkout
-(`metaboost`) on `develop`. A checkout cannot remove itself.
-
-`git pull` on `develop` first when that checkout is behind `origin/develop`. Omit `develop`,
-omit any worktree the operator did not ask to remove, and omit remote deletes.
+When the operator asks to remove worktrees, the commands run from the primary checkout. Its
+branch can stay as the operator left it; do not switch it. A checkout cannot remove itself.
 
 Give `../org-shared/llm/scripts/remove-worktree.sh`. That is the org-shared repo beside this
 checkout. `git worktree remove` stops when the worktree has a submodule checked out. The
@@ -181,7 +175,6 @@ adding it. `--delete-branch` runs `git branch -d` and leaves a branch that is no
 current tip.
 
 ```bash
-git pull
 ../org-shared/llm/scripts/remove-worktree.sh --delete-branch ../metaboost_feature_my_feature
 ```
 
@@ -191,8 +184,8 @@ Several worktrees are extra path arguments on that same command. Do not paste
 
 ## Agent rules
 
-1. Before editing files, confirm **which worktree** matches the user's branch (`git worktree list` or ask).
-2. Do **not** implement feature work on `metaboost` while it is on `develop` if a sibling worktree exists for that branch.
+1. Before editing files, confirm **which worktree** matches the user's branch (`git worktree list` or ask). Create one from `origin/develop` if none exists.
+2. Never implement, edit, stage, commit, or switch branches in the primary checkout, including while it is on `develop`. The operator may explicitly tell you to work in the current checkout; otherwise use a sibling worktree.
 3. When the user names a branch, resolve the directory as `metaboost_<branch_slug>` under `repos/pv/`.
 4. Plans for deferred work live under `.llm/plans/active/` in the **worktree** that owns the feature branch.
 

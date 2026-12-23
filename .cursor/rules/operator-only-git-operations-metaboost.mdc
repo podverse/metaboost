@@ -3,4 +3,5 @@ description: MetaBoost git exceptions live in the command skill and the root AGE
 alwaysApply: false
 ---
 
-Git and publish policy is the root `AGENTS.md`. Command permissions are that command's skill.
+Git, publish, and primary-checkout policy is the root `AGENTS.md`. Command permissions are
+that command's skill.

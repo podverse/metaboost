@@ -82,7 +82,8 @@ The API is versioned under a path prefix (default **/v1**; set `API_VERSION_PATH
 ## Gitflow and CI
 
 Default branch is **develop**; open PRs against `develop`. Use `npm run start-feature` to create
-a `<type>/<slug>` branch (for example `feature/add-podcast-chapters`). See
+a sibling worktree and a `<type>/<slug>` branch from `origin/develop` (for example
+`feature/add-podcast-chapters`) without switching the primary checkout's branch. See
 [Branch naming](docs/development/llm/DOCS-DEVELOPMENT-LLM.md#branch-naming). CI runs when a PR
 targets develop (on open/update) and when a maintainer comments **/test** on a PR. See
 [docs/GITFLOW.md](docs/GITFLOW.md).
