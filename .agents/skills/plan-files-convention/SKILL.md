@@ -1,6 +1,6 @@
 ---
 name: plan-files-convention
-description: Where and how to save LLM plan files locally. Use when creating, saving, or completing plan sets (e.g. multi-phase plans). Aligns with Podverse monorepo convention.
+description: Use when creating, saving, or completing plan sets. Local plan-file layout.
 version: 1.1.0
 ---
 
@@ -67,6 +67,10 @@ Follow **plan-completion** together with this list:
 6. The response that completes the last numbered prompt ends with the cumulative operator
    checks for the set (**response-ending-make-verify**). An earlier prompt in the set omits
    that block.
+7. When a PR includes plan files with completed work, the final ready-to-merge PR must not
+   add or change them. As the final step before marking the PR ready, move the plans to
+   `completed/`, commit and push, then delete them from the tree in a second commit and push.
+   They stay in branch history but are absent from the final PR.
 
 ## Reference
 
