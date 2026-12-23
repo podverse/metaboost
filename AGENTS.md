@@ -1,85 +1,72 @@
 # AGENTS.md
 
-## Git and publish
+## Git, worktree, and publish
 
-A change is an issue, a worktree, a `<type>/<slug>` branch, and a pull request into
-`develop`, or into `main` when that is the trunk. This repo's trunk is `develop`. Agents
-commit, push that branch, and open the pull request. Name the branch in the push. The
-refspec is that name.
+A change is an issue, a `<type>/<slug>` branch in a sibling worktree, and a PR into `develop`
+(trunk). The primary checkout is read-only for agents: read/inspect okay; never edit, stage,
+commit, stash, reset, switch/checkout branches, clean, or push from it. Any write starts in a
+sibling worktree from `origin/develop` without switching the primary branch. If the primary
+checkout is dirty or holds the branch, leave it and ask; do not stash or clean it.
+Operator-requested planning files under `.llm/plans/active/` may stay here; do not plan when
+one shot suffices.
 
-Never merge, publish, or push a protected branch unless the current message or the active
-command's skill says so. The harness asks before those commands. Protected branches are
-`develop`, `staging`, and `main`, and `master` where that is the trunk.
+When work is complete and its checks pass, commit in the worktree, push the named branch, and
+open the PR (return its URL); name the branch in the push. Ask only on ambiguity, failing
+checks needing a decision, or an operator-only step. Unless explicitly told to work in the
+current checkout, never edit or commit there.
 
-Publish tags for this repo come from `staging`. Do not run Publish (main) or publish
-`metaboost-signing` unless the active skill says so.
+Never merge, publish, or push a protected branch unless the message or skill says so; the
+harness asks. Protected: `develop`, `staging`, `main`, `master` where trunk. Publish tags come
+from `staging`; do not run Publish (main) or publish `metaboost-signing` unless the active
+skill says so.
 
 ## Operator shorthand
 
-**next** means what to do next. A message that is only `r` means do the previous
-recommendation. Do not ask again.
+**next** = do what's next; a lone `r` repeats the prior recommendation. Do not ask again.
 
-One Cursor window. Do not open another window, create a worktree, or run abcplan unless
-the message says abcplan. abcwtpr uses a worktree only when named.
+One Cursor window: do not open another or run abcplan unless the message says it. Worktrees
+are required for writes and need no command; `abcwtpr` runs only when named.
 
-These need an explicit word. Ask and stop when it is missing. `abcdeploysteps` and
-`abcdeployrun`: `podverse` or `metaboost`, then `alpha`, `beta`, or `production`.
-`abcreleasenotes`: `podverse` or `metaboost`. `abcworktreesclean`: the GitHub org or
-username. `abcplan` and `abctestall`: the checkout that has the work. Ask when more than
-one fits.
+`abcdeploysteps`/`abcdeployrun` need `podverse` or `metaboost`, then `alpha`, `beta`, or
+`production`; `abcreleasenotes` needs the repo word; `abcworktreesclean` needs the GitHub org or
+username; `abcplan`/`abctestall` need the checkout with the work. Ask when any is missing.
 
-Operator commands are a fenced `bash` block that parses in fish. No `<<` heredoc, no
-`VAR=value` prefix, no `[[ ]]`, and no arrays. The agent's own shell may use those. When a
-reply contains an operator command, name the terminal tab from
-`org-shared/.vscode/terminals.json`. Do not put a leave-running server in the same block as
-a one-shot.
+Operator commands: fish-safe `bash` fence (no heredoc, `VAR=value`, `[[ ]]`, arrays); agent
+shell may use those. When a reply contains an operator command, name the terminal tab from
+`org-shared/.vscode/terminals.json`; keep leave-running servers separate.
 
 ## Commands
 
-Commands run from the repo root. Do not `cd` into a workspace. Do not pass `-w` to a
-root-only script. Web and management-web end-to-end runs use `make` from the repo root.
-One web spec is `make e2e_test_web_report_spec SPEC=e2e/home.spec.ts`. The catalog is the
-`commands-from-metaboost-root` skill.
+Run from repo root; do not `cd` into a workspace or pass `-w` to a root-only script. Web and
+management-web E2E use `make`; one spec: `make e2e_test_web_report_spec SPEC=e2e/home.spec.ts`.
+Catalog: `commands-from-metaboost-root`.
 
-Node.js 26, TypeScript strict, npm workspaces. Lower tiers cannot depend on higher. Read
-`architecture-tier-dependencies` before a package import crosses a tier.
+Node.js 26, TypeScript strict, npm workspaces. Lower tiers cannot depend on higher; read
+`architecture-tier-dependencies` before an import crosses a tier.
 
 ## Nix
 
-Node, npm, make, kubectl, and other tools come from the Nix flake. There is no global
-Node. From the repo root, once per shell:
-
-```bash
-eval "$(direnv export zsh)" && node --version
-```
-
-If `node` is still missing, prefix with `./scripts/nix/with-env`. That starts `nix develop`.
-Request full permissions so Nix can write `~/.cache/nix`. Commands for the operator stay
-plain.
+Tools come from the Nix flake; no global Node. From repo root:
+`eval "$(direnv export zsh)" && node --version`. If `node` is still missing, prefix with
+`./scripts/nix/with-env`; allow Nix cache writes. Commands for the operator stay plain.
 
 ## Secrets
 
-Treat every repository as public. Do not commit a private key, token, password,
-service-account file, real `.env` value, decrypted secret, database dump, or a person's
-email, name, phone, address, or account id. Counts and timings are fine. A product
-identifier such as an app id or a team id is fine. When unsure, leave it out.
-
-Do not put a password, token, or key in a command the operator pastes, or in chat. Use the
-repo's secret script or the secret card. The script reads the value with `read -r -s` and
-does not echo it. After a pasted secret, tell the operator to delete that history entry.
+Treat every repository as public. Never commit or paste a key, token, password, real `.env`
+value, decrypted secret, database dump, or personal/account data; counts and product ids are
+fine. Use the secret script/card and `read -r -s`; after a pasted secret, tell the operator to
+delete that history entry.
 
 ## Checks
 
-Before other work, run `./org-shared/llm/scripts/check-submodule.sh`. Stop if it fails.
+Before other work, run `./org-shared/llm/scripts/check-submodule.sh`; stop if it fails.
 
-Run lint, type-check, and the narrow unit test for the code you touched. API integration
-and E2E stay with the operator. The last abcplan prompt and every abcrenovate step still
-run lint, type-check, build, and `npm run test:unit`.
+Run lint, type-check, and the narrow unit test for code you touched. API integration and E2E
+stay with the operator. The last abcplan prompt and every abcrenovate step still run lint,
+type-check, build, and `npm run test:unit`.
 
-End an implementation response with a fenced `bash` block only for checks you did not run:
-API integration and web E2E. Omit lint, type-check, and unit tests you already ran. The
-command catalog is `response-ending-make-verify`. A plan-set prompt that is not the last
-omits the block.
+End an implementation response with a fish-safe `bash` block only for checks you did not run:
+API integration and web E2E. Omit checks already run. Catalog: `response-ending-make-verify`.
+A plan-set prompt that is not the last omits the block.
 
-Answer as briefly as conveys the point. Do not drop a command the operator must run or a
-risk they need. If the work is leaving the request, say so and wait.
+Answer briefly. Keep operator commands and risks; say when work leaves the request and wait.

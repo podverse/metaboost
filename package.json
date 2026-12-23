@@ -38,7 +38,7 @@
   },
   "scripts": {
     "prepare": "bash scripts/git-hooks/install-hooks.sh",
-    "start-feature": "bash scripts/start-feature.sh",
+    "start-feature": "bash scripts/start-feature-worktree.sh",
     "build": "npm run build:packages && npm run build:apps",
     "build:analyze:web": "ANALYZE=true npm run build -w @metaboost/web -- --webpack",
     "build:packages": "node scripts/ci/run-workspaces.mjs --script build --workspaces @metaboost/helpers @metaboost/helpers-currency @metaboost/helpers-backend-api @metaboost/helpers-requests @metaboost/helpers-valkey metaboost-signing @metaboost/rss-parser @metaboost/orm @metaboost/management-orm @metaboost/helpers-i18n",
