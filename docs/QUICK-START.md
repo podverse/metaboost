@@ -15,8 +15,8 @@ Shortest path from a fresh clone to a running local instance. Two options: **API
 **`.cursor/`** and **`.cursorrules`** are the source of truth for AI assistants. Shared rules
 and skills come from the `org-shared` submodule. The clone steps below check it out. The
 symlinks under `.cursor/` are already committed. After that, `org-shared/llm/MARKER` should be
-readable. Run the same submodule command again after a later `git pull` that changes the
-`org-shared` commit. See
+readable. `npm install` installs git hooks and enables `submodule.recurse`, which keep
+`org-shared` updated on later pulls and new worktrees. See
 [docs/development/llm/DOCS-DEVELOPMENT-LLM.md](development/llm/DOCS-DEVELOPMENT-LLM.md).
 
 ## Path A: API and web on host (Postgres and Valkey in Docker)
