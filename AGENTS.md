@@ -3,29 +3,21 @@
 ## Git, worktree, and publish
 
 A change is an issue, a `<type>/<slug>` branch in a sibling worktree, and a PR into `develop`
-(trunk). The primary checkout is read-only for agents: read/inspect okay; never edit, stage,
-commit, stash, reset, switch/checkout branches, clean, or push from it. Any write starts in a
-sibling worktree from `origin/develop` without switching the primary branch. If the primary
-checkout is dirty or holds the branch, leave it and ask; do not stash or clean it.
-Any write, including a planning-only file under `.llm/plans/active/`, starts in a sibling
-worktree from `origin/develop` on a `<type>/<slug>` branch. A plan-only change uses
-`llm/<slug>`, commits the plan there, and opens a PR; never leave plan files untracked
-or modified in the primary checkout. Do not plan when one shot suffices.
+(trunk). The primary checkout is read-only for agents: inspect only, never edit, stage,
+commit, stash, reset, switch branches, clean, or push from it. Every write, including plans,
+starts in a sibling worktree on a `<type>/<slug>` branch from `origin/develop`; plan-only
+work uses `llm/<slug>` and opens a PR. Keep the primary checkout clean; do not plan when one
+shot suffices.
 
-When work is complete and its checks pass, commit in the worktree, push the named branch, and
-open the PR (return its URL); name the branch in the push. Open a PR as a draft only when it is
-not safe to merge as is (for example, incomplete work, a stack on an unmerged PR, or
-checks/live verification still owed), or when it includes plan changes whose plan has not been
-merged yet. The agent marks its own PR ready as soon as it is safe to merge; do not leave that
-to the operator and do not leave a safe PR in draft. Ask only on ambiguity, failing checks
-needing a decision, or an operator-only step. Unless explicitly told to work in the current
-checkout, never edit or commit there.
+When done, commit, push, and open the PR (URL back to the operator). Open it as a draft only
+when unsafe to merge as is (incomplete, stacked, or checks/live verification owed) or it
+includes unmerged plan changes. Mark it ready yourself as soon as it is safe. Ask only on
+ambiguity, a failing check needing a decision, or an operator step. Never edit or commit in the
+primary checkout unless told to.
 
-When a PR includes plan files under `.llm/plans/` along with completed work, the final
-ready-to-merge PR must not add or change those plan files. As the final step before marking
-the PR ready, move the plan files to `.llm/plans/completed/` and commit and push that
-completed state, then delete the plan files from the tree in a second commit and push. They
-stay in branch history but are absent from the final PR.
+Before marking a PR with completed plan files ready, move them to `.llm/plans/completed/`,
+commit and push, then delete them in a second commit and push; they remain only in history.
+See **plan-completion**.
 
 Never merge, publish, or push a protected branch unless the message or skill says so; the
 harness asks. Protected: `develop`, `staging`, `main`, `master` where trunk. Publish tags come

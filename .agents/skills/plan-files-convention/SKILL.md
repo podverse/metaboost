@@ -1,6 +1,6 @@
 ---
 name: plan-files-convention
-description: Where and how to save LLM plan files locally. Use when creating, saving, or completing plan sets (e.g. multi-phase plans). Aligns with Podverse monorepo convention.
+description: Use when creating, saving, or completing plan sets. Local plan-file layout.
 version: 1.1.0
 ---
 

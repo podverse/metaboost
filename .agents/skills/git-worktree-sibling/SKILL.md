@@ -1,6 +1,6 @@
 ---
 name: git-worktree-sibling
-description: Use when creating a MetaBoost worktree. It is a sibling directory named metaboost_<branch_slug>.
+description: Use when creating a MetaBoost worktree or saving plans.
 ---
 
 # Git worktree
