@@ -55,6 +55,9 @@ Past about 500 lines, check whether the file is two changes. That is a check, no
 
 ## When a Plan Set Is Complete
 
+A plan-only PR with no implementation work yet stays draft and is not merged until the work
+is complete.
+
 Follow **plan-completion** together with this list:
 
 1. Execute numbered plan files in the order in `00-EXECUTION-ORDER.md` and `COPY-PASTA.md`.
