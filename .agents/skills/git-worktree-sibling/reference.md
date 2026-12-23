@@ -78,9 +78,9 @@ sets in a worktree is the non-interactive path. There is no `make local_env_work
 ## Plan sets in a worktree
 
 Every plan set runs in its own worktree on its own branch, one set per worktree and one PR per
-set. A plan-only change uses an `llm/<slug>` branch, commits the plan in that worktree, and
-opens a draft PR; never create or edit plan files in the primary checkout. A draft plan PR
-stays draft until the operator asks for implementation. **abctestall** and **abctestdeferred**
+set. A plan-only change uses an `llm/<slug>` branch and commits the plan in that worktree;
+never create or edit plan files in the primary checkout. Keep a PR draft only under the draft
+PR rule in the root `AGENTS.md`. **abctestall** and **abctestdeferred**
 also run in a sibling worktree and leave their fixes unstaged there. The worktree is opened in
 its own Cursor window, so the chat that answers a stopped run (**abcresume**), and any fix
 made by hand, works in that worktree.
@@ -193,8 +193,8 @@ Several worktrees are extra path arguments on that same command. Do not paste
 1. Before editing files, confirm **which worktree** matches the user's branch (`git worktree list` or ask). Create one from `origin/develop` if none exists.
 2. Never implement, edit, stage, commit, or switch branches in the primary checkout, including while it is on `develop`. The operator may explicitly tell you to work in the current checkout; otherwise use a sibling worktree.
 3. When the user names a branch, resolve the directory as `metaboost_<branch_slug>` under `repos/pv/`.
-4. Plans for deferred work, plan-only work, and plan fragments live under `.llm/plans/active/` in the **worktree** that owns the branch, never in the primary checkout. A plan-only branch uses `llm/<slug>` and opens a draft PR.
-5. Never create, edit, stage, or commit any file, including a plan file, in the primary checkout. If a request is only to save a plan or plan fragment, use a sibling worktree named for the branch and open a draft PR.
+4. Plans for deferred work, plan-only work, and plan fragments live under `.llm/plans/active/` in the **worktree** that owns the branch, never in the primary checkout. A plan-only branch uses `llm/<slug>` and opens a PR.
+5. Never create, edit, stage, or commit any file, including a plan file, in the primary checkout. If a request is only to save a plan or plan fragment, use a sibling worktree named for the branch and open a PR; keep it draft only under the root draft PR rule.
 
 ## Related
 

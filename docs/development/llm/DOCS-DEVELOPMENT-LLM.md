@@ -112,8 +112,9 @@ The local pre-push hook accepts these types. See
 ## Plans and optional history
 
 - **Plans:** active work under `.llm/plans/active/`; completed sets under `.llm/plans/completed/`.
-  Plan-only requests also use a sibling worktree on an `llm/<slug>` branch and open a draft PR;
-  never leave plan files in the primary checkout.
+  Plan-only requests also use a sibling worktree on an `llm/<slug>` branch and open a PR; keep
+  it draft only under the draft PR rule in the root `AGENTS.md`. Never leave plan files in the
+  primary checkout.
   Past about 500 lines, check whether a plan is two changes. That is a check, not a stop. Do not
   trim a plan to hit a length. `00-*` index files have no length limit. When you finish a plan
   set, move files per `.agents/skills/plan-files-convention/SKILL.md`
