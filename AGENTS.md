@@ -6,8 +6,8 @@ A change is an issue, a `<type>/<slug>` branch in a sibling worktree, and a PR i
 (trunk). The primary checkout is read-only for agents: inspect only, never edit, stage,
 commit, stash, reset, switch branches, clean, or push from it. Every write, including plans,
 starts in a sibling worktree on a `<type>/<slug>` branch from `origin/develop`; plan-only
-work uses `llm/<slug>` and opens a PR. Keep the primary checkout clean; do not plan when one
-shot suffices.
+work uses `llm/<slug>` and opens a draft PR that stays draft until work is complete. Keep the
+primary checkout clean; do not plan when one shot suffices.
 
 When done, commit, push, and open the PR (URL back to the operator). Open it as a draft only
 when unsafe to merge as is (incomplete, stacked, or checks/live verification owed) or it
@@ -15,9 +15,9 @@ includes unmerged plan changes. Mark it ready yourself as soon as it is safe. As
 ambiguity, a failing check needing a decision, or an operator step. Never edit or commit in the
 primary checkout unless told to.
 
-Before marking a PR with completed plan files ready, move them to `.llm/plans/completed/`,
-commit and push, then delete them in a second commit and push; they remain only in history.
-See **plan-completion**.
+Before a PR with completed plans is ready, move them to `.llm/plans/completed/`, commit and
+push, then delete them in a second commit and push; they stay in history. See
+**plan-completion**.
 
 Never merge, publish, or push a protected branch unless the message or skill says so; the
 harness asks. Protected: `develop`, `staging`, `main`, `master` where trunk. Publish tags come
