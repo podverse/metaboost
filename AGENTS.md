@@ -2,18 +2,22 @@
 
 ## Git, worktree, and publish
 
-A change is an issue, a `<type>/<slug>` branch in a sibling worktree, and a PR into `develop`
-(trunk). The primary checkout is read-only for agents: inspect only, never edit, stage,
-commit, stash, reset, switch branches, clean, or push from it. Every write, including plans,
-starts in a sibling worktree on a `<type>/<slug>` branch from `origin/develop`; plan-only
-work uses `llm/<slug>` and opens a draft PR that stays draft until work is complete. Keep the
-primary checkout clean; do not plan when one shot suffices.
+A change is an issue, a `<type>/<slug>` branch in a sibling worktree, and a PR into `develop`.
+The primary checkout is read-only for agents: inspect only; never edit, stage, commit, stash,
+reset, switch branches, clean, or push from it. Every write, including plans, starts in a
+sibling worktree from `origin/develop` on a `<type>/<slug>` branch; plan-only work uses
+`llm/<slug>` and opens a draft PR that stays draft until work is complete. Keep the primary
+checkout clean; do not plan when one shot suffices.
 
-When done, commit, push, and open the PR (URL back to the operator). Open it as a draft only
-when unsafe to merge as is (incomplete, stacked, or checks/live verification owed) or it
-includes unmerged plan changes. Mark it ready yourself as soon as it is safe. Ask only on
-ambiguity, a failing check needing a decision, or an operator step. Never edit or commit in the
-primary checkout unless told to.
+When done, commit, push, and open the PR (URL back to the operator). Open a draft only when
+unsafe to merge as is (incomplete, stacked, or checks/live verification owed) or includes
+unmerged plan changes. Mark it ready yourself as soon as it is safe. Ask only on ambiguity, a
+failing check needing a decision, or an operator step. Never edit or commit in the primary
+checkout unless told to.
+
+Commits must keep the operator's configured Git identity. Never override it (`-c user.name`/
+`user.email`, `--author`, `GIT_AUTHOR_*`, `GIT_COMMITTER_*`) or use an agent/tool name or
+placeholder email. Stop if identity is missing.
 
 Before a PR with completed plans is ready, move them to `.llm/plans/completed/`, commit and
 push, then delete them in a second commit and push; they stay in history. See
@@ -26,10 +30,10 @@ skill says so.
 
 ## Operator shorthand
 
-**next** = do what's next; a lone `r` repeats the prior recommendation. Do not ask again.
+**next** = do what's next; lone `r` repeats the recommendation. Do not ask again.
 
-One Cursor window: do not open another or run abcplan unless the message says it. Worktrees
-are required for writes and need no command; `abcwtpr` runs only when named.
+One Cursor window: do not open another or run abcplan unless asked. Worktrees are required for
+writes; `abcwtpr` runs only when named.
 
 `abcdeploysteps`/`abcdeployrun` need `podverse` or `metaboost`, then `alpha`, `beta`, or
 `production`; `abcreleasenotes` needs the repo word; `abcworktreesclean` needs the GitHub org or
