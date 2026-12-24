@@ -3,17 +3,15 @@
 ## Git, worktree, and publish
 
 A change is an issue, a `<type>/<slug>` branch in a sibling worktree, and a PR into `develop`.
-The primary checkout is read-only for agents: inspect only; never edit, stage, commit, stash,
-reset, switch branches, clean, or push from it. Every write, including plans, starts in a
-sibling worktree from `origin/develop` on a `<type>/<slug>` branch; plan-only work uses
-`llm/<slug>` and opens a draft PR that stays draft until work is complete. Keep the primary
-checkout clean; do not plan when one shot suffices.
+The primary checkout is read-only: never edit, stage, commit, stash, reset, switch branches,
+clean, or push from it. Every write uses a sibling worktree from `origin/develop` on a
+`<type>/<slug>` branch; plan-only work uses `llm/<slug>` and a draft PR until complete. Keep
+primary clean; do not plan when one shot suffices.
 
-When done, commit, push, and open the PR (URL back to the operator). Open a draft only when
-unsafe to merge as is (incomplete, stacked, or checks/live verification owed) or includes
-unmerged plan changes. Mark it ready yourself as soon as it is safe. Ask only on ambiguity, a
-failing check needing a decision, or an operator step. Never edit or commit in the primary
-checkout unless told to.
+When done, commit, push, and open the PR (URL to operator). Draft only when unsafe to merge
+(incomplete, stacked, checks/live verification owed), or includes unmerged plans. Mark ready
+once safe. Ask only on ambiguity, failing check, or operator step. Never edit or commit in
+primary checkout unless told to.
 
 Commits must keep the operator's configured Git identity. Never override it (`-c user.name`/
 `user.email`, `--author`, `GIT_AUTHOR_*`, `GIT_COMMITTER_*`) or use an agent/tool name or
@@ -30,18 +28,17 @@ skill says so.
 
 ## Operator shorthand
 
-**next** = do what's next; lone `r` repeats the recommendation. Do not ask again.
+**next** = do what's next; `r` repeats the recommendation. Do not ask again.
 
 One Cursor window: do not open another or run abcplan unless asked. Worktrees are required for
 writes; `abcwtpr` runs only when named.
 
-`abcdeploysteps`/`abcdeployrun` need `podverse` or `metaboost`, then `alpha`, `beta`, or
-`production`; `abcreleasenotes` needs the repo word; `abcworktreesclean` needs the GitHub org or
-username; `abcplan`/`abctestall` need the checkout with the work. Ask when any is missing.
+`abcdeploysteps`/`abcdeployrun` need `podverse`/`metaboost` and `alpha`/`beta`/`production`;
+`abcreleasenotes` needs the repo; `abcworktreesclean` the GitHub org/user;
+`abcplan`/`abctestall` the checkout with the work. Ask if any is missing.
 
 Operator commands: fish-safe `bash` fence (no heredoc, `VAR=value`, `[[ ]]`, arrays); agent
-shell may use those. When a reply contains an operator command, name the terminal tab from
-`org-shared/.vscode/terminals.json`; keep leave-running servers separate.
+shell may use those. Name tabs from `org-shared/.vscode/terminals.json`; keep servers separate.
 
 ## Commands
 
@@ -60,10 +57,10 @@ Tools come from the Nix flake; no global Node. From repo root:
 
 ## Secrets
 
-Treat every repository as public. Never commit or paste a key, token, password, real `.env`
-value, decrypted secret, database dump, or personal/account data; counts and product ids are
-fine. Use the secret script/card and `read -r -s`; after a pasted secret, tell the operator to
-delete that history entry.
+Treat every repository as public. Never commit or paste a key, token, password, `.env` value,
+decrypted secret, database dump, or personal/account data; counts and product ids are fine.
+Use the secret script/card and `read -r -s`; after a pasted secret, tell the operator to delete
+that history entry.
 
 ## Checks
 
@@ -78,3 +75,6 @@ API integration and web E2E. Omit checks already run. Catalog: `response-ending-
 A plan-set prompt that is not the last omits the block.
 
 Answer briefly. Keep operator commands and risks; say when work leaves the request and wait.
+
+After an approved shell prompt, offer safe allowlist entries at task end (alpha/non-critical,
+never beta/prod); explain how, rate confidence, ask; never add unasked.
