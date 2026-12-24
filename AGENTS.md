@@ -28,7 +28,7 @@ skill says so.
 
 ## Operator shorthand
 
-**next** = do what's next; `r` repeats the recommendation. Do not ask again.
+**next** = do what's next. Do not ask again.
 
 One Cursor window: do not open another or run abcplan unless asked. Worktrees are required for
 writes; `abcwtpr` runs only when named.
