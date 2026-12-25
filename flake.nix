@@ -17,6 +17,7 @@
           kustomize
           age
           postgresql_19
+          openbao
         ];
         shellHook = ''
           echo "Metaboost (Node $(node -v))"
