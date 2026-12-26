@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "tier": "smoke",
+  "budgetMinutes": 15,
+  "suites": [
+    {
+      "id": "unit",
+      "job": "smoke",
+      "kind": "command",
+      "command": "npm run test:unit"
+    },
+    {
+      "id": "api-integration",
+      "job": "smoke",
+      "kind": "command",
+      "command": "npm run test:e2e:api"
+    },
+    {
+      "id": "web",
+      "job": "smoke",
+      "kind": "playwright",
+      "workspace": "@metaboost/web",
+      "script": "test:e2e",
+      "setup": "node tools/web/seed-e2e.mjs",
+      "specs": [
+        "apps/web/e2e/home-unauthenticated.spec.ts",
+        "apps/web/e2e/login-unauthenticated.spec.ts"
+      ]
+    },
+    {
+      "id": "management-web",
+      "job": "smoke",
+      "kind": "playwright",
+      "workspace": "@metaboost/management-web",
+      "script": "test:e2e",
+      "setup": "node tools/management-web/seed-e2e.mjs",
+      "specs": [
+        "apps/management-web/e2e/home-unauthenticated.spec.ts",
+        "apps/management-web/e2e/login-unauthenticated.spec.ts"
+      ]
+    }
+  ]
+}
