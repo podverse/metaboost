@@ -172,18 +172,18 @@ describe('locale (mailer-enabled)', () => {
       }
     });
 
-    it('sends verification email with default locale when Accept-Language is unsupported (fr)', async () => {
+    it('sends verification email with default locale when Accept-Language is unsupported (zz)', async () => {
       const prevDefault = process.env.DEFAULT_LOCALE;
       process.env.DEFAULT_LOCALE = 'en-US';
       const ts = Date.now();
-      const email = `${FILE_PREFIX}-signup-fr-${ts}@example.com`;
-      const username = `${FILE_PREFIX}-signup-fr-${ts}`;
+      const email = `${FILE_PREFIX}-signup-zz-${ts}@example.com`;
+      const username = `${FILE_PREFIX}-signup-zz-${ts}`;
       captured.verifyLocale = '';
       try {
         await request(app)
           .post(`${API}/auth/signup`)
-          .set('Accept-Language', 'fr')
-          .send({ email, username, password: signupPassword, displayName: 'Fr User' })
+          .set('Accept-Language', 'zz')
+          .send({ email, username, password: signupPassword, displayName: 'Zz User' })
           .expect(201);
         expect(captured.verifyEmail).not.toBe('');
         expect(captured.verifyLocale).toBe('en-US');

@@ -371,7 +371,7 @@ export async function fetchRssFeedText(
       if (location === null || location.trim() === '') {
         throw blockError(`RSS feed redirect (${res.status}) is missing a Location header.`);
       }
-      currentUrl = new URL(location, res.url).href;
+      currentUrl = new URL(location, res.url || currentUrl).href;
       continue;
     }
 
