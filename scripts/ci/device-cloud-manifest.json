@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "defaultProvider": "browserstack",
+  "providers": {
+    "browserstack": {
+      "secretPath": "secret/ci/metaboost/providers/browserstack",
+      "credentials": {
+        "username": "BROWSERSTACK_USERNAME",
+        "access_key": "BROWSERSTACK_ACCESS_KEY"
+      }
+    }
+  },
+  "browsers": {
+    "chromium-desktop": {
+      "browser": "chromium",
+      "os": "linux"
+    }
+  },
+  "devices": {
+    "ios-standard": {
+      "platform": "ios",
+      "device": "iPhone 17 Pro-26"
+    },
+    "android-standard": {
+      "platform": "android",
+      "device": "Google Pixel 9-15.0"
+    }
+  },
+  "suites": {
+    "web": {
+      "browserRef": "chromium-desktop"
+    }
+  }
+}
