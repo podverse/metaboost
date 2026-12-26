@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "deviceCloudManifest": "scripts/ci/device-cloud-manifest.json",
+  "caps": {
+    "webSpecs": 6,
+    "managementWebSpecs": 4,
+    "mobileFlowsPerPlatform": 1,
+    "totalSelectors": 10
+  },
+  "suites": {
+    "web": {
+      "specRoot": "apps/web/e2e",
+      "specSuffix": ".spec.ts",
+      "defaultRunner": "local-playwright",
+      "cloudBrowserRef": "chromium-desktop"
+    },
+    "management-web": {
+      "specRoot": "apps/management-web/e2e",
+      "specSuffix": ".spec.ts",
+      "defaultRunner": "local-playwright",
+      "cloudBrowserRef": "chromium-desktop"
+    },
+    "mobile": {
+      "flowRoot": "apps/mobile/e2e",
+      "platforms": {
+        "ios": {
+          "deviceRef": "ios-standard"
+        },
+        "android": {
+          "deviceRef": "android-standard"
+        }
+      },
+      "optInFlows": []
+    }
+  },
+  "smoke": {
+    "web": [
+      "apps/web/e2e/home-unauthenticated.spec.ts",
+      "apps/web/e2e/login-unauthenticated.spec.ts"
+    ],
+    "managementWeb": [
+      "apps/management-web/e2e/home-unauthenticated.spec.ts",
+      "apps/management-web/e2e/login-unauthenticated.spec.ts"
+    ],
+    "mobileFlows": []
+  },
+  "docsOnlyPaths": [
+    "docs/**",
+    "**/*.md",
+    ".llm/**",
+    ".agents/**",
+    ".cursor/**",
+    "release-notes/**",
+    "LICENSE"
+  ],
+  "areas": [
+    {
+      "id": "web-auth",
+      "tags": ["auth", "web"],
+      "paths": [
+        "apps/web/src/app/(auth)/**",
+        "apps/web/src/app/auth/**",
+        "apps/web/src/context/AuthContext.tsx",
+        "apps/web/src/lib/auth-user.ts",
+        "apps/web/src/lib/authMode.ts",
+        "apps/web/src/lib/server-auth.ts"
+      ],
+      "web": [
+        "apps/web/e2e/login-unauthenticated.spec.ts",
+        "apps/web/e2e/login-bucket-owner.spec.ts",
+        "apps/web/e2e/signup-unauthenticated.spec.ts",
+        "apps/web/e2e/auth-stale-cookies-redirect-login.spec.ts"
+      ]
+    },
+    {
+      "id": "web-buckets",
+      "tags": ["buckets", "web"],
+      "paths": [
+        "apps/web/src/app/(main)/bucket/**",
+        "apps/web/src/app/(main)/buckets/**",
+        "apps/web/src/app/(main)/b/**",
+        "apps/web/src/app/(main)/dashboard/**",
+        "apps/web/src/components/BucketsTableWithFilter.tsx",
+        "apps/web/src/components/BucketSummaryPanel.tsx",
+        "apps/web/src/components/WebBucketDetailContent.tsx"
+      ],
+      "web": [
+        "apps/web/e2e/buckets-bucket-owner.spec.ts",
+        "apps/web/e2e/bucket-detail-bucket-owner.spec.ts",
+        "apps/web/e2e/bucket-messages-bucket-owner.spec.ts",
+        "apps/web/e2e/bucket-settings-bucket-owner.spec.ts",
+        "apps/web/e2e/dashboard-bucket-owner.spec.ts"
+      ]
+    },
+    {
+      "id": "web-rss",
+      "tags": ["rss", "web"],
+      "paths": [
+        "apps/web/src/app/(main)/bucket/[id]/AddToRss*",
+        "apps/web/src/app/(main)/buckets/RssChannelForm.tsx",
+        "apps/web/public/e2e/rss/**"
+      ],
+      "web": [
+        "apps/web/e2e/bucket-create-rss-channel-bucket-owner.spec.ts",
+        "apps/web/e2e/bucket-rss-add-tab-bucket-owner.spec.ts",
+        "apps/web/e2e/bucket-rss-messages-list-bucket-owner.spec.ts",
+        "apps/web/e2e/bucket-rss-verify-status-bucket-owner.spec.ts"
+      ]
+    },
+    {
+      "id": "web-terms",
+      "tags": ["terms", "web"],
+      "paths": [
+        "apps/web/src/app/(main)/terms/**",
+        "apps/web/src/app/(main)/terms-required/**",
+        "apps/web/src/components/terms/**",
+        "apps/web/src/components/Terms*"
+      ],
+      "web": [
+        "apps/web/e2e/terms-unauthenticated.spec.ts",
+        "apps/web/e2e/terms-required-users.spec.ts",
+        "apps/web/e2e/terms-page-upcoming-acceptance.spec.ts"
+      ]
+    },
+    {
+      "id": "web-settings",
+      "tags": ["settings", "profile", "web"],
+      "paths": [
+        "apps/web/src/app/(main)/settings/**",
+        "apps/web/src/app/(main)/profile/**",
+        "apps/web/src/app/(main)/invite/**"
+      ],
+      "web": [
+        "apps/web/e2e/settings-bucket-owner.spec.ts",
+        "apps/web/e2e/profile-bucket-owner.spec.ts",
+        "apps/web/e2e/invite-bucket-owner.spec.ts"
+      ]
+    },
+    {
+      "id": "web-public",
+      "tags": ["public", "web"],
+      "paths": [
+        "apps/web/src/app/(main)/exchange-rates/**",
+        "apps/web/src/app/(main)/how-to/**",
+        "apps/web/src/app/(main)/page.tsx"
+      ],
+      "web": [
+        "apps/web/e2e/home-unauthenticated.spec.ts",
+        "apps/web/e2e/exchange-rates-public.spec.ts",
+        "apps/web/e2e/how-to-pages-public.spec.ts"
+      ]
+    },
+    {
+      "id": "management-web-buckets",
+      "tags": ["management", "buckets"],
+      "paths": [
+        "apps/management-web/src/app/(main)/bucket/**",
+        "apps/management-web/src/app/(main)/buckets/**",
+        "apps/management-web/src/components/BucketsTableWithFilter.tsx",
+        "apps/management-web/src/components/ManagementBucketDetailContent.tsx",
+        "apps/management-web/src/components/buckets/**"
+      ],
+      "managementWeb": [
+        "apps/management-web/e2e/buckets-super-admin-full-crud.spec.ts",
+        "apps/management-web/e2e/bucket-detail-super-admin-full-crud.spec.ts",
+        "apps/management-web/e2e/bucket-messages-super-admin-full-crud.spec.ts",
+        "apps/management-web/e2e/bucket-settings-super-admin-full-crud.spec.ts"
+      ]
+    },
+    {
+      "id": "management-web-admins",
+      "tags": ["management", "admins"],
+      "paths": [
+        "apps/management-web/src/app/(main)/admin/**",
+        "apps/management-web/src/app/(main)/admins/**",
+        "apps/management-web/src/components/AdminsTableWithFilter.tsx",
+        "apps/management-web/src/components/admins/**"
+      ],
+      "managementWeb": [
+        "apps/management-web/e2e/admins-super-admin-full-crud.spec.ts",
+        "apps/management-web/e2e/admin-detail-super-admin-full-crud.spec.ts",
+        "apps/management-web/e2e/admin-edit-super-admin-full-crud.spec.ts"
+      ]
+    },
+    {
+      "id": "management-web-users",
+      "tags": ["management", "users"],
+      "paths": [
+        "apps/management-web/src/app/(main)/user/**",
+        "apps/management-web/src/app/(main)/users/**",
+        "apps/management-web/src/components/UsersTableWithFilter.tsx",
+        "apps/management-web/src/components/users/**"
+      ],
+      "managementWeb": [
+        "apps/management-web/e2e/users-super-admin-full-crud.spec.ts",
+        "apps/management-web/e2e/user-detail-super-admin-full-crud.spec.ts",
+        "apps/management-web/e2e/user-edit-super-admin-full-crud.spec.ts"
+      ]
+    },
+    {
+      "id": "management-web-terms-events",
+      "tags": ["management", "terms", "events"],
+      "paths": [
+        "apps/management-web/src/app/(main)/terms-version/**",
+        "apps/management-web/src/app/(main)/terms-versions/**",
+        "apps/management-web/src/app/(main)/events/**",
+        "apps/management-web/src/components/terms-versions/**",
+        "apps/management-web/src/components/TermsVersionsTableWithFilter.tsx",
+        "apps/management-web/src/components/EventsTableWithFilter.tsx"
+      ],
+      "managementWeb": [
+        "apps/management-web/e2e/terms-versions-super-admin-full-crud.spec.ts",
+        "apps/management-web/e2e/events-super-admin-full-crud.spec.ts"
+      ]
+    },
+    {
+      "id": "management-web-auth",
+      "tags": ["management", "auth"],
+      "paths": [
+        "apps/management-web/src/app/(auth)/**",
+        "apps/management-web/src/app/(main)/dashboard/**",
+        "apps/management-web/src/app/(main)/settings/**",
+        "apps/management-web/src/app/(main)/profile/**",
+        "apps/management-web/src/context/AuthContext.tsx",
+        "apps/management-web/src/lib/server-auth.ts"
+      ],
+      "managementWeb": [
+        "apps/management-web/e2e/login-super-admin-full-crud.spec.ts",
+        "apps/management-web/e2e/dashboard-super-admin-full-crud.spec.ts",
+        "apps/management-web/e2e/auth-stale-cookies-redirect-login.spec.ts"
+      ]
+    }
+  ],
+  "ambiguousAreas": [
+    {
+      "id": "shared-backend-or-packages",
+      "paths": [
+        "apps/api/**",
+        "apps/management-api/**",
+        "packages/**",
+        "infra/**",
+        "scripts/**",
+        "package.json",
+        "package-lock.json"
+      ],
+      "reason": "Shared backend, package, or infrastructure change affects multiple surfaces; pass an explicit web or management-web selector."
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+name: Nightly E2E
+
+on:
+  schedule:
+    # 09:00 and 10:00 UTC; the guard runs only at 04:00 America/Chicago (DST-safe).
+    - cron: "0 9 * * *"
+    - cron: "0 10 * * *"
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Git ref (branch or tag) to check out and test"
+        required: false
+        default: "develop"
+        type: string
+
+concurrency:
+  group: nightly-e2e-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      ref: ${{ steps.decide.outputs.ref }}
+      sha: ${{ steps.decide.outputs.sha }}
+      started_at: ${{ steps.decide.outputs.started_at }}
+      run_suite: ${{ steps.decide.outputs.run_suite }}
+      skip_reason: ${{ steps.decide.outputs.skip_reason }}
+      last_tested_sha: ${{ steps.decide.outputs.last_tested_sha }}
+    steps:
+      - name: Resolve target ref
+        id: target
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_REF: ${{ inputs.ref }}
+          WORKFLOW_REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            target_ref="${INPUT_REF:-$WORKFLOW_REF}"
+          else
+            target_ref="$WORKFLOW_REF"
+          fi
+          echo "ref=$target_ref" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ steps.target.outputs.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "26"
+
+      - name: Evaluate schedule and change gate
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          TARGET_REF: ${{ steps.target.outputs.ref }}
+        run: |
+          set -euo pipefail
+          started_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          sha="$(git rev-parse HEAD)"
+          branch="$(printf '%s' "$TARGET_REF" | sed 's#^refs/heads/##')"
+          gate_json="$(node scripts/ci/nightly-change-gate.mjs \
+            --event-name "$EVENT_NAME" \
+            --sha "$sha" \
+            --ref "$TARGET_REF" \
+            --branch "$branch" \
+            --repo "$GITHUB_REPOSITORY" \
+            --workflow nightly-e2e.yml \
+            --json)"
+          run_suite="$(printf '%s' "$gate_json" | jq -r '.runSuite')"
+          skip_reason="$(printf '%s' "$gate_json" | jq -r '.skipReason // ""')"
+          last_tested_sha="$(printf '%s' "$gate_json" | jq -r '.lastTestedSha // ""')"
+          {
+            echo "ref=$TARGET_REF"
+            echo "sha=$sha"
+            echo "started_at=$started_at"
+            echo "run_suite=$run_suite"
+            echo "skip_reason=$skip_reason"
+            echo "last_tested_sha=$last_tested_sha"
+          } >> "$GITHUB_OUTPUT"
+          if [ "$run_suite" != "true" ]; then
+            {
+              echo "## Nightly E2E skipped"
+              echo ""
+              echo "- Reason: \`${skip_reason:-unknown}\`"
+              echo "- Current SHA: \`${sha}\`"
+              echo "- Last tested SHA: \`${last_tested_sha:-none}\`"
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            {
+              echo "## Nightly E2E scheduled"
+              echo ""
+              echo "- Current SHA: \`${sha}\`"
+              echo "- Last tested SHA: \`${last_tested_sha:-none}\`"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  web-api:
+    needs: guard
+    if: needs.guard.outputs.run_suite == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ needs.guard.outputs.sha }}
+          submodules: recursive
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "26"
+          cache: "npm"
+
+      - name: Pin npm version
+        run: npm install -g npm@11.13.0
+
+      - name: Install dependencies
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5; do
+            if npm ci; then
+              break
+            fi
+            echo "npm ci failed (attempt $attempt/5); retrying in 15s..." >&2
+            sleep 15
+            if [[ "$attempt" -eq 5 ]]; then
+              exit 1
+            fi
+          done
+
+      - name: Build packages
+        run: npm run build:packages
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json', 'apps/web/package.json', 'apps/management-web/package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run nightly web/API suites
+        env:
+          CI: "true"
+        run: bash scripts/ci/run-nightly-web-api.sh
+
+      - name: Upload web/API reports and logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nightly-web-api
+          path: .artifacts/nightly/web-api
+          retention-days: 30
+          if-no-files-found: warn
+
+  report:
+    needs: [guard, web-api]
+    if: always() && needs.guard.outputs.run_suite == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ needs.guard.outputs.sha }}
+          submodules: recursive
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "26"
+
+      - name: Download suite artifacts
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: nightly-web-api
+          path: .artifacts/nightly-download/nightly-web-api
+
+      - name: Normalize nightly report
+        env:
+          WEB_API_RESULT: ${{ needs.web-api.result }}
+          NIGHTLY_REF: ${{ needs.guard.outputs.ref }}
+          NIGHTLY_SHA: ${{ needs.guard.outputs.sha }}
+          NIGHTLY_STARTED_AT: ${{ needs.guard.outputs.started_at }}
+          NIGHTLY_DOWNLOAD_DIR: .artifacts/nightly-download/nightly-web-api
+          NIGHTLY_REPORT_DIR: .artifacts/nightly-report
+        run: |
+          set -euo pipefail
+          mkdir -p "$NIGHTLY_REPORT_DIR/reports" "$NIGHTLY_REPORT_DIR/fallback"
+          fragments=()
+          if [ -f "$NIGHTLY_DOWNLOAD_DIR/manifest.json" ]; then
+            while IFS= read -r spec; do
+              [ -n "$spec" ] || continue
+              fragments+=(--fragment "$spec")
+            done < <(jq -r --arg dir "$NIGHTLY_DOWNLOAD_DIR" '
+              .fragments[]? |
+              if (.suiteId // "") == "" then "\(.adapter):\($dir)/\(.path)"
+              else "\(.adapter):\(.suiteId):\($dir)/\(.path)"
+              end' "$NIGHTLY_DOWNLOAD_DIR/manifest.json")
+          fi
+          if [ "${#fragments[@]}" -eq 0 ]; then
+            out_path="$NIGHTLY_REPORT_DIR/fallback/web-api.json"
+            node - "$WEB_API_RESULT" "$out_path" <<'NODE'
+          const fs = require('node:fs');
+          const [result, outPath] = process.argv.slice(2);
+          fs.writeFileSync(outPath, `${JSON.stringify({
+            suiteId: 'web-api',
+            status: 'failed',
+            platform: 'linux',
+            runner: 'github-actions',
+            counts: { total: 1, passed: 0, failed: 1, skipped: 0, quarantined: 0 },
+            failures: [{ testName: 'Nightly web/API job', errorType: 'error', message: `Nightly web/API job produced no fragments (job result: ${result}).` }],
+          }, null, 2)}\n`, 'utf8');
+          NODE
+            fragments+=(--fragment "generic:web-api:${out_path}")
+          fi
+
+          branch="${NIGHTLY_REF#refs/heads/}"
+          summary_json="$NIGHTLY_REPORT_DIR/reports/test-run-summary.json"
+          summary_md="$NIGHTLY_REPORT_DIR/reports/test-run-summary.md"
+          finished_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+          node org-shared/scripts/testing/test-report/normalize.mjs \
+            --tier full \
+            --repo "$GITHUB_REPOSITORY" \
+            --ref "$NIGHTLY_REF" \
+            --sha "$NIGHTLY_SHA" \
+            --workflow "$GITHUB_WORKFLOW" \
+            --run-id "$GITHUB_RUN_ID" \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --branch "$branch" \
+            --started-at "${NIGHTLY_STARTED_AT:-$finished_at}" \
+            --finished-at "$finished_at" \
+            --platform linux \
+            --runner github-actions \
+            --out "$summary_json" \
+            "${fragments[@]}"
+
+          node org-shared/scripts/testing/test-report/summary.mjs \
+            --summary "$summary_json" \
+            --out "$summary_md" \
+            --github-step-summary
+
+      - name: Upload nightly report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nightly-report
+          path: .artifacts/nightly-report
+          retention-days: 30
+          if-no-files-found: warn
