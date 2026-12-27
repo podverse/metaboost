@@ -240,8 +240,15 @@ function jobRan(job) {
   return conclusion !== '';
 }
 
-function isWebApiJob(job) {
-  return jobName(job) === 'web-api';
+function isSuiteJob(job) {
+  const name = jobName(job);
+  return (
+    name === 'web-api' ||
+    name === 'unit-tests' ||
+    name === 'api-integration' ||
+    name === 'web-e2e' ||
+    name === 'management-web-e2e'
+  );
 }
 
 function isReportJob(job) {
@@ -265,7 +272,7 @@ export function classifyWorkflowRun(run) {
   const suiteRan =
     typeof run?.suiteRan === 'boolean'
       ? run.suiteRan
-      : jobs.some((job) => (isWebApiJob(job) || isReportJob(job)) && jobRan(job));
+      : jobs.some((job) => (isSuiteJob(job) || isReportJob(job)) && jobRan(job));
   const mobileRan =
     typeof run?.mobileRan === 'boolean'
       ? run.mobileRan
