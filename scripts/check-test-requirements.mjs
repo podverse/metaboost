@@ -1,24 +1,58 @@
 #!/usr/bin/env node
 /**
- * Check that test requirements (Postgres and Valkey reachable at test ports) are met.
- * If Postgres is up, verify the app test DB schema matches current linear migrations
- * (guards against stale metaboost_app_test after pulls).
+ * Check that test requirements (shared Postgres and Valkey reachable at test ports) are met.
+ * If Postgres is up, verify this slot's app test DB schema matches current linear migrations
+ * (guards against stale metaboost_app_test[_sN] after pulls).
  * If not, print instructions (e.g. make test_deps) and exit 1.
  * Used as the first step of `npm run test` from repo root.
  */
 
-import net from 'net';
+import fs from 'node:fs';
+import net from 'node:net';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 import pg from 'pg';
 
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+function readLocalEnvFile(relPath) {
+  const filePath = path.join(REPO_ROOT, relPath);
+  if (!fs.existsSync(filePath)) return {};
+  const out = {};
+  for (const rawLine of fs.readFileSync(filePath, 'utf8').split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) continue;
+    const eq = line.indexOf('=');
+    if (eq <= 0) continue;
+    const key = line.slice(0, eq).trim();
+    let val = line.slice(eq + 1).trim();
+    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+      val = val.slice(1, -1);
+    }
+    out[key] = val;
+  }
+  return out;
+}
+
+const localDbEnv = readLocalEnvFile('infra/config/local/db.env');
+
 const DB_HOST = process.env.DB_HOST ?? 'localhost';
-const DB_PORT = Number(process.env.DB_PORT ?? '5632', 10);
+const DB_PORT = Number(process.env.TEST_DB_PORT ?? process.env.DB_PORT ?? '5532', 10);
 const KEYVALDB_HOST = process.env.KEYVALDB_HOST ?? 'localhost';
-const KEYVALDB_PORT = Number(process.env.KEYVALDB_PORT ?? '6579', 10);
+const KEYVALDB_PORT = Number(
+  process.env.TEST_KEYVALDB_PORT ?? process.env.KEYVALDB_PORT ?? '6479',
+  10
+);
 
 /** Defaults match apps/api/src/test/setup.ts and makefiles/local/Makefile.local.test.mk */
-const DB_APP_NAME = process.env.DB_APP_NAME ?? 'metaboost_app_test';
-const DB_APP_READ_WRITE_USER = process.env.DB_APP_READ_WRITE_USER ?? 'metaboost_app_read_write';
-const DB_APP_READ_WRITE_PASSWORD = process.env.DB_APP_READ_WRITE_PASSWORD ?? 'test';
+const DB_APP_NAME = process.env.TEST_DB_NAME ?? process.env.DB_APP_NAME ?? 'metaboost_app_test';
+const DB_APP_READ_WRITE_USER =
+  process.env.DB_APP_READ_WRITE_USER ??
+  localDbEnv.DB_APP_READ_WRITE_USER ??
+  'metaboost_app_read_write';
+const DB_APP_READ_WRITE_PASSWORD =
+  process.env.DB_APP_READ_WRITE_PASSWORD ?? localDbEnv.DB_APP_READ_WRITE_PASSWORD ?? 'test';
 
 function checkPort(host, port) {
   return new Promise((resolve) => {
@@ -102,7 +136,7 @@ async function main() {
     console.error('  make test_deps');
     console.error('');
     console.error(
-      'This starts Postgres on port 5632 and Valkey on 6579, creates metaboost_app_test and metaboost_management_test, and applies their schemas.'
+      `This ensures shared Postgres (${DB_PORT}) and Valkey (${KEYVALDB_PORT}) are running, creates this slot's test databases (${DB_APP_NAME}), and applies their schemas.`
     );
     console.error('See: make help_test');
     process.exit(1);

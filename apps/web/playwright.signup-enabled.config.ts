@@ -21,7 +21,10 @@ export default defineConfig({
   timeout: 10_000,
   webServer: buildE2eWebServers('user_signup_email'),
   use: {
-    baseURL: process.env.PLAYWRIGHT_BASE_URL ?? 'http://localhost:4012',
+    baseURL:
+      process.env.PLAYWRIGHT_BASE_URL ??
+      process.env.E2E_WEB_BASE_URL ??
+      `http://localhost:${process.env.E2E_WEB_PORT ?? '4012'}`,
     trace: 'on-first-retry',
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],

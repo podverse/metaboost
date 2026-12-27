@@ -7,7 +7,7 @@
 # The primary checkout stays on its current branch.
 #
 # Run from the primary checkout. The new branch must not already be checked out.
-# Directory names match git-worktree-sibling. There is no local_env_worktree_setup target.
+# Directory names match git-worktree-sibling. Runs local_env_worktree_setup for slot-isolated env & DBs.
 
 set -euo pipefail
 
@@ -106,9 +106,8 @@ echo -e "${CYAN}Checking out org-shared in the work tree...${NC}"
 git -C "$WORKTREE_PATH" submodule update --init --recursive
 
 echo ""
-echo -e "${CYAN}Linking env overrides and generating env in the work tree...${NC}"
-make -C "$WORKTREE_PATH" local_env_link
-make -C "$WORKTREE_PATH" local_env_setup
+echo -e "${CYAN}Linking env overrides, generating slot-isolated env, and ensuring slot DBs...${NC}"
+make -C "$WORKTREE_PATH" local_env_worktree_setup
 
 if command -v direnv >/dev/null 2>&1; then
   echo ""

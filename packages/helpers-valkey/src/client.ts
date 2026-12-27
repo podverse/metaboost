@@ -17,18 +17,19 @@ export type CreateValkeyRedisClientOptions = Partial<RedisOptions> & {
 };
 
 /**
- * Builds an ioredis client using `KEYVALDB_HOST`, `KEYVALDB_PORT`, and `KEYVALDB_PASSWORD`,
+ * Builds an ioredis client using `KEYVALDB_HOST`, `KEYVALDB_PORT`, `KEYVALDB_PASSWORD`, and `KEYVALDB_DB`,
  * with defaults suitable for Metaboost services. Additional options override env-derived fields.
  */
 export function createValkeyRedisClient(options?: CreateValkeyRedisClientOptions): Redis {
   const env = options?.env ?? process.env;
-  const { host, port, password } = parseValkeyConnectionFromEnv(env);
+  const { host, port, password, db } = parseValkeyConnectionFromEnv(env);
   const { env: _omitEnv, ...overrides } = options ?? {};
   return new Redis({
     ...DEFAULT_OPTIONS,
     host,
     port,
     password,
+    db,
     ...overrides,
   });
 }

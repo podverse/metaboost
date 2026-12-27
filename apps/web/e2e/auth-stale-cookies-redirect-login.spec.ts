@@ -9,7 +9,10 @@ test.describe('Web stale session cookies', () => {
     context,
     baseURL,
   }, testInfo) => {
-    const origin = baseURL ?? 'http://localhost:4012';
+    const origin =
+      baseURL ??
+      process.env.E2E_WEB_BASE_URL ??
+      `http://localhost:${process.env.E2E_WEB_PORT ?? '4012'}`;
     const { hostname } = new URL(origin);
     await context.addCookies([
       {

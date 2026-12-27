@@ -34,24 +34,46 @@ function getWebServerCommands(servers: ReturnType<typeof buildE2eWebServers>): s
 }
 
 describe('playwright.e2e-server-env', () => {
-  it('uses test DB/Valkey ports and skips dotenv loading for API webServer', () => {
-    const prefix = buildE2eWebApiEnvPrefix('admin_only_username');
+  it('uses shared backing DB/Valkey ports and skips dotenv loading for API webServer', () => {
+    const prefix = buildE2eWebApiEnvPrefix('admin_only_username', {});
 
     expect(prefix).toContain('API_SKIP_DOTENV=1');
     expect(prefix).toContain('API_RELEASE=test-release');
-    expect(prefix).toContain('DB_PORT=5632');
-    expect(prefix).toContain('KEYVALDB_PORT=6579');
+    expect(prefix).toContain('DB_PORT=5532');
+    expect(prefix).toContain('KEYVALDB_PORT=6479');
+    expect(prefix).toContain('KEYVALDB_DB=1');
     expect(prefix).toContain('METABOOST_E2E_RSS_ALLOW_LOOPBACK=1');
   });
 
+  it('respects slot-scoped E2E ports, DB name, and Valkey DB overrides', () => {
+    const prefix = buildE2eWebApiEnvPrefix('admin_only_email', {
+      E2E_WEB_API_PORT: '14130',
+      E2E_WEB_SIDECAR_PORT: '14131',
+      E2E_WEB_PORT: '14132',
+      E2E_WEB_REGISTRY_PORT: '14133',
+      TEST_DB_PORT: '5532',
+      TEST_DB_NAME: 'metaboost_app_test_s1',
+      TEST_KEYVALDB_PORT: '6479',
+      TEST_KEYVALDB_DB: '3',
+      MAILER_PORT: '1026',
+    });
+
+    expect(prefix).toContain('API_PORT=14130');
+    expect(prefix).toContain('API_CORS_ORIGINS=http://localhost:14132');
+    expect(prefix).toContain('DB_APP_NAME=metaboost_app_test_s1');
+    expect(prefix).toContain('KEYVALDB_DB=3');
+    expect(prefix).toContain('STANDARD_ENDPOINT_REGISTRY_URL=http://127.0.0.1:14133');
+    expect(prefix).toContain('MAILER_PORT=1026');
+  });
+
   it('includes mailer env only for email auth modes', () => {
-    const adminOnlyUsernamePrefix = buildE2eWebApiEnvPrefix('admin_only_username');
-    const adminOnlyEmailPrefix = buildE2eWebApiEnvPrefix('admin_only_email');
+    const adminOnlyUsernamePrefix = buildE2eWebApiEnvPrefix('admin_only_username', {});
+    const adminOnlyEmailPrefix = buildE2eWebApiEnvPrefix('admin_only_email', {});
 
     expect(adminOnlyUsernamePrefix).toContain('MAILER_USERNAME=');
     expect(adminOnlyUsernamePrefix).toContain('MAILER_PASSWORD=');
     expect(adminOnlyEmailPrefix).toContain('MAILER_HOST=localhost');
-    expect(adminOnlyEmailPrefix).toContain('MAILER_PORT=1025');
+    expect(adminOnlyEmailPrefix).toContain('MAILER_PORT=1026');
   });
 
   it('reads E2E_SKIP_BUILD only when set to 1', () => {

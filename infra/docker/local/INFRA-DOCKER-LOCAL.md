@@ -1,13 +1,30 @@
 # Local Docker
 
 API (4000), management-api (4100), web (4002), management-web (4102), postgres (5532),
-valkey (6479) exposed on host. **Sidecars are never exposed in Docker or K8s** — web and
+valkey (6479, `--databases 32`) exposed on host. **Sidecars are never exposed in Docker or K8s** — web and
 management-web sidecars have no host port mapping; only the web/management-web containers
 reach them on the internal network via RUNTIME_CONFIG_URL. Sidecars are only reachable on
 localhost when run via `npm run dev` (e.g. `npm run dev:web-sidecar`, port 4001;
 `npm run dev:management-web-sidecar`, port 4101); those processes load **`apps/*/sidecar/.env`** from **`merge-env --profile dev`**, while Compose sidecar containers use **`infra/config/local/*-sidecar.env`** (**`local_docker`**). Shared network:
 `metaboost_local_network`. Host ports 5532/6479 avoid conflict with default Postgres/Valkey
 (5432/6379), including when another project on the same machine uses those default ports.
+
+## Shared backing infra & parallel worktrees
+
+Dev and test share the same **`metaboost_local_postgres`** (`:5532`) and **`metaboost_local_valkey`**
+(`:6479`, `--databases 32`) containers — there are no separate `metaboost_test_postgres` or
+`metaboost_test_valkey` containers. E2E Mailpit (`infra/docker/e2e/docker-compose.yml`) listens on
+SMTP `1026` / HTTP `8026` so it never collides with Podverse (`1025`/`8025`).
+
+- **Primary checkout (Slot 0):** uses legacy default ports (`4000`/`4001`/`4002`, `4100`/`4101`/`4102`,
+  E2E `4010`–`4020` / `4110`–`4120`), databases (`metaboost_app`, `metaboost_management`,
+  `metaboost_app_test`, `metaboost_management_test`), and Valkey DBs `0` (dev) / `1` (test).
+- **Linked worktrees (Slots 1..4):** run **`make local_env_worktree_setup`** in the worktree to
+  link home overrides, sync shared DB/Valkey passwords from the primary checkout, generate
+  slot-isolated host ports and DB names (`metaboost_app_sN`, `metaboost_management_sN`,
+  `KEYVALDB_DB=2*N`), and create/migrate the slot's dev databases in `metaboost_local_postgres`.
+- **Slot cleanup:** `bash scripts/local-env/cleanup-slot.sh` drops only a linked worktree's
+  slot databases (`*_sN`) and flushes only its Valkey DBs (`2*N`, `2*N+1`); Slot 0 is never dropped.
 
 ## First run
 

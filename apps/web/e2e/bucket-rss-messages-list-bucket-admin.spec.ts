@@ -6,7 +6,10 @@ import { postMbrssV1Boost } from './helpers/postMbrssV1Boost';
 import { actionAndCapture } from './helpers/stepScreenshots';
 import { setE2EUserContext } from './helpers/userContext';
 
-const RSS_FEED_URL = 'http://localhost:4012/e2e/rss/mbrss-v1-channel-08.xml';
+const E2E_WEB_BASE_URL = (
+  process.env.E2E_WEB_BASE_URL ?? `http://localhost:${process.env.E2E_WEB_PORT ?? '4012'}`
+).replace(/\/$/, '');
+const RSS_FEED_URL = `${E2E_WEB_BASE_URL}/e2e/rss/mbrss-v1-channel-08.xml`;
 const FEED_GUID = 'e2e-mbrss-v1-channel-08-guid';
 
 async function createTopLevelRssChannelBucket(
