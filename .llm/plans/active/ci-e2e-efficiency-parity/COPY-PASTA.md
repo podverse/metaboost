@@ -1,10 +1,10 @@
 # MetaBoost CI and E2E efficiency parity — copy-paste prompts
 
-Plan-only draft PR: branch `llm/ci-e2e-efficiency-parity`. Read plan files from that branch
-(or from `.llm/plans/active/ci-e2e-efficiency-parity/` in the implementation worktree after
-checking it out). Run prompts in order; each starts from the latest `origin/develop` after the
-previous PR merged. Do not file GitHub issues. Commit, push, and open a PR for each prompt; do
-not merge. MetaBoost is the repository for all prompts.
+Plan-only draft PR: https://github.com/podverse/metaboost/pull/219 (branch `llm/ci-e2e-efficiency-parity`).
+Read plan files from that branch (or from `.llm/plans/active/ci-e2e-efficiency-parity/` in
+the implementation worktree after checking it out). Run prompts in order; each starts from the
+latest `origin/develop` after the previous PR merged. Do not file GitHub issues. Commit, push,
+and open a PR for each prompt; do not merge. MetaBoost is the repository for all prompts.
 
 - [ ] **01 — Lower MetaBoost Playwright CI retries from 2 to 1**
 
