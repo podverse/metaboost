@@ -88,7 +88,7 @@ Report order:
 - **Full report** (`make e2e_test_report`): Produces three report dirs: **web**, **web-signup-enabled**, and **management-web**. The HTML report **display** order is **conceptual** (home first, then buckets list/detail/settings, then events/users/admins), defined by `makefiles/local/e2e-spec-order-web.txt` and `makefiles/local/e2e-spec-order-management-web.txt`. The Makefile passes this order to the custom HTML reporter via `E2E_SPEC_ORDER`; the reporter reorders runs for display so the report matches the intended order. Playwright may still run spec files in its own order (e.g. alphabetical). When adding or removing E2E specs, update the appropriate order file so the full report stays logically grouped.
 - **Specified runs** (`e2e_test_web_report_spec`, `e2e_test_management_web_report_spec`, `e2e_test_report_scoped`): When you pass one or more comma-separated paths in `SPEC`, `WEB_SPEC`, or `MGMT_SPEC`, the reporter reorders runs for display to match that parameter order; Playwright may run specs in a different order.
 
-Stability mode is now the default for all E2E commands. Startup is usually slower than dev mode because app builds run before servers start, but this reduces dev-only overlay noise and false positives.
+Stability mode is now the default for all E2E commands. Startup is usually slower than dev mode because app builds run before servers start, but this reduces dev-only overlay noise and false positives. Repeated auth-mode runs can reuse the first build with `E2E_SKIP_BUILD=1` (see below).
 
 ### Web Playwright: self-contained env (API, sidecar, Next)
 
@@ -106,8 +106,20 @@ You do not need to tune local `sidecar/.env` for web E2E; the Playwright-started
 `apps/management-web/playwright.config.ts` builds **explicit env prefixes** from `apps/management-web/playwright.e2e-server-env.ts` so the stack does not depend on empty `RUNTIME_CONFIG_URL` or local `apps/management-web/sidecar/.env` (when `RUNTIME_CONFIG_URL` is set, the root layout tries the sidecar and falls back to `process.env` if the fetch fails—same pattern as web).
 
 - **Sidecar** listens on **`4111`** (`MANAGEMENT_WEB_SIDECAR_PORT`) and receives every key required by `apps/management-web/sidecar/src/server.ts`, including **`MANAGEMENT_API_SERVER_BASE_URL=http://127.0.0.1:4110`** for SSR fetches. **`NEXT_PUBLIC_MANAGEMENT_API_PUBLIC_BASE_URL`** must be a full **`http://` or `https://` URL** (sidecar startup uses `validateHttpOrHttpsUrl`); E2E sets **`http://localhost:4110`** so the browser calls the Playwright management-api origin directly (CORS allows `http://localhost:4112`).
-- **Next** uses **`RUNTIME_CONFIG_URL=http://localhost:4111`** during `build` and `start`.
+- **Next** uses **`RUNTIME_CONFIG_URL=http://localhost:4111`** at runtime (`start`). The management-web build is env-independent: browser and SSR API URLs come from runtime config / server runtime env rather than a build-time Next rewrite. Management-web E2E helpers call the management API v1 URL directly (`apps/management-web/e2e/helpers/apiBase.ts`), matching the browser client.
 - **Management-api** sets **`MANAGEMENT_API_CORS_ORIGINS=http://localhost:4112`** so credentialed browser requests from the E2E management-web origin are allowed (aligned with web E2E CORS).
+
+### Reusing app builds (`E2E_SKIP_BUILD=1`)
+
+By default, every Playwright invocation rebuilds the API, sidecars, and Next apps in its `webServer` commands before starting them. Set `E2E_SKIP_BUILD=1` to reuse existing build outputs instead:
+
+- `apps/web/playwright.e2e-webservers.ts` omits `npm run build -w @metaboost/api`, `npm run build -w @metaboost/web-sidecar`, and `npm run build -w @metaboost/web`, while keeping the start/`dev:sidecar` commands and env prefixes.
+- `apps/management-web/playwright.config.ts` omits the `@metaboost/management-api`, `@metaboost/management-web-sidecar`, and `@metaboost/management-web` builds, while keeping the start/`dev:sidecar` commands and env prefixes.
+- In skip mode both configs fail fast before starting servers if expected outputs are missing, naming the missing file and workspace build command. The checked outputs are `apps/api/dist/index.js`, `apps/management-api/dist/index.js`, `apps/web/sidecar/dist/server.js`, `apps/management-web/sidecar/dist/server.js`, `apps/web/.next/BUILD_ID`, and `apps/management-web/.next/BUILD_ID`.
+
+Local repeated auth-mode targets reuse builds after their first web invocation: `e2e_test_web`, `e2e_test`, `e2e_test_playwright`, and `e2e_test_report` set `E2E_SKIP_BUILD=1` for the signup-enabled and admin-only-email web runs. Management-web builds its own stack in those targets and is not skipped. Standalone targets (`e2e_test_web_signup_enabled`, `e2e_test_web_admin_only_email`, single-spec/report targets) and any invocation without the flag still build normally, so the default behavior is unchanged.
+
+CI smoke reuses the workflow's `npm run build:apps` output by setting `E2E_SKIP_BUILD=1` on the smoke gate step alongside `SMOKE_SKIP_BUILD=1` and `SMOKE_SKIP_DEPS=1`.
 
 ## E2E and ACCOUNT_SIGNUP_MODE (mode-specific runs)
 

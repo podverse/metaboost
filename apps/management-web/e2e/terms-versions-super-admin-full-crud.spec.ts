@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 import { loginAsManagementSuperAdmin, nextFixtureName } from './helpers/advancedFixtures';
+import { getE2EManagementApiV1BaseUrl } from './helpers/apiBase';
 import { actionAndCapture, capturePageLoad } from './helpers/stepScreenshots';
 import { setE2EUserContext } from './helpers/userContext';
 
@@ -33,7 +34,7 @@ function parseTermsVersion(value: unknown): E2ETermsVersion | undefined {
 async function listTermsVersions(
   page: import('@playwright/test').Page
 ): Promise<E2ETermsVersion[]> {
-  const response = await page.request.get('/api/management/v1/terms-versions');
+  const response = await page.request.get(`${getE2EManagementApiV1BaseUrl()}/terms-versions`);
   expect(response.ok()).toBeTruthy();
   const payload: unknown = await response.json();
   if (typeof payload !== 'object' || payload === null || !('termsVersions' in payload)) {
@@ -60,7 +61,7 @@ async function promoteUpcomingIfPresent(page: import('@playwright/test').Page): 
     return;
   }
   const promoteResponse = await page.request.post(
-    `/api/management/v1/terms-versions/${existingUpcoming.id}/promote-to-current`
+    `${getE2EManagementApiV1BaseUrl()}/terms-versions/${existingUpcoming.id}/promote-to-current`
   );
   expect(promoteResponse.ok()).toBeTruthy();
 }

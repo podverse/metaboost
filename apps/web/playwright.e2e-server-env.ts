@@ -1,3 +1,6 @@
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+
 import { TEST_JWT_SECRET_API } from '@metaboost/helpers';
 
 /**
@@ -16,6 +19,66 @@ const E2E_WEB_PORT = '4012';
 const E2E_SIDECAR_PORT = '4011';
 const E2E_TEST_DB_PORT = '5632';
 const E2E_TEST_KEYVALDB_PORT = '6579';
+
+export interface E2eBuildOutputRequirement {
+  workspace: string;
+  outputPath: string;
+}
+
+export function isE2eSkipBuildEnabled(
+  env: Readonly<Record<string, string | undefined>> = process.env
+): boolean {
+  return env.E2E_SKIP_BUILD === '1';
+}
+
+/** Build prefix for a workspace command; empty when reusing existing build outputs. */
+export function buildE2eWorkspaceBuildPrefix(workspace: string, skipBuild: boolean): string {
+  return skipBuild ? '' : `npm run build -w ${workspace} && `;
+}
+
+/** Resolve the monorepo root from any directory inside it. */
+export function resolveRepoRoot(startDir: string = process.cwd()): string {
+  let current = path.resolve(startDir);
+  for (;;) {
+    if (
+      existsSync(path.join(current, 'package.json')) &&
+      existsSync(path.join(current, 'package-lock.json')) &&
+      existsSync(path.join(current, 'apps'))
+    ) {
+      return current;
+    }
+    const parent = path.dirname(current);
+    if (parent === current) {
+      return path.resolve(startDir);
+    }
+    current = parent;
+  }
+}
+
+/** Fail fast when E2E_SKIP_BUILD reused a stack whose expected build outputs are missing. */
+export function assertE2eBuildOutputsExist(
+  requirements: readonly E2eBuildOutputRequirement[],
+  repoRoot: string,
+  exists: (absolutePath: string) => boolean = existsSync
+): void {
+  const missing = requirements.filter(
+    (requirement) => !exists(path.resolve(repoRoot, requirement.outputPath))
+  );
+  if (missing.length === 0) {
+    return;
+  }
+  const lines = missing.map(
+    (requirement) =>
+      `- ${requirement.outputPath} (workspace ${requirement.workspace}; run: npm run build -w ${requirement.workspace})`
+  );
+  throw new Error(
+    [
+      'E2E_SKIP_BUILD=1 is set, but required build outputs are missing:',
+      ...lines,
+      'Run the listed build commands (or npm run build:apps) first, or unset E2E_SKIP_BUILD to let Playwright build.',
+    ].join('\n')
+  );
+}
 
 /** Stable VAPID pair for Playwright (generated via web-push; browser push subscription must match API keys). */
 const E2E_WEBPUSH_VAPID_PUBLIC_KEY =
