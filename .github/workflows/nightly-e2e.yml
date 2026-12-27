@@ -107,7 +107,123 @@ jobs:
             } >> "$GITHUB_STEP_SUMMARY"
           fi
 
-  web-api:
+  unit-tests:
+    needs: guard
+    if: needs.guard.outputs.run_suite == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ needs.guard.outputs.sha }}
+          submodules: recursive
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "26"
+          cache: "npm"
+
+      - name: Pin npm version
+        run: npm install -g npm@11.13.0
+
+      - name: Install dependencies
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5; do
+            if npm ci; then
+              break
+            fi
+            echo "npm ci failed (attempt $attempt/5); retrying in 15s..." >&2
+            sleep 15
+            if [[ "$attempt" -eq 5 ]]; then
+              exit 1
+            fi
+          done
+
+      - name: Build packages
+        run: npm run build:packages
+
+      - name: Compile i18n catalogs
+        run: npm run i18n:compile
+
+      - name: Run nightly unit tests
+        env:
+          CI: "true"
+          NIGHTLY_JOB: unit
+          NIGHTLY_ARTIFACT_DIR: .artifacts/nightly/unit-tests
+        run: bash scripts/ci/run-nightly-web-api.sh
+
+      - name: Upload unit reports and logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nightly-unit-tests
+          path: .artifacts/nightly/unit-tests
+          retention-days: 30
+          if-no-files-found: warn
+
+  api-integration:
+    needs: guard
+    if: needs.guard.outputs.run_suite == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ needs.guard.outputs.sha }}
+          submodules: recursive
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "26"
+          cache: "npm"
+
+      - name: Pin npm version
+        run: npm install -g npm@11.13.0
+
+      - name: Install dependencies
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5; do
+            if npm ci; then
+              break
+            fi
+            echo "npm ci failed (attempt $attempt/5); retrying in 15s..." >&2
+            sleep 15
+            if [[ "$attempt" -eq 5 ]]; then
+              exit 1
+            fi
+          done
+
+      - name: Build packages
+        run: npm run build:packages
+
+      - name: Compile i18n catalogs
+        run: npm run i18n:compile
+
+      - name: Run nightly API integration tests
+        env:
+          CI: "true"
+          NIGHTLY_JOB: api-integration
+          NIGHTLY_ARTIFACT_DIR: .artifacts/nightly/api-integration
+        run: bash scripts/ci/run-nightly-web-api.sh
+
+      - name: Upload API integration reports and logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nightly-api-integration
+          path: .artifacts/nightly/api-integration
+          retention-days: 30
+          if-no-files-found: warn
+
+  web-e2e:
     needs: guard
     if: needs.guard.outputs.run_suite == 'true'
     runs-on: ubuntu-latest
@@ -160,22 +276,93 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Run nightly web/API suites
+      - name: Run nightly web E2E
         env:
           CI: "true"
+          NIGHTLY_JOB: web
+          NIGHTLY_ARTIFACT_DIR: .artifacts/nightly/web-e2e
         run: bash scripts/ci/run-nightly-web-api.sh
 
-      - name: Upload web/API reports and logs
+      - name: Upload web E2E reports and logs
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: nightly-web-api
-          path: .artifacts/nightly/web-api
+          name: nightly-web-e2e
+          path: .artifacts/nightly/web-e2e
+          retention-days: 30
+          if-no-files-found: warn
+
+  management-web-e2e:
+    needs: guard
+    if: needs.guard.outputs.run_suite == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ needs.guard.outputs.sha }}
+          submodules: recursive
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "26"
+          cache: "npm"
+
+      - name: Pin npm version
+        run: npm install -g npm@11.13.0
+
+      - name: Install dependencies
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5; do
+            if npm ci; then
+              break
+            fi
+            echo "npm ci failed (attempt $attempt/5); retrying in 15s..." >&2
+            sleep 15
+            if [[ "$attempt" -eq 5 ]]; then
+              exit 1
+            fi
+          done
+
+      - name: Build packages
+        run: npm run build:packages
+
+      - name: Compile i18n catalogs
+        run: npm run i18n:compile
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json', 'apps/web/package.json', 'apps/management-web/package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run nightly management-web E2E
+        env:
+          CI: "true"
+          NIGHTLY_JOB: management-web
+          NIGHTLY_ARTIFACT_DIR: .artifacts/nightly/management-web-e2e
+        run: bash scripts/ci/run-nightly-web-api.sh
+
+      - name: Upload management-web E2E reports and logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nightly-management-web-e2e
+          path: .artifacts/nightly/management-web-e2e
           retention-days: 30
           if-no-files-found: warn
 
   report:
-    needs: [guard, web-api]
+    needs: [guard, unit-tests, api-integration, web-e2e, management-web-e2e]
     if: always() && needs.guard.outputs.run_suite == 'true'
     runs-on: ubuntu-latest
     permissions:
@@ -196,47 +383,82 @@ jobs:
         continue-on-error: true
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: nightly-web-api
-          path: .artifacts/nightly-download/nightly-web-api
+          pattern: nightly-*
+          path: .artifacts/nightly-download
+          merge-multiple: false
 
       - name: Normalize nightly report
         env:
-          WEB_API_RESULT: ${{ needs.web-api.result }}
+          UNIT_RESULT: ${{ needs.unit-tests.result }}
+          API_INTEGRATION_RESULT: ${{ needs.api-integration.result }}
+          WEB_E2E_RESULT: ${{ needs.web-e2e.result }}
+          MANAGEMENT_WEB_E2E_RESULT: ${{ needs.management-web-e2e.result }}
           NIGHTLY_REF: ${{ needs.guard.outputs.ref }}
           NIGHTLY_SHA: ${{ needs.guard.outputs.sha }}
           NIGHTLY_STARTED_AT: ${{ needs.guard.outputs.started_at }}
-          NIGHTLY_DOWNLOAD_DIR: .artifacts/nightly-download/nightly-web-api
+          NIGHTLY_DOWNLOAD_DIR: .artifacts/nightly-download
           NIGHTLY_REPORT_DIR: .artifacts/nightly-report
         run: |
           set -euo pipefail
           mkdir -p "$NIGHTLY_REPORT_DIR/reports" "$NIGHTLY_REPORT_DIR/fallback"
           fragments=()
-          if [ -f "$NIGHTLY_DOWNLOAD_DIR/manifest.json" ]; then
+          declare -A artifact_fragments=()
+          for manifest in "$NIGHTLY_DOWNLOAD_DIR"/*/manifest.json; do
+            [ -f "$manifest" ] || continue
+            dir="$(dirname "$manifest")"
+            artifact="$(basename "$dir")"
+            count=0
             while IFS= read -r spec; do
               [ -n "$spec" ] || continue
               fragments+=(--fragment "$spec")
-            done < <(jq -r --arg dir "$NIGHTLY_DOWNLOAD_DIR" '
+              count=$((count + 1))
+            done < <(jq -r --arg dir "$dir" '
               .fragments[]? |
               if (.suiteId // "") == "" then "\(.adapter):\($dir)/\(.path)"
               else "\(.adapter):\(.suiteId):\($dir)/\(.path)"
-              end' "$NIGHTLY_DOWNLOAD_DIR/manifest.json")
-          fi
-          if [ "${#fragments[@]}" -eq 0 ]; then
-            out_path="$NIGHTLY_REPORT_DIR/fallback/web-api.json"
-            node - "$WEB_API_RESULT" "$out_path" <<'NODE'
+              end' "$manifest")
+            artifact_fragments["$artifact"]="$count"
+          done
+
+          write_fallback() {
+            local suite_id="$1"
+            local test_name="$2"
+            local message="$3"
+            local out_path="$NIGHTLY_REPORT_DIR/fallback/${suite_id}.json"
+            node - "$suite_id" "$test_name" "$message" "$out_path" <<'NODE'
           const fs = require('node:fs');
-          const [result, outPath] = process.argv.slice(2);
+          const [suiteId, testName, message, outPath] = process.argv.slice(2);
           fs.writeFileSync(outPath, `${JSON.stringify({
-            suiteId: 'web-api',
+            suiteId,
             status: 'failed',
             platform: 'linux',
             runner: 'github-actions',
             counts: { total: 1, passed: 0, failed: 1, skipped: 0, quarantined: 0 },
-            failures: [{ testName: 'Nightly web/API job', errorType: 'error', message: `Nightly web/API job produced no fragments (job result: ${result}).` }],
+            failures: [{ testName, errorType: 'error', message }],
           }, null, 2)}\n`, 'utf8');
           NODE
-            fragments+=(--fragment "generic:web-api:${out_path}")
-          fi
+            fragments+=(--fragment "generic:${suite_id}:${out_path}")
+          }
+
+          require_artifact_fragments() {
+            local artifact="$1"
+            local suite_id="$2"
+            local test_name="$3"
+            local message="$4"
+            local count="${artifact_fragments[$artifact]:-0}"
+            if [ "$count" -eq 0 ]; then
+              write_fallback "$suite_id" "$test_name" "$message"
+            fi
+          }
+
+          require_artifact_fragments "nightly-unit-tests" "unit" "Nightly unit tests" \
+            "Nightly unit-tests job produced no fragments (job result: ${UNIT_RESULT})."
+          require_artifact_fragments "nightly-api-integration" "api-integration" "Nightly API integration tests" \
+            "Nightly api-integration job produced no fragments (job result: ${API_INTEGRATION_RESULT})."
+          require_artifact_fragments "nightly-web-e2e" "web" "Nightly web E2E" \
+            "Nightly web-e2e job produced no fragments (job result: ${WEB_E2E_RESULT})."
+          require_artifact_fragments "nightly-management-web-e2e" "management-web" "Nightly management-web E2E" \
+            "Nightly management-web-e2e job produced no fragments (job result: ${MANAGEMENT_WEB_E2E_RESULT})."
 
           branch="${NIGHTLY_REF#refs/heads/}"
           summary_json="$NIGHTLY_REPORT_DIR/reports/test-run-summary.json"

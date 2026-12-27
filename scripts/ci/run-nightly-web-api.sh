@@ -1,15 +1,38 @@
 #!/usr/bin/env bash
-# Run the nightly MetaBoost unit, API integration, web, and management-web E2E suites,
-# writing normalizer fragments and raw reports under NIGHTLY_ARTIFACT_DIR (default
-# .artifacts/nightly/web-api) for the report job.
+# Run one nightly MetaBoost suite phase, writing normalizer fragments and raw reports
+# under NIGHTLY_ARTIFACT_DIR (default .artifacts/nightly/<NIGHTLY_JOB>, or
+# .artifacts/nightly/web-api for the backward-compatible all default) for the report job.
+# NIGHTLY_JOB selects unit, api-integration, web, management-web, or all (default).
 
 set -uo pipefail
+
+NIGHTLY_JOB="${NIGHTLY_JOB:-all}"
+case "$NIGHTLY_JOB" in
+  unit | api-integration | web | management-web | all) ;;
+  *)
+    echo "Unknown NIGHTLY_JOB: ${NIGHTLY_JOB} (expected unit, api-integration, web, management-web, or all)." >&2
+    exit 2
+    ;;
+esac
+
+if [[ "$NIGHTLY_JOB" == "all" ]]; then
+  DEFAULT_ARTIFACT_DIR=".artifacts/nightly/web-api"
+  MANIFEST_JOB="web-api"
+  NEEDS_TEARDOWN=1
+else
+  DEFAULT_ARTIFACT_DIR=".artifacts/nightly/${NIGHTLY_JOB}"
+  MANIFEST_JOB="$NIGHTLY_JOB"
+  NEEDS_TEARDOWN=0
+  case "$NIGHTLY_JOB" in
+    api-integration | web | management-web) NEEDS_TEARDOWN=1 ;;
+  esac
+fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 cd "$REPO_ROOT"
 
-ARTIFACT_DIR="${NIGHTLY_ARTIFACT_DIR:-.artifacts/nightly/web-api}"
+ARTIFACT_DIR="${NIGHTLY_ARTIFACT_DIR:-$DEFAULT_ARTIFACT_DIR}"
 case "$ARTIFACT_DIR" in
   /*) ;;
   *) ARTIFACT_DIR="$REPO_ROOT/$ARTIFACT_DIR" ;;
@@ -104,9 +127,9 @@ write_manifest() {
     return 0
   fi
   MANIFEST_WRITTEN=1
-  node - "$FRAGMENT_TSV" "$ARTIFACT_DIR/manifest.json" << 'NODE'
+  node - "$FRAGMENT_TSV" "$ARTIFACT_DIR/manifest.json" "$MANIFEST_JOB" << 'NODE'
 const fs = require('node:fs');
-const [tsvPath, outPath] = process.argv.slice(2);
+const [tsvPath, outPath, job] = process.argv.slice(2);
 const fragments = [];
 if (fs.existsSync(tsvPath)) {
   for (const line of fs.readFileSync(tsvPath, 'utf8').split('\n')) {
@@ -118,7 +141,7 @@ if (fs.existsSync(tsvPath)) {
 }
 fs.writeFileSync(
   outPath,
-  `${JSON.stringify({ job: 'web-api', fragments }, null, 2)}\n`,
+  `${JSON.stringify({ job, fragments }, null, 2)}\n`,
   'utf8',
 );
 NODE
@@ -154,7 +177,9 @@ cleanup() {
   local status=$?
   trap - EXIT
   write_manifest || true
-  make e2e_teardown > /dev/null 2>&1 || true
+  if [[ "$NEEDS_TEARDOWN" -eq 1 ]]; then
+    make e2e_teardown > /dev/null 2>&1 || true
+  fi
   exit "$status"
 }
 trap cleanup EXIT
@@ -250,29 +275,71 @@ run_playwright_suite() {
   fi
 }
 
-if ! make test_deps 2>&1 | tee "$LOG_DIR/test-deps.log"; then
-  OVERALL_RC=1
-  write_generic_fragment "test-deps" "failed" "0" "logs/test-deps.log" "make test_deps failed"
-  write_manifest
-  exit "$OVERALL_RC"
-fi
+prepare_test_deps() {
+  if ! make test_deps 2>&1 | tee "$LOG_DIR/test-deps.log"; then
+    OVERALL_RC=1
+    write_generic_fragment "test-deps" "failed" "0" "logs/test-deps.log" "make test_deps failed"
+    write_manifest
+    exit "$OVERALL_RC"
+  fi
+}
 
-run_command unit npm run test:unit
-run_command api-integration npm run test:e2e:api
-run_playwright_suite web @metaboost/web "node tools/web/seed-e2e.mjs" \
-  "" "" "$(join_with_delimiter ';' "${WEB_SPECS[@]}")" "" "" "${WEB_SPECS[@]}"
-run_playwright_suite web-signup-enabled @metaboost/web "node tools/web/seed-e2e.mjs" \
-  "playwright.signup-enabled.config.ts" \
-  "$(join_with_delimiter ',' "${SIGNUP_ENABLED_WEB_SPECS[@]}")" \
-  "$(join_with_delimiter ';' "${SIGNUP_ENABLED_WEB_SPECS[@]}")" "" "1" \
-  "${SIGNUP_ENABLED_WEB_SPECS[@]}"
-run_playwright_suite web-admin-only-email @metaboost/web "node tools/web/seed-e2e.mjs" \
-  "playwright.admin-only-email.config.ts" \
-  "$(join_with_delimiter ',' "${ADMIN_ONLY_EMAIL_WEB_SPECS[@]}")" \
-  "$(join_with_delimiter ';' "${ADMIN_ONLY_EMAIL_WEB_SPECS[@]}")" "1" "1" \
-  "${ADMIN_ONLY_EMAIL_WEB_SPECS[@]}"
-run_playwright_suite management-web @metaboost/management-web "node tools/management-web/seed-e2e.mjs" \
-  "" "" "" "" ""
+run_unit_phase() {
+  run_command unit npm run test:unit
+}
+
+run_api_integration_suites() {
+  run_command api-integration npm run test:e2e:api
+}
+
+run_web_suites() {
+  run_playwright_suite web @metaboost/web "node tools/web/seed-e2e.mjs" \
+    "" "" "$(join_with_delimiter ';' "${WEB_SPECS[@]}")" "" "" "${WEB_SPECS[@]}"
+  run_playwright_suite web-signup-enabled @metaboost/web "node tools/web/seed-e2e.mjs" \
+    "playwright.signup-enabled.config.ts" \
+    "$(join_with_delimiter ',' "${SIGNUP_ENABLED_WEB_SPECS[@]}")" \
+    "$(join_with_delimiter ';' "${SIGNUP_ENABLED_WEB_SPECS[@]}")" "" "1" \
+    "${SIGNUP_ENABLED_WEB_SPECS[@]}"
+  run_playwright_suite web-admin-only-email @metaboost/web "node tools/web/seed-e2e.mjs" \
+    "playwright.admin-only-email.config.ts" \
+    "$(join_with_delimiter ',' "${ADMIN_ONLY_EMAIL_WEB_SPECS[@]}")" \
+    "$(join_with_delimiter ';' "${ADMIN_ONLY_EMAIL_WEB_SPECS[@]}")" "1" "1" \
+    "${ADMIN_ONLY_EMAIL_WEB_SPECS[@]}"
+}
+
+run_management_web_suites() {
+  run_playwright_suite management-web @metaboost/management-web "node tools/management-web/seed-e2e.mjs" \
+    "" "" "" "" ""
+}
+
+run_api_integration_phase() {
+  prepare_test_deps
+  run_api_integration_suites
+}
+
+run_web_phase() {
+  prepare_test_deps
+  run_web_suites
+}
+
+run_management_web_phase() {
+  prepare_test_deps
+  run_management_web_suites
+}
+
+case "$NIGHTLY_JOB" in
+  all)
+    prepare_test_deps
+    run_unit_phase
+    run_api_integration_suites
+    run_web_suites
+    run_management_web_suites
+    ;;
+  unit) run_unit_phase ;;
+  api-integration) run_api_integration_phase ;;
+  web) run_web_phase ;;
+  management-web) run_management_web_phase ;;
+esac
 
 write_manifest
 exit "$OVERALL_RC"
