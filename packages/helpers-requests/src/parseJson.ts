@@ -1295,11 +1295,14 @@ function parseBucketAdminUser(value: unknown): ManagementBucketAdmin['user'] {
   if (value === null) {
     return null;
   }
+  if (!isObjectRecord(value)) {
+    return null;
+  }
+  const email = value.email === undefined ? null : value.email;
   if (
-    !isObjectRecord(value) ||
     !isString(value.id) ||
     !isString(value.idText) ||
-    !isStringOrNull(value.email) ||
+    !isStringOrNull(email) ||
     !isStringOrNull(value.username) ||
     !isStringOrNull(value.displayName)
   ) {
@@ -1308,7 +1311,7 @@ function parseBucketAdminUser(value: unknown): ManagementBucketAdmin['user'] {
   return {
     id: value.id,
     idText: value.idText,
-    email: value.email,
+    email,
     username: value.username,
     displayName: value.displayName,
   };

@@ -28,33 +28,6 @@ test.describe('Management users-list-page for the super-admin user', () => {
     );
   });
 
-  test('When the user opens the users route with explicit query params, the params are persisted.', async ({
-    page,
-  }, testInfo) => {
-    setE2EUserContext(testInfo, 'super-admin');
-    await loginAsManagementSuperAdmin(page);
-    await actionAndCapture(
-      page,
-      testInfo,
-      'User navigates to the management users-list-page with query params and they persist.',
-      async () => {
-        await page.goto('/users?search=e2e&page=1&sortBy=email&sortOrder=asc');
-      }
-    );
-    const currentUrl = new URL(page.url());
-    expect(currentUrl.pathname).toBe('/users');
-    expect(currentUrl.searchParams.get('search')).toBe('e2e');
-    expect(currentUrl.searchParams.get('page')).toBe('1');
-    expect(currentUrl.searchParams.get('sortBy')).toBe('email');
-    expect(currentUrl.searchParams.get('sortOrder')).toBe('asc');
-    await expect(page.getByRole('heading', { name: /users/i })).toBeVisible();
-    await capturePageLoad(
-      page,
-      testInfo,
-      'The users-list-page preserves search, sortBy and sortOrder in the URL.'
-    );
-  });
-
   test('When the user clicks the add-user CTA, they are navigated to the new-user form.', async ({
     page,
   }, testInfo) => {

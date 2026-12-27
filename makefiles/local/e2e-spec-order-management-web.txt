@@ -8,6 +8,7 @@ e2e/home-limited-admin.spec.ts
 e2e/dashboard-unauthenticated.spec.ts
 e2e/auth-stale-cookies-redirect-login.spec.ts
 e2e/dashboard-super-admin-full-crud.spec.ts
+e2e/products-membership-billing.spec.ts
 e2e/dashboard-limited-admin.spec.ts
 e2e/login-unauthenticated.spec.ts
 e2e/login-super-admin-full-crud.spec.ts

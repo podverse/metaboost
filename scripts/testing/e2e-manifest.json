@@ -229,6 +229,18 @@
         "apps/management-web/e2e/dashboard-super-admin-full-crud.spec.ts",
         "apps/management-web/e2e/auth-stale-cookies-redirect-login.spec.ts"
       ]
+    },
+    {
+      "id": "management-web-global-blocked-apps",
+      "tags": ["management", "apps"],
+      "paths": ["apps/management-web/src/app/(main)/global-blocked-apps/**"],
+      "managementWeb": ["apps/management-web/e2e/global-blocked-apps-super-admin.spec.ts"]
+    },
+    {
+      "id": "management-web-products",
+      "tags": ["management", "products", "billing"],
+      "paths": ["apps/management-web/src/app/(main)/products/**"],
+      "managementWeb": ["apps/management-web/e2e/products-membership-billing.spec.ts"]
     }
   ],
   "ambiguousAreas": [

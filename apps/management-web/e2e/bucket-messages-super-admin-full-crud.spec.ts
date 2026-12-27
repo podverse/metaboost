@@ -67,30 +67,6 @@ test.describe('Management bucket-messages-page for the super-admin user', () => 
     );
   });
 
-  test('When the user opens the bucket-detail messages tab with sort=oldest, the URL preserves tab and sort and the messages panel is visible.', async ({
-    page,
-  }, testInfo) => {
-    setE2EUserContext(testInfo, 'super-admin');
-    await loginAsManagementSuperAdmin(page);
-    await actionAndCapture(
-      page,
-      testInfo,
-      'User navigates to the bucket-detail-page with tab=messages and sort=oldest; URL preserves params and messages panel is visible.',
-      async () => {
-        await page.goto(`/bucket/${E2E_BUCKET1_ID}?tab=messages&sort=oldest`);
-      }
-    );
-    await expect(page).toHaveURL(/tab=messages/);
-    await expect(page).toHaveURL(/sort=oldest/);
-    await expect(page.getByText(/no messages yet/i)).toBeVisible();
-    await expect(page.locator('a[href*="/messages/"][href*="/edit"]')).toHaveCount(0);
-    await capturePageLoad(
-      page,
-      testInfo,
-      'The messages panel is visible with tab and sort params in the URL.'
-    );
-  });
-
   test('When the super-admin opens the messages tab, they see the sort control for recent and oldest.', async ({
     page,
   }, testInfo) => {

@@ -4,8 +4,8 @@ import { loginAsManagementSuperAdmin } from './helpers/advancedFixtures';
 import { actionAndCapture, capturePageLoad } from './helpers/stepScreenshots';
 import { setE2EUserContext } from './helpers/userContext';
 
-test.describe('URL-state contracts for the management events-list page (sort, sortBy, sortOrder)', () => {
-  test('When the super-admin opens the events-list page with sort=oldest and sortBy=timestamp and sortOrder=asc, the URL preserves the params and the events heading is visible.', async ({
+test.describe('URL-state contracts for the management events-list page (sort, search, page, sortBy, sortOrder)', () => {
+  test('When the super-admin opens the events-list page with sort=oldest, search=e2e, page=1, sortBy=timestamp, and sortOrder=asc, the URL preserves the params and the events heading and table are visible.', async ({
     page,
   }, testInfo) => {
     setE2EUserContext(testInfo, 'super-admin');
@@ -13,22 +13,25 @@ test.describe('URL-state contracts for the management events-list page (sort, so
     await actionAndCapture(
       page,
       testInfo,
-      'User navigates to the events-list page with sort=oldest and sortBy=timestamp and sortOrder=asc and sees the URL and list content.',
+      'User navigates to the events-list page with sort=oldest, search=e2e, page=1, sortBy=timestamp, and sortOrder=asc and sees the URL and list content.',
       async () => {
-        await page.goto('/events?sort=oldest&sortBy=timestamp&sortOrder=asc');
+        await page.goto('/events?sort=oldest&search=e2e&page=1&sortBy=timestamp&sortOrder=asc');
         const url = new URL(page.url());
         expect(url.pathname).toBe('/events');
         expect(url.searchParams.get('sort')).toBe('oldest');
+        expect(url.searchParams.get('search')).toBe('e2e');
+        expect(url.searchParams.get('page')).toBe('1');
         expect(url.searchParams.get('sortBy')).toBe('timestamp');
         expect(url.searchParams.get('sortOrder')).toBe('asc');
         await expect(page.getByRole('heading', { name: /events/i })).toBeVisible();
+        await expect(page.getByRole('table')).toBeVisible();
       }
     );
     const eventsHeading = page.getByRole('heading', { name: /events/i });
     await capturePageLoad(
       page,
       testInfo,
-      'The events-list page URL preserves sort, sortBy, and sortOrder and the list is visible.',
+      'The events-list page URL preserves sort, search, page, sortBy, and sortOrder and the list is visible.',
       eventsHeading
     );
   });

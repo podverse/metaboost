@@ -7,6 +7,7 @@ e2e/home-non-admin.spec.ts
 e2e/how-to-pages-public.spec.ts
 e2e/login-unauthenticated.spec.ts
 e2e/login-bucket-owner.spec.ts
+e2e/auth-stale-cookies-redirect-login.spec.ts
 e2e/signup-unauthenticated.spec.ts
 e2e/forgot-password-unauthenticated.spec.ts
 e2e/reset-password-unauthenticated.spec.ts
@@ -44,12 +45,14 @@ e2e/buckets-list-url-state-contract.spec.ts
 e2e/bucket-detail-unauthenticated.spec.ts
 e2e/bucket-detail-non-admin.spec.ts
 e2e/bucket-detail-bucket-owner.spec.ts
+e2e/bucket-summary-timezone-parity.spec.ts
 e2e/bucket-notifications-webpush-bucket-owner.spec.ts
 e2e/bucket-detail-bucket-admin.spec.ts
 e2e/bucket-detail-url-state-contract.spec.ts
 e2e/bucket-settings-unauthenticated.spec.ts
 e2e/bucket-settings-non-admin.spec.ts
 e2e/bucket-settings-bucket-owner.spec.ts
+e2e/bucket-settings-delete-tab-bucket-owner.spec.ts
 e2e/bucket-settings-bucket-admin.spec.ts
 e2e/bucket-settings-admin-without-permission.spec.ts
 e2e/bucket-messages-unauthenticated.spec.ts

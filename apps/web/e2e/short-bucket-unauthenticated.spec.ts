@@ -21,20 +21,6 @@ test.describe('Short-bucket (public) URL for the unauthenticated user', () => {
     );
   });
 
-  test('When the unauthenticated user opens the same short-bucket URL, it remains not found.', async ({
-    page,
-  }, testInfo) => {
-    setE2EUserContext(testInfo, 'unauthenticated');
-    await expectInvalidRouteShowsNotFound(
-      page,
-      testInfo,
-      'Unauthenticated user repeats removed short-bucket navigation and still sees not found.',
-      async () => {
-        await page.goto(`/b/${E2E_BUCKET1_ID_TEXT}`);
-      }
-    );
-  });
-
   test('When the user opens an invalid short-bucket id, they see not found.', async ({
     page,
   }, testInfo) => {

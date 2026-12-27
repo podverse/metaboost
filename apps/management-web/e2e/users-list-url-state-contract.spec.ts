@@ -4,8 +4,8 @@ import { loginAsManagementSuperAdmin } from './helpers/advancedFixtures';
 import { actionAndCapture, capturePageLoad } from './helpers/stepScreenshots';
 import { setE2EUserContext } from './helpers/userContext';
 
-test.describe('URL-state contracts for the management users-list page (sortBy, sortOrder)', () => {
-  test('When the super-admin opens the users-list page with sortBy=email and sortOrder=asc, the URL preserves the params and the users heading is visible.', async ({
+test.describe('URL-state contracts for the management users-list page (search, page, sortBy, sortOrder)', () => {
+  test('When the super-admin opens the users-list page with search, page, sortBy=email, and sortOrder=asc, the URL preserves the params and the users heading is visible.', async ({
     page,
   }, testInfo) => {
     setE2EUserContext(testInfo, 'super-admin');
@@ -13,11 +13,13 @@ test.describe('URL-state contracts for the management users-list page (sortBy, s
     await actionAndCapture(
       page,
       testInfo,
-      'User navigates to the users-list page with sortBy=email and sortOrder=asc and sees the URL and list content.',
+      'User navigates to the users-list page with search=e2e, page=1, sortBy=email, and sortOrder=asc and sees the URL and list content.',
       async () => {
-        await page.goto('/users?sortBy=email&sortOrder=asc');
+        await page.goto('/users?search=e2e&page=1&sortBy=email&sortOrder=asc');
         const url = new URL(page.url());
         expect(url.pathname).toBe('/users');
+        expect(url.searchParams.get('search')).toBe('e2e');
+        expect(url.searchParams.get('page')).toBe('1');
         expect(url.searchParams.get('sortBy')).toBe('email');
         expect(url.searchParams.get('sortOrder')).toBe('asc');
         await expect(page.getByRole('heading', { name: /users/i })).toBeVisible();
@@ -27,7 +29,7 @@ test.describe('URL-state contracts for the management users-list page (sortBy, s
     await capturePageLoad(
       page,
       testInfo,
-      'The users-list page URL preserves sortBy and sortOrder and the list is visible.',
+      'The users-list page URL preserves search, page, sortBy, and sortOrder and the list is visible.',
       usersHeading
     );
   });

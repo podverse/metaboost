@@ -146,9 +146,11 @@ To run **only** the signup-enabled auth specs with a dedicated report:
 
 Signup-enabled runs use `apps/web/playwright.signup-enabled.config.ts` with these specs:
 
+- `e2e/login-unauthenticated-signup-enabled.spec.ts`
 - `e2e/signup-unauthenticated-signup-enabled.spec.ts`
 - `e2e/forgot-password-unauthenticated-signup-enabled.spec.ts`
 - `e2e/reset-password-unauthenticated-signup-enabled.spec.ts`
+- `e2e/set-password-unauthenticated-signup-enabled.spec.ts`
 
 These specs are intentionally not included in the default web spec order (`e2e-spec-order-web.txt`).
 
