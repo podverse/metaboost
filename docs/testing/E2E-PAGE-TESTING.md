@@ -365,6 +365,17 @@ See [docs/development/env/ENV-REFERENCE.md](/docs/development/env/ENV-REFERENCE.
 Do not run API tests and E2E concurrently against the same DB; run one or the other,
 or use separate DB names for E2E if you prefer isolation.
 
+## CI logs and failure annotations
+
+`scripts/ci/run-on-demand-e2e.sh` and `scripts/ci/run-smoke.sh` share
+`scripts/ci/ci-log.sh` logging helpers. They print UTC stage lines and one-line
+`PASS | <suite> | <seconds>s | <log path>` summaries, group verbose deps, seed, command, and
+Playwright output with `::group::` / `::endgroup::` in GitHub Actions (plain `---` headings
+locally), and on failure emit an `::error title=<suite>::<message>` annotation plus the last
+~50 lines of the log. Full logs stay in `.artifacts/on-demand-e2e/run/logs/` and
+`.artifacts/smoke/logs/`; fragment writing, fallback reports, normalization, and exit codes
+are unchanged.
+
 ## Reporting and visual review
 
 Recommended open-source workflow is Playwright native reporting + artifacts:

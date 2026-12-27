@@ -6,7 +6,9 @@ set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
-cd "$REPO_ROOT"
+# shellcheck source=scripts/ci/ci-log.sh
+source "$SCRIPT_DIR/ci-log.sh"
+cd "$REPO_ROOT" || exit 1
 
 SELECTION_DIR="${ON_DEMAND_E2E_SELECTION_DIR:-.artifacts/on-demand-e2e}"
 SELECTION_FILE="${ON_DEMAND_E2E_SELECTION_FILE:-$SELECTION_DIR/selection.json}"
@@ -61,6 +63,7 @@ rm -rf "$RUN_DIR"
 mkdir -p "$RUN_DIR" "$LOG_DIR"
 : > "$FRAGMENTS_TSV"
 
+# shellcheck disable=SC2329
 cleanup() {
   local status=$?
   trap - EXIT
@@ -123,21 +126,39 @@ run_web_phase() {
     OVERALL_RC=1
     return 0
   fi
-  echo "--- seed-${suite}"
-  if ! node "$seed_script" 2>&1 | tee "$LOG_DIR/seed-${suite}.log"; then
+  local seed_log="$LOG_DIR/seed-${suite}.log"
+  local seed_log_rel="logs/seed-${suite}.log"
+  local seed_start_s seed_end_s seed_duration_ms seed_rc=0
+  ci_stage "seed ${suite}"
+  ci_group_start "seed ${suite}"
+  seed_start_s="$(date +%s)"
+  node "$seed_script" 2>&1 | tee "$seed_log"
+  seed_rc=$?
+  ci_group_end
+  seed_end_s="$(date +%s)"
+  seed_duration_ms=$(((seed_end_s - seed_start_s) * 1000))
+  if [[ "$seed_rc" -ne 0 ]]; then
     local seed_fallback="$RUN_DIR/$suite/setup-fallback.json"
     write_generic_failure "$suite" "On-demand E2E ${suite} seed" \
-      "${suite} E2E seed failed; see logs/seed-${suite}.log" "$seed_fallback"
+      "${suite} E2E seed failed; see ${seed_log_rel}" "$seed_fallback"
     record_fragment generic "$suite" "$seed_fallback"
     OVERALL_RC=1
+    ci_failure_annotation "$suite" "${suite} E2E seed failed (exit ${seed_rc}); see ${seed_log_rel}"
+    echo "--- failure tail: ${seed_log_rel} (last 50 lines) ---" >&2
+    tail -n 50 "$seed_log" >&2 || true
     return 0
   fi
+  ci_pass_summary "seed-${suite}" "$seed_duration_ms" "$seed_log_rel"
 
   local out_dir="$RUN_DIR/$suite/report"
   local json_out="$out_dir/playwright.json"
   local log_file="$LOG_DIR/playwright-${suite}.log"
+  local log_rel="logs/playwright-${suite}.log"
   mkdir -p "$out_dir"
-  echo "--- playwright-${suite}"
+  ci_stage "playwright ${suite}"
+  ci_group_start "playwright ${suite}"
+  local start_s end_s duration_ms
+  start_s="$(date +%s)"
   PLAYWRIGHT_HTML_OUTPUT_DIR="$out_dir" \
     PLAYWRIGHT_JSON_OUTPUT_NAME="$json_out" \
     PLAYWRIGHT_HTML_OPEN=never \
@@ -148,23 +169,49 @@ run_web_phase() {
     --add-reporter=json \
     "${specs[@]}" 2>&1 | tee "$log_file"
   local rc=${PIPESTATUS[0]}
+  ci_group_end
+  end_s="$(date +%s)"
+  duration_ms=$(((end_s - start_s) * 1000))
   if [[ "$rc" -ne 0 ]]; then
     OVERALL_RC=1
   fi
   if [[ -f "$json_out" ]]; then
     record_fragment playwright "$suite" "$json_out"
+    if [[ "$rc" -eq 0 ]]; then
+      ci_pass_summary "$suite" "$duration_ms" "$log_rel"
+    fi
   else
     local fallback="$out_dir/runner-fallback.json"
     write_generic_failure "$suite" "Playwright suite ${suite}" \
-      "Playwright did not write playwright.json; see logs/playwright-${suite}.log" "$fallback"
+      "Playwright did not write playwright.json; see ${log_rel}" "$fallback"
     record_fragment generic "$suite" "$fallback"
+  fi
+  if [[ "$rc" -ne 0 || ! -f "$json_out" ]]; then
+    ci_failure_annotation "$suite" "Playwright failed (exit ${rc}); see ${log_rel}"
+    echo "--- failure tail: ${log_rel} (last 50 lines) ---" >&2
+    tail -n 50 "$log_file" >&2 || true
   fi
 }
 
-if ! make e2e_deps 2>&1 | tee "$LOG_DIR/e2e-deps.log"; then
+deps_log="$LOG_DIR/e2e-deps.log"
+deps_log_rel="logs/e2e-deps.log"
+ci_stage "e2e deps"
+ci_group_start "e2e deps"
+deps_start_s="$(date +%s)"
+make e2e_deps 2>&1 | tee "$deps_log"
+deps_rc=$?
+ci_group_end
+deps_end_s="$(date +%s)"
+deps_duration_ms=$(((deps_end_s - deps_start_s) * 1000))
+if [[ "$deps_rc" -ne 0 ]]; then
   SETUP_FAILED=1
-  SETUP_ERROR="make e2e_deps failed; see logs/e2e-deps.log"
+  SETUP_ERROR="make e2e_deps failed; see ${deps_log_rel}"
   OVERALL_RC=1
+  ci_failure_annotation "e2e-deps" "make e2e_deps failed (exit ${deps_rc}); see ${deps_log_rel}"
+  echo "--- failure tail: ${deps_log_rel} (last 50 lines) ---" >&2
+  tail -n 50 "$deps_log" >&2 || true
+else
+  ci_pass_summary "e2e-deps" "$deps_duration_ms" "$deps_log_rel"
 fi
 
 run_web_phase web @metaboost/web tools/web/seed-e2e.mjs
@@ -182,6 +229,9 @@ if [[ "${#fragment_args[@]}" -eq 0 ]]; then
   fragment_args+=(--fragment "generic:on-demand-e2e:$fallback")
 fi
 
+ci_stage "normalize"
+ci_group_start "normalize"
+normalize_start_s="$(date +%s)"
 node "$NORMALIZE_SCRIPT" \
   --tier full \
   --repo "$REPO_NAME" \
@@ -196,7 +246,19 @@ node "$NORMALIZE_SCRIPT" \
   --platform linux \
   --runner github-actions \
   --out "$RUN_DIR/test-run-summary.json" \
-  "${fragment_args[@]}" 2>&1 | tee "$LOG_DIR/normalize.log" || OVERALL_RC=1
+  "${fragment_args[@]}" 2>&1 | tee "$LOG_DIR/normalize.log"
+normalize_rc=$?
+ci_group_end
+normalize_end_s="$(date +%s)"
+normalize_duration_ms=$(((normalize_end_s - normalize_start_s) * 1000))
+if [[ "$normalize_rc" -ne 0 ]]; then
+  OVERALL_RC=1
+  ci_failure_annotation "normalize" "Report normalization failed (exit ${normalize_rc}); see logs/normalize.log"
+  echo "--- failure tail: logs/normalize.log (last 50 lines) ---" >&2
+  tail -n 50 "$LOG_DIR/normalize.log" >&2 || true
+else
+  ci_pass_summary "normalize" "$normalize_duration_ms" "logs/normalize.log"
+fi
 
 if [[ -f "$RUN_DIR/test-run-summary.json" ]]; then
   node "$SUMMARY_SCRIPT" --summary "$RUN_DIR/test-run-summary.json" \
