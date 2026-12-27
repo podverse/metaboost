@@ -361,7 +361,9 @@ run_web_suites() {
 }
 
 run_management_web_suites() {
-  run_playwright_suite management-web @metaboost/management-web "node tools/management-web/seed-e2e.mjs" \
+  # Management-web E2E asserts against both main-app and management fixtures (matches make e2e_seed).
+  run_playwright_suite management-web @metaboost/management-web \
+    "node tools/web/seed-e2e.mjs && node tools/management-web/seed-e2e.mjs" \
     "" "" "" "" ""
 }
 
