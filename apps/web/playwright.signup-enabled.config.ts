@@ -15,7 +15,7 @@ export default defineConfig({
   outputDir: '../../.artifacts/e2e-test-results/web',
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
+  retries: process.env.CI ? 1 : 0,
   workers: 1,
   reporter: 'list',
   timeout: 10_000,
