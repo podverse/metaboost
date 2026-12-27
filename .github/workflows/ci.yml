@@ -195,6 +195,7 @@ jobs:
         env:
           SMOKE_SKIP_BUILD: "1"
           SMOKE_SKIP_DEPS: "1"
+          E2E_SKIP_BUILD: "1"
           SMOKE_SHA: ${{ needs.allow.outputs.head_sha }}
           SMOKE_BRANCH: ${{ needs.allow.outputs.head_ref }}
         run: bash scripts/ci/run-smoke.sh

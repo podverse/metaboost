@@ -3,8 +3,13 @@ import { defineConfig, devices } from '@playwright/test';
 import { TEST_JWT_SECRET_MANAGEMENT_API } from '@metaboost/helpers';
 
 import {
+  assertE2eBuildOutputsExist,
   buildE2eManagementWebAppEnvPrefix,
   buildE2eManagementWebSidecarEnvPrefix,
+  buildE2eWorkspaceBuildPrefix,
+  type E2eBuildOutputRequirement,
+  isE2eSkipBuildEnabled,
+  resolveRepoRoot,
 } from './playwright.e2e-server-env';
 
 /**
@@ -19,6 +24,35 @@ function shellQuoteJwt(secret: string): string {
 const e2eManagementSidecarEnv = buildE2eManagementWebSidecarEnvPrefix();
 const e2eManagementWebAppEnv = buildE2eManagementWebAppEnvPrefix();
 const E2E_REGISTRY_PORT = 4120;
+
+const E2E_MANAGEMENT_BUILD_OUTPUTS: readonly E2eBuildOutputRequirement[] = [
+  { workspace: '@metaboost/management-api', outputPath: 'apps/management-api/dist/index.js' },
+  {
+    workspace: '@metaboost/management-web-sidecar',
+    outputPath: 'apps/management-web/sidecar/dist/server.js',
+  },
+  {
+    workspace: '@metaboost/management-web',
+    outputPath: 'apps/management-web/.next/BUILD_ID',
+  },
+];
+
+const skipBuild = isE2eSkipBuildEnabled();
+if (skipBuild) {
+  assertE2eBuildOutputsExist(E2E_MANAGEMENT_BUILD_OUTPUTS, resolveRepoRoot());
+}
+const e2eManagementApiBuildPrefix = buildE2eWorkspaceBuildPrefix(
+  '@metaboost/management-api',
+  skipBuild
+);
+const e2eManagementSidecarBuildPrefix = buildE2eWorkspaceBuildPrefix(
+  '@metaboost/management-web-sidecar',
+  skipBuild
+);
+const e2eManagementWebBuildPrefix = buildE2eWorkspaceBuildPrefix(
+  '@metaboost/management-web',
+  skipBuild
+);
 
 const e2eManagementApiEnv = [
   'NODE_OPTIONS="--disable-warning=DEP0060"',
@@ -76,21 +110,21 @@ export default defineConfig({
       timeout: 120_000,
     },
     {
-      command: `npx --yes wait-on@7.2.0 tcp:127.0.0.1:${E2E_REGISTRY_PORT} && npm run build -w @metaboost/management-api && ${e2eManagementApiEnv} npm run start -w @metaboost/management-api`,
+      command: `npx --yes wait-on@7.2.0 tcp:127.0.0.1:${E2E_REGISTRY_PORT} && ${e2eManagementApiBuildPrefix}${e2eManagementApiEnv} npm run start -w @metaboost/management-api`,
       port: 4110,
       cwd: '../..',
       reuseExistingServer: false,
       timeout: 420_000,
     },
     {
-      command: `npm run build -w @metaboost/management-web-sidecar && ${e2eManagementSidecarEnv} npm run dev:sidecar -w @metaboost/management-web`,
+      command: `${e2eManagementSidecarBuildPrefix}${e2eManagementSidecarEnv} npm run dev:sidecar -w @metaboost/management-web`,
       port: 4111,
       cwd: '../..',
       reuseExistingServer: false,
       timeout: 420_000,
     },
     {
-      command: `${e2eManagementWebAppEnv} npm run build -w @metaboost/management-web && NODE_OPTIONS="--disable-warning=DEP0060" ${e2eManagementWebAppEnv} npm run start -w @metaboost/management-web`,
+      command: `${e2eManagementWebAppEnv} ${e2eManagementWebBuildPrefix}NODE_OPTIONS="--disable-warning=DEP0060" ${e2eManagementWebAppEnv} npm run start -w @metaboost/management-web`,
       port: 4112,
       cwd: '../..',
       reuseExistingServer: false,

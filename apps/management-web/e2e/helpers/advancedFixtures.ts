@@ -1,6 +1,8 @@
 import type { APIRequestContext, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
+import { getE2EManagementApiV1BaseUrl } from './apiBase';
+
 const MANAGEMENT_LOGIN_PASSWORD = 'Test!1Aa';
 
 /** E2E management users (from tools/management-web/seed-e2e.mjs). Same password for all: Test!1Aa */
@@ -91,7 +93,7 @@ export async function createChildBucketFixture(
   parentBucketId: string
 ): Promise<{ id: string; idText: string; name: string }> {
   const name = nextFixtureName('e2e-child-bucket');
-  const endpoint = `/api/management/v1/buckets/${parentBucketId}/buckets`;
+  const endpoint = `${getE2EManagementApiV1BaseUrl()}/buckets/${parentBucketId}/buckets`;
   const response = await request.post(endpoint, {
     data: { name, isPublic: true },
   });
@@ -121,7 +123,7 @@ export async function createBucketRoleFixture(
   bucketId: string
 ): Promise<{ id: string; name: string }> {
   const name = nextFixtureName('e2e-bucket-role');
-  const endpoint = `/api/management/v1/buckets/${bucketId}/roles`;
+  const endpoint = `${getE2EManagementApiV1BaseUrl()}/buckets/${bucketId}/roles`;
   const response = await request.post(endpoint, {
     data: { name, bucketCrud: 2, bucketMessagesCrud: 2, bucketAdminsCrud: 2 },
   });
@@ -150,7 +152,7 @@ export async function createBucketMessageFixture(
 ): Promise<{ id: string }> {
   const headers =
     options?.cookieHeader !== undefined ? { Cookie: options.cookieHeader } : undefined;
-  const endpoint = `/api/management/v1/buckets/${bucketId}/messages`;
+  const endpoint = `${getE2EManagementApiV1BaseUrl()}/buckets/${bucketId}/messages`;
   const response = await request.post(endpoint, {
     data: { body: body.body, senderName: body.senderName },
     headers,
@@ -176,7 +178,7 @@ export async function createAdminRoleFixture(
   request: APIRequestContext
 ): Promise<{ id: string; name: string }> {
   const name = nextFixtureName('e2e-admin-role');
-  const endpoint = '/api/management/v1/admin-roles';
+  const endpoint = `${getE2EManagementApiV1BaseUrl()}/admin-roles`;
   const response = await request.post(endpoint, {
     data: {
       name,
