@@ -61,8 +61,8 @@ same checkout.
 
 ## Handoff
 
-- **Done:** Plan set written in draft PR for branch `llm/ci-e2e-efficiency-parity`; parity map and deferred mobile/BrowserStack scope recorded.
-- **Next agent work:** Run the five COPY-PASTA prompts in order, starting with plan 01; each implementation uses its own sibling worktree from `origin/develop` and opens a PR. After plan 05's audit, stop for operator approval before any test edits.
-- **Operator decisions:** Confirm any proposed test merges/removals in plan 05 after the audit table is produced.
-- **Operator actions:** Review and merge each implementation PR in order; verify plan 02 with the smoke gate and plan 03/04 with manual nightly/on-demand dispatches as recorded in each plan.
-- **Open questions and blockers:** none. This plan-only draft PR stays draft and is never merged.
+- **Done:** Plans 01–05 implemented and merged (#220/#221/#225/#223/#227/#228/#229/#230). Manual Nightly E2E run [52055402946](https://github.com/podverse/metaboost/actions/runs/52055402946) on `develop` verified the guard, four split jobs and artifacts, report normalization with no fallback suites, and concise PASS logging; `management-web-e2e` failed 61/199 tests because the split job did not seed the main app test DB. Fix opened in #231 (`fix/nightly-management-web-seed`).
+- **Next agent work:** Merge #231, then no further work in this plan set; any test consolidation/removal from the audit waits for operator approval in plan 05.
+- **Operator decisions:** Review the plan 05 audit findings in #229 and approve/reject any proposed E2E test merges/removals.
+- **Operator actions:** Review and merge #231; the next normal MetaBoost Nightly E2E run will verify the management-web seed fix (no second dispatch was started for run 52055402946).
+- **Open questions and blockers:** Live verification of #231 is owed until the next normal Nightly E2E run.
