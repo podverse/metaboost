@@ -48,8 +48,9 @@ and install Playwright Chromium.
   then the web Playwright suites (default, signup-enabled, and admin-only-email auth modes)
   with their existing seeds, and tears down afterward.
 - **`management-web-e2e`** — runs the script with `NIGHTLY_JOB=management-web`. The script runs
-  `make test_deps`, then the management-web Playwright suite with its seed, and tears down
-  afterward.
+  `make test_deps`, seeds the main app and management test databases (`tools/web/seed-e2e.mjs`
+  then `tools/management-web/seed-e2e.mjs`), then the management-web Playwright suite, and tears
+  down afterward.
 - **`report`** — `needs` `guard` and all four suite jobs. It runs with `if: always()` whenever
   `run_suite == 'true'` and normalizes the suite artifacts.
 
