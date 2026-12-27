@@ -86,6 +86,25 @@ fragment for that job using the suite ids `unit`, `api-integration`, `web`, and
 `test-run-summary.md`, and the GitHub step summary. The `nightly-report` artifact keeps the
 same schema as before the split.
 
+## Logs and failure annotations
+
+Each nightly suite job runs `scripts/ci/run-nightly-web-api.sh`, which sources
+`scripts/ci/ci-log.sh` and writes full raw output under `.artifacts/nightly/<job>/logs/`
+(or `NIGHTLY_ARTIFACT_DIR/logs/`) and uploads it in the job's 30-day artifact.
+
+- `ci_stage` prints a UTC timestamped line such as `[17:45:03 UTC] Starting unit` before
+  major stages (deps, seeds, suites, and Playwright runs).
+- In GitHub Actions (`GITHUB_ACTIONS=true`), verbose command, seed, and Playwright output is
+  wrapped in `::group::` / `::endgroup::` markers so it is collapsed by default. Locally the
+  same boundaries print as plain `--- <title>` headings.
+- Passing suites print one concise line:
+  `PASS | <suite> | <seconds>s | <log path>`. Full output stays in the log file rather than
+  being repeated as a summary.
+- Failures print a GitHub Actions annotation (`::error title=<suite>::<message>`, with `%`,
+  `\r`, and `\n` escaped) and the last ~50 lines of the suite log. Locally the annotation is a
+  plain `FAIL | <suite> | <message>` stderr line. Failure fragments, manifest entries, report
+  normalization, and exit codes are unchanged.
+
 ## Local reproduction
 
 `scripts/ci/run-nightly-web-api.sh` accepts `NIGHTLY_JOB=unit|api-integration|web|management-web|all`

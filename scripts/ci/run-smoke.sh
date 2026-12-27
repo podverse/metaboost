@@ -15,7 +15,9 @@ set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
-cd "$REPO_ROOT"
+# shellcheck source=scripts/ci/ci-log.sh
+source "$SCRIPT_DIR/ci-log.sh"
+cd "$REPO_ROOT" || exit 1
 
 MANIFEST="${SMOKE_MANIFEST:-scripts/testing/smoke-suite.json}"
 JOB="${SMOKE_JOB:-smoke}"
@@ -169,16 +171,17 @@ run_command_suite() {
   log_rel="$(relative_to_repo "$log_file")"
   local start_time end_time duration_ms rc=0
 
-  echo "--- suite: ${suite_id} (command)"
+  ci_stage "suite ${suite_id}"
+  ci_group_start "suite ${suite_id} (command)"
   start_time="$(date +%s)"
   bash -c "$command" 2>&1 | tee "$log_file"
   rc=${PIPESTATUS[0]}
+  ci_group_end
   end_time="$(date +%s)"
   duration_ms=$(((end_time - start_time) * 1000))
 
   if [[ "$rc" -ne 0 ]]; then
     OVERALL_RC=1
-    echo "--- suite: ${suite_id} failed (exit ${rc}); log: ${log_rel}" >&2
     write_generic_fragment \
       "$suite_id" \
       "failed" \
@@ -186,6 +189,9 @@ run_command_suite() {
       "$log_rel" \
       "Command failed (exit ${rc}): ${command}" \
       "${suite_id}-generic.json"
+    ci_failure_annotation "$suite_id" "Command failed (exit ${rc}): ${command}; see ${log_rel}"
+    echo "--- failure tail: ${log_rel} (last 50 lines) ---" >&2
+    tail -n 50 "$log_file" >&2 || true
   else
     write_generic_fragment \
       "$suite_id" \
@@ -194,6 +200,7 @@ run_command_suite() {
       "$log_rel" \
       "" \
       "${suite_id}-generic.json"
+    ci_pass_summary "$suite_id" "$duration_ms" "$log_rel"
   fi
 }
 
@@ -214,21 +221,33 @@ run_playwright_suite() {
 
   if [[ -n "$setup" ]]; then
     local setup_log="$LOG_DIR/${suite_id}-seed.log"
-    echo "--- setup: ${suite_id}"
+    local setup_log_rel
+    setup_log_rel="$(relative_to_repo "$setup_log")"
+    local setup_start_s setup_end_s setup_duration_ms
+    ci_stage "setup ${suite_id}"
+    ci_group_start "setup ${suite_id}"
+    setup_start_s="$(date +%s)"
     bash -c "$setup" 2>&1 | tee "$setup_log"
     local setup_rc=${PIPESTATUS[0]}
+    ci_group_end
+    setup_end_s="$(date +%s)"
+    setup_duration_ms=$(((setup_end_s - setup_start_s) * 1000))
     if [[ "$setup_rc" -ne 0 ]]; then
       OVERALL_RC=1
-      echo "--- setup: ${suite_id} failed (exit ${setup_rc}); log: $(relative_to_repo "$setup_log")" >&2
       write_generic_fragment \
         "$suite_id" \
         "failed" \
         "0" \
-        "$(relative_to_repo "$setup_log")" \
-        "Smoke seed failed (exit ${setup_rc}); see $(relative_to_repo "$setup_log")" \
+        "$setup_log_rel" \
+        "Smoke seed failed (exit ${setup_rc}); see ${setup_log_rel}" \
         "${suite_id}-seed-fallback.json"
+      ci_failure_annotation "$suite_id" \
+        "Smoke seed failed (exit ${setup_rc}); see ${setup_log_rel}"
+      echo "--- failure tail: ${setup_log_rel} (last 50 lines) ---" >&2
+      tail -n 50 "$setup_log" >&2 || true
       return
     fi
+    ci_pass_summary "setup-${suite_id}" "$setup_duration_ms" "$setup_log_rel"
   fi
 
   local -a specs=()
@@ -238,6 +257,8 @@ run_playwright_suite() {
   if [[ "${#specs[@]}" -eq 0 ]]; then
     OVERALL_RC=1
     echo "Error: Playwright smoke suite ${suite_id} has no specs in ${MANIFEST}." >&2
+    ci_failure_annotation "$suite_id" \
+      "Playwright smoke suite ${suite_id} has no specs in ${MANIFEST}"
     write_generic_fragment \
       "$suite_id" \
       "failed" \
@@ -248,7 +269,8 @@ run_playwright_suite() {
     return
   fi
 
-  echo "--- suite: ${suite_id} (playwright)"
+  ci_stage "suite ${suite_id}"
+  ci_group_start "suite ${suite_id} (playwright)"
   start_time="$(date +%s)"
   PLAYWRIGHT_HTML_OUTPUT_DIR="$report_dir" \
     PLAYWRIGHT_JSON_OUTPUT_NAME="$json_out" \
@@ -261,6 +283,7 @@ run_playwright_suite() {
     --add-reporter=json \
     "${specs[@]}" 2>&1 | tee "$log_file"
   rc=${PIPESTATUS[0]}
+  ci_group_end
   end_time="$(date +%s)"
   duration_ms=$(((end_time - start_time) * 1000))
 
@@ -274,7 +297,6 @@ const unexpected = Number(data?.stats?.unexpected ?? 0);
 process.exit(unexpected > 0 ? 0 : 1);
 ' "$json_out"; then
         OVERALL_RC=1
-        echo "--- suite: ${suite_id} failed (exit ${rc}); log: ${log_rel}" >&2
         write_generic_fragment \
           "$suite_id" \
           "failed" \
@@ -282,11 +304,20 @@ process.exit(unexpected > 0 ? 0 : 1);
           "$log_rel" \
           "Playwright exited ${rc} without reporting a failed test; see ${log_rel}" \
           "${suite_id}-runner-fallback.json"
+        ci_failure_annotation "$suite_id" \
+          "Playwright exited ${rc} without reporting a failed test; see ${log_rel}"
+        echo "--- failure tail: ${log_rel} (last 50 lines) ---" >&2
+        tail -n 50 "$log_file" >&2 || true
+      else
+        ci_failure_annotation "$suite_id" "Playwright failed (exit ${rc}); see ${log_rel}"
+        echo "--- failure tail: ${log_rel} (last 50 lines) ---" >&2
+        tail -n 50 "$log_file" >&2 || true
       fi
+    else
+      ci_pass_summary "$suite_id" "$duration_ms" "$log_rel"
     fi
   else
     OVERALL_RC=1
-    echo "--- suite: ${suite_id} failed (exit ${rc}); no Playwright JSON; log: ${log_rel}" >&2
     write_generic_fragment \
       "$suite_id" \
       "failed" \
@@ -294,23 +325,36 @@ process.exit(unexpected > 0 ? 0 : 1);
       "$log_rel" \
       "Playwright did not write playwright.json; see ${log_rel}" \
       "${suite_id}-fallback.json"
+    ci_failure_annotation "$suite_id" \
+      "Playwright did not write playwright.json; see ${log_rel}"
+    echo "--- failure tail: ${log_rel} (last 50 lines) ---" >&2
+    tail -n 50 "$log_file" >&2 || true
   fi
 }
 
 if [[ "${SMOKE_SKIP_BUILD:-0}" != "1" ]]; then
-  echo "--- Building packages"
+  ci_stage "build packages"
+  ci_group_start "build packages"
   if ! npm run build:packages; then
+    ci_group_end
     echo "Error: npm run build:packages failed before the smoke suite." >&2
+    ci_failure_annotation "build-packages" \
+      "npm run build:packages failed before the smoke suite."
     exit 1
   fi
+  ci_group_end
 fi
 
 if [[ "${SMOKE_SKIP_DEPS:-0}" != "1" ]]; then
-  echo "--- Preparing test dependencies"
+  ci_stage "test deps"
+  ci_group_start "test deps"
   if ! make test_deps; then
+    ci_group_end
     echo "Error: make test_deps failed before the smoke suite." >&2
+    ci_failure_annotation "test-deps" "make test_deps failed before the smoke suite."
     exit 1
   fi
+  ci_group_end
 fi
 
 while IFS= read -r suite_id; do
@@ -394,7 +438,7 @@ if [[ -z "${GITHUB_STEP_SUMMARY:-}" ]]; then
   echo ""
   cat "$SUMMARY_MD"
 fi
-echo "Smoke report: ${SUMMARY_JSON#$REPO_ROOT/}"
-echo "Smoke summary: ${SUMMARY_MD#$REPO_ROOT/}"
+echo "Smoke report: ${SUMMARY_JSON#"$REPO_ROOT"/}"
+echo "Smoke summary: ${SUMMARY_MD#"$REPO_ROOT"/}"
 
 exit "$OVERALL_RC"

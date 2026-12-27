@@ -30,7 +30,9 @@ fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
-cd "$REPO_ROOT"
+# shellcheck source=scripts/ci/ci-log.sh
+source "$SCRIPT_DIR/ci-log.sh"
+cd "$REPO_ROOT" || exit 1
 
 ARTIFACT_DIR="${NIGHTLY_ARTIFACT_DIR:-$DEFAULT_ARTIFACT_DIR}"
 case "$ARTIFACT_DIR" in
@@ -173,6 +175,7 @@ NODE
   record_fragment generic "$suite_id" "$out_path"
 }
 
+# shellcheck disable=SC2329
 cleanup() {
   local status=$?
   trap - EXIT
@@ -190,19 +193,26 @@ run_command() {
   local suite_id="$1"
   shift
   local log_file="$LOG_DIR/${suite_id}.log"
+  local log_rel="logs/${suite_id}.log"
   local start_s end_s duration_ms rc=0
-  echo "--- nightly ${suite_id}"
+  ci_stage "nightly ${suite_id}"
+  ci_group_start "nightly ${suite_id}"
   start_s="$(date +%s)"
   ("$@") 2>&1 | tee "$log_file"
   rc=${PIPESTATUS[0]}
+  ci_group_end
   end_s="$(date +%s)"
   duration_ms=$(((end_s - start_s) * 1000))
   if [[ "$rc" -ne 0 ]]; then
     OVERALL_RC=1
-    write_generic_fragment "$suite_id" "failed" "$duration_ms" "logs/${suite_id}.log" \
-      "Command exited ${rc}; see logs/${suite_id}.log"
+    write_generic_fragment "$suite_id" "failed" "$duration_ms" "$log_rel" \
+      "Command exited ${rc}; see ${log_rel}"
+    ci_failure_annotation "$suite_id" "Command exited ${rc}; see ${log_rel}"
+    echo "--- failure tail: ${log_rel} (last 50 lines) ---" >&2
+    tail -n 50 "$log_file" >&2 || true
   else
-    write_generic_fragment "$suite_id" "passed" "$duration_ms" "logs/${suite_id}.log" ""
+    write_generic_fragment "$suite_id" "passed" "$duration_ms" "$log_rel" ""
+    ci_pass_summary "$suite_id" "$duration_ms" "$log_rel"
   fi
 }
 
@@ -220,17 +230,33 @@ run_playwright_suite() {
   local report_dir="$REPORT_DIR/$suite_id"
   local json_out="$report_dir/playwright.json"
   local log_file="$LOG_DIR/${suite_id}.log"
+  local log_rel="logs/${suite_id}.log"
   mkdir -p "$report_dir"
 
-  echo "--- seed ${suite_id}"
-  if ! bash -c "$seed_cmd" 2>&1 | tee "$LOG_DIR/${suite_id}-seed.log"; then
+  local seed_log="$LOG_DIR/${suite_id}-seed.log"
+  local seed_log_rel="logs/${suite_id}-seed.log"
+  local seed_start_s seed_end_s seed_duration_ms seed_rc=0
+  ci_stage "seed ${suite_id}"
+  ci_group_start "seed ${suite_id}"
+  seed_start_s="$(date +%s)"
+  bash -c "$seed_cmd" 2>&1 | tee "$seed_log"
+  seed_rc=$?
+  ci_group_end
+  seed_end_s="$(date +%s)"
+  seed_duration_ms=$(((seed_end_s - seed_start_s) * 1000))
+  if [[ "$seed_rc" -ne 0 ]]; then
     OVERALL_RC=1
-    write_generic_fragment "$suite_id" "failed" "0" "logs/${suite_id}-seed.log" \
-      "Seed failed; see logs/${suite_id}-seed.log"
+    write_generic_fragment "$suite_id" "failed" "0" "$seed_log_rel" \
+      "Seed failed; see ${seed_log_rel}"
+    ci_failure_annotation "$suite_id" "Seed failed (exit ${seed_rc}); see ${seed_log_rel}"
+    echo "--- failure tail: ${seed_log_rel} (last 50 lines) ---" >&2
+    tail -n 50 "$seed_log" >&2 || true
     return
   fi
+  ci_pass_summary "seed-${suite_id}" "$seed_duration_ms" "$seed_log_rel"
 
-  echo "--- playwright ${suite_id}"
+  ci_stage "playwright ${suite_id}"
+  ci_group_start "playwright ${suite_id}"
   local -a playwright_args=(--reporter=../../scripts/e2e-html-steps-reporter.ts --add-reporter=json)
   if [[ -n "$config_file" ]]; then
     playwright_args=(--config="$config_file" "${playwright_args[@]}")
@@ -255,7 +281,8 @@ run_playwright_suite() {
     env_vars+=("E2E_SKIP_BUILD=1")
   fi
 
-  local rc=0
+  local start_s end_s duration_ms rc=0
+  start_s="$(date +%s)"
   if [[ "${#specs[@]}" -gt 0 ]]; then
     env "${env_vars[@]}" npm run test:e2e -w "$workspace" -- \
       "${playwright_args[@]}" "${specs[@]}" 2>&1 | tee "$log_file"
@@ -264,24 +291,50 @@ run_playwright_suite() {
       "${playwright_args[@]}" 2>&1 | tee "$log_file"
   fi
   rc=${PIPESTATUS[0]}
+  ci_group_end
+  end_s="$(date +%s)"
+  duration_ms=$(((end_s - start_s) * 1000))
   if [[ "$rc" -ne 0 ]]; then
     OVERALL_RC=1
+  fi
+  if [[ "$rc" -eq 0 && -f "$json_out" ]]; then
+    ci_pass_summary "$suite_id" "$duration_ms" "$log_rel"
   fi
   if [[ -f "$json_out" ]]; then
     record_fragment playwright "$suite_id" "$json_out"
   else
-    write_generic_fragment "$suite_id" "failed" "0" "logs/${suite_id}.log" \
-      "Playwright did not produce playwright.json (exit ${rc}); see logs/${suite_id}.log"
+    write_generic_fragment "$suite_id" "failed" "0" "$log_rel" \
+      "Playwright did not produce playwright.json (exit ${rc}); see ${log_rel}"
+  fi
+  if [[ "$rc" -ne 0 || ! -f "$json_out" ]]; then
+    ci_failure_annotation "$suite_id" "Playwright failed (exit ${rc}); see ${log_rel}"
+    echo "--- failure tail: ${log_rel} (last 50 lines) ---" >&2
+    tail -n 50 "$log_file" >&2 || true
   fi
 }
 
 prepare_test_deps() {
-  if ! make test_deps 2>&1 | tee "$LOG_DIR/test-deps.log"; then
+  local log_file="$LOG_DIR/test-deps.log"
+  local log_rel="logs/test-deps.log"
+  local start_s end_s duration_ms rc=0
+  ci_stage "test deps"
+  ci_group_start "test deps"
+  start_s="$(date +%s)"
+  make test_deps 2>&1 | tee "$log_file"
+  rc=$?
+  ci_group_end
+  end_s="$(date +%s)"
+  duration_ms=$(((end_s - start_s) * 1000))
+  if [[ "$rc" -ne 0 ]]; then
     OVERALL_RC=1
-    write_generic_fragment "test-deps" "failed" "0" "logs/test-deps.log" "make test_deps failed"
+    ci_failure_annotation "test-deps" "make test_deps failed (exit ${rc}); see ${log_rel}"
+    echo "--- failure tail: ${log_rel} (last 50 lines) ---" >&2
+    tail -n 50 "$log_file" >&2 || true
+    write_generic_fragment "test-deps" "failed" "0" "$log_rel" "make test_deps failed"
     write_manifest
     exit "$OVERALL_RC"
   fi
+  ci_pass_summary "test-deps" "$duration_ms" "$log_rel"
 }
 
 run_unit_phase() {
