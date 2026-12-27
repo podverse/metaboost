@@ -61,8 +61,8 @@ same checkout.
 
 ## Handoff
 
-- **Done:** Plans 01–05 implemented and merged (#220/#221/#225/#223/#227/#228/#229/#230). Manual Nightly E2E run [52055402946](https://github.com/podverse/metaboost/actions/runs/52055402946) on `develop` verified the guard, four split jobs and artifacts, report normalization with no fallback suites, and concise PASS logging; `management-web-e2e` failed 61/199 tests because the split job did not seed the main app test DB. Fix opened in #231 (`fix/nightly-management-web-seed`).
-- **Next agent work:** Merge #231, then no further work in this plan set; any test consolidation/removal from the audit waits for operator approval in plan 05.
+- **Done:** Plans 01–05 implemented and merged (#220/#221/#225/#223/#227/#228/#229/#230). Manual Nightly E2E run [52055402946](https://github.com/podverse/metaboost/actions/runs/52055402946) on `develop` verified the guard, four split jobs and artifacts, report normalization with no fallback suites, and concise PASS logging; `management-web-e2e` failed 61/199 tests because the split job did not seed the main app test DB. Fix merged in #231 (`1e526a8`).
+- **Next agent work:** None in this plan set; any test consolidation/removal from the audit waits for operator approval in plan 05.
 - **Operator decisions:** Review the plan 05 audit findings in #229 and approve/reject any proposed E2E test merges/removals.
-- **Operator actions:** Review and merge #231; the next normal MetaBoost Nightly E2E run will verify the management-web seed fix (no second dispatch was started for run 52055402946).
+- **Operator actions:** Let the next normal MetaBoost Nightly E2E run verify the management-web seed fix (no second dispatch was started for run 52055402946).
 - **Open questions and blockers:** Live verification of #231 is owed until the next normal Nightly E2E run.
