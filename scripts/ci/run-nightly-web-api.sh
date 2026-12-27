@@ -31,6 +31,56 @@ export E2E_STEP_SCREENSHOTS=true
 OVERALL_RC=0
 MANIFEST_WRITTEN=0
 
+SIGNUP_ENABLED_WEB_SPECS=(
+  e2e/login-unauthenticated-signup-enabled.spec.ts
+  e2e/signup-unauthenticated-signup-enabled.spec.ts
+  e2e/forgot-password-unauthenticated-signup-enabled.spec.ts
+  e2e/reset-password-unauthenticated-signup-enabled.spec.ts
+  e2e/set-password-unauthenticated-signup-enabled.spec.ts
+)
+
+join_with_delimiter() {
+  local delimiter="$1"
+  shift
+  local item=""
+  local first=1
+  local out=""
+  for item in "$@"; do
+    if [[ "$first" -eq 1 ]]; then
+      out="$item"
+      first=0
+    else
+      out="${out}${delimiter}${item}"
+    fi
+  done
+  printf '%s' "$out"
+}
+
+ADMIN_ONLY_EMAIL_WEB_SPECS=()
+while IFS= read -r spec; do
+  [[ -n "$spec" && "$spec" != \#* ]] || continue
+  ADMIN_ONLY_EMAIL_WEB_SPECS+=("$spec")
+done < makefiles/local/e2e-spec-order-web-admin-only-email.txt
+
+WEB_SPECS=()
+while IFS= read -r spec; do
+  [[ -n "$spec" && "$spec" != \#* ]] || continue
+  WEB_SPECS+=("$spec")
+done < makefiles/local/e2e-spec-order-web.txt
+while IFS= read -r spec; do
+  case "$spec" in
+    *-admin-only-email.spec.ts | *-signup-enabled.spec.ts) continue ;;
+  esac
+  listed=0
+  for ordered in "${WEB_SPECS[@]}"; do
+    if [[ "$ordered" == "$spec" ]]; then
+      listed=1
+      break
+    fi
+  done
+  [[ "$listed" -eq 1 ]] || WEB_SPECS+=("$spec")
+done < <(cd apps/web && find e2e -maxdepth 1 -name '*.spec.ts' | sort)
+
 relative_to_artifact() {
   local path="$1"
   case "$path" in
@@ -135,6 +185,13 @@ run_playwright_suite() {
   local suite_id="$1"
   local workspace="$2"
   local seed_cmd="$3"
+  local config_file="$4"
+  local report_spec="$5"
+  local spec_order="$6"
+  local email_verification="$7"
+  local skip_build="$8"
+  shift 8
+  local -a specs=("$@")
   local report_dir="$REPORT_DIR/$suite_id"
   local json_out="$report_dir/playwright.json"
   local log_file="$LOG_DIR/${suite_id}.log"
@@ -149,15 +206,38 @@ run_playwright_suite() {
   fi
 
   echo "--- playwright ${suite_id}"
+  local -a playwright_args=(--reporter=../../scripts/e2e-html-steps-reporter.ts --add-reporter=json)
+  if [[ -n "$config_file" ]]; then
+    playwright_args=(--config="$config_file" "${playwright_args[@]}")
+  fi
+  local -a env_vars=(
+    "PLAYWRIGHT_HTML_OUTPUT_DIR=$report_dir"
+    "PLAYWRIGHT_JSON_OUTPUT_NAME=$json_out"
+    "PLAYWRIGHT_HTML_OPEN=never"
+    "E2E_STEP_SCREENSHOTS=true"
+    "CI=$CI"
+  )
+  if [[ -n "$report_spec" ]]; then
+    env_vars+=("E2E_REPORT_SPEC=$report_spec")
+  fi
+  if [[ -n "$spec_order" ]]; then
+    env_vars+=("E2E_SPEC_ORDER=$spec_order")
+  fi
+  if [[ -n "$email_verification" ]]; then
+    env_vars+=("E2E_EMAIL_VERIFICATION_ENABLED=$email_verification")
+  fi
+  if [[ "$skip_build" == "1" ]]; then
+    env_vars+=("E2E_SKIP_BUILD=1")
+  fi
+
   local rc=0
-  PLAYWRIGHT_HTML_OUTPUT_DIR="$report_dir" \
-    PLAYWRIGHT_JSON_OUTPUT_NAME="$json_out" \
-    PLAYWRIGHT_HTML_OPEN=never \
-    E2E_STEP_SCREENSHOTS=true \
-    CI="$CI" \
-    npm run test:e2e -w "$workspace" -- \
-    --reporter=../../scripts/e2e-html-steps-reporter.ts \
-    --add-reporter=json 2>&1 | tee "$log_file"
+  if [[ "${#specs[@]}" -gt 0 ]]; then
+    env "${env_vars[@]}" npm run test:e2e -w "$workspace" -- \
+      "${playwright_args[@]}" "${specs[@]}" 2>&1 | tee "$log_file"
+  else
+    env "${env_vars[@]}" npm run test:e2e -w "$workspace" -- \
+      "${playwright_args[@]}" 2>&1 | tee "$log_file"
+  fi
   rc=${PIPESTATUS[0]}
   if [[ "$rc" -ne 0 ]]; then
     OVERALL_RC=1
@@ -179,8 +259,20 @@ fi
 
 run_command unit npm run test:unit
 run_command api-integration npm run test:e2e:api
-run_playwright_suite web @metaboost/web "node tools/web/seed-e2e.mjs"
-run_playwright_suite management-web @metaboost/management-web "node tools/management-web/seed-e2e.mjs"
+run_playwright_suite web @metaboost/web "node tools/web/seed-e2e.mjs" \
+  "" "" "$(join_with_delimiter ';' "${WEB_SPECS[@]}")" "" "" "${WEB_SPECS[@]}"
+run_playwright_suite web-signup-enabled @metaboost/web "node tools/web/seed-e2e.mjs" \
+  "playwright.signup-enabled.config.ts" \
+  "$(join_with_delimiter ',' "${SIGNUP_ENABLED_WEB_SPECS[@]}")" \
+  "$(join_with_delimiter ';' "${SIGNUP_ENABLED_WEB_SPECS[@]}")" "" "1" \
+  "${SIGNUP_ENABLED_WEB_SPECS[@]}"
+run_playwright_suite web-admin-only-email @metaboost/web "node tools/web/seed-e2e.mjs" \
+  "playwright.admin-only-email.config.ts" \
+  "$(join_with_delimiter ',' "${ADMIN_ONLY_EMAIL_WEB_SPECS[@]}")" \
+  "$(join_with_delimiter ';' "${ADMIN_ONLY_EMAIL_WEB_SPECS[@]}")" "1" "1" \
+  "${ADMIN_ONLY_EMAIL_WEB_SPECS[@]}"
+run_playwright_suite management-web @metaboost/management-web "node tools/management-web/seed-e2e.mjs" \
+  "" "" "" "" ""
 
 write_manifest
 exit "$OVERALL_RC"
