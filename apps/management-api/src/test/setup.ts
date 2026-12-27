@@ -1,15 +1,40 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
 import { TEST_JWT_SECRET_MANAGEMENT_API } from '@metaboost/helpers';
+
+function readLocalEnvFile(relPath: string): Record<string, string> {
+  const repoRoot = path.resolve(import.meta.dirname, '../../../..');
+  const filePath = path.join(repoRoot, relPath);
+  if (!fs.existsSync(filePath)) return {};
+  const out: Record<string, string> = {};
+  for (const rawLine of fs.readFileSync(filePath, 'utf8').split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) continue;
+    const eq = line.indexOf('=');
+    if (eq <= 0) continue;
+    const key = line.slice(0, eq).trim();
+    let val = line.slice(eq + 1).trim();
+    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+      val = val.slice(1, -1);
+    }
+    out[key] = val;
+  }
+  return out;
+}
+
+const localDbEnv = readLocalEnvFile('infra/config/local/db.env');
 
 /**
  * Vitest setup: set test env before any module that reads process.env is loaded.
- * Uses dedicated test databases (main and management). Create both test DBs and run
- * init scripts before running tests (see AGENTS.md). Default Postgres port 5632 (Metaboost test; dev Docker uses 5532).
- * All values are hardcoded so test runs are deterministic and not affected by ambient env.
+ * Uses slot-scoped test databases (main and management) on the shared metaboost_local_postgres (:5532).
+ * Respects ambient slot env vars and falls back to local db.env passwords or 'test' (CI).
  */
 const testEnv: Record<string, string> = {
   NODE_ENV: 'test',
   ACCOUNT_SIGNUP_MODE: 'admin_only_username',
-  MANAGEMENT_API_PORT: '4100',
+  MANAGEMENT_API_PORT:
+    process.env.VITEST_MANAGEMENT_API_PORT ?? process.env.MANAGEMENT_API_PORT ?? '4199',
   MANAGEMENT_API_RELEASE: 'test-release',
   MANAGEMENT_API_USER_AGENT: 'metaboost-management-api-test Bot Local/Management-API/1',
   AUTH_JWT_SECRET: TEST_JWT_SECRET_MANAGEMENT_API,
@@ -20,16 +45,31 @@ const testEnv: Record<string, string> = {
   MANAGEMENT_API_USER_INVITATION_EXPIRATION: '86400',
   STANDARD_ENDPOINT_REGISTRY_URL:
     'https://raw.githubusercontent.com/v4v-io/metaboost-registry/main/registry/apps',
-  DB_MANAGEMENT_NAME: 'metaboost_management_test',
-  DB_MANAGEMENT_READ_WRITE_USER: 'metaboost_management_read_write',
-  DB_MANAGEMENT_READ_WRITE_PASSWORD: 'test',
-  DB_HOST: 'localhost',
-  DB_PORT: '5632',
-  DB_APP_NAME: 'metaboost_app_test',
-  DB_APP_READ_USER: 'metaboost_app_read',
-  DB_APP_READ_PASSWORD: 'test',
-  DB_APP_READ_WRITE_USER: 'metaboost_app_read_write',
-  DB_APP_READ_WRITE_PASSWORD: 'test',
+  DB_MANAGEMENT_NAME:
+    process.env.TEST_MANAGEMENT_DB_NAME ??
+    process.env.DB_MANAGEMENT_NAME ??
+    'metaboost_management_test',
+  DB_MANAGEMENT_READ_WRITE_USER:
+    process.env.DB_MANAGEMENT_READ_WRITE_USER ??
+    localDbEnv.DB_MANAGEMENT_READ_WRITE_USER ??
+    'metaboost_management_read_write',
+  DB_MANAGEMENT_READ_WRITE_PASSWORD:
+    process.env.DB_MANAGEMENT_READ_WRITE_PASSWORD ??
+    localDbEnv.DB_MANAGEMENT_READ_WRITE_PASSWORD ??
+    'test',
+  DB_HOST: process.env.DB_HOST ?? 'localhost',
+  DB_PORT: process.env.TEST_DB_PORT ?? process.env.DB_PORT ?? '5532',
+  DB_APP_NAME: process.env.TEST_DB_NAME ?? process.env.DB_APP_NAME ?? 'metaboost_app_test',
+  DB_APP_READ_USER:
+    process.env.DB_APP_READ_USER ?? localDbEnv.DB_APP_READ_USER ?? 'metaboost_app_read',
+  DB_APP_READ_PASSWORD:
+    process.env.DB_APP_READ_PASSWORD ?? localDbEnv.DB_APP_READ_PASSWORD ?? 'test',
+  DB_APP_READ_WRITE_USER:
+    process.env.DB_APP_READ_WRITE_USER ??
+    localDbEnv.DB_APP_READ_WRITE_USER ??
+    'metaboost_app_read_write',
+  DB_APP_READ_WRITE_PASSWORD:
+    process.env.DB_APP_READ_WRITE_PASSWORD ?? localDbEnv.DB_APP_READ_WRITE_PASSWORD ?? 'test',
 };
 
 for (const [key, value] of Object.entries(testEnv)) {

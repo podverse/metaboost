@@ -1,23 +1,59 @@
 #!/usr/bin/env node
 /**
- * Deterministic E2E seed for web app: main DB (metaboost_app_test).
+ * Deterministic E2E seed for web app: main test DB (metaboost_app_test[_sN]).
  * Inserts fixed user, credentials, bio, buckets, and deterministic auth-flow tokens for E2E.
  * Run after make e2e_deps.
- * Uses test DB env defaults (DB_HOST, DB_PORT 5632, DB_APP_NAME metaboost_app_test, metaboost_app_read_write/test).
+ * Uses slot-aware test DB env defaults (DB_HOST, TEST_DB_PORT/DB_PORT 5532, TEST_DB_NAME/DB_APP_NAME,
+ * and passwords from infra/config/local/db.env or 'test' in CI).
  */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 import bcrypt from 'bcrypt';
 import crypto from 'crypto';
 import pg from 'pg';
 
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+
+function readLocalEnvFile(relPath) {
+  const filePath = path.join(REPO_ROOT, relPath);
+  if (!fs.existsSync(filePath)) return {};
+  const out = {};
+  for (const rawLine of fs.readFileSync(filePath, 'utf8').split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) continue;
+    const eq = line.indexOf('=');
+    if (eq <= 0) continue;
+    const key = line.slice(0, eq).trim();
+    let val = line.slice(eq + 1).trim();
+    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+      val = val.slice(1, -1);
+    }
+    out[key] = val;
+  }
+  return out;
+}
+
+const localDbEnv = readLocalEnvFile('infra/config/local/db.env');
+
 const DB_HOST = process.env.DB_HOST ?? 'localhost';
-const DB_PORT = Number(process.env.DB_PORT ?? '5632', 10);
-const dbAppName = process.env.DB_APP_NAME ?? process.env.DB_NAME ?? 'metaboost_app_test';
+const DB_PORT = Number(process.env.TEST_DB_PORT ?? process.env.DB_PORT ?? '5532', 10);
+const dbAppName =
+  process.env.TEST_DB_NAME ??
+  process.env.DB_APP_NAME ??
+  process.env.DB_NAME ??
+  'metaboost_app_test';
 const seedDbUser =
   process.env.DB_APP_READ_WRITE_USER ??
   process.env.DB_READ_WRITE_USER ??
+  localDbEnv.DB_APP_READ_WRITE_USER ??
   'metaboost_app_read_write';
 const seedDbPassword =
-  process.env.DB_APP_READ_WRITE_PASSWORD ?? process.env.DB_READ_WRITE_PASSWORD ?? 'test';
+  process.env.DB_APP_READ_WRITE_PASSWORD ??
+  process.env.DB_READ_WRITE_PASSWORD ??
+  localDbEnv.DB_APP_READ_WRITE_PASSWORD ??
+  'test';
 
 const E2E_USER_ID = '11111111-1111-4111-a111-111111111111';
 const E2E_BUCKET1_ID = '22222222-2222-4222-a222-222222222222';

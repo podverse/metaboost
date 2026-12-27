@@ -15,8 +15,10 @@ const E2E_BUCKET1_ID_TEXT = 'e2ebkt000001';
  * Child feed for settings scope test. Dedicated podcast:guid; do not share numbered fixtures that
  * other e2e specs (or a prior run) may already have registered in the test DB.
  */
-const E2E_DESCENDANT_RSS_FEED_URL =
-  'http://localhost:4012/e2e/rss/mbrss-v1-channel-e2e-settings-desc.xml';
+const E2E_WEB_BASE_URL = (
+  process.env.E2E_WEB_BASE_URL ?? `http://localhost:${process.env.E2E_WEB_PORT ?? '4012'}`
+).replace(/\/$/, '');
+const E2E_DESCENDANT_RSS_FEED_URL = `${E2E_WEB_BASE_URL}/e2e/rss/mbrss-v1-channel-e2e-settings-desc.xml`;
 /** After save from the currency tab, the app stays on the same settings URL. */
 const e2eBucket1CurrencySettingsUrl = new RegExp(
   `/bucket/${E2E_BUCKET1_ID_TEXT}/settings\\?tab=currency$`

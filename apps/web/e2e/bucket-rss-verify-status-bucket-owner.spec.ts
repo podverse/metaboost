@@ -6,7 +6,10 @@ import { actionAndCapture, capturePageLoad } from './helpers/stepScreenshots';
 import { setE2EUserContext } from './helpers/userContext';
 
 /** Not used in other e2e specs; one POST for both tests (serial) avoids duplicate feed rows on re-runs. */
-const RSS_VERIFY_STATUS_FEED_URL = 'http://localhost:4012/e2e/rss/mbrss-v1-channel-99.xml';
+const E2E_WEB_BASE_URL = (
+  process.env.E2E_WEB_BASE_URL ?? `http://localhost:${process.env.E2E_WEB_PORT ?? '4012'}`
+).replace(/\/$/, '');
+const RSS_VERIFY_STATUS_FEED_URL = `${E2E_WEB_BASE_URL}/e2e/rss/mbrss-v1-channel-99.xml`;
 
 async function createTopLevelRssChannelBucket(
   page: import('@playwright/test').Page

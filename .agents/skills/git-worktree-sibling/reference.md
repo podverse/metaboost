@@ -65,15 +65,17 @@ git fetch origin develop
 git worktree add -b feature/my-feature ../metaboost_feature_my_feature origin/develop
 cd ../metaboost_feature_my_feature
 git submodule update --init --recursive
-make local_env_setup
+make local_env_worktree_setup
 ./scripts/nix/with-env npm install
 ```
 
 Interactive alternative from the primary checkout: `make start_feature_worktree`
 (`scripts/start-feature-worktree.sh`). It asks for the type and slug, creates
-`metaboost_<branch_slug>`, runs `git submodule update --init --recursive`, `make local_env_link`,
-`make local_env_setup`, and `./scripts/nix/with-env npm install`. The two-block paste in § Plan
-sets in a worktree is the non-interactive path. There is no `make local_env_worktree_setup`.
+`metaboost_<branch_slug>`, runs `git submodule update --init --recursive`,
+`make local_env_worktree_setup` (which runs `local_env_link`, slot-aware `local_env_setup`,
+and ensures this slot's dev databases exist in `metaboost_local_postgres`), and
+`./scripts/nix/with-env npm install`. The two-block paste in § Plan sets in a worktree is
+the non-interactive path.
 
 ## Plan sets in a worktree
 
@@ -121,8 +123,7 @@ env and installs dependencies. A guidance-only set can stop after the submodule 
 
 ```bash
 git submodule update --init --recursive
-make local_env_link
-make local_env_setup
+make local_env_worktree_setup
 ./scripts/nix/with-env npm run deps:init
 ./scripts/abcplan/run.sh plan <slug>
 ```
@@ -148,8 +149,20 @@ skills that replaced a shared symlink stay in place; the linker reports them as 
 
 - Every set that adds a linear migration sees the same last number. The set that merges second
   rebases and renumbers its migration. Do not hand-merge generated baseline artifacts.
-- Unit tests and lint run in any worktree at any time. API integration and Playwright share
-  fixed ports, containers, and test databases, so they run in one worktree at a time.
+- **Parallel slot isolation (`org-shared/worktree-env`):** Primary checkout is Slot `0` (legacy
+  default ports/DBs); linked worktrees receive sticky Slots `1..4` via
+  `scripts/local-env/resolve-slot-env.sh`. Each slot gets non-overlapping dev/Vitest/E2E host
+  ports, isolated databases (`metaboost_app[_sN]`, `metaboost_management[_sN]`,
+  `metaboost_app_test[_sN]`, `metaboost_management_test[_sN]`) inside the single shared
+  `metaboost_local_postgres` (`:5532`), and isolated Valkey logical DB indices (`KEYVALDB_DB=slot*2`,
+  `TEST_KEYVALDB_DB=slot*2+1`) inside the single shared `metaboost_local_valkey` (`:6479`,
+  `--databases 32`). E2E Mailpit runs on `1026`/`8026` so it never collides with Podverse's
+  `1025`/`8025`.
+- Unit tests, lint, API integration tests, and Playwright E2E can run in parallel across worktrees.
+  Playwright Make targets automatically acquire the machine-wide E2E semaphore
+  (`WORKTREE_MAX_CONCURRENT_E2E=2`) via `worktree-slot exec-e2e`.
+- Before removing a linked worktree, `scripts/local-env/cleanup-slot.sh` drops only that slot's
+  databases and flushes only that slot's Valkey DBs (never touching Slot `0`).
 - This repo has no mobile app, so there is no device or Maestro lane to share.
 
 ## Primary checkout has uncommitted work
@@ -163,7 +176,7 @@ operator. Start new work in a fresh sibling worktree from `origin/develop`.
 - **Edit code and docs** only in a sibling worktree (`metaboost_*`), never in `metaboost` even
   when it is on `develop`.
 - **Commands** run from that worktree's root: `./scripts/nix/with-env npm run lint`, `make e2e_test_web_report_spec`, etc.
-- **First-time env in a worktree:** `make local_env_setup` (and `make local_env_link` if using home overrides).
+- **First-time env in a worktree:** `make local_env_worktree_setup` (runs `local_env_link`, slot-aware `local_env_setup`, and creates/migrates this slot's dev DBs in `metaboost_local_postgres` if running).
 
 List worktrees:
 

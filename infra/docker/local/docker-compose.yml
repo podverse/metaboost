@@ -56,7 +56,8 @@ services:
     env_file:
       - infra/config/local/valkey-source-only.env
       - infra/config/local/valkey.env
-    command: ["/bin/sh", "-c", 'exec valkey-server --requirepass "$$KEYVALDB_PASSWORD"']
+    command:
+      ["/bin/sh", "-c", 'exec valkey-server --requirepass "$$KEYVALDB_PASSWORD" --databases 32']
     volumes:
       - metaboost_valkey_data:/data
     ports:

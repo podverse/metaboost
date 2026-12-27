@@ -11,9 +11,18 @@ cd "$REPO_ROOT" || exit 1
 API_DOT_ENV="apps/api/.env"
 MGMT_API_DOT_ENV="apps/management-api/.env"
 
+# Resolve slot-derived host ports, DB names, and Valkey DB index.
+eval "$(bash "$REPO_ROOT/scripts/local-env/resolve-slot-env.sh" | sed 's/^export /export SLOT_/')"
+
 # apps/api/.env: use localhost and mapped ports when API runs on host (DB/Valkey in Docker).
 if [ -f "$API_DOT_ENV" ]; then
-  for var_value in "DB_HOST:localhost" "DB_PORT:5532" "KEYVALDB_HOST:localhost" "KEYVALDB_PORT:6479"; do
+  for var_value in \
+    "DB_HOST:localhost" \
+    "DB_PORT:${SLOT_DB_PORT}" \
+    "DB_APP_NAME:${SLOT_DB_APP_NAME}" \
+    "KEYVALDB_HOST:localhost" \
+    "KEYVALDB_PORT:${SLOT_KEYVALDB_PORT}" \
+    "KEYVALDB_DB:${SLOT_KEYVALDB_DB}"; do
     var="${var_value%%:*}"
     value="${var_value#*:}"
     if grep -q "^${var}=" "$API_DOT_ENV" 2>/dev/null; then
@@ -23,13 +32,23 @@ if [ -f "$API_DOT_ENV" ]; then
       echo "${var}=\"${value}\"" >> "$API_DOT_ENV"
     fi
   done
-  echo "Set host connection defaults in apps/api/.env (DB_HOST=localhost, DB_PORT=5532, KEYVALDB_HOST=localhost, KEYVALDB_PORT=6479)."
+  echo "Set host connection defaults in apps/api/.env (slot ${SLOT_WORKTREE_SLOT}: localhost:${SLOT_DB_PORT}/${SLOT_DB_APP_NAME}, Valkey localhost:${SLOT_KEYVALDB_PORT} db ${SLOT_KEYVALDB_DB})."
 fi
 
 # apps/management-api/.env: host connection defaults (main DB and management DB same host/port).
-# Usernames must match infra/config/local/db-app.env role names (e.g. metaboost_app_read), not generic read/read_write.
+# Usernames must match infra/config/local/db.env role names (e.g. metaboost_app_read), not generic read/read_write.
 if [ -f "$MGMT_API_DOT_ENV" ]; then
-  for var_value in "DB_HOST:localhost" "DB_PORT:5532" "DB_APP_NAME:metaboost_app" "DB_APP_READ_USER:metaboost_app_read" "DB_APP_READ_WRITE_USER:metaboost_app_read_write" "DB_MANAGEMENT_NAME:metaboost_management" "DB_MANAGEMENT_READ_WRITE_USER:metaboost_management_read_write"; do
+  for var_value in \
+    "DB_HOST:localhost" \
+    "DB_PORT:${SLOT_DB_PORT}" \
+    "DB_APP_NAME:${SLOT_DB_APP_NAME}" \
+    "DB_APP_READ_USER:metaboost_app_read" \
+    "DB_APP_READ_WRITE_USER:metaboost_app_read_write" \
+    "DB_MANAGEMENT_NAME:${SLOT_DB_MANAGEMENT_NAME}" \
+    "DB_MANAGEMENT_READ_WRITE_USER:metaboost_management_read_write" \
+    "KEYVALDB_HOST:localhost" \
+    "KEYVALDB_PORT:${SLOT_KEYVALDB_PORT}" \
+    "KEYVALDB_DB:${SLOT_KEYVALDB_DB}"; do
     var="${var_value%%:*}"
     value="${var_value#*:}"
     if grep -q "^${var}=" "$MGMT_API_DOT_ENV" 2>/dev/null; then
@@ -39,5 +58,5 @@ if [ -f "$MGMT_API_DOT_ENV" ]; then
       echo "${var}=\"${value}\"" >> "$MGMT_API_DOT_ENV"
     fi
   done
-  echo "Set host connection defaults in apps/management-api/.env (localhost:5532, DB_MANAGEMENT_* defaults)."
+  echo "Set host connection defaults in apps/management-api/.env (slot ${SLOT_WORKTREE_SLOT}: localhost:${SLOT_DB_PORT}/${SLOT_DB_MANAGEMENT_NAME}, Valkey localhost:${SLOT_KEYVALDB_PORT} db ${SLOT_KEYVALDB_DB})."
 fi

@@ -57,22 +57,25 @@ e2e_deps: test_deps
 
 # Run deterministic seed for web only (main DB). Requires e2e_deps.
 e2e_seed_web: e2e_deps
-	@node tools/web/seed-e2e.mjs
+	@eval "$$(bash scripts/local-env/resolve-slot-env.sh)"; \
+	DB_PORT="$$TEST_DB_PORT" DB_APP_NAME="$$TEST_DB_NAME" node tools/web/seed-e2e.mjs
 
 # Run deterministic seed for management-web only. Requires e2e_deps.
 e2e_seed_management_web: e2e_deps
-	@node tools/management-web/seed-e2e.mjs
+	@eval "$$(bash scripts/local-env/resolve-slot-env.sh)"; \
+	DB_PORT="$$TEST_DB_PORT" DB_MANAGEMENT_NAME="$$TEST_MANAGEMENT_DB_NAME" node tools/management-web/seed-e2e.mjs
 
 # Run deterministic seed for both web and management-web.
 e2e_seed: e2e_seed_web e2e_seed_management_web
 	@echo "E2E seed complete (web + management-web)."
 
-# Mailpit for signup-enabled E2E (SMTP 1025, web UI 8025). Defined in infra/docker/e2e/docker-compose.yml.
+# Mailpit for signup-enabled E2E (SMTP 1026, web UI 8026 — separated from Podverse's 1025/8025). Defined in infra/docker/e2e/docker-compose.yml.
 # Idempotent: docker compose up -d is no-op when already running. Stopped by e2e_mailpit_down or make test_clean.
 E2E_COMPOSE_FILE := infra/docker/e2e/docker-compose.yml
 e2e_mailpit_up:
-	@docker compose -f $(E2E_COMPOSE_FILE) --project-directory . up -d
-	@echo "E2E Mailpit ready (SMTP 1025, web UI 8025)."
+	@eval "$$(bash scripts/local-env/resolve-slot-env.sh)"; \
+	docker compose -f $(E2E_COMPOSE_FILE) --project-directory . up -d; \
+	echo "E2E Mailpit ready (SMTP $$MAILER_PORT, web UI $$MAILPIT_HTTP_PORT)."
 
 e2e_mailpit_down:
 	@docker compose -f $(E2E_COMPOSE_FILE) --project-directory . down
@@ -82,35 +85,39 @@ e2e_mailpit_clean: e2e_mailpit_down
 
 # Run API integration tests only (api + management-api). Fail fast; used as gate before Playwright.
 e2e_test_api: e2e_deps
-	@npm run test:e2e:api
+	@eval "$$(bash scripts/local-env/resolve-slot-env.sh)"; \
+	DB_PORT="$$TEST_DB_PORT" DB_APP_NAME="$$TEST_DB_NAME" DB_MANAGEMENT_NAME="$$TEST_MANAGEMENT_DB_NAME" \
+	KEYVALDB_PORT="$$TEST_KEYVALDB_PORT" KEYVALDB_DB="$$TEST_KEYVALDB_DB" \
+	API_PORT="$$VITEST_API_PORT" MANAGEMENT_API_PORT="$$VITEST_MANAGEMENT_API_PORT" \
+	npm run test:e2e:api
 
 # Run API gate decision first; if gate runs and succeeds, re-seed (API globalSetup truncates), then run Playwright for web: default then signup-enabled (Mailpit up).
-# Playwright auto-starts API/sidecar/web on dedicated E2E ports (4010/4011/4012)
+# Playwright auto-starts API/sidecar/web on slot-scoped E2E ports (Slot 0: 4010/4011/4012)
 # using production-like build/start commands.
 e2e_test_web:
 	@$(call e2e_run_api_gate)
 	@$(MAKE) e2e_seed_web
-	@npm run test:e2e -w @metaboost/web -- $(WEB_SPEC_ORDERED) && $(MAKE) e2e_mailpit_up && E2E_SKIP_BUILD=1 npm run test:e2e -w @metaboost/web -- --config=playwright.signup-enabled.config.ts $(SIGNUP_ENABLED_WEB_SPEC_ARGS)
+	@bash scripts/local-env/exec-e2e.sh --label e2e_test_web -- bash -c 'npm run test:e2e -w @metaboost/web -- $(WEB_SPEC_ORDERED) && $(MAKE) e2e_mailpit_up && E2E_SKIP_BUILD=1 npm run test:e2e -w @metaboost/web -- --config=playwright.signup-enabled.config.ts $(SIGNUP_ENABLED_WEB_SPEC_ARGS)'
 
 # Run API gate decision first; if gate runs and succeeds, re-seed both E2E datasets, then run Playwright for management-web only.
-# Playwright auto-starts management-api, management-web sidecar, and management-web on E2E ports (4110/4111/4112)
+# Playwright auto-starts management-api, management-web sidecar, and management-web on slot-scoped E2E ports (Slot 0: 4110/4111/4112)
 # using production-like build/start commands.
 e2e_test_management_web:
 	@$(call e2e_run_api_gate)
 	@$(MAKE) e2e_seed
-	@npm run test:e2e -w @metaboost/management-web
+	@bash scripts/local-env/exec-e2e.sh --label e2e_test_management_web -- npm run test:e2e -w @metaboost/management-web
 
 # Run API gate decision first; if gate runs and succeeds, re-seed both, then run Playwright:
 # default web, signup-enabled web (Mailpit up), admin-only-email web, management-web.
 e2e_test:
 	@$(call e2e_run_api_gate)
 	@$(MAKE) e2e_seed
-	@npm run test:e2e -w @metaboost/web -- $(WEB_SPEC_ORDERED) && $(MAKE) e2e_mailpit_up && E2E_SKIP_BUILD=1 npm run test:e2e -w @metaboost/web -- --config=playwright.signup-enabled.config.ts $(SIGNUP_ENABLED_WEB_SPEC_ARGS) && E2E_SKIP_BUILD=1 npm run test:e2e -w @metaboost/web -- --config=playwright.admin-only-email.config.ts $(ADMIN_ONLY_EMAIL_WEB_SPEC_ORDERED) && npm run test:e2e -w @metaboost/management-web
+	@bash scripts/local-env/exec-e2e.sh --label e2e_test -- bash -c 'npm run test:e2e -w @metaboost/web -- $(WEB_SPEC_ORDERED) && $(MAKE) e2e_mailpit_up && E2E_SKIP_BUILD=1 npm run test:e2e -w @metaboost/web -- --config=playwright.signup-enabled.config.ts $(SIGNUP_ENABLED_WEB_SPEC_ARGS) && E2E_SKIP_BUILD=1 npm run test:e2e -w @metaboost/web -- --config=playwright.admin-only-email.config.ts $(ADMIN_ONLY_EMAIL_WEB_SPEC_ORDERED) && npm run test:e2e -w @metaboost/management-web'
 
 # Playwright-only E2E (web auth modes + management-web) for root npm test after test:e2e:api.
 # Mirrors Podverse split: API tests run in test:e2e:api, this target does not re-run API tests.
 e2e_test_playwright: e2e_deps e2e_seed
-	@npm run test:e2e -w @metaboost/web -- $(WEB_SPEC_ORDERED) && $(MAKE) e2e_mailpit_up && E2E_SKIP_BUILD=1 npm run test:e2e -w @metaboost/web -- --config=playwright.signup-enabled.config.ts $(SIGNUP_ENABLED_WEB_SPEC_ARGS) && E2E_SKIP_BUILD=1 npm run test:e2e -w @metaboost/web -- --config=playwright.admin-only-email.config.ts $(ADMIN_ONLY_EMAIL_WEB_SPEC_ORDERED) && npm run test:e2e -w @metaboost/management-web
+	@bash scripts/local-env/exec-e2e.sh --label e2e_test_playwright -- bash -c 'npm run test:e2e -w @metaboost/web -- $(WEB_SPEC_ORDERED) && $(MAKE) e2e_mailpit_up && E2E_SKIP_BUILD=1 npm run test:e2e -w @metaboost/web -- --config=playwright.signup-enabled.config.ts $(SIGNUP_ENABLED_WEB_SPEC_ARGS) && E2E_SKIP_BUILD=1 npm run test:e2e -w @metaboost/web -- --config=playwright.admin-only-email.config.ts $(ADMIN_ONLY_EMAIL_WEB_SPEC_ORDERED) && npm run test:e2e -w @metaboost/management-web'
 
 # Full E2E suite in report mode: run all web auth modes (default, signup-enabled, admin-only-email)
 # and management-web; four report dirs (web, web-signup-enabled, web-admin-only-email, management-web);
@@ -128,11 +135,11 @@ e2e_test_report:
 	WEB_ADMIN_ONLY_EMAIL_REPORT_DIR="$$RUN_DIR/web-admin-only-email"; \
 	MGMT_REPORT_DIR="$$RUN_DIR/management-web"; \
 	mkdir -p "$$WEB_REPORT_DIR" "$$WEB_SIGNUP_REPORT_DIR" "$$WEB_ADMIN_ONLY_EMAIL_REPORT_DIR" "$$MGMT_REPORT_DIR"; \
-	WEB_EXIT=0; E2E_STEP_SCREENSHOTS=true E2E_SPEC_ORDER="$(WEB_SPEC_ORDER_SEMICOLON)" PLAYWRIGHT_HTML_OPEN=never PLAYWRIGHT_HTML_OUTPUT_DIR="$$WEB_REPORT_DIR" npm run test:e2e -w @metaboost/web -- --reporter=../../scripts/e2e-html-steps-reporter.ts $(WEB_SPEC_ORDERED) || WEB_EXIT=$$?; \
+	WEB_EXIT=0; E2E_STEP_SCREENSHOTS=true E2E_SPEC_ORDER="$(WEB_SPEC_ORDER_SEMICOLON)" PLAYWRIGHT_HTML_OPEN=never PLAYWRIGHT_HTML_OUTPUT_DIR="$$WEB_REPORT_DIR" bash scripts/local-env/exec-e2e.sh --label e2e_test_report:web -- npm run test:e2e -w @metaboost/web -- --reporter=../../scripts/e2e-html-steps-reporter.ts $(WEB_SPEC_ORDERED) || WEB_EXIT=$$?; \
 	$(MAKE) e2e_mailpit_up; \
-	WEB_SIGNUP_EXIT=0; E2E_SKIP_BUILD=1 E2E_STEP_SCREENSHOTS=true E2E_REPORT_SPEC="$(SIGNUP_ENABLED_WEB_SPECS)" E2E_SPEC_ORDER="$(SIGNUP_ENABLED_WEB_SPEC_ORDER_SEMICOLON)" PLAYWRIGHT_HTML_OPEN=never PLAYWRIGHT_HTML_OUTPUT_DIR="$$WEB_SIGNUP_REPORT_DIR" npm run test:e2e -w @metaboost/web -- --config=playwright.signup-enabled.config.ts --reporter=../../scripts/e2e-html-steps-reporter.ts $(SIGNUP_ENABLED_WEB_SPEC_ARGS) || WEB_SIGNUP_EXIT=$$?; \
-	WEB_ADMIN_ONLY_EMAIL_EXIT=0; E2E_SKIP_BUILD=1 E2E_EMAIL_VERIFICATION_ENABLED=1 E2E_STEP_SCREENSHOTS=true E2E_SPEC_ORDER="$(ADMIN_ONLY_EMAIL_WEB_SPEC_ORDER_SEMICOLON)" PLAYWRIGHT_HTML_OPEN=never PLAYWRIGHT_HTML_OUTPUT_DIR="$$WEB_ADMIN_ONLY_EMAIL_REPORT_DIR" npm run test:e2e -w @metaboost/web -- --config=playwright.admin-only-email.config.ts --reporter=../../scripts/e2e-html-steps-reporter.ts $(ADMIN_ONLY_EMAIL_WEB_SPEC_ORDERED) || WEB_ADMIN_ONLY_EMAIL_EXIT=$$?; \
-	MGMT_EXIT=0; E2E_STEP_SCREENSHOTS=true E2E_SPEC_ORDER="$(MGMT_SPEC_ORDER_SEMICOLON)" PLAYWRIGHT_HTML_OPEN=never PLAYWRIGHT_HTML_OUTPUT_DIR="$$MGMT_REPORT_DIR" npm run test:e2e -w @metaboost/management-web -- --reporter=../../scripts/e2e-html-steps-reporter.ts $(MGMT_SPEC_ORDERED) || MGMT_EXIT=$$?; \
+	WEB_SIGNUP_EXIT=0; E2E_SKIP_BUILD=1 E2E_STEP_SCREENSHOTS=true E2E_REPORT_SPEC="$(SIGNUP_ENABLED_WEB_SPECS)" E2E_SPEC_ORDER="$(SIGNUP_ENABLED_WEB_SPEC_ORDER_SEMICOLON)" PLAYWRIGHT_HTML_OPEN=never PLAYWRIGHT_HTML_OUTPUT_DIR="$$WEB_SIGNUP_REPORT_DIR" bash scripts/local-env/exec-e2e.sh --label e2e_test_report:web-signup -- npm run test:e2e -w @metaboost/web -- --config=playwright.signup-enabled.config.ts --reporter=../../scripts/e2e-html-steps-reporter.ts $(SIGNUP_ENABLED_WEB_SPEC_ARGS) || WEB_SIGNUP_EXIT=$$?; \
+	WEB_ADMIN_ONLY_EMAIL_EXIT=0; E2E_SKIP_BUILD=1 E2E_EMAIL_VERIFICATION_ENABLED=1 E2E_STEP_SCREENSHOTS=true E2E_SPEC_ORDER="$(ADMIN_ONLY_EMAIL_WEB_SPEC_ORDER_SEMICOLON)" PLAYWRIGHT_HTML_OPEN=never PLAYWRIGHT_HTML_OUTPUT_DIR="$$WEB_ADMIN_ONLY_EMAIL_REPORT_DIR" bash scripts/local-env/exec-e2e.sh --label e2e_test_report:web-admin-only -- npm run test:e2e -w @metaboost/web -- --config=playwright.admin-only-email.config.ts --reporter=../../scripts/e2e-html-steps-reporter.ts $(ADMIN_ONLY_EMAIL_WEB_SPEC_ORDERED) || WEB_ADMIN_ONLY_EMAIL_EXIT=$$?; \
+	MGMT_EXIT=0; E2E_STEP_SCREENSHOTS=true E2E_SPEC_ORDER="$(MGMT_SPEC_ORDER_SEMICOLON)" PLAYWRIGHT_HTML_OPEN=never PLAYWRIGHT_HTML_OUTPUT_DIR="$$MGMT_REPORT_DIR" bash scripts/local-env/exec-e2e.sh --label e2e_test_report:management-web -- npm run test:e2e -w @metaboost/management-web -- --reporter=../../scripts/e2e-html-steps-reporter.ts $(MGMT_SPEC_ORDERED) || MGMT_EXIT=$$?; \
 	ln -sfn "$$TS" "$$BASE_DIR/latest"; \
 	RUN_DIRS=$$((ls -1d "$$BASE_DIR"/20??????-?????? 2>/dev/null || true) | sort); \
 	RUN_COUNT=$$(printf "%s\n" "$$RUN_DIRS" | sed '/^$$/d' | wc -l | tr -d ' '); \
@@ -189,7 +196,7 @@ e2e_test_web_report_spec:
 	mkdir -p "$$WEB_REPORT_DIR"; \
 	WEB_SPEC_ARGS=$$(printf "%s" "$(SPEC)" | tr ',' ' '); \
 	WEB_SPEC_ORDER_SEMICOLON=$$(printf "%s" "$(SPEC)" | tr ',' ';'); \
-	WEB_EXIT=0; E2E_STEP_SCREENSHOTS=true E2E_REPORT_SPEC="$(SPEC)" E2E_SPEC_ORDER="$$WEB_SPEC_ORDER_SEMICOLON" PLAYWRIGHT_HTML_OPEN=never PLAYWRIGHT_HTML_OUTPUT_DIR="$$WEB_REPORT_DIR" npm run test:e2e -w @metaboost/web -- --reporter=../../scripts/e2e-html-steps-reporter.ts $$WEB_SPEC_ARGS || WEB_EXIT=$$?; \
+	WEB_EXIT=0; E2E_STEP_SCREENSHOTS=true E2E_REPORT_SPEC="$(SPEC)" E2E_SPEC_ORDER="$$WEB_SPEC_ORDER_SEMICOLON" PLAYWRIGHT_HTML_OPEN=never PLAYWRIGHT_HTML_OUTPUT_DIR="$$WEB_REPORT_DIR" bash scripts/local-env/exec-e2e.sh --label e2e_test_web_report_spec -- npm run test:e2e -w @metaboost/web -- --reporter=../../scripts/e2e-html-steps-reporter.ts $$WEB_SPEC_ARGS || WEB_EXIT=$$?; \
 	ln -sfn "$$TS" "$$BASE_DIR/latest"; \
 	RUN_DIRS=$$((ls -1d "$$BASE_DIR"/20??????-?????? 2>/dev/null || true) | sort); \
 	RUN_COUNT=$$(printf "%s\n" "$$RUN_DIRS" | sed '/^$$/d' | wc -l | tr -d ' '); \
@@ -227,7 +234,7 @@ e2e_test_web_signup_enabled:
 	RUN_DIR="$$BASE_DIR/$$TS"; \
 	WEB_REPORT_DIR="$$RUN_DIR/web-signup-enabled"; \
 	mkdir -p "$$WEB_REPORT_DIR"; \
-	WEB_EXIT=0; E2E_STEP_SCREENSHOTS=true E2E_REPORT_SPEC="$(SIGNUP_ENABLED_WEB_SPECS)" E2E_SPEC_ORDER="$(SIGNUP_ENABLED_WEB_SPEC_ORDER_SEMICOLON)" PLAYWRIGHT_HTML_OPEN=never PLAYWRIGHT_HTML_OUTPUT_DIR="$$WEB_REPORT_DIR" npm run test:e2e -w @metaboost/web -- --config=playwright.signup-enabled.config.ts --reporter=../../scripts/e2e-html-steps-reporter.ts $(SIGNUP_ENABLED_WEB_SPEC_ARGS) || WEB_EXIT=$$?; \
+	WEB_EXIT=0; E2E_STEP_SCREENSHOTS=true E2E_REPORT_SPEC="$(SIGNUP_ENABLED_WEB_SPECS)" E2E_SPEC_ORDER="$(SIGNUP_ENABLED_WEB_SPEC_ORDER_SEMICOLON)" PLAYWRIGHT_HTML_OPEN=never PLAYWRIGHT_HTML_OUTPUT_DIR="$$WEB_REPORT_DIR" bash scripts/local-env/exec-e2e.sh --label e2e_test_web_signup_enabled -- npm run test:e2e -w @metaboost/web -- --config=playwright.signup-enabled.config.ts --reporter=../../scripts/e2e-html-steps-reporter.ts $(SIGNUP_ENABLED_WEB_SPEC_ARGS) || WEB_EXIT=$$?; \
 	ln -sfn "$$TS" "$$BASE_DIR/latest"; \
 	RUN_DIRS=$$((ls -1d "$$BASE_DIR"/20??????-?????? 2>/dev/null || true) | sort); \
 	RUN_COUNT=$$(printf "%s\n" "$$RUN_DIRS" | sed '/^$$/d' | wc -l | tr -d ' '); \
@@ -265,7 +272,7 @@ e2e_test_web_admin_only_email:
 	RUN_DIR="$$BASE_DIR/$$TS"; \
 	WEB_REPORT_DIR="$$RUN_DIR/web-admin-only-email"; \
 	mkdir -p "$$WEB_REPORT_DIR"; \
-	WEB_EXIT=0; E2E_EMAIL_VERIFICATION_ENABLED=1 E2E_STEP_SCREENSHOTS=true E2E_REPORT_SPEC="$(ADMIN_ONLY_EMAIL_WEB_SPECS)" E2E_SPEC_ORDER="$(ADMIN_ONLY_EMAIL_WEB_SPEC_ORDER_SEMICOLON)" PLAYWRIGHT_HTML_OPEN=never PLAYWRIGHT_HTML_OUTPUT_DIR="$$WEB_REPORT_DIR" npm run test:e2e -w @metaboost/web -- --config=playwright.admin-only-email.config.ts --reporter=../../scripts/e2e-html-steps-reporter.ts $(ADMIN_ONLY_EMAIL_WEB_SPEC_ORDERED) || WEB_EXIT=$$?; \
+	WEB_EXIT=0; E2E_EMAIL_VERIFICATION_ENABLED=1 E2E_STEP_SCREENSHOTS=true E2E_REPORT_SPEC="$(ADMIN_ONLY_EMAIL_WEB_SPECS)" E2E_SPEC_ORDER="$(ADMIN_ONLY_EMAIL_WEB_SPEC_ORDER_SEMICOLON)" PLAYWRIGHT_HTML_OPEN=never PLAYWRIGHT_HTML_OUTPUT_DIR="$$WEB_REPORT_DIR" bash scripts/local-env/exec-e2e.sh --label e2e_test_web_admin_only_email -- npm run test:e2e -w @metaboost/web -- --config=playwright.admin-only-email.config.ts --reporter=../../scripts/e2e-html-steps-reporter.ts $(ADMIN_ONLY_EMAIL_WEB_SPEC_ORDERED) || WEB_EXIT=$$?; \
 	ln -sfn "$$TS" "$$BASE_DIR/latest"; \
 	RUN_DIRS=$$((ls -1d "$$BASE_DIR"/20??????-?????? 2>/dev/null || true) | sort); \
 	RUN_COUNT=$$(printf "%s\n" "$$RUN_DIRS" | sed '/^$$/d' | wc -l | tr -d ' '); \
@@ -310,7 +317,7 @@ e2e_test_web_admin_only_email_report_spec:
 	mkdir -p "$$WEB_REPORT_DIR"; \
 	WEB_SPEC_ARGS=$$(printf "%s" "$(SPEC)" | tr ',' ' '); \
 	WEB_SPEC_ORDER_SEMICOLON=$$(printf "%s" "$(SPEC)" | tr ',' ';'); \
-	WEB_EXIT=0; E2E_EMAIL_VERIFICATION_ENABLED=1 E2E_STEP_SCREENSHOTS=true E2E_REPORT_SPEC="$(SPEC)" E2E_SPEC_ORDER="$$WEB_SPEC_ORDER_SEMICOLON" PLAYWRIGHT_HTML_OPEN=never PLAYWRIGHT_HTML_OUTPUT_DIR="$$WEB_REPORT_DIR" npm run test:e2e -w @metaboost/web -- --config=playwright.admin-only-email.config.ts --reporter=../../scripts/e2e-html-steps-reporter.ts $$WEB_SPEC_ARGS || WEB_EXIT=$$?; \
+	WEB_EXIT=0; E2E_EMAIL_VERIFICATION_ENABLED=1 E2E_STEP_SCREENSHOTS=true E2E_REPORT_SPEC="$(SPEC)" E2E_SPEC_ORDER="$$WEB_SPEC_ORDER_SEMICOLON" PLAYWRIGHT_HTML_OPEN=never PLAYWRIGHT_HTML_OUTPUT_DIR="$$WEB_REPORT_DIR" bash scripts/local-env/exec-e2e.sh --label e2e_test_web_admin_only_email_report_spec -- npm run test:e2e -w @metaboost/web -- --config=playwright.admin-only-email.config.ts --reporter=../../scripts/e2e-html-steps-reporter.ts $$WEB_SPEC_ARGS || WEB_EXIT=$$?; \
 	ln -sfn "$$TS" "$$BASE_DIR/latest"; \
 	RUN_DIRS=$$((ls -1d "$$BASE_DIR"/20??????-?????? 2>/dev/null || true) | sort); \
 	RUN_COUNT=$$(printf "%s\n" "$$RUN_DIRS" | sed '/^$$/d' | wc -l | tr -d ' '); \
@@ -355,7 +362,7 @@ e2e_test_management_web_report_spec:
 	mkdir -p "$$MGMT_REPORT_DIR"; \
 	MGMT_SPEC_ARGS=$$(printf "%s" "$(SPEC)" | tr ',' ' '); \
 	MGMT_SPEC_ORDER_SEMICOLON=$$(printf "%s" "$(SPEC)" | tr ',' ';'); \
-	MGMT_EXIT=0; E2E_STEP_SCREENSHOTS=true E2E_REPORT_SPEC="$(SPEC)" E2E_SPEC_ORDER="$$MGMT_SPEC_ORDER_SEMICOLON" PLAYWRIGHT_HTML_OPEN=never PLAYWRIGHT_HTML_OUTPUT_DIR="$$MGMT_REPORT_DIR" npm run test:e2e -w @metaboost/management-web -- --reporter=../../scripts/e2e-html-steps-reporter.ts $$MGMT_SPEC_ARGS || MGMT_EXIT=$$?; \
+	MGMT_EXIT=0; E2E_STEP_SCREENSHOTS=true E2E_REPORT_SPEC="$(SPEC)" E2E_SPEC_ORDER="$$MGMT_SPEC_ORDER_SEMICOLON" PLAYWRIGHT_HTML_OPEN=never PLAYWRIGHT_HTML_OUTPUT_DIR="$$MGMT_REPORT_DIR" bash scripts/local-env/exec-e2e.sh --label e2e_test_management_web_report_spec -- npm run test:e2e -w @metaboost/management-web -- --reporter=../../scripts/e2e-html-steps-reporter.ts $$MGMT_SPEC_ARGS || MGMT_EXIT=$$?; \
 	ln -sfn "$$TS" "$$BASE_DIR/latest"; \
 	RUN_DIRS=$$((ls -1d "$$BASE_DIR"/20??????-?????? 2>/dev/null || true) | sort); \
 	RUN_COUNT=$$(printf "%s\n" "$$RUN_DIRS" | sed '/^$$/d' | wc -l | tr -d ' '); \
@@ -403,8 +410,8 @@ e2e_test_report_scoped:
 	MGMT_SPEC_ARGS=$$(printf "%s" "$(MGMT_SPEC)" | tr ',' ' '); \
 	WEB_SPEC_ORDER_SEMICOLON=$$(printf "%s" "$(WEB_SPEC)" | tr ',' ';'); \
 	MGMT_SPEC_ORDER_SEMICOLON=$$(printf "%s" "$(MGMT_SPEC)" | tr ',' ';'); \
-	WEB_EXIT=0; E2E_STEP_SCREENSHOTS=true E2E_REPORT_SPEC="$(WEB_SPEC)" E2E_SPEC_ORDER="$$WEB_SPEC_ORDER_SEMICOLON" PLAYWRIGHT_HTML_OPEN=never PLAYWRIGHT_HTML_OUTPUT_DIR="$$WEB_REPORT_DIR" npm run test:e2e -w @metaboost/web -- --reporter=../../scripts/e2e-html-steps-reporter.ts $$WEB_SPEC_ARGS || WEB_EXIT=$$?; \
-	MGMT_EXIT=0; E2E_STEP_SCREENSHOTS=true E2E_REPORT_SPEC="$(MGMT_SPEC)" E2E_SPEC_ORDER="$$MGMT_SPEC_ORDER_SEMICOLON" PLAYWRIGHT_HTML_OPEN=never PLAYWRIGHT_HTML_OUTPUT_DIR="$$MGMT_REPORT_DIR" npm run test:e2e -w @metaboost/management-web -- --reporter=../../scripts/e2e-html-steps-reporter.ts $$MGMT_SPEC_ARGS || MGMT_EXIT=$$?; \
+	WEB_EXIT=0; E2E_STEP_SCREENSHOTS=true E2E_REPORT_SPEC="$(WEB_SPEC)" E2E_SPEC_ORDER="$$WEB_SPEC_ORDER_SEMICOLON" PLAYWRIGHT_HTML_OPEN=never PLAYWRIGHT_HTML_OUTPUT_DIR="$$WEB_REPORT_DIR" bash scripts/local-env/exec-e2e.sh --label e2e_test_report_scoped:web -- npm run test:e2e -w @metaboost/web -- --reporter=../../scripts/e2e-html-steps-reporter.ts $$WEB_SPEC_ARGS || WEB_EXIT=$$?; \
+	MGMT_EXIT=0; E2E_STEP_SCREENSHOTS=true E2E_REPORT_SPEC="$(MGMT_SPEC)" E2E_SPEC_ORDER="$$MGMT_SPEC_ORDER_SEMICOLON" PLAYWRIGHT_HTML_OPEN=never PLAYWRIGHT_HTML_OUTPUT_DIR="$$MGMT_REPORT_DIR" bash scripts/local-env/exec-e2e.sh --label e2e_test_report_scoped:management-web -- npm run test:e2e -w @metaboost/management-web -- --reporter=../../scripts/e2e-html-steps-reporter.ts $$MGMT_SPEC_ARGS || MGMT_EXIT=$$?; \
 	ln -sfn "$$TS" "$$BASE_DIR/latest"; \
 	RUN_DIRS=$$((ls -1d "$$BASE_DIR"/20??????-?????? 2>/dev/null || true) | sort); \
 	RUN_COUNT=$$(printf "%s\n" "$$RUN_DIRS" | sed '/^$$/d' | wc -l | tr -d ' '); \

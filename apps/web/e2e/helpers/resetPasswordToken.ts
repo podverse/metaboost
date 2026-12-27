@@ -1,7 +1,11 @@
 import type { APIRequestContext } from '@playwright/test';
 
-const MAILPIT_BASE_URL = 'http://localhost:8025';
-const API_BASE_URL = 'http://localhost:4010/v1';
+import { getE2EApiV1BaseUrl } from './apiBase';
+
+const MAILPIT_BASE_URL = (
+  process.env.MAILPIT_HTTP_URL ?? `http://localhost:${process.env.MAILPIT_HTTP_PORT ?? '8026'}`
+).replace(/\/$/, '');
+const API_BASE_URL = getE2EApiV1BaseUrl();
 const MAILPIT_MESSAGES_PATH = '/api/v1/messages';
 const RESET_PASSWORD_PATH = '/reset-password';
 const RESET_TOKEN_POLL_TIMEOUT_MS = 10_000;

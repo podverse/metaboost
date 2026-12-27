@@ -1,24 +1,57 @@
 #!/usr/bin/env node
 /**
- * Deterministic E2E seed for management-web: management DB (metaboost_management_test).
+ * Deterministic E2E seed for management-web: management test DB (metaboost_management_test[_sN]).
  * Inserts fixed super admin and optional admin. Run after make e2e_deps.
- * Uses test DB env defaults (DB_HOST/DB_PORT, DB_MANAGEMENT_*, or localhost / 5632 / metaboost_management_test).
+ * Uses slot-aware test DB env defaults (DB_HOST, TEST_DB_PORT/DB_PORT 5532,
+ * TEST_MANAGEMENT_DB_NAME/DB_MANAGEMENT_NAME, and passwords from infra/config/local/db.env or 'test' in CI).
  */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 import bcrypt from 'bcrypt';
 import pg from 'pg';
 
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+
+function readLocalEnvFile(relPath) {
+  const filePath = path.join(REPO_ROOT, relPath);
+  if (!fs.existsSync(filePath)) return {};
+  const out = {};
+  for (const rawLine of fs.readFileSync(filePath, 'utf8').split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) continue;
+    const eq = line.indexOf('=');
+    if (eq <= 0) continue;
+    const key = line.slice(0, eq).trim();
+    let val = line.slice(eq + 1).trim();
+    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+      val = val.slice(1, -1);
+    }
+    out[key] = val;
+  }
+  return out;
+}
+
+const localDbEnv = readLocalEnvFile('infra/config/local/db.env');
+
 const DB_HOST = process.env.DB_HOST ?? 'localhost';
-const DB_PORT = Number(process.env.DB_PORT ?? '5632', 10);
-const managementDbName = process.env.DB_MANAGEMENT_NAME ?? 'metaboost_management_test';
+const DB_PORT = Number(process.env.TEST_DB_PORT ?? process.env.DB_PORT ?? '5532', 10);
+const managementDbName =
+  process.env.TEST_MANAGEMENT_DB_NAME ??
+  process.env.DB_MANAGEMENT_NAME ??
+  'metaboost_management_test';
 const seedDbUser =
   process.env.DB_MANAGEMENT_READ_WRITE_USER ??
   process.env.DB_APP_READ_WRITE_USER ??
   process.env.DB_READ_WRITE_USER ??
+  localDbEnv.DB_MANAGEMENT_READ_WRITE_USER ??
   'metaboost_management_read_write';
 const seedDbPassword =
   process.env.DB_MANAGEMENT_READ_WRITE_PASSWORD ??
   process.env.DB_APP_READ_WRITE_PASSWORD ??
   process.env.DB_READ_WRITE_PASSWORD ??
+  localDbEnv.DB_MANAGEMENT_READ_WRITE_PASSWORD ??
   'test';
 
 const E2E_SUPER_ADMIN_ID = 'aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa';

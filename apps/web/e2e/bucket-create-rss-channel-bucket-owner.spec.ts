@@ -6,9 +6,12 @@ import { expectInvalidRouteShowsNotFound } from './helpers/flowHelpers';
 import { actionAndCapture, capturePageLoad } from './helpers/stepScreenshots';
 import { setE2EUserContext } from './helpers/userContext';
 
-const TOP_LEVEL_RSS_FEED_URL = 'http://localhost:4012/e2e/rss/mbrss-v1-channel-01.xml';
-const CHILD_RSS_FEED_URL = 'http://localhost:4012/e2e/rss/mbrss-v1-channel-02.xml';
-const DETAIL_TAB_ASSERT_RSS_FEED_URL = 'http://localhost:4012/e2e/rss/mbrss-v1-channel-06-alt.xml';
+const E2E_WEB_BASE_URL = (
+  process.env.E2E_WEB_BASE_URL ?? `http://localhost:${process.env.E2E_WEB_PORT ?? '4012'}`
+).replace(/\/$/, '');
+const TOP_LEVEL_RSS_FEED_URL = `${E2E_WEB_BASE_URL}/e2e/rss/mbrss-v1-channel-01.xml`;
+const CHILD_RSS_FEED_URL = `${E2E_WEB_BASE_URL}/e2e/rss/mbrss-v1-channel-02.xml`;
+const DETAIL_TAB_ASSERT_RSS_FEED_URL = `${E2E_WEB_BASE_URL}/e2e/rss/mbrss-v1-channel-06-alt.xml`;
 
 function getBucketIdTextFromUrl(url: string): string {
   const pathname = new URL(url).pathname;
