@@ -40,7 +40,7 @@ test.describe('bucket summary timezone parity', () => {
       amount_unit: 'satoshis',
       action: 'boost',
       app_name: 'metaboost-e2e',
-      sender_guid: 'sender-guid-summary-parity',
+      sender_guid: 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11',
       message: 'summary parity check',
     });
 

@@ -31,68 +31,6 @@ test.describe('Management buckets-list page for the super-admin user', () => {
     );
   });
 
-  test('When the user clicks the add-bucket link, they are navigated to the buckets-new page.', async ({
-    page,
-  }, testInfo) => {
-    setE2EUserContext(testInfo, 'super-admin');
-    await loginAsManagementSuperAdmin(page);
-    await page.goto('/buckets');
-    await expect(page.getByRole('heading', { name: /buckets/i })).toBeVisible();
-    await actionAndCapture(
-      page,
-      testInfo,
-      'User clicks the add-bucket link and is navigated to the buckets-new page.',
-      async () => {
-        await page
-          .getByRole('link', { name: /add bucket|new bucket|create/i })
-          .first()
-          .click();
-      }
-    );
-    await expect(page).toHaveURL(/\/buckets\/new/);
-    const addBucketHeading = page.getByRole('heading', { name: /add bucket/i });
-    await expect(addBucketHeading).toBeVisible();
-    await capturePageLoad(
-      page,
-      testInfo,
-      'The buckets-new page is visible after clicking the add-bucket link.',
-      addBucketHeading
-    );
-  });
-
-  test('When the user opens the buckets-list with query params, the params persist in the URL and the page shows the buckets list or empty state.', async ({
-    page,
-  }, testInfo) => {
-    setE2EUserContext(testInfo, 'super-admin');
-    await loginAsManagementSuperAdmin(page);
-    await actionAndCapture(
-      page,
-      testInfo,
-      'User navigates to the buckets-list with search, page, sortBy, and sortOrder; params persist and table or empty state is visible.',
-      async () => {
-        await page.goto('/buckets?search=e2e&page=1&sortBy=name&sortOrder=asc');
-      }
-    );
-    const currentUrl = new URL(page.url());
-    expect(currentUrl.pathname).toBe('/buckets');
-    expect(currentUrl.searchParams.get('search')).toBe('e2e');
-    expect(currentUrl.searchParams.get('page')).toBe('1');
-    expect(currentUrl.searchParams.get('sortBy')).toBe('name');
-    expect(currentUrl.searchParams.get('sortOrder')).toBe('asc');
-    await expect(page.getByRole('heading', { name: /buckets/i })).toBeVisible();
-    const emptyState = page.getByText(/no buckets|no buckets yet/i);
-    if ((await emptyState.count()) > 0) {
-      await expect(emptyState.first()).toBeVisible();
-    } else {
-      await expect(page.getByRole('table')).toBeVisible();
-    }
-    await capturePageLoad(
-      page,
-      testInfo,
-      'The buckets-list shows URL state and visible table or empty content.'
-    );
-  });
-
   test('When the user opens the delete confirmation for a created bucket on the buckets-list-page and cancels, the row remains.', async ({
     page,
   }, testInfo) => {

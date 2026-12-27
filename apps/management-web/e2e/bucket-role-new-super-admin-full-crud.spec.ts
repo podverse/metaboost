@@ -114,6 +114,8 @@ test.describe('Management bucket-role-new-page for the super-admin user', () => 
       'User submits the valid new role and is taken to the roles-list.',
       async () => {
         await page.getByRole('button', { name: /save|create/i }).click();
+        await expect(page).toHaveURL(new RegExp(`/bucket/${E2E_BUCKET1_ID}/settings\\?tab=roles`));
+        await expect(page.getByText(new RegExp(roleName, 'i')).first()).toBeVisible();
       }
     );
 

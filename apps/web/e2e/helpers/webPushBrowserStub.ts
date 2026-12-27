@@ -16,7 +16,7 @@ export async function installWebPushBrowserStub(page: Page): Promise<void> {
       unsubscribe: () => Promise<boolean>;
     } | null = null;
 
-    const endpoint = 'https://example.invalid/e2e-webpush-endpoint';
+    const endpoint = 'https://1.1.1.1/e2e-webpush-endpoint';
 
     const createSubscription = () => ({
       endpoint,

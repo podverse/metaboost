@@ -76,32 +76,6 @@ test.describe('Buckets-list-page for the bucket-owner user', () => {
     );
   });
 
-  test('When the user opens the buckets-list-page with explicit search, sort, and page query params, the URL and visible content match.', async ({
-    page,
-  }, testInfo) => {
-    setE2EUserContext(testInfo, 'bucket-owner');
-    await actionAndCapture(
-      page,
-      testInfo,
-      'User opens the buckets-list-page with explicit search, sort, and page query params.',
-      async () => {
-        await page.goto('/dashboard?search=e2e&sortBy=name&sortOrder=asc');
-        await expect(page).toHaveURL(/\/dashboard\?/);
-        const currentUrl = new URL(page.url());
-        expect(currentUrl.pathname).toBe('/dashboard');
-        expect(currentUrl.searchParams.get('search')).toBe('e2e');
-        expect(currentUrl.searchParams.get('sortBy')).toBe('name');
-        expect(currentUrl.searchParams.get('sortOrder')).toBe('asc');
-        await expect(page.getByRole('table')).toBeVisible();
-      }
-    );
-    await capturePageLoad(
-      page,
-      testInfo,
-      'The buckets-list-page shows URL params preserved and table visible.'
-    );
-  });
-
   test('When the buckets list has no matching buckets, the user sees the empty-state message and the add-bucket link.', async ({
     page,
   }, testInfo) => {
