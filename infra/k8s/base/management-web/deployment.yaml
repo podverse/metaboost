@@ -13,8 +13,6 @@ spec:
         app: management-web
     spec:
       enableServiceLinks: false
-      imagePullSecrets:
-        - name: github-registry-secret
       initContainers:
         - name: wait-management-api-version-contract
           image: curlimages/curl:8.24.0
