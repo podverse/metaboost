@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "repo": "metaboost",
+  "githubRepo": "podverse/metaboost",
+  "sandboxProfile": "metaboost",
+  "backingNetwork": "metaboost_local_network",
+  "backingHostnames": [
+    "metaboost_local_postgres",
+    "metaboost_local_valkey",
+    "metaboost_e2e_mailpit"
+  ],
+  "hostPortMap": {
+    "5532": "metaboost_local_postgres:5432",
+    "5432": "metaboost_local_postgres:5432",
+    "6479": "metaboost_local_valkey:6379",
+    "6379": "metaboost_local_valkey:6379",
+    "1026": "metaboost_e2e_mailpit:1025",
+    "1025": "metaboost_e2e_mailpit:1025",
+    "8026": "metaboost_e2e_mailpit:8025",
+    "8025": "metaboost_e2e_mailpit:8025"
+  },
+  "materializedEnvDir": "dev/env-overrides/local",
+  "hostOverridesDir": "~/.config/metaboost/local-env-overrides",
+  "devSecretPaths": ["secret/dev/sandbox/metaboost"],
+  "makeTargets": [
+    "sandbox_config",
+    "sandbox_up",
+    "sandbox_exec",
+    "sandbox_refresh_env",
+    "sandbox_down",
+    "sandbox_status"
+  ]
+}
