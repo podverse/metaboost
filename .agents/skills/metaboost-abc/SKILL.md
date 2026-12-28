@@ -1,14 +1,14 @@
 ---
 name: metaboost-abc
-description: Read when running abcplan, abctestall, abctestdeferred, abcdeploysteps, abcdeployrun, or abcrenovate in MetaBoost.
+description: Read when running abcplan, abctestall, abctestdeferred, abcdeploysteps, or abcrenovate in MetaBoost.
 ---
 
 # MetaBoost command notes
 
 Also follow **abcmemory-vocabulary**.
 
-- **abcdeploysteps** and **abcdeployrun** need the repo word `metaboost` and the environment.
-  Only alpha is in use. Alpha means `alpha.metaboost.cc`. This repo has no mobile app.
+- **abcdeploysteps** needs the repo word `metaboost` and the environment. Only alpha is in
+  use. Alpha means `alpha.metaboost.cc`. This repo has no mobile app.
 - **abcplan** writes a plan set and runs it with `./scripts/abcplan/run.sh`. Do not file a
   GitHub issue. There is no repo word.
 - **abcrenovate** finishes open Renovate pull requests with `./scripts/abcrenovate/run.sh`. It
