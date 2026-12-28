@@ -31,6 +31,9 @@ When you update the allowlist:
 
 ## Investigation Process
 
+Run the npm commands in this skill inside the Linux `org-sandbox` container, where workspace
+dependencies and the Linux-canonical lockfile live. Do not run `npm install` on the macOS host.
+
 ### Step 1: Understand the Vulnerability
 
 ```bash
@@ -105,7 +108,7 @@ metaboost@1.0.0
        }
      }
      ```
-   - **Then:** `npm install` and re-audit
+   - **Then:** `npm install` inside the Linux `org-sandbox` container and re-audit
 
 4. **Nested optional dependency bug** (hardest case)
    - npm's resolver installs optional dependencies into their own node_modules folder

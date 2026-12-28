@@ -64,10 +64,10 @@ Workspace type-check resolves `@metaboost/*` to each package's `dist/`. `npm run
 `tsc --build --dry`. The rest compare file times under `src/` and `dist/`. When one is out of
 date they skip type-check, list the packages, and ask for `npm run build:packages`.
 
-`npm run lint:build:fix` is the one-command path. It installs root deps when they are missing
-or older than `package-lock.json`, runs that build, then runs `lint:fix`. The install check
-lives in `scripts/dev/deps-ensure.sh` and uses `npm ci`, so the lockfile is not rewritten.
-CI runs `build:packages` before lint.
+`npm run lint:build:fix` is the one-command path inside the Linux `org-sandbox` container. It
+installs root deps when they are missing or older than `package-lock.json`, runs that build, then
+runs `lint:fix`. The install check lives in `scripts/dev/deps-ensure.sh` and uses `npm ci`, so the
+lockfile is not rewritten. CI runs `build:packages` before lint.
 
 ## Commands
 

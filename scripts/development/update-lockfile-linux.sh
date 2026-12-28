@@ -2,8 +2,10 @@
 # Regenerate package-lock.json under Linux (Docker) so optional deps match CI.
 # Copies the working tree to a temporary directory, installs there, and copies
 # back only package-lock.json. Host node_modules is not touched.
-# Run from repo root when adding or updating deps, or from bump-version.sh.
-# Requires: Docker.
+# Retained for release automation (bump-version.sh) and compatibility fallbacks.
+# Normal dependency changes run inside the Linux org-sandbox container, so this
+# script is not part of the normal developer dependency workflow.
+# Run from repo root or from bump-version.sh. Requires: Docker.
 
 set -euo pipefail
 

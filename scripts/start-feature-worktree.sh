@@ -2,8 +2,8 @@
 
 # MetaBoost start-feature worktree script.
 # Creates a branch in a sibling directory named metaboost_<branch_slug> (slashes and hyphens
-# become underscores), inits the org-shared submodule, links home env overrides, and
-# installs dependencies so the window can start work.
+# become underscores), inits the org-shared submodule, and links home env overrides. Workspace
+# dependencies are installed inside the worktree's Linux org-sandbox container, not on the host.
 # The primary checkout stays on its current branch.
 #
 # Run from the primary checkout. The new branch must not already be checked out.
@@ -116,11 +116,7 @@ if command -v direnv >/dev/null 2>&1; then
 fi
 
 echo ""
-echo -e "${CYAN}Running npm install in work tree...${NC}"
-(cd "$WORKTREE_PATH" && ./scripts/nix/with-env npm install)
-
-echo ""
-echo -e "${GREEN}Work tree ready.${NC}"
+echo -e "${GREEN}Work tree ready.${NC} Install workspace dependencies inside its Linux org-sandbox container; do not run host npm install."
 echo -e "  Branch:    $BRANCH"
 echo -e "  Path:      $WORKTREE_PATH"
 if [[ -n "$ISSUE_URLS" ]]; then
@@ -144,6 +140,8 @@ fi
 echo ""
 echo -e "${CYAN}Next steps:${NC}"
 echo "  cd $WORKTREE_PATH"
+echo "  Start the worktree's Linux org-sandbox container and install deps there (npm install)."
+echo "  Then inside the container:"
 echo "  npm run dev:api"
 echo "  npm run dev:web"
 echo "  Or: npm run dev:all"

@@ -46,6 +46,9 @@ Keep all call sites **in sync**.
 
 ## How to add an entry
 
+Run the investigation commands below inside the Linux `org-sandbox` container, where workspace
+dependencies and the Linux-canonical lockfile live. Do not run host `npm install` to investigate.
+
 ### Step 1: Investigate (see `.agents/skills/npm-audit/reference.md`)
 
 ```bash

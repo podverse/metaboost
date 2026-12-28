@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 # Reinstall monorepo workspace deps, then build packages.
 #
-# `npm run deps:init` uses `npm install`, which can rewrite package-lock.json.
+# Run inside the Linux org-sandbox container. Installing on Linux keeps
+# package-lock.json Linux-canonical for CI; do not run host npm installs or
+# restore host node_modules.
+# `npm run deps:init` uses `npm install`, which can rewrite package-lock.json
+# (expected when changing dependencies in the Linux container).
 # `npm run deps:init:ci` passes `--ci` and uses `npm ci`, which does not.
-# After a dependency change on a Mac, refresh the lockfile with
-# ./scripts/development/update-lockfile-linux.sh before committing it.
 #
-# Usage (from monorepo root):
+# Usage (from monorepo root inside the Linux container):
 #   ./scripts/dev/deps-init.sh
 #   ./scripts/dev/deps-init.sh --ci
 #   ./scripts/dev/deps-init.sh --skip-clean

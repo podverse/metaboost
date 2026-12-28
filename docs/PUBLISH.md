@@ -63,10 +63,12 @@ Step-by-step GitOps file list: [METABOOST-PUBLISH-GITOPS-BUMP-CHECKLIST.md](deve
 
 4. **RTM (main):** when the staging line is what you want in production, fast-forward **`main` from `staging`**: `./scripts/publish/sync-staging-to-main.sh` (or a PR with the same result; do not promote **`main` directly from `develop`**). This push triggers [`.github/workflows/publish-main.yml`](/.github/workflows/publish-main.yml) (promote to **`X.Y.Z` / `:latest`**, no app rebuild in that run). **`main` has no feature commits of its own**; it is a **mirror of `staging`** (and of `develop` at a later milestone).
 
-When bumping version via `scripts/publish/bump-version.sh`, the script regenerates the lockfile
-under Linux (Docker) before committing so CI gets the correct optional deps. If you add or change
-dependencies by hand, run `./scripts/development/update-lockfile-linux.sh` and commit the updated
-`package-lock.json`. See [Lockfile (Linux)](development/LOCKFILE-LINUX.md).
+Normal dependency installs and updates happen inside the Linux `org-sandbox` container, so
+`package-lock.json` stays Linux-canonical; commit the updated lockfile from inside that flow. When
+bumping version via `scripts/publish/bump-version.sh`, the script still regenerates the lockfile
+under Linux via `scripts/development/update-lockfile-linux.sh` before committing so CI gets the
+correct optional deps. Publish/sync scripts run npm in temporary directories and do not need a
+host `node_modules` restore. See [Lockfile (Linux)](development/LOCKFILE-LINUX.md).
 
 ## What gets published (staging)
 

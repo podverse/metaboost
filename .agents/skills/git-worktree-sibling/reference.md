@@ -66,16 +66,17 @@ git worktree add -b feature/my-feature ../metaboost_feature_my_feature origin/de
 cd ../metaboost_feature_my_feature
 git submodule update --init --recursive
 make local_env_worktree_setup
-./scripts/nix/with-env npm install
 ```
+
+Install the worktree's workspace dependencies inside its Linux `org-sandbox` container; do not
+run `npm install` on the macOS host or restore host `node_modules`.
 
 Interactive alternative from the primary checkout: `make start_feature_worktree`
 (`scripts/start-feature-worktree.sh`). It asks for the type and slug, creates
-`metaboost_<branch_slug>`, runs `git submodule update --init --recursive`,
+`metaboost_<branch_slug>`, runs `git submodule update --init --recursive`, and runs
 `make local_env_worktree_setup` (which runs `local_env_link`, slot-aware `local_env_setup`,
-and ensures this slot's dev databases exist in `metaboost_local_postgres`), and
-`./scripts/nix/with-env npm install`. The two-block paste in § Plan sets in a worktree is
-the non-interactive path.
+and ensures this slot's dev databases exist in `metaboost_local_postgres`). The two-block paste
+in § Plan sets in a worktree is the non-interactive path.
 
 ## Plan sets in a worktree
 
@@ -118,19 +119,22 @@ matching `metaboost_feature_<slug>` or `metaboost_fix_<slug>` directory.
 Leave out the `mkdir` and `mv` lines when the set is already committed on the base.
 
 **Block 2 — Root tab of the worktree's window.** A new worktree does not populate
-`org-shared`. Start with the submodule checkout. A set that edits product code also sets up
-env and installs dependencies. A guidance-only set can stop after the submodule line.
+`org-shared`. Start with the submodule checkout and host-side env setup. A set that edits product
+code also installs dependencies inside the worktree's Linux `org-sandbox` container. A
+guidance-only set can stop after the submodule line.
 
 ```bash
 git submodule update --init --recursive
 make local_env_worktree_setup
-./scripts/nix/with-env npm run deps:init
+# Inside the worktree's Linux org-sandbox container:
+npm run deps:init
 ./scripts/abcplan/run.sh plan <slug>
 ```
 
 Use `run <slug>` instead of `plan <slug>` when the set is already planned. A plain plan set uses
 `node ../org-shared/agent-tools/plan-runner/run-plan-set.mjs <slug>`. `npm run deps:init` reinstalls
-workspace dependencies and builds packages.
+workspace dependencies and builds packages inside the Linux container; do not run host
+`npm install` or restore host `node_modules`.
 
 `org-shared/llm/MARKER` should be readable after the submodule command. Run that command again
 after a later pull in that worktree changes the recorded commit.
@@ -175,8 +179,8 @@ operator. Start new work in a fresh sibling worktree from `origin/develop`.
 
 - **Edit code and docs** only in a sibling worktree (`metaboost_*`), never in `metaboost` even
   when it is on `develop`.
-- **Commands** run from that worktree's root: `./scripts/nix/with-env npm run lint`, `make e2e_test_web_report_spec`, etc.
-- **First-time env in a worktree:** `make local_env_worktree_setup` (runs `local_env_link`, slot-aware `local_env_setup`, and creates/migrates this slot's dev DBs in `metaboost_local_postgres` if running).
+- **Commands** run from that worktree's root inside its Linux `org-sandbox` container: `npm run lint`, `make e2e_test_web_report_spec`, etc. Do not install or restore host `node_modules`.
+- **First-time env in a worktree:** on the host, `make local_env_worktree_setup` (runs `local_env_link`, slot-aware `local_env_setup`, and creates/migrates this slot's dev DBs in `metaboost_local_postgres` if running); install dependencies inside the Linux `org-sandbox` container.
 
 List worktrees:
 

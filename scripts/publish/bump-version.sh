@@ -85,7 +85,8 @@ done
 
 cd "$REPO_ROOT"
 
-# Regenerate lockfile under Linux so CI (Linux) gets correct optional deps
+# Regenerate lockfile under Linux so CI (Linux) gets correct optional deps.
+# Kept internal to release automation; normal dependency changes run in the Linux org-sandbox container.
 echo -e "${YELLOW}Regenerating package-lock.json under Linux (Docker)...${NC}"
 bash "$REPO_ROOT/scripts/development/update-lockfile-linux.sh"
 

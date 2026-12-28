@@ -186,7 +186,7 @@ append_prompt() {
     echo
     echo '**Setup:** git fetch --quiet origin develop && git -C org-shared fetch --quiet origin && git -C org-shared checkout --quiet --detach "$(git rev-parse origin/develop:org-shared)"'
     echo
-    echo "**Setup:** npm run deps:init"
+    echo "**Setup (inside the Linux org-sandbox container):** npm run deps:init"
     echo
     echo "**Git:** push"
     echo

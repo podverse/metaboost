@@ -196,7 +196,9 @@ if (changed.length > 0) {
     prettier = require('prettier');
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    console.error(`prettier is not installed (${message}). Run npm install from the repo root.`);
+    console.error(
+      `prettier is not installed (${message}). Run npm install inside the Linux org-sandbox container.`
+    );
     process.exit(1);
   }
   const ignorePath = path.join(repoRoot, '.prettierignore');
@@ -228,7 +230,9 @@ let ok = true;
 if (eslintFiles.length > 0) {
   const eslintBin = bin('eslint');
   if (!fs.existsSync(eslintBin)) {
-    console.error('eslint is not installed. Run npm install from the repo root.');
+    console.error(
+      'eslint is not installed. Run npm install inside the Linux org-sandbox container.'
+    );
     ok = false;
   } else {
     for (const group of chunks(eslintFiles)) {
@@ -247,7 +251,9 @@ if (eslintFiles.length > 0) {
 if (prettierFiles.length > 0) {
   const prettierBin = bin('prettier');
   if (!fs.existsSync(prettierBin)) {
-    console.error('prettier is not installed. Run npm install from the repo root.');
+    console.error(
+      'prettier is not installed. Run npm install inside the Linux org-sandbox container.'
+    );
     ok = false;
   } else {
     for (const group of chunks(prettierFiles)) {

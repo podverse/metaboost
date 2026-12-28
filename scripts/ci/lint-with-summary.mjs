@@ -206,7 +206,7 @@ function summarize(output) {
 }
 
 if (!fs.existsSync(eslintBin)) {
-  console.error('eslint is not installed. Run npm install from the repo root.');
+  console.error('eslint is not installed. Run npm install inside the Linux org-sandbox container.');
   process.exit(1);
 }
 

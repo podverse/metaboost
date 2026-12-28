@@ -2,11 +2,13 @@
 # Install root workspace deps only when the install is missing or older than
 # package-lock.json. Leaves a current install untouched.
 #
+# Run inside the Linux org-sandbox container, where node_modules is Linux-native;
+# no host node_modules restore is needed.
 # npm writes node_modules/.package-lock.json on every install. A package-lock.json
 # newer than that marker means the install is stale. Installs use `npm ci`, so the
 # committed lockfile is never rewritten.
 #
-# Usage (from monorepo root):
+# Usage (from monorepo root inside the Linux container):
 #   ./scripts/dev/deps-ensure.sh root
 
 set -euo pipefail
