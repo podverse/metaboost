@@ -17,3 +17,8 @@ Also follow **abcmemory-vocabulary**.
   no Maestro. There is no repo word.
 - **abctestdeferred** works `.llm/plans/active/abctestall-deferred.md` via
   `./scripts/abctest/run.sh deferred`.
+
+- `abcdeploysteps` needs `podverse`/`metaboost` and `alpha`/`beta`/`production`;
+  `abcreleasenotes` needs the repo; `abcworktreesclean` needs the GitHub org/user;
+  `abcplan`/`abctestall` need the checkout with the work. Ask if missing.
+- One Cursor window: do not open another or run abcplan unless asked; `abcwtpr` only when named.
