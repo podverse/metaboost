@@ -15,17 +15,13 @@ API_DOT_ENV="apps/api/.env"
 MGMT_API_DOT_ENV="apps/management-api/.env"
 
 # Resolve slot-derived host ports, DB names, and Valkey DB index.
-CONTAINER_DB_HOST="${DB_HOST:-metaboost_local_postgres}"
-CONTAINER_DB_PORT="${DB_PORT:-5432}"
-CONTAINER_KEYVALDB_HOST="${KEYVALDB_HOST:-metaboost_local_valkey}"
-CONTAINER_KEYVALDB_PORT="${KEYVALDB_PORT:-6379}"
 eval "$(bash "$REPO_ROOT/scripts/local-env/resolve-slot-env.sh" | sed 's/^export /export SLOT_/')"
 
 if is_org_sandbox_container; then
-  SERVICE_DB_HOST="$CONTAINER_DB_HOST"
-  SERVICE_DB_PORT="$CONTAINER_DB_PORT"
-  SERVICE_KEYVALDB_HOST="$CONTAINER_KEYVALDB_HOST"
-  SERVICE_KEYVALDB_PORT="$CONTAINER_KEYVALDB_PORT"
+  SERVICE_DB_HOST="$(local_pg_host)"
+  SERVICE_DB_PORT="$(local_pg_port)"
+  SERVICE_KEYVALDB_HOST="$(local_valkey_host)"
+  SERVICE_KEYVALDB_PORT="$(local_valkey_port)"
 else
   SERVICE_DB_HOST="localhost"
   SERVICE_DB_PORT="$SLOT_DB_PORT"

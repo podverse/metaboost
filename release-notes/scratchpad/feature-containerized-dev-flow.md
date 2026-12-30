@@ -8,8 +8,16 @@
   container mode (backing Docker DNS in app env, browser URLs on `localhost:<slot-port>`,
   in-container `psql` for slot DBs) while host mode keeps `docker exec`. New Make targets wrap
   `org-sandbox deps`/`dev` and container-side env/DB setup, and Phase 1 docs describe the flow.
-- Who notices: Developers running MetaBoost dev servers or Storybook inside `org-sandbox` on
-  slot-isolated ports; linked worktrees get slot-isolated web/API/Storybook ports and slot DBs.
+- Test flow follow-up (org-shared #319 / PR #320): `make test_deps`, `make e2e_test_api`, and the
+  Playwright E2E make targets run inside `org-sandbox` against the shared backing services and
+  slot-isolated test DBs using the image-installed Playwright Chromium at `/opt/ms-playwright`,
+  with no Docker socket or host Playwright dependency. Product AGENTS.md and local verification
+  skills now direct agents to run supported narrow API integration and web/management-web E2E
+  themselves instead of deferring to the operator. The `org-shared` submodule pointer advances to
+  include #320; `org-sandbox deps`/`dev` (#315) is still unmerged.
+- Who notices: Developers running MetaBoost dev servers, Storybook, or narrow API/Playwright
+  tests inside `org-sandbox` on slot-isolated ports; linked worktrees get slot-isolated
+  web/API/Storybook ports, slot DBs, and isolated Valkey DB indexes.
 - Operator steps: Requires an `org-shared` submodule with the `org-sandbox deps`/`dev` flow
   (`podverse/org-shared#315` or later) and live Docker verification; Phase 2 host-npm cleanup
   remains gated on the feature-parity matrix.

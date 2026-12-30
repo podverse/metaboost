@@ -45,7 +45,7 @@ Override test bind ports with `TEST_DB_PORT` / `TEST_KEYVALDB_PORT` in the Makef
 
 ## E2E tests (web and management-web)
 
-- **Make targets:** Use `make` from repo root so dependencies and seed are handled. Do not run Playwright directly for normal verification.
+- **Make targets:** Use `make` from repo root so dependencies and seed are handled. Do not run Playwright directly for normal verification. Agents run supported narrow API integration and E2E make targets themselves inside `org-sandbox` with the image-installed Playwright Chromium (no host Playwright browser and no Docker socket); do not defer them to the operator by default.
 - **Web (one or more specs):** `make e2e_test_web_report_spec SPEC=e2e/<spec>.spec.ts` (or comma-separated list).
 - **Management-web:** `make e2e_test_management_web_report_spec SPEC=e2e/<spec>.spec.ts`.
 - **Scoped (web + management-web):** `make e2e_test_report_scoped WEB_SPEC=... MGMT_SPEC=...`.

@@ -39,9 +39,14 @@ the operator to delete history after a pasted secret.
 ## Checks
 
 Before work, run `./org-shared/llm/scripts/check-submodule.sh`; stop if it fails. Run
-lint, type-check, and the narrow unit test for touched code; API integration and E2E stay with
-the operator. End with a fish-safe `bash` block only for unrun checks; see
-`response-ending-make-verify`.
+lint, type-check, and the narrow unit test for touched code. Run narrow API integration and
+web/management-web E2E make targets yourself inside `org-sandbox` using the image-installed
+Playwright Chromium whenever the container test stack supports it; do not defer those checks to
+the operator by default. Hand off only genuinely operator-only steps (host hardware/devices or
+BrowserStack/cloud, secrets, or an environment gap outside the agent's control) and report the
+exact missing capability. A missing sandbox or test-stack capability is a setup gap to fix or
+report, not an automatic handoff. End with a fish-safe `bash` block only for genuinely
+operator-only or unsupported checks; see `response-ending-make-verify`.
 
 Answer briefly; keep risks. After shell approval, offer safe allowlist entries
 (alpha/non-critical, never beta/prod), never unasked.

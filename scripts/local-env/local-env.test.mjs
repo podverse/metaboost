@@ -174,6 +174,29 @@ test('setup.sh keeps browser URLs on localhost but writes backing-service DNS in
   }
 });
 
+test('setup.sh normalizes host-published backing ports in container mode', () => {
+  const root = makeEnvSetupRepo();
+  try {
+    const result = runBash(root, ['scripts/local-env/setup.sh'], {
+      CI: 'true',
+      METABOOST_ENV_RUNTIME: 'container',
+      ORG_SANDBOX_CONTAINER: '1',
+      DB_HOST: 'localhost',
+      DB_PORT: '5532',
+      KEYVALDB_HOST: 'localhost',
+      KEYVALDB_PORT: '6479',
+    });
+    assert.equal(result.status, 0, result.stderr);
+    const api = readDotEnv(path.join(root, 'apps/api/.env'));
+    assert.equal(api.DB_HOST, 'metaboost_local_postgres');
+    assert.equal(api.DB_PORT, '5432');
+    assert.equal(api.KEYVALDB_HOST, 'metaboost_local_valkey');
+    assert.equal(api.KEYVALDB_PORT, '6379');
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test('setup.sh keeps host connection defaults in host mode', () => {
   const root = makeEnvSetupRepo();
   try {

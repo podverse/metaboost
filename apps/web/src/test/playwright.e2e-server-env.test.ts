@@ -76,6 +76,16 @@ describe('playwright.e2e-server-env', () => {
     expect(adminOnlyEmailPrefix).toContain('MAILER_PORT=1026');
   });
 
+  it('uses the container backing-service mailer host and port when provided', () => {
+    const prefix = buildE2eWebApiEnvPrefix('user_signup_email', {
+      MAILER_HOST: 'metaboost_e2e_mailpit',
+      MAILER_PORT: '1025',
+    });
+
+    expect(prefix).toContain('MAILER_HOST=metaboost_e2e_mailpit');
+    expect(prefix).toContain('MAILER_PORT=1025');
+  });
+
   it('reads E2E_SKIP_BUILD only when set to 1', () => {
     expect(isE2eSkipBuildEnabled({ E2E_SKIP_BUILD: '1' })).toBe(true);
     expect(isE2eSkipBuildEnabled({ E2E_SKIP_BUILD: '0' })).toBe(false);

@@ -17,6 +17,13 @@
 #   make sandbox_dev_ports                  # host-browser loopback URLs
 #   make sandbox_dev_logs|sandbox_dev_status|sandbox_dev_down
 #
+# Container-side test targets (run inside the sandbox; no Docker socket or host Playwright):
+#   make sandbox_deps
+#   make sandbox_exec CMD="make test_deps"
+#   make sandbox_exec CMD="make e2e_test_api"
+#   make sandbox_exec CMD="make e2e_test_web_report_spec SPEC=e2e/<spec>.spec.ts"
+#   make sandbox_exec CMD="make e2e_test_management_web_report_spec SPEC=e2e/<spec>.spec.ts"
+#
 # Optional: SANDBOX_ARGS="--with-dev-secrets" make sandbox_up
 #           SANDBOX_ARGS="--allow-domain feeds.example.org" make sandbox_up
 #           SANDBOX_DEV_ARGS="--detach" make sandbox_dev_up

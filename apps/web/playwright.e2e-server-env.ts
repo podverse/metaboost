@@ -12,7 +12,9 @@ import { TEST_JWT_SECRET_API } from '@metaboost/helpers';
  */
 
 export type WebE2EAccountSignupMode =
-  'admin_only_username' | 'admin_only_email' | 'user_signup_email';
+  | 'admin_only_username'
+  | 'admin_only_email'
+  | 'user_signup_email';
 export type WebServerEnv = Record<string, string>;
 
 export interface E2eWebPorts {
@@ -199,7 +201,7 @@ export function buildE2eWebApiEnv(
   };
 
   if (accountSignupModeUsesEmailFlows(mode)) {
-    env.MAILER_HOST = 'localhost';
+    env.MAILER_HOST = sourceEnv.MAILER_HOST ?? 'localhost';
     env.MAILER_PORT = ports.mailerPort;
     env.MAILER_FROM = 'test@test.com';
     env.WEB_BASE_URL = `http://localhost:${ports.webPort}`;

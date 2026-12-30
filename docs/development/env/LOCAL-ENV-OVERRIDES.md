@@ -101,6 +101,11 @@ socket):
   `N`); `npm run storybook` reads it and binds `0.0.0.0` inside the container.
 - Dependencies live in container-owned Linux `node_modules` volumes (`make sandbox_deps`); there is
   no host root `node_modules`.
+- Container-side test targets (`make test_deps`, `make e2e_test_api`, and the Playwright
+  `make e2e_test_*` targets) use the shared backing services and slot-isolated test DBs without
+  Docker or host Playwright. Playwright runs with the image Chromium at
+  `/opt/ms-playwright`; if a backing service is unreachable, start it on the host and report any
+  missing container capability as a setup gap.
 
 ## Default location (for future overrides)
 

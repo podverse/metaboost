@@ -30,7 +30,7 @@ Read and execute .llm/plans/active/feature/01-example.md
 
 Follow the detail doc … and locked decisions in 00-SUMMARY.md.
 
-Do not run tests during agent work.
+Run the narrow checks the plan names for the change you make.
 \`\`\`
 ```
 
@@ -46,11 +46,15 @@ prompts at the same time, because neither of those agents knows it finished last
 
 ## Verification lives in one place
 
-The operator runs tests once, after the whole set. Only the last prompt (or Close) carries the
-cumulative verification list, written when the set is created. Intermediate fences do not ask
-for operator verification commands, and numbered plans have no operator command block; they name
-the tests they add or update as part of the work. Details: **response-ending-make-verify**
-§ Plan sets.
+Agents run the narrow checks for their change, including supported API integration and
+web/management-web E2E make targets inside `org-sandbox` (image Playwright Chromium, no host
+Playwright browser and no Docker socket), as part of the work; do not defer them to the operator
+by default. Only the last prompt (or Close) carries the cumulative verification list for
+genuinely operator-only or unsupported checks, written when the set is created. Intermediate
+fences do not ask for operator verification commands, and numbered plans have no operator
+command block; they name the tests they add or update as part of the work. A missing sandbox
+capability is a setup gap to fix/report, not an operator-only handoff. Details:
+**response-ending-make-verify** § Plan sets.
 
 ## Orchestrate line (trial)
 

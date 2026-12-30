@@ -1,7 +1,7 @@
 ---
 name: ui-e2e-screenshot-report
 description: Use when adding a page or flow that needs an end-to-end screenshot report.
-version: 1.0.0
+version: 1.1.0
 ---
 
 # UI Change E2E Screenshot Report
@@ -12,15 +12,23 @@ Use this skill when you modify **visual or interactive UI** in:
 - `apps/management-web/src/**`
 - `packages/ui/src/**` (when behavior or layout affects web or management-web)
 
-## Operator verification (UI changes)
+## Agent verification (UI changes)
 
-Agents do **not** run E2E during implementation. Instruct the operator to verify UI work with a targeted screenshot report:
+Run E2E yourself inside `org-sandbox` with a targeted screenshot report whenever the container
+test stack supports it; do not defer to the operator by default. The image includes Playwright
+Chromium from org-shared #320, so use the make targets from the repo root with no host Playwright
+browser and no Docker socket:
 
 1. Pick the **narrowest** spec that covers the changed surface (add or update the spec when behavior changed; see **e2e-page-tests**).
-2. End the response with the matching make target in a fenced `bash` block (repo root).
-3. Tell the operator where to review screenshots **after they run the command**:
+2. Run the matching make target inside `org-sandbox` (for example through `make sandbox_exec`
+   from the host, or in the container shell).
+3. Report the screenshot location and mention the concrete timestamped path printed by make:
    - Primary: `.artifacts/e2e-reports/latest/web/index.html` or `.artifacts/e2e-reports/latest/management-web/index.html`
    - Also mention the concrete timestamped path printed by make (e.g. `.artifacts/e2e-reports/20260528-143022/web/index.html`).
+4. Only if the check cannot run because the sandbox image or consumer test stack lacks a browser,
+   service, or port capability, treat that as a setup gap to fix/report and record the exact
+   missing capability; do not claim API integration or Playwright E2E is operator-only when the
+   container stack supports it.
 
 ## Commands
 
@@ -40,8 +48,10 @@ Do **not** add `E2E_API_GATE_MODE=on` unless the change also requires API integr
 
 End the implementation response with:
 
-1. A fenced `bash` block with the exact command for the operator to run.
-2. The expected report path under `.artifacts/e2e-reports/latest/`.
+1. The report path under `.artifacts/e2e-reports/latest/` when you ran the E2E target.
+2. A fenced `bash` block with the exact command only when the target could not run in the
+   agent's `org-sandbox` and a genuinely operator-only or unsupported capability is missing
+   (state the exact missing capability).
 
 ## When this skill does not apply
 
@@ -51,4 +61,4 @@ End the implementation response with:
 ## Related
 
 - **response-ending-make-verify** — command tree and API gate policy
-- **end-with-targeted-make-report-verify** rule — mandatory E2E block when UI or E2E specs change
+- **end-with-targeted-make-report-verify** rule — narrow E2E report check when UI or E2E specs change
