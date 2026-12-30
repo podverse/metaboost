@@ -3,6 +3,8 @@ import path from 'node:path';
 
 import { TEST_JWT_SECRET_MANAGEMENT_API } from '@metaboost/helpers';
 
+import { clearAmbientManagementApiValkeyEnv } from './isolateValkeyEnv.js';
+
 function firstNonEmpty(...values: Array<string | undefined>): string | undefined {
   for (const value of values) {
     if (value !== undefined && value.trim() !== '') return value;
@@ -38,8 +40,11 @@ const localDbEnv = readLocalEnvFile('infra/config/local/db.env');
  * Non-empty test-specific env vars (TEST_DB_NAME, TEST_DB_HOST, TEST_DB_PORT,
  * TEST_MANAGEMENT_DB_NAME, VITEST_MANAGEMENT_API_PORT, etc.) win over ambient dev values
  * (DB_APP_NAME, DB_HOST, DB_PORT, DB_MANAGEMENT_NAME, MANAGEMENT_API_PORT), then local
- * db.env fallbacks, then defaults.
+ * db.env fallbacks, then defaults. Ambient KEYVALDB_* and Valkey rate-limit flags are cleared
+ * because management-api tests do not exercise Valkey and /health/ready should skip it.
  */
+clearAmbientManagementApiValkeyEnv();
+
 const testEnv: Record<string, string> = {
   NODE_ENV: 'test',
   ACCOUNT_SIGNUP_MODE: 'admin_only_username',

@@ -44,6 +44,11 @@
   `TEST_DB_NAME=metaboost_app_test_s3` had globalSetup leave the ambient `DB_APP_NAME` in place
   and truncate the dev DB; it now resolves and syncs the test DB values explicitly.
   `scripts/local-env/test-db-env.test.mjs` covers API and management resolution precedence.
+- Test Valkey env isolation: management-api test setup now clears ambient `KEYVALDB_*` and
+  `MANAGEMENT_API_AUTH_RATE_LIMIT_USE_KEYVALDB` before app config loads, so `/health/ready` skips
+  Valkey deterministically inside org-sandbox instead of probing dev/slot Valkey and
+  returning 503. API test setup still resolves `KEYVALDB_*` intentionally to reach the shared
+  test Valkey. `scripts/local-env/test-valkey-env.test.mjs` covers the cleanup.
 - Web unit test slot isolation: `apps/web/src/test/playwright.e2e-server-env.test.ts` now passes
   `env: {}` to `buildE2eWebServers(...)` for default/skip-build assertions so expected port
   defaults (`RUNTIME_CONFIG_URL=http://localhost:4011`) do not pick up ambient org-sandbox slot
