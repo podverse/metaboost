@@ -123,8 +123,9 @@ When a copy-pasta prompt from `COPY-PASTA.md` is pasted:
 When the pasted prompt is the **last** step in the plan set:
 
 - The operator does not run API or E2E between prompts.
-- After implementation and plan archiving, end the response with the cumulative operator
-  checks for the set (**response-ending-make-verify**).
+- After implementation and plan archiving, follow **completion-checks** before reporting
+  complete, then end the response with the cumulative operator checks for the set
+  (**response-ending-make-verify**).
 
 ## Related Skills
 

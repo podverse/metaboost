@@ -13,3 +13,8 @@ End an implementation response with a fenced `bash` block only for checks you di
 integration and web E2E. Omit lint, type-check, and unit tests you already ran. The command
 catalog is **response-ending-make-verify**. A plan-set prompt that is not the last omits the
 block.
+
+Before reporting complete or handing off, follow **completion-checks**: run
+`node org-shared/agent-tools/guidance-inventory/check.mjs --name metaboost` after always-on
+guidance edits, inspect PR checks after pushing or updating a PR, and verify a clean worktree,
+pushed commits, current handoff, and open questions/operator steps.

@@ -26,3 +26,11 @@ When **creating or implementing plans** for features that touch `apps/api`, `app
 - **Implementation phase:** Add or update the actual test files as required by this policy.
 
 Apply the relevant skill for _how_ to write the tests (api-testing for integration tests, e2e-page-tests and related E2E skills for Playwright specs). For URL-state behavior and E2E readability conventions, also see **e2e-url-state-contracts** and **e2e-readability**.
+
+## Completion
+
+Before reporting implementation complete or handing off, follow **completion-checks**: run
+the guidance inventory check after guidance edits, inspect PR checks after pushing or updating
+the PR, and verify a clean worktree, pushed commits, current handoff, and open operator steps.
+Fix agent-fixable failures while context is loaded; this is normal safe agent work, not
+automatic `@abcrunbyagent`.

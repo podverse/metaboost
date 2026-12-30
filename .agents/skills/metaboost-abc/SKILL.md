@@ -22,3 +22,6 @@ Also follow **abcmemory-vocabulary**.
   `abcreleasenotes` needs the repo; `abcworktreesclean` needs the GitHub org/user;
   `abcplan`/`abctestall` need the checkout with the work. Ask if missing.
 - One Cursor window: do not open another or run abcplan unless asked; `abcwtpr` only when named.
+- Normal completion checks (guidance inventory, PR checks, clean worktree/push/handoff) are
+  safe agent work under **completion-checks**, not `@abcrunbyagent`; archive checks stay
+  read-only.
