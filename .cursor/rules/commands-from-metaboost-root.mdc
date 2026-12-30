@@ -6,5 +6,7 @@ alwaysApply: false
 # Commands from the repo root
 
 Commands run from the repo root. Do not `cd` into a workspace. Do not pass `-w` to a root-only
-script. Operator commands go in a fenced `bash` block. Web E2E uses `make` targets. The script
-catalog is the **commands-from-metaboost-root** skill.
+script. Operator commands go in a fenced `bash` block. Web E2E uses `make` targets; run supported
+API integration and web E2E make targets yourself inside `org-sandbox` (no host Playwright browser
+or Docker socket) and include only genuinely operator-only or unsupported checks in the block. The
+script catalog is the **commands-from-metaboost-root** skill.

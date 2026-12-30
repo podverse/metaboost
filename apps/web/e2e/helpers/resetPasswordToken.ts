@@ -3,7 +3,8 @@ import type { APIRequestContext } from '@playwright/test';
 import { getE2EApiV1BaseUrl } from './apiBase';
 
 const MAILPIT_BASE_URL = (
-  process.env.MAILPIT_HTTP_URL ?? `http://localhost:${process.env.MAILPIT_HTTP_PORT ?? '8026'}`
+  process.env.MAILPIT_HTTP_URL ??
+  `http://${process.env.MAILPIT_HTTP_HOST ?? 'localhost'}:${process.env.MAILPIT_HTTP_PORT ?? '8026'}`
 ).replace(/\/$/, '');
 const API_BASE_URL = getE2EApiV1BaseUrl();
 const MAILPIT_MESSAGES_PATH = '/api/v1/messages';

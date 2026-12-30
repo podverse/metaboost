@@ -12,7 +12,9 @@ import { TEST_JWT_SECRET_API } from '@metaboost/helpers';
  */
 
 export type WebE2EAccountSignupMode =
-  'admin_only_username' | 'admin_only_email' | 'user_signup_email';
+  | 'admin_only_username'
+  | 'admin_only_email'
+  | 'user_signup_email';
 export type WebServerEnv = Record<string, string>;
 
 export interface E2eWebPorts {
@@ -199,7 +201,7 @@ export function buildE2eWebApiEnv(
   };
 
   if (accountSignupModeUsesEmailFlows(mode)) {
-    env.MAILER_HOST = 'localhost';
+    env.MAILER_HOST = sourceEnv.MAILER_HOST ?? 'localhost';
     env.MAILER_PORT = ports.mailerPort;
     env.MAILER_FROM = 'test@test.com';
     env.WEB_BASE_URL = `http://localhost:${ports.webPort}`;
@@ -266,6 +268,9 @@ export function buildE2eWebAppEnvPrefix(
     `PORT=${ports.webPort}`,
     `RUNTIME_CONFIG_URL=http://localhost:${ports.sidecarPort}`,
     `NEXT_PUBLIC_API_PUBLIC_BASE_URL=http://localhost:${ports.apiPort}`,
+    // Next server-side code prefers process.env.API_SERVER_BASE_URL over runtime config.
+    // Override it so Next cannot load the dev .env.local API port from apps/web/.env.local.
+    `API_SERVER_BASE_URL=http://127.0.0.1:${ports.apiPort}`,
     `NEXT_PUBLIC_ACCOUNT_SIGNUP_MODE=${publicAuth}`,
     'NEXT_PUBLIC_LEGAL_NAME="E2E Web Legal"',
     'NEXT_PUBLIC_WEB_BRAND_DOMAIN=localhost',

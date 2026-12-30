@@ -4,7 +4,11 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { buildE2eWebApiEnvPrefix, isE2eSkipBuildEnabled } from '../../playwright.e2e-server-env';
+import {
+  buildE2eWebApiEnvPrefix,
+  buildE2eWebAppEnvPrefix,
+  isE2eSkipBuildEnabled,
+} from '../../playwright.e2e-server-env';
 import { buildE2eWebServers } from '../../playwright.e2e-webservers';
 
 const WEB_BUILD_OUTPUTS = [
@@ -66,6 +70,30 @@ describe('playwright.e2e-server-env', () => {
     expect(prefix).toContain('MAILER_PORT=1026');
   });
 
+  it('sets the E2E API server base URL in the web app env and webServer command', () => {
+    const defaultPrefix = buildE2eWebAppEnvPrefix('admin_only_username', {});
+    expect(defaultPrefix).toContain('API_SERVER_BASE_URL=http://127.0.0.1:4010');
+
+    const slotEnv = {
+      E2E_WEB_API_PORT: '14130',
+      API_SERVER_BASE_URL: 'http://localhost:14300',
+    };
+    const slotPrefix = buildE2eWebAppEnvPrefix('admin_only_username', slotEnv);
+    expect(slotPrefix).toContain('API_SERVER_BASE_URL=http://127.0.0.1:14130');
+    expect(slotPrefix).not.toContain('14300');
+
+    const defaultCommands = getWebServerCommands(
+      buildE2eWebServers('admin_only_username', { skipBuild: false, env: {} })
+    );
+    expect(defaultCommands[3]).toContain('API_SERVER_BASE_URL=http://127.0.0.1:4010');
+
+    const slotCommands = getWebServerCommands(
+      buildE2eWebServers('admin_only_username', { skipBuild: false, env: slotEnv })
+    );
+    expect(slotCommands[3]).toContain('API_SERVER_BASE_URL=http://127.0.0.1:14130');
+    expect(slotCommands[3]).not.toContain('14300');
+  });
+
   it('includes mailer env only for email auth modes', () => {
     const adminOnlyUsernamePrefix = buildE2eWebApiEnvPrefix('admin_only_username', {});
     const adminOnlyEmailPrefix = buildE2eWebApiEnvPrefix('admin_only_email', {});
@@ -76,6 +104,16 @@ describe('playwright.e2e-server-env', () => {
     expect(adminOnlyEmailPrefix).toContain('MAILER_PORT=1026');
   });
 
+  it('uses the container backing-service mailer host and port when provided', () => {
+    const prefix = buildE2eWebApiEnvPrefix('user_signup_email', {
+      MAILER_HOST: 'metaboost_e2e_mailpit',
+      MAILER_PORT: '1025',
+    });
+
+    expect(prefix).toContain('MAILER_HOST=metaboost_e2e_mailpit');
+    expect(prefix).toContain('MAILER_PORT=1025');
+  });
+
   it('reads E2E_SKIP_BUILD only when set to 1', () => {
     expect(isE2eSkipBuildEnabled({ E2E_SKIP_BUILD: '1' })).toBe(true);
     expect(isE2eSkipBuildEnabled({ E2E_SKIP_BUILD: '0' })).toBe(false);
@@ -84,7 +122,7 @@ describe('playwright.e2e-server-env', () => {
 
   it('keeps workspace build prefixes and start env by default', () => {
     const commands = getWebServerCommands(
-      buildE2eWebServers('admin_only_username', { skipBuild: false })
+      buildE2eWebServers('admin_only_username', { skipBuild: false, env: {} })
     );
 
     expect(commands[1]).toContain(
@@ -97,6 +135,7 @@ describe('playwright.e2e-server-env', () => {
       'npm run build -w @metaboost/web && NODE_OPTIONS="--disable-warning=DEP0060"'
     );
     expect(commands[3]).toContain('RUNTIME_CONFIG_URL=http://localhost:4011');
+    expect(commands[3]).toContain('API_SERVER_BASE_URL=http://127.0.0.1:4010');
     expect(commands[3]).toContain('NEXT_PUBLIC_ACCOUNT_SIGNUP_MODE=admin_only_username');
     expect(commands[3]).toContain('npm run start -w @metaboost/web');
   });
@@ -105,7 +144,7 @@ describe('playwright.e2e-server-env', () => {
     const repoRoot = createRepoRootWithWebBuildOutputs();
     try {
       const commands = getWebServerCommands(
-        buildE2eWebServers('user_signup_email', { skipBuild: true, repoRoot })
+        buildE2eWebServers('user_signup_email', { skipBuild: true, repoRoot, env: {} })
       );
 
       expect(commands.join('\n')).not.toContain('npm run build -w');
@@ -125,7 +164,7 @@ describe('playwright.e2e-server-env', () => {
     const repoRoot = createRepoRootWithWebBuildOutputs('apps/web/.next/BUILD_ID');
     try {
       expect(() =>
-        buildE2eWebServers('admin_only_username', { skipBuild: true, repoRoot })
+        buildE2eWebServers('admin_only_username', { skipBuild: true, repoRoot, env: {} })
       ).toThrow(
         /E2E_SKIP_BUILD=1 is set[\s\S]*apps\/web\/\.next\/BUILD_ID[\s\S]*@metaboost\/web[\s\S]*npm run build -w @metaboost\/web/
       );

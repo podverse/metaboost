@@ -32,6 +32,31 @@ mount; if your Docker host does not deliver file events, set `WATCHPACK_POLLING=
 `CHOKIDAR_USEPOLLING=true` in the container environment. If the `org-shared` submodule predates
 the `org-sandbox deps`/`dev` flow, update it to include `podverse/org-shared#315` or newer.
 
+- `make sandbox_deps` provisions lockfile-strict Linux `node_modules` in container-owned volumes;
+  the host worktree root does not get a `node_modules` tree.
+- `make sandbox_env_setup` runs `make local_env_worktree_setup` inside the container (container
+  backing-service DNS in app env, browser URLs still `http://localhost:<slot-port>`, linked
+  worktree slot DBs `metaboost_app_s<N>` / `metaboost_management_s<N>`). Shared Postgres/Valkey
+  passwords must come from the host primary env (via `METABOOST_PRIMARY_ROOT` if mounted),
+  existing worktree env files, or injected environment variables; current `org-sandbox` has no
+  host primary mount, so store the host `DB_*_PASSWORD` / `KEYVALDB_PASSWORD` keys in OpenBao at
+  `secret/dev/sandbox/metaboost` and launch with `--with-dev-secrets`. Setup fails clearly rather
+  than generating mismatched passwords.
+- `make sandbox_db_init` runs `make local_db_init` inside the container for this slot.
+- `make sandbox_dev_up` runs the above and starts `npm run dev:all:watch` (API, management API,
+  web, management web, both runtime-config sidecars, package/ORM watchers, Storybook). Use
+  `SANDBOX_PROFILE=main` for `npm run dev:all`, `SANDBOX_PROFILE=web` for `npm run dev:web`, or
+  `SANDBOX_DEV_ARGS="--detach"` to run in the background.
+- `make sandbox_storybook` starts Storybook alone on its slot port (`6006` on slot 0; linked slot
+  `N` uses `14000 + N*100 + 80`). `npm run storybook` also honors `STORYBOOK_PORT`.
+- Host-browser access uses the printed slot URLs: API, web sidecar `/runtime-config`, web, management
+  API, management web sidecar `/runtime-config`, management web, and Storybook. Redirects, cookies
+  (`API_COOKIE_DOMAIN`/`MANAGEMENT_API_COOKIE_DOMAIN=localhost`), and runtime-config values stay on
+  `http://localhost:<slot-port>`.
+- Host edits propagate through the `/workspace` bind mount for hot reload. If your Docker host does
+  not deliver file events, set `WATCHPACK_POLLING=true` (Next.js webpack watch) and
+  `CHOKIDAR_USEPOLLING=true` (Storybook/Vite watch) in the container environment.
+
 ## Prerequisites
 
 - **Docker** (required for both paths and for host-side local infrastructure)

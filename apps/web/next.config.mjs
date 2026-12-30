@@ -13,7 +13,8 @@ const nextConfig = {
     if (process.env.NODE_ENV === 'production') {
       return [];
     }
-    const apiOrigin = process.env.WEB_DEV_API_PROXY_TARGET?.trim() || 'http://localhost:4000';
+    const apiPort = process.env.API_PORT?.trim() || '4000';
+    const apiOrigin = process.env.WEB_DEV_API_PROXY_TARGET?.trim() || `http://localhost:${apiPort}`;
     const base = apiOrigin.replace(/\/$/, '');
     return [
       {

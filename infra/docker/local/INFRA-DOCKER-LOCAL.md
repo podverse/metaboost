@@ -16,6 +16,10 @@ Dev and test share the same **`metaboost_local_postgres`** (`:5532`) and **`meta
 `metaboost_test_valkey` containers. E2E Mailpit (`infra/docker/e2e/docker-compose.yml`) listens on
 SMTP `1026` / HTTP `8026` so it never collides with Podverse (`1025`/`8025`).
 
+- **Stable Compose project name:** the local Compose files declare top-level `name: metaboost`, so
+  the primary checkout and linked worktrees resolve the same project and reuse the fixed
+  `metaboost_local_*` containers and `metaboost_postgres_data` / `metaboost_valkey_data` named
+  volumes. Do not override it with a worktree-specific `-p` or `COMPOSE_PROJECT_NAME`.
 - **Primary checkout (Slot 0):** uses legacy default ports (`4000`/`4001`/`4002`, `4100`/`4101`/`4102`,
   E2E `4010`–`4020` / `4110`–`4120`), databases (`metaboost_app`, `metaboost_management`,
   `metaboost_app_test`, `metaboost_management_test`), and Valkey DBs `0` (dev) / `1` (test).
@@ -25,6 +29,14 @@ SMTP `1026` / HTTP `8026` so it never collides with Podverse (`1025`/`8025`).
   `KEYVALDB_DB=2*N`), and create/migrate the slot's dev databases in `metaboost_local_postgres`.
 - **Slot cleanup:** `bash scripts/local-env/cleanup-slot.sh` drops only a linked worktree's
   slot databases (`*_sN`) and flushes only its Valkey DBs (`2*N`, `2*N+1`); Slot 0 is never dropped.
+- **Containerized dev flow (`org-sandbox`):** use `make sandbox_deps`, `make sandbox_env_setup`,
+  `make sandbox_db_init`, and `make sandbox_dev_up` (see [QUICK-START.md](/docs/QUICK-START.md)).
+  `local_env_worktree_setup` and `local_db_init` detect the container (`ORG_SANDBOX_CONTAINER=1` or
+  `/.dockerenv`) and use `psql` over `metaboost_local_postgres:5432`/`metaboost_local_valkey:6379`
+  instead of host `docker exec`; app env keeps browser URLs on `http://localhost:<slot-port>` and
+  linked slot `N` uses slot DB names/Valkey DB index. Storybook uses `STORYBOOK_PORT` (`6006` on
+  slot 0, `14000 + N*100 + 80` on linked slot `N`). Host root `node_modules` is not populated in
+  this flow; dependencies live in container-owned volumes.
 
 ## First run
 
@@ -41,7 +53,7 @@ SMTP `1026` / HTTP `8026` so it never collides with Podverse (`1025`/`8025`).
 From repo root:
 
 - `make local_infra_up` — starts Postgres and Valkey (and pgAdmin). On **first** container start with an empty data volume, Postgres runs the same bootstrap sequence as K8s (`0001`…`0003b` under `/docker-entrypoint-initdb.d/`, including **`0003_apply_linear_baselines.sh`** and generated **`0003a`** / **`0003b`** baseline archives). The dev-only user seed file is **not** run at init (it is applied by **`make local_db_init`**). The app baseline includes `ALTER DEFAULT PRIVILEGES FOR ROLE …` for whoever **`POSTGRES_USER`** is (`DB_APP_OWNER_USER` from **`infra/config/local/db.env`**); **`scripts/database/db.generate-baseline.env`** must use that **same** name when running **`make db_regen_linear_baseline`**, or init fails with a missing role (see **`docs/development/DB-MIGRATIONS.md`**).
-- `make local_db_init` — waits for Postgres, applies **app** then **management** linear migrations, re-runs bootstrap **`0001`** (role passwords/grants), applies the dev seed from **`/opt/database/seed-scripts/local-dev-account.sql`** (`0008` content), then runs management migrations. Run after `local_infra_up` (or use **`make local_setup`**, which runs `local_env_setup`, `local_infra_up`, and `local_db_init`). Safe to re-run after rotating DB passwords in `db.env`. **`scripts/database/run-linear-migrations.sh`** uses host **`psql`** when it is on `PATH` (the Nix flake includes **`postgresql`**); if **`psql`** is missing, it runs **`psql` inside the Postgres container** via **`docker exec`** (container name **`metaboost_local_postgres`**, or **`METABOOST_LOCAL_PG_CONTAINER`**).
+- `make local_db_init` — waits for Postgres, applies **app** then **management** linear migrations, re-runs bootstrap **`0001`** (role passwords/grants), applies the dev seed from **`/opt/database/seed-scripts/local-dev-account.sql`** (`0008` content), then runs management migrations and verifies the bootstrap contract. Run after `local_infra_up` (or use **`make local_setup`**, which runs `local_env_setup`, `local_infra_up`, and `local_db_init`). Safe to re-run after rotating DB passwords in `db.env`. **`scripts/database/run-linear-migrations.sh`** uses host **`psql`** when it is on `PATH` (the Nix flake includes **`postgresql`**); if **`psql`** is missing, it runs **`psql` inside the Postgres container** via **`docker exec`** (container name **`metaboost_local_postgres`**, or **`METABOOST_LOCAL_PG_CONTAINER`**). Host-mode contract verification also runs the canonical verifier inside `metaboost_local_postgres` via `docker exec` (no host `psql` required); org-sandbox container mode runs it with TCP `psql` inside the container.
 
 To start only Postgres or Valkey (no management DB):
 

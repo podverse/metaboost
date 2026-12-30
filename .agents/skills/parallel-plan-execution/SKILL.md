@@ -122,10 +122,13 @@ When a copy-pasta prompt from `COPY-PASTA.md` is pasted:
 
 When the pasted prompt is the **last** step in the plan set:
 
-- The operator does not run API or E2E between prompts.
+- The agent runs supported API integration and web E2E checks inside `org-sandbox` between
+  prompts; the operator does not run them by default.
 - After implementation and plan archiving, follow **completion-checks** before reporting
-  complete, then end the response with the cumulative operator checks for the set
-  (**response-ending-make-verify**).
+  complete, then run any still-unrun supported checks inside `org-sandbox` and end the
+  response with cumulative verification only for genuinely operator-only or unsupported
+  checks (**response-ending-make-verify**), reporting the exact missing capability when the
+  container test stack lacks support.
 
 ## Related Skills
 

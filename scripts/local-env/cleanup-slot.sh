@@ -10,6 +10,14 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 
+# shellcheck source=./runtime-mode.sh
+source "$SCRIPT_DIR/runtime-mode.sh"
+
+if is_org_sandbox_container; then
+  echo "Container mode: skipping slot DB/Valkey cleanup (remove-worktree.sh runs cleanup on the host)."
+  exit 0
+fi
+
 RELEASE_SLOT=0
 TARGET_DIR="$REPO_ROOT"
 

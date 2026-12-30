@@ -3,6 +3,13 @@ import path from 'node:path';
 
 import { TEST_JWT_SECRET_API } from '@metaboost/helpers';
 
+function firstNonEmpty(...values: Array<string | undefined>): string | undefined {
+  for (const value of values) {
+    if (value !== undefined && value.trim() !== '') return value;
+  }
+  return undefined;
+}
+
 function readLocalEnvFile(relPath: string): Record<string, string> {
   const repoRoot = path.resolve(import.meta.dirname, '../../../..');
   const filePath = path.join(repoRoot, relPath);
@@ -30,12 +37,13 @@ const localValkeyEnv = readLocalEnvFile('infra/config/local/valkey.env');
  * Vitest setup: set test env before any module that reads process.env (config, orm) is loaded.
  * Uses a dedicated slot-scoped test database (DB_APP_NAME / TEST_DB_NAME) on the shared
  * metaboost_local_postgres (:5532) and metaboost_local_valkey (:6479) containers.
- * Respects ambient slot env vars (DB_PORT, DB_APP_NAME, KEYVALDB_PORT, KEYVALDB_DB, API_PORT, etc.)
- * and falls back to local db.env/valkey.env passwords or 'test' (CI).
+ * Non-empty test-specific env vars (TEST_DB_NAME, TEST_DB_HOST, TEST_DB_PORT,
+ * TEST_KEYVALDB_*, VITEST_API_PORT, etc.) win over ambient dev values (DB_APP_NAME,
+ * DB_HOST, DB_PORT, KEYVALDB_*, API_PORT), then local db.env/valkey.env fallbacks, then defaults.
  */
 const testEnv: Record<string, string> = {
   NODE_ENV: 'test',
-  API_PORT: process.env.VITEST_API_PORT ?? process.env.API_PORT ?? '3999',
+  API_PORT: firstNonEmpty(process.env.VITEST_API_PORT, process.env.API_PORT) ?? '3999',
   API_RELEASE: 'test-release',
   API_MESSAGES_TERMS_OF_SERVICE_URL: 'http://localhost:4002/terms',
   API_EXCHANGE_RATES_FIAT_BASE_CURRENCY: 'USD',
@@ -58,23 +66,27 @@ const testEnv: Record<string, string> = {
   API_CORS_ORIGINS: 'http://localhost:4002',
   API_JWT_ACCESS_EXPIRATION: '900',
   API_JWT_REFRESH_EXPIRATION: '604800',
-  DB_HOST: process.env.DB_HOST ?? 'localhost',
-  DB_PORT: process.env.TEST_DB_PORT ?? process.env.DB_PORT ?? '5532',
-  DB_APP_NAME: process.env.TEST_DB_NAME ?? process.env.DB_APP_NAME ?? 'metaboost_app_test',
+  DB_HOST: firstNonEmpty(process.env.TEST_DB_HOST, process.env.DB_HOST) ?? 'localhost',
+  DB_PORT: firstNonEmpty(process.env.TEST_DB_PORT, process.env.DB_PORT) ?? '5532',
+  DB_APP_NAME:
+    firstNonEmpty(process.env.TEST_DB_NAME, process.env.DB_APP_NAME) ?? 'metaboost_app_test',
   DB_APP_READ_USER:
-    process.env.DB_APP_READ_USER ?? localDbEnv.DB_APP_READ_USER ?? 'metaboost_app_read',
+    firstNonEmpty(process.env.DB_APP_READ_USER, localDbEnv.DB_APP_READ_USER) ??
+    'metaboost_app_read',
   DB_APP_READ_PASSWORD:
-    process.env.DB_APP_READ_PASSWORD ?? localDbEnv.DB_APP_READ_PASSWORD ?? 'test',
+    firstNonEmpty(process.env.DB_APP_READ_PASSWORD, localDbEnv.DB_APP_READ_PASSWORD) ?? 'test',
   DB_APP_READ_WRITE_USER:
-    process.env.DB_APP_READ_WRITE_USER ??
-    localDbEnv.DB_APP_READ_WRITE_USER ??
+    firstNonEmpty(process.env.DB_APP_READ_WRITE_USER, localDbEnv.DB_APP_READ_WRITE_USER) ??
     'metaboost_app_read_write',
   DB_APP_READ_WRITE_PASSWORD:
-    process.env.DB_APP_READ_WRITE_PASSWORD ?? localDbEnv.DB_APP_READ_WRITE_PASSWORD ?? 'test',
-  KEYVALDB_HOST: process.env.KEYVALDB_HOST ?? 'localhost',
-  KEYVALDB_PORT: process.env.TEST_KEYVALDB_PORT ?? process.env.KEYVALDB_PORT ?? '6479',
-  KEYVALDB_DB: process.env.TEST_KEYVALDB_DB ?? process.env.KEYVALDB_DB ?? '1',
-  KEYVALDB_PASSWORD: process.env.KEYVALDB_PASSWORD ?? localValkeyEnv.KEYVALDB_PASSWORD ?? 'test',
+    firstNonEmpty(process.env.DB_APP_READ_WRITE_PASSWORD, localDbEnv.DB_APP_READ_WRITE_PASSWORD) ??
+    'test',
+  KEYVALDB_HOST:
+    firstNonEmpty(process.env.TEST_KEYVALDB_HOST, process.env.KEYVALDB_HOST) ?? 'localhost',
+  KEYVALDB_PORT: firstNonEmpty(process.env.TEST_KEYVALDB_PORT, process.env.KEYVALDB_PORT) ?? '6479',
+  KEYVALDB_DB: firstNonEmpty(process.env.TEST_KEYVALDB_DB, process.env.KEYVALDB_DB) ?? '1',
+  KEYVALDB_PASSWORD:
+    firstNonEmpty(process.env.KEYVALDB_PASSWORD, localValkeyEnv.KEYVALDB_PASSWORD) ?? 'test',
 };
 
 for (const [key, value] of Object.entries(testEnv)) {
