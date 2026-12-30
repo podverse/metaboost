@@ -22,3 +22,9 @@ in fish.
 ```bash
 make e2e_test_management_web_report_spec SPEC=e2e/dashboard-super-admin-full-crud.spec.ts
 ```
+
+## Nix
+
+Tools come from the Nix flake; no global Node. From repo root:
+`eval "$(direnv export zsh)" && node --version`. If missing, prefix with
+`./scripts/nix/with-env`; allow Nix cache writes. Operator commands stay plain.

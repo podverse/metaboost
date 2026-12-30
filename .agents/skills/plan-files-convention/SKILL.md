@@ -73,7 +73,8 @@ Follow **plan-completion** together with this list:
 7. When a PR includes plan files with completed work, the final ready-to-merge PR must not
    add or change them. As the final step before marking the PR ready, move the plans to
    `completed/`, commit and push, then delete them from the tree in a second commit and push.
-   They stay in branch history but are absent from the final PR.
+   They stay in branch history but are absent from the final PR. Follow **completion-checks**
+   before marking the PR ready.
 
 ## Reference
 

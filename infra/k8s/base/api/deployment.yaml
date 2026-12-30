@@ -13,8 +13,6 @@ spec:
         app: api
     spec:
       enableServiceLinks: false
-      imagePullSecrets:
-        - name: github-registry-secret
       initContainers:
         - name: wait-postgres
           image: busybox:1.38

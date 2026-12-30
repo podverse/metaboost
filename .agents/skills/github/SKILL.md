@@ -13,7 +13,13 @@ working branch, and open the pull request. Open it as a draft only when it is no
 merge as is (incomplete, stacked on an unmerged PR, or checks/live verification still owed),
 or when it includes plan changes whose plan has not been merged yet. The agent marks its own
 PR ready as soon as it is safe to merge; do not leave that to the operator and do not leave a
-safe PR in draft. Read-only `gh` is fine (`gh pr view`, `gh issue list`, `gh run list`).
+safe PR in draft. After pushing, opening, or updating a PR, inspect checks with `gh pr checks`
+or `gh pr view --json statusCheckRollup`; fix failing agent-fixable checks or record
+pending/failing check names and exact follow-up in the PR `## Handoff`/blocked line. Before
+marking ready or declaring complete, follow **completion-checks** and verify a clean worktree,
+pushed commits, current handoff, and open operator steps. This is normal safe agent work, not
+automatic `@abcrunbyagent`; archive checks stay read-only. Read-only `gh` is fine (`gh pr view`,
+`gh issue list`, `gh run list`).
 
 Never merge, publish, or push a protected branch unless the current message or the active
 skill says so. Comment and close stay with the operator.
