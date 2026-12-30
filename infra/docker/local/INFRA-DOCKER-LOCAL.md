@@ -25,6 +25,14 @@ SMTP `1026` / HTTP `8026` so it never collides with Podverse (`1025`/`8025`).
   `KEYVALDB_DB=2*N`), and create/migrate the slot's dev databases in `metaboost_local_postgres`.
 - **Slot cleanup:** `bash scripts/local-env/cleanup-slot.sh` drops only a linked worktree's
   slot databases (`*_sN`) and flushes only its Valkey DBs (`2*N`, `2*N+1`); Slot 0 is never dropped.
+- **Containerized dev flow (`org-sandbox`):** use `make sandbox_deps`, `make sandbox_env_setup`,
+  `make sandbox_db_init`, and `make sandbox_dev_up` (see [QUICK-START.md](/docs/QUICK-START.md)).
+  `local_env_worktree_setup` and `local_db_init` detect the container (`ORG_SANDBOX_CONTAINER=1` or
+  `/.dockerenv`) and use `psql` over `metaboost_local_postgres:5432`/`metaboost_local_valkey:6379`
+  instead of host `docker exec`; app env keeps browser URLs on `http://localhost:<slot-port>` and
+  linked slot `N` uses slot DB names/Valkey DB index. Storybook uses `STORYBOOK_PORT` (`6006` on
+  slot 0, `14000 + N*100 + 80` on linked slot `N`). Host root `node_modules` is not populated in
+  this flow; dependencies live in container-owned volumes.
 
 ## First run
 

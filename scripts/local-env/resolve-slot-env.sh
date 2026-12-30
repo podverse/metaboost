@@ -66,6 +66,7 @@ E2E_MANAGEMENT_WEB_PORT="4112"
 E2E_MANAGEMENT_REGISTRY_PORT="4120"
 VITEST_API_PORT="3999"
 VITEST_MANAGEMENT_API_PORT="4199"
+STORYBOOK_PORT="6006"
 EOF
     return 0
   fi
@@ -102,7 +103,52 @@ export E2E_MANAGEMENT_WEB_PORT='4112'
 export E2E_MANAGEMENT_REGISTRY_PORT='4120'
 export VITEST_API_PORT='3999'
 export VITEST_MANAGEMENT_API_PORT='4199'
+export STORYBOOK_PORT='6006'
 EOF
+}
+
+# Compatibility fallback when the pinned org-shared worktree-env predates
+# MetaBoost's slot-isolated Storybook port (slot 0: 6006, linked slot N: +80).
+emit_env_with_storybook_fallback() {
+  local output="$1"
+  local format="$2"
+  if [ "$format" = "json" ]; then
+    printf '%s\n' "$output"
+    return 0
+  fi
+
+  if [ "$format" = "dotenv" ]; then
+    if printf '%s\n' "$output" | grep -q '^STORYBOOK_PORT='; then
+      printf '%s\n' "$output"
+      return 0
+    fi
+    local slot
+    slot="$(printf '%s\n' "$output" | sed -n 's/^WORKTREE_SLOT="\([0-9][0-9]*\)"$/\1/p' | head -n 1)"
+    printf '%s\n' "$output"
+    if [ -n "$slot" ]; then
+      if [ "$slot" = "0" ]; then
+        printf 'STORYBOOK_PORT="6006"\n'
+      else
+        printf 'STORYBOOK_PORT="%s"\n' "$((14000 + slot * 100 + 80))"
+      fi
+    fi
+    return 0
+  fi
+
+  if printf '%s\n' "$output" | grep -q '^export STORYBOOK_PORT='; then
+    printf '%s\n' "$output"
+    return 0
+  fi
+  local slot
+  slot="$(printf '%s\n' "$output" | sed -n "s/^export WORKTREE_SLOT='\([0-9][0-9]*\)'$/\1/p" | head -n 1)"
+  printf '%s\n' "$output"
+  if [ -n "$slot" ]; then
+    if [ "$slot" = "0" ]; then
+      printf "export STORYBOOK_PORT='6006'\n"
+    else
+      printf "export STORYBOOK_PORT='%s'\n" "$((14000 + slot * 100 + 80))"
+    fi
+  fi
 }
 
 if [ "${CI:-}" = "true" ]; then
@@ -123,9 +169,11 @@ if [ -z "$CLI_PATH" ]; then
 fi
 
 if command -v node >/dev/null 2>&1; then
-  exec node "$CLI_PATH" env --repo metaboost --cwd "$TARGET_CWD" --format "$FORMAT"
+  output="$(node "$CLI_PATH" env --repo metaboost --cwd "$TARGET_CWD" --format "$FORMAT")"
+  emit_env_with_storybook_fallback "$output" "$FORMAT"
 elif [ -x "$REPO_ROOT/scripts/nix/with-env" ]; then
-  exec "$REPO_ROOT/scripts/nix/with-env" node "$CLI_PATH" env --repo metaboost --cwd "$TARGET_CWD" --format "$FORMAT"
+  output="$("$REPO_ROOT/scripts/nix/with-env" node "$CLI_PATH" env --repo metaboost --cwd "$TARGET_CWD" --format "$FORMAT")"
+  emit_env_with_storybook_fallback "$output" "$FORMAT"
 else
   emit_slot0_defaults
 fi

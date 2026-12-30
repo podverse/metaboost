@@ -10,8 +10,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 cd "$REPO_ROOT"
 
-# Host dev servers only (npm run dev / dev:all:watch). Omit Postgres, Valkey, pgAdmin, E2E mailpit, etc.
-DEFAULT_PORTS=(4000 4001 4002 4100 4101 4102)
+# Host dev servers only (npm run dev / dev:all:watch / storybook). Omit Postgres, Valkey, pgAdmin, E2E mailpit, etc.
+DEFAULT_PORTS=(4000 4001 4002 4100 4101 4102 6006)
 DRY_RUN=0
 
 print_usage() {

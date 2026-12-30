@@ -38,6 +38,14 @@ New primitives (buttons, inputs, text) belong in **form/** or **layout/** as app
 
 Use these when a component needs the same state + handler pattern; avoid one-off local state that duplicates the pattern. For app-specific submit/loading/error patterns, keep logic in the app or add a shared hook only if reuse is clear (e.g. 3+ call sites).
 
+## Storybook
+
+Run `npm run storybook` from the repo root or `npm run storybook -w @metaboost/ui`. The dev server
+uses `STORYBOOK_PORT` when set and defaults to `6006`; in `org-sandbox` linked worktrees the slot
+profile sets `14000 + N*100 + 80` and binds `0.0.0.0` inside the container for loopback host
+access. Use `make sandbox_storybook` from the repo root to start it in the container. If Docker
+bind-mount file events do not reach Storybook/Vite, set `CHOKIDAR_USEPOLLING=true`.
+
 ## Copy
 
 Shared components do not import `next-intl`. Apps and Storybook pass user-visible strings as

@@ -80,6 +80,28 @@ rg -n "legacy env source-of-truth|canonical variable names and defaults live in"
 
 For **`ACCOUNT_SIGNUP_MODE`** values that send email (**`admin_only_email`**, **`user_signup_email`**), the API uses Nodemailer SMTP. **`MAILER_USERNAME`** and **`MAILER_PASSWORD`** are optional **as a pair**: leave **both** empty for an open relay or Mailpit (no AUTH). For authenticated SMTP (e.g. Brevo), set **both** — Brevo uses host **`smtp-relay.brevo.com`**, port **`587`**, **`MAILER_USERNAME`** = your Brevo SMTP login, **`MAILER_PASSWORD`** = your Brevo SMTP key, and **`MAILER_FROM`** = a verified sender. Startup validation fails if only one of **`MAILER_USERNAME`** / **`MAILER_PASSWORD`** is set.
 
+## Containerized (`org-sandbox`) mode
+
+Inside an `org-sandbox` container (`ORG_SANDBOX_CONTAINER=1`, or `/.dockerenv` without a Docker
+socket):
+
+- `org-sandbox` materializes host overrides from `~/.config/metaboost/local-env-overrides/*.env`
+  into `dev/env-overrides/local/*.env` as real files. `make local_env_link` skips linking into
+  `~/.config` inside the container (host home is never mounted).
+- `make local_env_setup` / `scripts/env-setup-secrets.sh` write backing-service hosts and in-network
+  ports for container use (`DB_HOST=metaboost_local_postgres`, `DB_PORT=5432`,
+  `KEYVALDB_HOST=metaboost_local_valkey`, `KEYVALDB_PORT=6379`). Browser-facing URLs, CORS
+  allowlists, `RUNTIME_CONFIG_URL`, and cookie domains stay `http://localhost:<slot-port>`.
+- `make local_env_worktree_setup` and `make local_db_init` work in-container with `psql` over the
+  shared backing network instead of host `docker exec`; linked worktrees create/migrate their slot
+  DBs (`metaboost_app_s<N>`, `metaboost_management_s<N>`) and use slot Valkey DB indexes.
+  `make sandbox_env_setup` and `make sandbox_db_init` run them through `org-sandbox exec`;
+  `make sandbox_dev_up` chains both automatically.
+- `STORYBOOK_PORT` follows the slot profile (`6006` on slot 0, `14000 + N*100 + 80` on linked slot
+  `N`); `npm run storybook` reads it and binds `0.0.0.0` inside the container.
+- Dependencies live in container-owned Linux `node_modules` volumes (`make sandbox_deps`); there is
+  no host root `node_modules`.
+
 ## Default location (for future overrides)
 
 Override files live in:

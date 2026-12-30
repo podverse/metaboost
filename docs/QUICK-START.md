@@ -19,6 +19,49 @@ readable. `npm install` installs git hooks and enables `submodule.recurse`, whic
 `org-shared` updated on later pulls and new worktrees. See
 [docs/development/llm/DOCS-DEVELOPMENT-LLM.md](development/llm/DOCS-DEVELOPMENT-LLM.md).
 
+## Path C: Containerized dev flow (`org-sandbox`)
+
+Normal human dev runs inside the Linux `org-sandbox` container on this worktree's slot. The
+container owns Linux `node_modules` and publishes only loopback slot ports; host browser URLs stay
+`http://localhost:<slot-port>`. This path requires Docker plus an `org-shared` submodule with the
+`org-sandbox deps`/`dev` flow (`podverse/org-shared#315` or later).
+
+```bash
+git clone <repo-url> metaboost && cd metaboost
+git submodule update --init --recursive
+make local_env_setup         # seed host infra env/secrets (fresh clone or new worktree)
+make local_infra_up          # shared Postgres/Valkey on metaboost_local_network
+
+make sandbox_dev_up          # container deps + env + slot DB + npm run dev:all:watch
+make sandbox_dev_ports       # print host-browser URLs for this slot
+make sandbox_dev_logs
+make sandbox_dev_status
+make sandbox_dev_down
+```
+
+- `make sandbox_deps` provisions lockfile-strict Linux `node_modules` in container-owned volumes;
+  the host worktree root does not get a `node_modules` tree.
+- `make sandbox_env_setup` runs `make local_env_worktree_setup` inside the container (container
+  backing-service DNS in app env, browser URLs still `http://localhost:<slot-port>`, linked
+  worktree slot DBs `metaboost_app_s<N>` / `metaboost_management_s<N>`).
+- `make sandbox_db_init` runs `make local_db_init` inside the container for this slot.
+- `make sandbox_dev_up` runs the above and starts `npm run dev:all:watch` (API, management API,
+  web, management web, both runtime-config sidecars, package/ORM watchers, Storybook). Use
+  `SANDBOX_PROFILE=main` for `npm run dev:all`, `SANDBOX_PROFILE=web` for `npm run dev:web`, or
+  `SANDBOX_DEV_ARGS="--detach"` to run in the background.
+- `make sandbox_storybook` starts Storybook alone on its slot port (`6006` on slot 0; linked slot
+  `N` uses `14000 + N*100 + 80`). `npm run storybook` also honors `STORYBOOK_PORT`.
+- Host-browser access uses the printed slot URLs: API, web sidecar `/runtime-config`, web, management
+  API, management web sidecar `/runtime-config`, management web, and Storybook. Redirects, cookies
+  (`API_COOKIE_DOMAIN`/`MANAGEMENT_API_COOKIE_DOMAIN=localhost`), and runtime-config values stay on
+  `http://localhost:<slot-port>`.
+- Host edits propagate through the `/workspace` bind mount for hot reload. If your Docker host does
+  not deliver file events, set `WATCHPACK_POLLING=true` (Next.js webpack watch) and
+  `CHOKIDAR_USEPOLLING=true` (Storybook/Vite watch) in the container environment.
+
+Paths A and B below remain available during Phase 1 pending the feature-parity matrix and Phase 2
+host-npm cleanup.
+
 ## Path A: API and web on host (Postgres and Valkey in Docker)
 
 ```bash

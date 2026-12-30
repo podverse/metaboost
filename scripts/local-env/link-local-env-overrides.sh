@@ -8,6 +8,14 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 cd "$REPO_ROOT"
 
+# shellcheck source=./runtime-mode.sh
+source "$SCRIPT_DIR/runtime-mode.sh"
+
+if is_org_sandbox_container; then
+  echo "Container mode: host overrides are already materialized as real files under dev/env-overrides/local; skipping ~/.config link."
+  exit 0
+fi
+
 # shellcheck source=../env-overrides/home-override-env-files.inc.sh
 source "$REPO_ROOT/scripts/env-overrides/home-override-env-files.inc.sh"
 

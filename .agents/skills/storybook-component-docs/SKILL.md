@@ -23,7 +23,9 @@ From repo root (use Nix wrapper in agent/automated environments):
 ./scripts/nix/with-env npm run storybook -w @metaboost/ui
 ```
 
-Or from `packages/ui`: `npm run storybook`. Dev server runs at http://localhost:6006.
+Or from `packages/ui`: `npm run storybook`. Dev server runs at http://localhost:6006 by default,
+or at `STORYBOOK_PORT` when set. In an `org-sandbox` linked worktree the slot profile sets
+`STORYBOOK_PORT` (`14000 + N*100 + 80`); from the repo root run `make sandbox_storybook`.
 
 ## Reference
 
