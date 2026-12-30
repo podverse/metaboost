@@ -344,8 +344,7 @@ test_clean:
 		echo "Container mode: skipping host Docker test cleanup; shared Postgres, Valkey, and Mailpit are preserved."; \
 		echo "Run 'make test_clean' on the host (or remove the worktree slot) to drop slot test databases and containers."; \
 	else \
-		docker rm -f metaboost_test_postgres metaboost_test_valkey 2>/dev/null || true; \
-		docker compose -f infra/docker/e2e/docker-compose.yml --project-directory . down 2>/dev/null || true; \
+		docker rm -f metaboost_test_postgres metaboost_test_valkey metaboost_e2e_mailpit 2>/dev/null || true; \
 		bash scripts/local-env/cleanup-slot.sh || true; \
 		echo "Test cleanup complete (E2E Mailpit stopped; shared metaboost_local_postgres/valkey preserved)."; \
 	fi

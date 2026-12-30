@@ -69,24 +69,22 @@ e2e_seed_management_web: e2e_deps
 e2e_seed: e2e_seed_web e2e_seed_management_web
 	@echo "E2E seed complete (web + management-web)."
 
-# Mailpit for signup-enabled E2E (SMTP 1026, web UI 8026 — separated from Podverse's 1025/8025). Defined in infra/docker/e2e/docker-compose.yml.
-# Idempotent: docker compose up -d is no-op when already running. Stopped by e2e_mailpit_down or make test_clean.
-# Inside org-sandbox, verifies the shared metaboost_e2e_mailpit service over the backing network instead of Docker.
-E2E_COMPOSE_FILE := infra/docker/e2e/docker-compose.yml
+# Mailpit for signup-enabled E2E (host SMTP 127.0.0.1:1026, web UI 127.0.0.1:8026 — separated from Podverse's 1025/8025).
+# Host mode ensures metaboost_local_network, reuses, starts, or attaches an existing metaboost_e2e_mailpit container,
+# or creates it on that network, then waits for readiness. Inside org-sandbox, verifies the shared
+# metaboost_e2e_mailpit service over the backing network (SMTP 1025, HTTP 8025) instead of calling Docker.
 e2e_mailpit_up:
 	@eval "$$(bash scripts/local-env/runtime-env.sh)"; \
 	source scripts/local-env/runtime-mode.sh; \
 	if is_org_sandbox_container; then \
-		if ! node scripts/local-env/test-services.mjs require-tcp --label "Shared E2E Mailpit" \
-			--target "$$MAILER_HOST:$$MAILER_PORT" --target "$$MAILPIT_HTTP_HOST:$$MAILPIT_HTTP_PORT"; then \
+		if ! node scripts/local-env/test-services.mjs mailpit-up --mode container; then \
 			echo "Shared E2E Mailpit is not reachable from org-sandbox (SMTP $$MAILER_HOST:$$MAILER_PORT, HTTP $$MAILPIT_HTTP_HOST:$$MAILPIT_HTTP_PORT)."; \
 			echo "On the host, start it with: make e2e_mailpit_up (or make test_deps)."; \
 			echo "If the host service is running, report the missing container network/service capability as a setup gap."; \
 			exit 1; \
 		fi; \
 	else \
-		docker compose -f $(E2E_COMPOSE_FILE) --project-directory . up -d; \
-		echo "E2E Mailpit ready (SMTP $$MAILER_PORT, web UI $$MAILPIT_HTTP_PORT)."; \
+		node scripts/local-env/test-services.mjs mailpit-up --mode host; \
 	fi
 
 e2e_mailpit_down:
@@ -94,7 +92,7 @@ e2e_mailpit_down:
 	if is_org_sandbox_container; then \
 		echo "Container mode: skipping host Docker Mailpit teardown; shared Mailpit is preserved."; \
 	else \
-		docker compose -f $(E2E_COMPOSE_FILE) --project-directory . down; \
+		docker rm -f metaboost_e2e_mailpit >/dev/null 2>&1 || true; \
 		echo "E2E Mailpit stopped."; \
 	fi
 

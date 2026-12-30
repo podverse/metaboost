@@ -6,11 +6,22 @@
  *   valkey-flush
  *     Verify the shared Valkey service is reachable, then flush only the selected DB.
  *     Reads VALKEY_HOST, VALKEY_PORT, VALKEY_PASSWORD, VALKEY_DB, VALKEY_WAIT_SECONDS.
+ *   mailpit-up [--mode host|container] [--timeout-ms <ms>]
+ *     Host: ensure metaboost_local_network, reuse/start/attach or create metaboost_e2e_mailpit,
+ *     then wait for readiness. Container: verify the shared service over the backing network
+ *     using runtime-resolved hosts/ports without calling Docker.
  *   require-tcp --label <label> --target <host:port> [--target <host:port> ...] [--timeout-ms <ms>]
  *     Verify one or more shared backing services are reachable from this runtime.
  */
+import { spawnSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import http from 'node:http';
 import net from 'node:net';
 import { pathToFileURL } from 'node:url';
+
+export const METABOOST_LOCAL_NETWORK = 'metaboost_local_network';
+export const METABOOST_E2E_MAILPIT_CONTAINER = 'metaboost_e2e_mailpit';
+export const DEFAULT_E2E_MAILPIT_IMAGE = 'axllent/mailpit';
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -169,6 +180,222 @@ export function waitForTcp({
   });
 }
 
+export function waitForHttp({
+  url,
+  timeoutMs = 10_000,
+  intervalMs = 200,
+  requestTimeoutMs = 1_000,
+}) {
+  const deadline = Date.now() + timeoutMs;
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const finish = (error) => {
+      if (settled) return;
+      settled = true;
+      if (error) reject(error);
+      else resolve();
+    };
+
+    const attempt = () => {
+      if (Date.now() > deadline) {
+        finish(new Error(`${url} is not reachable within ${timeoutMs}ms`));
+        return;
+      }
+      let completed = false;
+      const req = http.get(url, (res) => {
+        res.resume();
+        res.on('end', () => {
+          if (completed) return;
+          completed = true;
+          if (res.statusCode >= 200 && res.statusCode < 300) {
+            finish();
+          } else if (Date.now() >= deadline) {
+            finish(new Error(`${url} returned HTTP ${res.statusCode}`));
+          } else {
+            setTimeout(attempt, intervalMs);
+          }
+        });
+      });
+      req.setTimeout(requestTimeoutMs, () => {
+        req.destroy(new Error(`request timed out after ${requestTimeoutMs}ms`));
+      });
+      req.on('error', () => {
+        if (completed) return;
+        completed = true;
+        if (Date.now() >= deadline) {
+          finish(new Error(`${url} is not reachable within ${timeoutMs}ms`));
+        } else {
+          setTimeout(attempt, intervalMs);
+        }
+      });
+    };
+
+    attempt();
+  });
+}
+
+export function createDockerRunner(runCommand = spawnSync) {
+  return (args) => {
+    const result = runCommand('docker', args, { encoding: 'utf8' });
+    if (result.error) throw result.error;
+    return {
+      status: typeof result.status === 'number' ? result.status : 1,
+      stdout: result.stdout ?? '',
+      stderr: result.stderr ?? '',
+    };
+  };
+}
+
+function runDockerChecked(run, args) {
+  const result = run(args);
+  if (result.status !== 0) {
+    const detail = (result.stderr || result.stdout || '').trim();
+    throw new Error(`docker ${args.join(' ')} failed${detail ? `: ${detail}` : ''}`);
+  }
+  return result;
+}
+
+export function detectRuntimeMode(env = process.env) {
+  if (env.METABOOST_ENV_RUNTIME === 'container') return 'container';
+  if (env.METABOOST_ENV_RUNTIME === 'host') return 'host';
+  if (env.ORG_SANDBOX_CONTAINER === '1') return 'container';
+  return existsSync('/.dockerenv') ? 'container' : 'host';
+}
+
+export async function hostMailpitUp({
+  network = process.env.E2E_MAILPIT_NETWORK ?? METABOOST_LOCAL_NETWORK,
+  containerName = process.env.E2E_MAILPIT_CONTAINER ?? METABOOST_E2E_MAILPIT_CONTAINER,
+  image = process.env.E2E_MAILPIT_IMAGE ?? DEFAULT_E2E_MAILPIT_IMAGE,
+  smtpPort = Number(process.env.MAILER_PORT ?? '1026'),
+  httpPort = Number(process.env.MAILPIT_HTTP_PORT ?? '8026'),
+  timeoutMs = 10_000,
+  intervalMs = 200,
+  run = createDockerRunner(),
+  waitTcp = waitForTcp,
+  waitHttp = waitForHttp,
+  log = (line) => process.stdout.write(`${line}\n`),
+} = {}) {
+  const networkInspect = run(['network', 'inspect', network]);
+  if (networkInspect.status !== 0) {
+    log(`Creating Docker network ${network}...`);
+    runDockerChecked(run, ['network', 'create', network]);
+  }
+
+  let existingContainer = false;
+  const running = runDockerChecked(run, [
+    'ps',
+    '-q',
+    '-f',
+    `name=^/${containerName}$`,
+  ]).stdout.trim();
+  if (running) {
+    existingContainer = true;
+    log(`E2E Mailpit already running (${containerName}).`);
+  } else {
+    const existing = runDockerChecked(run, [
+      'ps',
+      '-aq',
+      '-f',
+      `name=^/${containerName}$`,
+    ]).stdout.trim();
+    if (existing) {
+      existingContainer = true;
+      log(`Starting existing E2E Mailpit container (${containerName})...`);
+      runDockerChecked(run, ['start', containerName]);
+    } else {
+      log(`Starting E2E Mailpit (SMTP ${smtpPort}, HTTP ${httpPort})...`);
+      runDockerChecked(run, [
+        'run',
+        '-d',
+        '--name',
+        containerName,
+        '--network',
+        network,
+        '-p',
+        `127.0.0.1:${smtpPort}:1025`,
+        '-p',
+        `127.0.0.1:${httpPort}:8025`,
+        image,
+      ]);
+    }
+  }
+
+  if (existingContainer) {
+    const inspect = runDockerChecked(run, [
+      'inspect',
+      '-f',
+      '{{range $name, $_ := .NetworkSettings.Networks}}{{$name}}{{"\\n"}}{{end}}',
+      containerName,
+    ]);
+    const attachedNetworks = inspect.stdout
+      .split(/\r?\n/)
+      .map((name) => name.trim())
+      .filter(Boolean);
+    if (!attachedNetworks.includes(network)) {
+      log(`Connecting ${containerName} to Docker network ${network}...`);
+      runDockerChecked(run, ['network', 'connect', network, containerName]);
+    }
+  }
+
+  try {
+    await Promise.all([
+      waitTcp({ host: '127.0.0.1', port: smtpPort, timeoutMs, intervalMs }),
+      waitHttp({
+        url: `http://127.0.0.1:${httpPort}/api/v1/info`,
+        timeoutMs,
+        intervalMs,
+      }),
+    ]);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    throw new Error(
+      `E2E Mailpit did not become ready (run: docker logs ${containerName}): ${message}`
+    );
+  }
+  log(`E2E Mailpit ready (SMTP ${smtpPort}, web UI ${httpPort}).`);
+}
+
+export async function containerMailpitUp({
+  smtpHost = process.env.MAILER_HOST ?? METABOOST_E2E_MAILPIT_CONTAINER,
+  smtpPort = Number(process.env.MAILER_PORT ?? '1025'),
+  httpHost = process.env.MAILPIT_HTTP_HOST ??
+    process.env.MAILER_HOST ??
+    METABOOST_E2E_MAILPIT_CONTAINER,
+  httpPort = Number(process.env.MAILPIT_HTTP_PORT ?? '8025'),
+  timeoutMs = 10_000,
+  intervalMs = 200,
+  waitTcp = waitForTcp,
+  waitHttp = waitForHttp,
+  log = (line) => process.stdout.write(`${line}\n`),
+} = {}) {
+  await Promise.all([
+    waitTcp({ host: smtpHost, port: smtpPort, timeoutMs, intervalMs }),
+    waitTcp({ host: httpHost, port: httpPort, timeoutMs, intervalMs }),
+  ]);
+  try {
+    await waitHttp({
+      url: `http://${httpHost}:${httpPort}/api/v1/info`,
+      timeoutMs,
+      intervalMs,
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    throw new Error(
+      `Shared E2E Mailpit at ${httpHost}:${httpPort} did not answer /api/v1/info: ${message}`
+    );
+  }
+  log(
+    `E2E Mailpit ready at ${httpHost}:${httpPort} (SMTP ${smtpHost}:${smtpPort}, shared host service).`
+  );
+}
+
+export async function mailpitUp(options = {}) {
+  const mode = options.mode ?? detectRuntimeMode();
+  if (mode === 'container') return containerMailpitUp(options);
+  if (mode === 'host') return hostMailpitUp(options);
+  throw new Error(`Unknown runtime mode: ${mode}`);
+}
+
 export async function valkeyFlush({
   host,
   port,
@@ -248,6 +475,25 @@ function parseTargets(argv) {
   return { label, targets, timeoutMs };
 }
 
+function parseMailpitUpArgs(argv) {
+  const options = {};
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--mode') {
+      const mode = argv[++i];
+      if (mode !== 'host' && mode !== 'container') {
+        throw new Error(`Invalid --mode (expected host or container): ${mode}`);
+      }
+      options.mode = mode;
+    } else if (arg === '--timeout-ms') {
+      options.timeoutMs = Number(argv[++i]);
+    } else {
+      throw new Error(`Unknown argument: ${arg}`);
+    }
+  }
+  return options;
+}
+
 async function main() {
   const [command, ...argv] = process.argv.slice(2);
   if (command === 'valkey-flush') {
@@ -266,6 +512,10 @@ async function main() {
     process.stdout.write(`Valkey ready at ${host}:${port}; flushed DB ${db}.\n`);
     return;
   }
+  if (command === 'mailpit-up') {
+    await mailpitUp(parseMailpitUpArgs(argv));
+    return;
+  }
   if (command === 'require-tcp') {
     const { label, targets, timeoutMs } = parseTargets(argv);
     for (const target of targets) {
@@ -277,7 +527,7 @@ async function main() {
     return;
   }
   throw new Error(
-    'Usage: test-services.mjs <valkey-flush | require-tcp --label <label> --target host:port ...>'
+    'Usage: test-services.mjs <valkey-flush | mailpit-up [--mode host|container] [--timeout-ms <ms>] | require-tcp --label <label> --target host:port ...>'
   );
 }
 
