@@ -25,6 +25,7 @@ fi
 
 if local_pg_database_exists "$APP_DB"; then
   echo "Applying app linear migrations to $APP_DB..."
+  local_pg_ensure_uuid_ossp_extension app "$APP_DB"
   local_pg_run_migrations app "$APP_DB"
 else
   local_pg_create_app_database "$APP_DB"
@@ -40,6 +41,7 @@ local_pg_seed_app_database "$APP_DB"
 
 if local_pg_database_exists "$MGMT_DB"; then
   echo "Applying management linear migrations to $MGMT_DB..."
+  local_pg_ensure_uuid_ossp_extension management "$MGMT_DB"
   local_pg_run_migrations management "$MGMT_DB"
 else
   local_pg_create_management_database "$MGMT_DB"

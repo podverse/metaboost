@@ -61,17 +61,70 @@ local_pg_describe_target() {
   fi
 }
 
-local_pg_psql() {
-  local db="$1"
-  shift
+local_pg_psql_as() {
+  local user="$1"
+  local password="$2"
+  local db="$3"
+  shift 3
   if is_org_sandbox_container; then
-    PGPASSWORD="$DB_APP_OWNER_PASSWORD" psql \
-      -h "$DB_HOST" -p "$DB_PORT" -U "$DB_APP_OWNER_USER" \
+    PGPASSWORD="$password" psql \
+      -h "$DB_HOST" -p "$DB_PORT" -U "$user" \
       -d "$db" -v ON_ERROR_STOP=1 "$@"
   else
     docker exec -i "$LOCAL_PG_CONTAINER" psql \
-      -U "$DB_APP_OWNER_USER" -d "$db" -v ON_ERROR_STOP=1 "$@"
+      -U "$user" -d "$db" -v ON_ERROR_STOP=1 "$@"
   fi
+}
+
+local_pg_psql() {
+  local db="$1"
+  shift
+  local_pg_psql_as "$DB_APP_OWNER_USER" "$DB_APP_OWNER_PASSWORD" "$db" "$@"
+}
+
+local_pg_ensure_database_owner() {
+  local db="$1"
+  local owner="$2"
+  local current_owner
+  current_owner="$(
+    local_pg_psql postgres -tAc \
+      "SELECT pg_get_userbyid(datdba) FROM pg_database WHERE datname = '${db}'"
+  )"
+  if [ "$current_owner" != "$owner" ]; then
+    echo "Setting owner of database $db to $owner..."
+    local_pg_psql postgres -c "ALTER DATABASE \"$db\" OWNER TO \"$owner\";"
+  fi
+}
+
+local_pg_ensure_uuid_ossp_extension() {
+  local database="$1"
+  local db="$2"
+  local owner_user owner_password
+
+  case "$database" in
+    app)
+      owner_user="$DB_APP_OWNER_USER"
+      owner_password="$DB_APP_OWNER_PASSWORD"
+      ;;
+    management)
+      owner_user="$DB_MANAGEMENT_OWNER_USER"
+      owner_password="$DB_MANAGEMENT_OWNER_PASSWORD"
+      ;;
+    *)
+      echo "Unknown database kind for uuid-ossp extension: $database" >&2
+      return 1
+      ;;
+  esac
+
+  if [ -z "$owner_user" ] || [ -z "$owner_password" ]; then
+    echo "Missing $database database owner credentials for uuid-ossp extension." >&2
+    return 1
+  fi
+
+  local_pg_ensure_database_owner "$db" "$owner_user"
+  echo "Ensuring uuid-ossp extension in $db as $owner_user..."
+  local_pg_psql_as "$owner_user" "$owner_password" "$db" \
+    -c 'CREATE EXTENSION IF NOT EXISTS "uuid-ossp";'
 }
 
 local_pg_database_exists() {
@@ -135,6 +188,7 @@ local_pg_create_app_database() {
   local_pg_psql postgres -c "CREATE DATABASE \"$db\" OWNER \"$DB_APP_OWNER_USER\";"
   local_pg_psql "$db" -c \
     "GRANT CONNECT ON DATABASE \"$db\" TO \"$DB_APP_MIGRATOR_USER\", \"$DB_APP_READ_USER\", \"$DB_APP_READ_WRITE_USER\"; GRANT USAGE, CREATE ON SCHEMA public TO \"$DB_APP_MIGRATOR_USER\";"
+  local_pg_ensure_uuid_ossp_extension app "$db"
   local_pg_run_migrations app "$db"
   local_pg_psql "$db" -c \
     "GRANT USAGE ON SCHEMA public TO \"$DB_APP_READ_USER\", \"$DB_APP_READ_WRITE_USER\"; GRANT SELECT ON ALL TABLES IN SCHEMA public TO \"$DB_APP_READ_USER\"; GRANT SELECT ON ALL SEQUENCES IN SCHEMA public TO \"$DB_APP_READ_USER\"; GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE ON ALL TABLES IN SCHEMA public TO \"$DB_APP_READ_WRITE_USER\"; GRANT SELECT, USAGE, UPDATE ON ALL SEQUENCES IN SCHEMA public TO \"$DB_APP_READ_WRITE_USER\";"
@@ -144,11 +198,13 @@ local_pg_create_app_database() {
 local_pg_create_management_database() {
   local db="$1"
   echo "Creating management database $db and applying migrations..."
-  local_pg_psql postgres -c "CREATE DATABASE \"$db\";"
   local_pg_psql postgres -c \
-    "ALTER DATABASE \"$db\" OWNER TO \"$DB_MANAGEMENT_MIGRATOR_USER\"; GRANT CONNECT ON DATABASE \"$db\" TO \"$DB_MANAGEMENT_MIGRATOR_USER\", \"$DB_MANAGEMENT_READ_USER\", \"$DB_MANAGEMENT_READ_WRITE_USER\";"
+    "CREATE DATABASE \"$db\" OWNER \"$DB_MANAGEMENT_OWNER_USER\";"
+  local_pg_psql postgres -c \
+    "GRANT CONNECT ON DATABASE \"$db\" TO \"$DB_MANAGEMENT_MIGRATOR_USER\", \"$DB_MANAGEMENT_READ_USER\", \"$DB_MANAGEMENT_READ_WRITE_USER\";"
   local_pg_psql "$db" -c \
     "GRANT USAGE, CREATE ON SCHEMA public TO \"$DB_MANAGEMENT_MIGRATOR_USER\";"
+  local_pg_ensure_uuid_ossp_extension management "$db"
   local_pg_run_migrations management "$db"
   local_pg_psql "$db" -c \
     "GRANT USAGE ON SCHEMA public TO \"$DB_MANAGEMENT_READ_USER\", \"$DB_MANAGEMENT_READ_WRITE_USER\"; GRANT SELECT ON ALL TABLES IN SCHEMA public TO \"$DB_MANAGEMENT_READ_USER\"; GRANT SELECT ON ALL SEQUENCES IN SCHEMA public TO \"$DB_MANAGEMENT_READ_USER\"; GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE ON ALL TABLES IN SCHEMA public TO \"$DB_MANAGEMENT_READ_WRITE_USER\"; GRANT SELECT, USAGE, UPDATE ON ALL SEQUENCES IN SCHEMA public TO \"$DB_MANAGEMENT_READ_WRITE_USER\";"

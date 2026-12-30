@@ -29,6 +29,7 @@ echo "Ensuring slot $SLOT_LABEL dev databases ($APP_DB, $MGMT_DB) in $(local_pg_
 
 if local_pg_database_exists "$APP_DB"; then
   echo "Slot $SLOT_LABEL app DB already exists: $APP_DB"
+  local_pg_ensure_uuid_ossp_extension app "$APP_DB"
 else
   local_pg_create_app_database "$APP_DB"
   echo "Created and migrated slot $SLOT_LABEL app DB: $APP_DB"
@@ -36,6 +37,7 @@ fi
 
 if local_pg_database_exists "$MGMT_DB"; then
   echo "Slot $SLOT_LABEL management DB already exists: $MGMT_DB"
+  local_pg_ensure_uuid_ossp_extension management "$MGMT_DB"
 else
   local_pg_create_management_database "$MGMT_DB"
   echo "Created and migrated slot $SLOT_LABEL management DB: $MGMT_DB"

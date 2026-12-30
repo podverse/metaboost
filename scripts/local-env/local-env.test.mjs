@@ -456,11 +456,14 @@ function makeDbSetupRepo() {
   for (const rel of [
     'scripts/local-env/runtime-mode.sh',
     'scripts/local-env/worktree-slot-db-setup.sh',
+    'scripts/local-env/local-db-init.sh',
     'scripts/local-env/resolve-slot-env.sh',
     'scripts/database/local-postgres-lib.sh',
     'scripts/database/run-linear-migrations.sh',
     'scripts/database/run-postgres-bootstrap-in-container.sh',
+    'scripts/database/verify-bootstrap-contract.sh',
     'infra/k8s/base/ops/source/database/runner/run-linear-migrations.sh',
+    'infra/k8s/base/ops/source/database/runner/verify-bootstrap-contract.sh',
     'infra/k8s/base/db/source/bootstrap/0008_seed_local_user.sql',
     'infra/k8s/base/db/source/bootstrap/0001_create_app_db_users.sh',
   ]) {
@@ -492,6 +495,80 @@ function writeFakePsql(root) {
     ].join('\n')
   );
   fs.chmodSync(psql, 0o755);
+  return stub;
+}
+
+function writeContractPsql(root) {
+  const stub = writeFakePsql(root);
+  const psql = path.join(stub, 'psql');
+  fs.writeFileSync(
+    psql,
+    [
+      '#!/usr/bin/env bash',
+      'printf "PGHOST=%s PGPORT=%s PGPASSWORD=%s %s\\n" "$PGHOST" "$PGPORT" "$PGPASSWORD" "$*" >> "$PSQL_LOG"',
+      'args="$*"',
+      'if [[ "$args" == *"SELECT 1 FROM pg_database WHERE datname"* ]]; then',
+      '  printf "1\\n"',
+      '  exit 0',
+      'fi',
+      'if [[ "$args" == *"pg_get_userbyid(datdba)"* ]]; then',
+      '  if [[ "$args" == *"metaboost_management"* ]]; then',
+      '    printf "metaboost_management_migrator\\n"',
+      '  else',
+      '    printf "metaboost_app_owner\\n"',
+      '  fi',
+      '  exit 0',
+      'fi',
+      'if [[ "$args" == *"SELECT EXISTS"* || "$args" == *"to_regclass"* || "$args" == *"has_schema_privilege"* || "$args" == *"has_table_privilege"* ]]; then',
+      '  printf "t\\n"',
+      '  exit 0',
+      'fi',
+      'if [[ "$args" == *"user_credentials"* ]]; then',
+      '  printf "1\\n"',
+      '  exit 0',
+      'fi',
+      'if [[ "$args" == *"SELECT count(*)"* ]]; then',
+      '  printf "1\\n"',
+      '  exit 0',
+      'fi',
+      'exit 0',
+      '',
+    ].join('\n')
+  );
+  fs.chmodSync(psql, 0o755);
+  return stub;
+}
+
+function writeFakeDocker(root) {
+  const stub = path.join(root, 'stub');
+  fs.mkdirSync(stub, { recursive: true });
+  const docker = path.join(stub, 'docker');
+  fs.writeFileSync(
+    docker,
+    [
+      '#!/usr/bin/env bash',
+      'printf "DOCKER %s\\n" "$*" >> "$DOCKER_LOG"',
+      'if [ "${1:-}" = "ps" ]; then echo "cid"; exit 0; fi',
+      'if [ "${1:-}" = "exec" ]; then',
+      '  shift',
+      '  while [ $# -gt 0 ]; do',
+      '    case "$1" in',
+      '      -i) shift ;;',
+      '      -e) shift 2 ;;',
+      '      --) shift; break ;;',
+      '      -*) shift ;;',
+      '      *) break ;;',
+      '    esac',
+      '  done',
+      '  shift',
+      '  if [ "${1:-}" = "psql" ]; then exec "$@"; fi',
+      '  exit 0',
+      'fi',
+      'exit 0',
+      '',
+    ].join('\n')
+  );
+  fs.chmodSync(docker, 0o755);
   return stub;
 }
 
@@ -536,12 +613,83 @@ test('worktree slot DB setup creates linked-slot DBs over container psql', () =>
     );
     assert.match(
       sql,
-      /PGPASSWORD=ownerpass -h metaboost_local_postgres -p 5432 -U metaboost_app_owner .*CREATE DATABASE "metaboost_management_s2"/
+      /PGPASSWORD=ownerpass -h metaboost_local_postgres -p 5432 -U metaboost_app_owner .*CREATE DATABASE "metaboost_management_s2" OWNER "metaboost_management_owner"/
+    );
+    assert.match(
+      sql,
+      /PGPASSWORD=ownerpass -h metaboost_local_postgres -p 5432 -U metaboost_app_owner .*CREATE EXTENSION IF NOT EXISTS "uuid-ossp"/
+    );
+    assert.match(
+      sql,
+      /PGPASSWORD=mgmtownerpass -h metaboost_local_postgres -p 5432 -U metaboost_management_owner .*CREATE EXTENSION IF NOT EXISTS "uuid-ossp"/
     );
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
+
+for (const mode of ['container', 'host']) {
+  test(`local DB init ensures uuid-ossp for existing slot DBs in ${mode} mode`, () => {
+    const root = makeDbSetupRepo();
+    try {
+      const stub = writeContractPsql(root);
+      if (mode === 'host') writeFakeDocker(root);
+      const log = path.join(root, 'psql.log');
+      const dockerLog = path.join(root, 'docker.log');
+      const result = runBash(root, ['scripts/local-env/local-db-init.sh'], {
+        PATH: `${stub}:${process.env.PATH}`,
+        PSQL_LOG: log,
+        DOCKER_LOG: dockerLog,
+        CI: 'true',
+        METABOOST_ENV_RUNTIME: mode,
+        ORG_SANDBOX_CONTAINER: mode === 'container' ? '1' : '',
+        DB_HOST: mode === 'container' ? 'metaboost_local_postgres' : '127.0.0.1',
+        DB_PORT: mode === 'container' ? '5432' : '5532',
+        PGHOST: '',
+        PGPORT: '',
+        PGPASSWORD: '',
+      });
+      assert.equal(result.status, 0, result.stderr);
+      const sql = fs.readFileSync(log, 'utf8');
+      if (mode === 'container') {
+        assert.match(
+          sql,
+          /PGPASSWORD=ownerpass -h metaboost_local_postgres -p 5432 -U metaboost_app_owner .*ALTER DATABASE "metaboost_management" OWNER TO "metaboost_management_owner"/
+        );
+        assert.match(
+          sql,
+          /PGPASSWORD=ownerpass -h metaboost_local_postgres -p 5432 -U metaboost_app_owner .*CREATE EXTENSION IF NOT EXISTS "uuid-ossp"/
+        );
+        assert.match(
+          sql,
+          /PGPASSWORD=mgmtownerpass -h metaboost_local_postgres -p 5432 -U metaboost_management_owner .*CREATE EXTENSION IF NOT EXISTS "uuid-ossp"/
+        );
+      } else {
+        assert.match(
+          sql,
+          /PGPASSWORD= -U metaboost_app_owner -d postgres .*ALTER DATABASE "metaboost_management" OWNER TO "metaboost_management_owner"/
+        );
+        assert.match(
+          sql,
+          /PGPASSWORD= -U metaboost_app_owner -d metaboost_app .*CREATE EXTENSION IF NOT EXISTS "uuid-ossp"/
+        );
+        assert.match(
+          sql,
+          /PGPASSWORD= -U metaboost_management_owner -d metaboost_management .*CREATE EXTENSION IF NOT EXISTS "uuid-ossp"/
+        );
+      }
+      const extensionLines = sql
+        .split('\n')
+        .map((line, index) => ({ line, index }))
+        .filter(({ line }) => line.includes('CREATE EXTENSION IF NOT EXISTS "uuid-ossp"'));
+      assert.equal(extensionLines.length, 2);
+      const verifyIndex = sql.indexOf("pg_extension WHERE extname = 'uuid-ossp'");
+      assert.ok(verifyIndex > extensionLines[1].index, 'extension setup must precede verification');
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+}
 
 test('bootstrap sync in container mode uses per-role passwords over psql TCP', () => {
   const root = makeDbSetupRepo();
