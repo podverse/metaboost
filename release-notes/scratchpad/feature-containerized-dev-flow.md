@@ -24,6 +24,9 @@
   generating mismatched passwords; web/management-web app env mirrors required sidecar
   runtime-config keys (including session refresh intervals); and `dev:all`/`dev:all:watch` build
   all shared packages before launching API/web/sidecar processes.
+- Compose project name: local Compose files pin `name: metaboost` so linked worktrees share the
+  fixed `metaboost_local_*` containers and named Postgres/Valkey volumes with the primary checkout
+  instead of colliding under a worktree-derived project name.
 - Operator steps: Requires an `org-shared` submodule with the `org-sandbox deps`/`dev` flow
   (`podverse/org-shared#315` or later) and live Docker verification; provide shared host DB/Valkey
   passwords to the container via `org-sandbox --with-dev-secrets` (`secret/dev/sandbox/metaboost`),

@@ -3,6 +3,9 @@
 # SMTP 1026 (MAILER_PORT), web UI 8026 (MAILPIT_HTTP_PORT) — separated from Podverse's 1025/8025.
 # Stopped by: make e2e_mailpit_down or make test_clean.
 
+# Keep the shared E2E Mailpit container under the same stable project name across worktrees.
+name: metaboost
+
 services:
   mailpit:
     image: axllent/mailpit

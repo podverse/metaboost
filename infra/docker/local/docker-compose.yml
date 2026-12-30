@@ -1,6 +1,8 @@
 # Combined local stack: api, management-api, web, management-web, sidecar, postgres, valkey.
 # From repo root: docker compose -f infra/docker/local/docker-compose.yml --project-directory . up --build
 # Env: make local_env_setup (copies to infra/config/local/*.env)
+# Stable project name: reuse the shared metaboost_local_* containers/volumes across primary and linked worktrees.
+name: metaboost
 
 networks:
   metaboost_local_network:

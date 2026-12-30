@@ -16,6 +16,10 @@ Dev and test share the same **`metaboost_local_postgres`** (`:5532`) and **`meta
 `metaboost_test_valkey` containers. E2E Mailpit (`infra/docker/e2e/docker-compose.yml`) listens on
 SMTP `1026` / HTTP `8026` so it never collides with Podverse (`1025`/`8025`).
 
+- **Stable Compose project name:** the local Compose files declare top-level `name: metaboost`, so
+  the primary checkout and linked worktrees resolve the same project and reuse the fixed
+  `metaboost_local_*` containers and `metaboost_postgres_data` / `metaboost_valkey_data` named
+  volumes. Do not override it with a worktree-specific `-p` or `COMPOSE_PROJECT_NAME`.
 - **Primary checkout (Slot 0):** uses legacy default ports (`4000`/`4001`/`4002`, `4100`/`4101`/`4102`,
   E2E `4010`–`4020` / `4110`–`4120`), databases (`metaboost_app`, `metaboost_management`,
   `metaboost_app_test`, `metaboost_management_test`), and Valkey DBs `0` (dev) / `1` (test).
