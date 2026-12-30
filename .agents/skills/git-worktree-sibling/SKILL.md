@@ -11,3 +11,6 @@ plan fragments also go in a sibling worktree, on an `llm/<slug>` branch, with a 
 draft only under the draft PR rule in the root `AGENTS.md`. Never in the primary checkout.
 
 The layout and the commands are in [reference.md](reference.md).
+
+Before declaring complete, follow **completion-checks** and verify the worktree is clean and
+its commits are pushed.

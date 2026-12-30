@@ -17,3 +17,8 @@ are genuinely operator-only or unsupported: API integration or web E2E only when
 test stack lacks the capability, and report the exact missing capability as a setup gap. Omit
 lint, type-check, unit tests, and checks you already ran. The command catalog is
 **response-ending-make-verify**. A plan-set prompt that is not the last omits the block.
+
+Before reporting complete or handing off, follow **completion-checks**: run
+`node org-shared/agent-tools/guidance-inventory/check.mjs --name metaboost` after always-on
+guidance edits, inspect PR checks after pushing or updating a PR, and verify a clean worktree,
+pushed commits, current handoff, and open questions/operator steps.

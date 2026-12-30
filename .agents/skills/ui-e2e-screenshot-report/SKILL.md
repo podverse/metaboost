@@ -53,6 +53,12 @@ End the implementation response with:
    agent's `org-sandbox` and a genuinely operator-only or unsupported capability is missing
    (state the exact missing capability).
 
+Before declaring completion or handing off, follow **completion-checks**: run the guidance
+inventory check after guidance edits, inspect PR checks after pushing or updating the PR, and
+verify a clean worktree, pushed commits, current handoff, and open operator steps. Fix
+agent-fixable failures while context is loaded; this is normal safe agent work, not automatic
+`@abcrunbyagent`. The operator E2E command does not replace these checks.
+
 ## When this skill does not apply
 
 - API-only, ORM, or config-only changes with no UI impact: follow **response-ending-make-verify**.

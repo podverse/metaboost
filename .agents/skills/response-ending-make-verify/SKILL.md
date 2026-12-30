@@ -8,6 +8,14 @@ version: 1.7.0
 
 Use this skill when the reply needs a command the agent did not run.
 
+## Completion checks
+
+Before the final response or handoff, follow **completion-checks**: run the guidance inventory
+check after guidance edits, inspect PR checks after pushing or updating a PR, and verify a
+clean worktree, pushed commits, current handoff, and open operator steps. Never report done
+while a fixable required check is failing or guidance checks are unrun. This is normal safe
+agent work, not automatic `@abcrunbyagent`.
+
 ## What the agent runs
 
 Run lint, type-check, and the narrow unit test for the code this turn touched. Run narrow
