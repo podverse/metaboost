@@ -14,10 +14,14 @@ HTTP API and Next.js app. Structure and tooling follow the repository standards 
 **Quick path (clone → running):** See [docs/QUICK-START.md](docs/QUICK-START.md) (Make + Docker for Postgres/Valkey, API and web dev servers).
 
 **Dependencies and Node:** Normal human and agent development runs in the Linux `org-sandbox`
-container (see [org-shared sandbox](https://github.com/podverse/org-shared/tree/main/sandbox)).
-Install workspace dependencies with `npm install` inside that container; do not run host
-`npm install` or restore host `node_modules`. Linux installs keep `package-lock.json`
-Linux-canonical for CI. See [docs/development/tooling/LOCKFILE-LINUX.md](docs/development/tooling/LOCKFILE-LINUX.md).
+container with container-owned Linux `node_modules` volumes (see
+[org-shared sandbox](https://github.com/podverse/org-shared/tree/main/sandbox)). Provision
+dependencies from the worktree root with `make sandbox_deps`, and start the containerized dev
+stack with `make sandbox_dev_up` (then `make sandbox_dev_ports` for host-browser URLs, plus
+`sandbox_dev_logs` / `sandbox_dev_status` / `sandbox_dev_down`; `make sandbox_storybook` runs
+Storybook on its slot port). Do not run workspace `npm install` on the macOS host or restore host
+`node_modules`. Linux installs keep `package-lock.json` Linux-canonical for CI. See
+[docs/development/tooling/LOCKFILE-LINUX.md](docs/development/tooling/LOCKFILE-LINUX.md).
 
 **With Nix (Linux / macOS):** If you use [direnv](https://direnv.net/), run `direnv allow` in the repo root once. The flake provides Node 26 for host-side repo tooling and the shell loads automatically. Without direnv: `nix develop` to enter the dev shell.
 
@@ -34,10 +38,17 @@ From the repo root, run **`make local_env_setup`** before commands that need gen
 (API, sidecars, `infra/config/local/*`). Do not rely on manual `cp` from `.env.example` for a full
 local stack.
 
-**API and web dev servers (Postgres and Valkey in Docker):** After installing deps inside the
-Linux `org-sandbox` container and running `make local_env_setup` on the host, run
-`make local_infra_up` on the host, then `npm run dev:all` (or `npm run dev:all:watch`) inside the
-container. See [docs/QUICK-START.md](docs/QUICK-START.md).
+**Containerized dev flow (`org-sandbox`):** Run `make local_env_setup` and
+`make local_infra_up` on the host, then `make sandbox_dev_up` (foreground, default profile
+`dev:all:watch`; add `SANDBOX_DEV_ARGS="--detach"` to background it). `make sandbox_dev_up`
+provisions container-owned `node_modules`, runs container-side env setup and slot DB init, and
+publishes only loopback slot ports. Print browser URLs with `make sandbox_dev_ports`. See
+[docs/QUICK-START.md](docs/QUICK-START.md).
+
+**API and web dev servers (Postgres and Valkey in Docker):** After `make local_env_setup` and
+`make local_infra_up`, `make sandbox_deps` provisions container-owned Linux `node_modules`; run
+`make sandbox_dev_up` (or `npm run dev:all` inside the container). See
+[docs/QUICK-START.md](docs/QUICK-START.md).
 
 **API only:**
 

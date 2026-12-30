@@ -12,7 +12,6 @@
 #   ./scripts/dev/deps-init.sh
 #   ./scripts/dev/deps-init.sh --ci
 #   ./scripts/dev/deps-init.sh --skip-clean
-#   ./scripts/nix/with-env ./scripts/dev/deps-init.sh
 #
 # Flags:
 #   --ci            Use npm ci (lockfile-strict) instead of npm install
@@ -52,9 +51,15 @@ done
 
 cd "$REPO_ROOT"
 
+if [[ "$(uname -s)" != "Linux" ]]; then
+  echo "Error: MetaBoost workspace dependency installs and builds run inside the Linux org-sandbox container, not on a macOS host." >&2
+  echo "Use the worktree's Linux org-sandbox flow: make sandbox_deps (or ../org-shared/sandbox/bin/org-sandbox deps --repo metaboost --worktree .)." >&2
+  exit 1
+fi
+
 if ! command -v npm &>/dev/null; then
   echo "Error: npm not found on PATH." >&2
-  echo "Enter the repo dev shell (direnv) or run via ./scripts/nix/with-env." >&2
+  echo "Run this inside the Linux org-sandbox container (make sandbox_dev_up / make sandbox_exec)." >&2
   exit 1
 fi
 

@@ -17,6 +17,12 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 cd "$REPO_ROOT"
 
+if [[ "${1:-}" == "root" && "$(uname -s)" != "Linux" ]]; then
+  echo "Error: root workspace deps install inside the Linux org-sandbox container, not on the macOS host." >&2
+  echo "Use make sandbox_deps (or ../org-shared/sandbox/bin/org-sandbox deps --repo metaboost --worktree .)." >&2
+  exit 1
+fi
+
 install_is_current() {
   local dir="$1"
   local marker="$dir/node_modules/.package-lock.json"

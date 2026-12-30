@@ -2,9 +2,9 @@
 
 # MetaBoost start-feature worktree script.
 # Creates a branch in a sibling directory named metaboost_<branch_slug> (slashes and hyphens
-# become underscores), inits the org-shared submodule, and links home env overrides. Workspace
-# dependencies are installed inside the worktree's Linux org-sandbox container, not on the host.
-# The primary checkout stays on its current branch.
+# become underscores), inits the org-shared submodule, links home env overrides, and provisions
+# container-owned Linux node_modules in the worktree's org-sandbox container. No host workspace
+# dependency install is run. The primary checkout stays on its current branch.
 #
 # Run from the primary checkout. The new branch must not already be checked out.
 # Directory names match git-worktree-sibling. Runs local_env_worktree_setup for slot-isolated env & DBs.
@@ -115,8 +115,18 @@ if command -v direnv >/dev/null 2>&1; then
   (cd "$WORKTREE_PATH" && direnv allow)
 fi
 
+ORG_SANDBOX_BIN="${ORG_SANDBOX_BIN:-$WORKTREE_PATH/org-shared/sandbox/bin/org-sandbox}"
+if [[ ! -x "$ORG_SANDBOX_BIN" ]]; then
+  echo -e "${YELLOW}Missing org-sandbox launcher at $ORG_SANDBOX_BIN${NC}" >&2
+  exit 1
+fi
+
 echo ""
-echo -e "${GREEN}Work tree ready.${NC} Install workspace dependencies inside its Linux org-sandbox container; do not run host npm install."
+echo -e "${CYAN}Provisioning container-owned Linux node_modules in org-sandbox...${NC}"
+"$ORG_SANDBOX_BIN" deps --repo metaboost --worktree "$WORKTREE_PATH"
+
+echo ""
+echo -e "${GREEN}Work tree ready.${NC}"
 echo -e "  Branch:    $BRANCH"
 echo -e "  Path:      $WORKTREE_PATH"
 if [[ -n "$ISSUE_URLS" ]]; then
@@ -140,9 +150,9 @@ fi
 echo ""
 echo -e "${CYAN}Next steps:${NC}"
 echo "  cd $WORKTREE_PATH"
-echo "  Start the worktree's Linux org-sandbox container and install deps there (npm install)."
-echo "  Then inside the container:"
-echo "  npm run dev:api"
-echo "  npm run dev:web"
-echo "  Or: npm run dev:all"
+echo "  make sandbox_dev_up SANDBOX_DEV_ARGS=\"--detach\"   # container dev stack (dev:all:watch)"
+echo "  make sandbox_dev_ports                              # host-browser http://localhost:<slot-port> URLs"
+echo "  make sandbox_dev_logs | sandbox_dev_status | sandbox_dev_down"
+echo "  Storybook: make sandbox_storybook"
+echo "  Workspace dependencies stay container-owned; no host root node_modules."
 echo ""

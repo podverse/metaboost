@@ -197,7 +197,7 @@ if (changed.length > 0) {
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.error(
-      `prettier is not installed (${message}). Run npm install inside the Linux org-sandbox container.`
+      `prettier is not installed (${message}). Run make sandbox_deps (or npm install inside the Linux org-sandbox container).`
     );
     process.exit(1);
   }
@@ -231,7 +231,7 @@ if (eslintFiles.length > 0) {
   const eslintBin = bin('eslint');
   if (!fs.existsSync(eslintBin)) {
     console.error(
-      'eslint is not installed. Run npm install inside the Linux org-sandbox container.'
+      'eslint is not installed. Run make sandbox_deps (or npm install inside the Linux org-sandbox container).'
     );
     ok = false;
   } else {
@@ -252,7 +252,7 @@ if (prettierFiles.length > 0) {
   const prettierBin = bin('prettier');
   if (!fs.existsSync(prettierBin)) {
     console.error(
-      'prettier is not installed. Run npm install inside the Linux org-sandbox container.'
+      'prettier is not installed. Run make sandbox_deps (or npm install inside the Linux org-sandbox container).'
     );
     ok = false;
   } else {

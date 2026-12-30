@@ -68,15 +68,17 @@ git submodule update --init --recursive
 make local_env_worktree_setup
 ```
 
-Install the worktree's workspace dependencies inside its Linux `org-sandbox` container; do not
-run `npm install` on the macOS host or restore host `node_modules`.
+Provision the worktree's container-owned Linux `node_modules` with `make sandbox_deps` (or
+`../org-shared/sandbox/bin/org-sandbox deps --repo metaboost --worktree .`). Do not run workspace
+`npm install` on the macOS host or restore host `node_modules`.
 
 Interactive alternative from the primary checkout: `make start_feature_worktree`
 (`scripts/start-feature-worktree.sh`). It asks for the type and slug, creates
-`metaboost_<branch_slug>`, runs `git submodule update --init --recursive`, and runs
+`metaboost_<branch_slug>`, runs `git submodule update --init --recursive`,
 `make local_env_worktree_setup` (which runs `local_env_link`, slot-aware `local_env_setup`,
-and ensures this slot's dev databases exist in `metaboost_local_postgres`). The two-block paste
-in § Plan sets in a worktree is the non-interactive path.
+and ensures this slot's dev databases exist in `metaboost_local_postgres`), and
+`org-sandbox deps` to provision container-owned Linux dependencies. The two-block paste in
+§ Plan sets in a worktree is the non-interactive path.
 
 ## Plan sets in a worktree
 
@@ -126,15 +128,14 @@ guidance-only set can stop after the submodule line.
 ```bash
 git submodule update --init --recursive
 make local_env_worktree_setup
-# Inside the worktree's Linux org-sandbox container:
-npm run deps:init
+make sandbox_deps
 ./scripts/abcplan/run.sh plan <slug>
 ```
 
 Use `run <slug>` instead of `plan <slug>` when the set is already planned. A plain plan set uses
-`node ../org-shared/agent-tools/plan-runner/run-plan-set.mjs <slug>`. `npm run deps:init` reinstalls
-workspace dependencies and builds packages inside the Linux container; do not run host
-`npm install` or restore host `node_modules`.
+`node ../org-shared/agent-tools/plan-runner/run-plan-set.mjs <slug>`. `make sandbox_deps`
+provisions container-owned Linux `node_modules` inside the worktree container and builds packages
+there; do not run workspace `npm install` on the macOS host or restore host `node_modules`.
 
 `org-shared/llm/MARKER` should be readable after the submodule command. Run that command again
 after a later pull in that worktree changes the recorded commit.
@@ -179,8 +180,8 @@ operator. Start new work in a fresh sibling worktree from `origin/develop`.
 
 - **Edit code and docs** only in a sibling worktree (`metaboost_*`), never in `metaboost` even
   when it is on `develop`.
-- **Commands** run from that worktree's root inside its Linux `org-sandbox` container: `npm run lint`, `make e2e_test_web_report_spec`, etc. Do not install or restore host `node_modules`.
-- **First-time env in a worktree:** on the host, `make local_env_worktree_setup` (runs `local_env_link`, slot-aware `local_env_setup`, and creates/migrates this slot's dev DBs in `metaboost_local_postgres` if running); install dependencies inside the Linux `org-sandbox` container.
+- **Commands** run in that worktree's Linux `org-sandbox` container (`make sandbox_exec CMD="npm run lint"`, `make sandbox_dev_up`, etc.). Do not install or restore host workspace `node_modules`.
+- **First-time env in a worktree:** on the host, `make local_env_worktree_setup` (runs `local_env_link`, slot-aware `local_env_setup`, and creates/migrates this slot's dev DBs in `metaboost_local_postgres` if running); `make sandbox_deps` provisions container-owned Linux dependencies; `make sandbox_dev_up` starts the dev stack and `make sandbox_dev_ports` prints host-browser URLs.
 
 List worktrees:
 

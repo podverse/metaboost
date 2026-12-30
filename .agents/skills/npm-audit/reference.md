@@ -31,8 +31,9 @@ When you update the allowlist:
 
 ## Investigation Process
 
-Run the npm commands in this skill inside the Linux `org-sandbox` container, where workspace
-dependencies and the Linux-canonical lockfile live. Do not run `npm install` on the macOS host.
+Run the npm commands in this skill inside the Linux `org-sandbox` container (`make sandbox_exec
+CMD="..."` or `org-sandbox exec`), where container-owned workspace dependencies and the
+Linux-canonical lockfile live. Do not run workspace `npm install` on the macOS host.
 
 ### Step 1: Understand the Vulnerability
 
@@ -87,15 +88,18 @@ metaboost@1.0.0
 **Root cause types:**
 
 1. **Direct dependency outdated**
+
    - Package in your `package.json` is not at latest
    - **Fix:** `npm upgrade <package>`
 
 2. **Transitive dependency in resolvable chain**
+
    - Intermediate package has a recent version that upgrades the vulnerable dep
    - **Fix:** Upgrade the intermediate package, then re-audit
    - **Example:** firebase-admin@14.x might pull @google-cloud/storage@8.x which uses teeny-request@11.x
 
 3. **Transitive dependency in constrained chain** (most common)
+
    - Latest version of intermediate packages still pin the vulnerable dep
    - **Fix:** Evaluate if npm overrides can force a newer version
    - **Check:**
@@ -108,7 +112,7 @@ metaboost@1.0.0
        }
      }
      ```
-   - **Then:** `npm install` inside the Linux `org-sandbox` container and re-audit
+   - **Then:** `npm install` inside the Linux `org-sandbox` container (`make sandbox_exec CMD="npm install"`) and re-audit
 
 4. **Nested optional dependency bug** (hardest case)
    - npm's resolver installs optional dependencies into their own node_modules folder
