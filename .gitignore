@@ -4,6 +4,7 @@ node_modules/
 **/next-env.d.ts
 out/
 **/storybook-static/
+**/.storybook/storybook.lock
 **/*.tsbuildinfo
 .env
 .env.*

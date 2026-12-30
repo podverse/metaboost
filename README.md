@@ -32,6 +32,39 @@ From the repo root, run **`make local_env_setup`** before commands that need gen
 (API, sidecars, `infra/config/local/*`). Do not rely on manual `cp` from `.env.example` for a full
 local stack.
 
+### Containerized dev flow (`org-sandbox`)
+
+Normal human app development runs inside the Linux `org-sandbox` container with container-owned
+Linux `node_modules` volumes (no host root `node_modules`). Start the shared backing infra on the
+host, then use the sandbox Make wrappers:
+
+```bash
+make local_env_setup         # seed infra env/secrets (fresh clone or new worktree)
+make local_infra_up          # shared Postgres/Valkey on metaboost_local_network
+make sandbox_deps            # container-owned Linux node_modules (lockfile-strict)
+make sandbox_env_setup       # container-side make local_env_worktree_setup
+make sandbox_db_init         # container-side make local_db_init for this slot
+make sandbox_dev_up          # deps + env + slot DB + npm run dev:all:watch
+make sandbox_dev_ports       # print host-browser http://localhost:<slot-port> URLs
+make sandbox_dev_logs
+make sandbox_dev_status
+make sandbox_dev_down
+```
+
+`sandbox_dev_up` accepts `SANDBOX_PROFILE` (`all` = `npm run dev:all:watch`, `main` =
+`npm run dev:all`, `web` = `npm run dev:web`) and `SANDBOX_DEV_ARGS` (for example `--detach`).
+Run Storybook alone on its slot-isolated port with `make sandbox_storybook` (`6006` on slot 0,
+`14000 + N*100 + 80` on linked slot `N`), or run `npm run storybook` inside the container with
+`STORYBOOK_PORT` set. Both web runtime-config sidecars, web, management web, API, management API,
+and Storybook bind `0.0.0.0` inside the container; host access stays on loopback slot ports and
+browser URLs remain `http://localhost:<slot-port>`.
+
+The wrapper requires the `org-shared` submodule to include the `org-sandbox deps`/`dev` flow
+(`podverse/org-shared#315` or later). Host edits propagate through the `/workspace` bind mount; if
+your Docker host does not deliver file events, set `WATCHPACK_POLLING=true` for Next.js webpack
+watch and `CHOKIDAR_USEPOLLING=true` for Storybook/Vite watch. See
+[docs/QUICK-START.md](docs/QUICK-START.md) for the full local flow.
+
 **API and web on host (Postgres and Valkey in Docker):** After `npm install` and `make local_env_setup`,
 run `make local_infra_up` then `npm run dev:all` (or `npm run dev:all:watch`). See
 [docs/QUICK-START.md](docs/QUICK-START.md).
@@ -65,7 +98,7 @@ sidecar at startup.
 
 - **API**: `API_PORT`, `BRAND_NAME`, `AUTH_JWT_SECRET`, and optionally `ACCOUNT_SIGNUP_MODE`, `MAILER_ENABLED`
   (env templates / generated `apps/api/.env`)
-- **Web**: `RUNTIME_CONFIG_URL` in app (see `apps/web/.env.example`); sidecar templates under each app’s `sidecar/` when present
+- **Web**: `RUNTIME_CONFIG_URL` plus mirrored runtime-config keys in app env (see `apps/web/.env.example`); sidecar templates under each app’s `sidecar/` remain runtime source
 - **Exhaustive variable names, merge defaults (`local_docker` vs `remote_k8s`), and Kubernetes placement:**
   [docs/development/env/ENV-VARS-REFERENCE.md](docs/development/env/ENV-VARS-REFERENCE.md) (regenerate after env template changes: `make env_catalog`)
 - **Groups, merge order, and semantics:**
@@ -98,6 +131,7 @@ targets develop (on open/update) and when a maintainer comments **/test** on a P
 - `npm run dev:api:watch` – API with auto-rebuild on change (tsc --watch + nodemon)
 - `npm run dev:web:watch` – Web (Next.js dev; already hot-reloads)
 - `npm run dev:all:watch` – API, sidecar, and web with auto-rebuild on change
+- `npm run storybook` – `@metaboost/ui` Storybook (`STORYBOOK_PORT`, default `6006`; slot-isolated in `org-sandbox`)
 - `npm run lint` – Type-check, ESLint, security check, and Prettier
 - `npm run lint:fix` – Same checks, with ESLint --fix and Prettier --write
 - `npm run lint:build:fix` – Install root deps when stale, build packages, then `lint:fix`

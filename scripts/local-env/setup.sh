@@ -6,6 +6,9 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 cd "$REPO_ROOT"
 
+# shellcheck source=./runtime-mode.sh
+source "$SCRIPT_DIR/runtime-mode.sh"
+
 OVERRIDES_DIR="dev/env-overrides/local"
 
 DB_ENV="infra/config/local/db.env"
@@ -191,34 +194,136 @@ apply_override() {
 eval "$(bash "$SCRIPT_DIR/resolve-slot-env.sh" | sed 's/^export /export SLOT_/')"
 
 # Locate primary checkout so linked worktrees reuse shared backing-container DB/Valkey passwords.
-PRIMARY_ROOT="$REPO_ROOT"
-if _git_common_dir="$(git -C "$REPO_ROOT" rev-parse --git-common-dir 2>/dev/null)"; then
-  if [ -d "$_git_common_dir" ]; then
-    PRIMARY_ROOT="$(cd "$_git_common_dir/.." && pwd)"
-  elif [ -d "$REPO_ROOT/$_git_common_dir" ]; then
-    PRIMARY_ROOT="$(cd "$REPO_ROOT/$_git_common_dir/.." && pwd)"
+# Inside org-sandbox the host primary checkout is not mounted; an explicit METABOOST_PRIMARY_ROOT
+# can point at a readable copy, otherwise injected environment credentials or an already-populated
+# worktree env are required (never silently generate mismatched passwords for shared services).
+PRIMARY_ROOT=""
+if [ -n "${METABOOST_PRIMARY_ROOT:-}" ]; then
+  if [ -d "$METABOOST_PRIMARY_ROOT" ]; then
+    PRIMARY_ROOT="$(cd "$METABOOST_PRIMARY_ROOT" && pwd)"
+  else
+    echo "setup.sh: METABOOST_PRIMARY_ROOT is not a directory: $METABOOST_PRIMARY_ROOT" >&2
+    exit 1
   fi
+else
+  _primary_candidate="$REPO_ROOT"
+  if _git_common_dir="$(git -C "$REPO_ROOT" rev-parse --git-common-dir 2>/dev/null)"; then
+    if [ -d "$_git_common_dir" ]; then
+      _primary_candidate="$(cd "$_git_common_dir/.." && pwd)"
+    elif [ -d "$REPO_ROOT/$_git_common_dir" ]; then
+      _primary_candidate="$(cd "$REPO_ROOT/$_git_common_dir/.." && pwd)"
+    fi
+  fi
+  if [ -f "$_primary_candidate/$DB_ENV" ] || [ -f "$_primary_candidate/$KEYVALDB_ENV" ]; then
+    PRIMARY_ROOT="$_primary_candidate"
+  fi
+  unset _primary_candidate
 fi
 unset _git_common_dir
-PRIMARY_DB_ENV="$PRIMARY_ROOT/$DB_ENV"
-PRIMARY_KEYVALDB_ENV="$PRIMARY_ROOT/$KEYVALDB_ENV"
+PRIMARY_DB_ENV=""
+PRIMARY_KEYVALDB_ENV=""
+if [ -n "$PRIMARY_ROOT" ]; then
+  PRIMARY_DB_ENV="$PRIMARY_ROOT/$DB_ENV"
+  PRIMARY_KEYVALDB_ENV="$PRIMARY_ROOT/$KEYVALDB_ENV"
+fi
 
 # Load override files (from home dir via symlink or in-repo)
 load_overrides
+
+shared_secret_value() {
+  local var="$1"
+  local primary_file="$2"
+  local target_file="$3"
+  local current
+  if [ -n "$primary_file" ]; then
+    current="$(get_var "$primary_file" "$var")"
+    if [ -n "$current" ]; then
+      printf '%s' "$current"
+      return 0
+    fi
+  fi
+  if is_org_sandbox_container; then
+    current="${!var:-}"
+    if [ -n "$current" ]; then
+      printf '%s' "$current"
+      return 0
+    fi
+  fi
+  current="$(get_var "$target_file" "$var")"
+  if [ -n "$current" ]; then
+    printf '%s' "$current"
+    return 0
+  fi
+  return 1
+}
+
+resolve_shared_secret() {
+  local var="$1"
+  local primary_file="$2"
+  local target_file="$3"
+  local value
+  value="$(shared_secret_value "$var" "$primary_file" "$target_file" || true)"
+  if [ -n "$value" ]; then
+    printf '%s' "$value"
+    return 0
+  fi
+  generate_hex_32
+}
+
+SHARED_DB_SECRET_VARS=(
+  DB_APP_OWNER_PASSWORD
+  DB_APP_MIGRATOR_PASSWORD
+  DB_APP_READ_WRITE_PASSWORD
+  DB_APP_READ_PASSWORD
+  DB_MANAGEMENT_OWNER_PASSWORD
+  DB_MANAGEMENT_MIGRATOR_PASSWORD
+  DB_MANAGEMENT_READ_WRITE_PASSWORD
+  DB_MANAGEMENT_READ_PASSWORD
+)
+SHARED_KEYVALDB_SECRET_VARS=(KEYVALDB_PASSWORD)
+
+if is_org_sandbox_container; then
+  missing_shared_secrets=()
+  for _secret_var in "${SHARED_DB_SECRET_VARS[@]}"; do
+    if ! shared_secret_value "$_secret_var" "$PRIMARY_DB_ENV" "$DB_ENV" >/dev/null; then
+      missing_shared_secrets+=("$_secret_var")
+    fi
+  done
+  for _secret_var in "${SHARED_KEYVALDB_SECRET_VARS[@]}"; do
+    if ! shared_secret_value "$_secret_var" "$PRIMARY_KEYVALDB_ENV" "$KEYVALDB_ENV" >/dev/null; then
+      missing_shared_secrets+=("$_secret_var")
+    fi
+  done
+  if [ "${#missing_shared_secrets[@]}" -gt 0 ]; then
+    {
+      echo "setup.sh: container mode cannot resolve the shared Postgres/Valkey credentials."
+      echo "Fresh random passwords would not match the shared metaboost_local_postgres / metaboost_local_valkey containers."
+      echo "Missing keys: ${missing_shared_secrets[*]}"
+      echo ""
+      echo "Provide the shared credentials in one of these ways, then rerun make local_env_setup / local_env_worktree_setup:"
+      echo "  1. Keep the existing worktree infra/config/local/db.env and infra/config/local/valkey.env values."
+      echo "  2. Set METABOOST_PRIMARY_ROOT to a readable primary checkout root containing those env files."
+      echo "  3. Inject the keys as environment variables (for example org-sandbox --with-dev-secrets from"
+      echo "     OpenBao secret/dev/sandbox/metaboost): the DB_*_PASSWORD keys and KEYVALDB_PASSWORD."
+    } >&2
+    exit 1
+  fi
+  unset missing_shared_secrets _secret_var
+fi
 
 # Generate all secrets in setup.sh (hex_32 for all locally generated secrets; reuse existing from primary checkout
 # first when in a linked worktree so shared metaboost_local_postgres / metaboost_local_valkey passwords stay in sync).
 # Which keys are autogenerated is documented in canonical env templates and must stay aligned with env template local_generator behavior.
 # API and management-api use different JWT secrets.
-DB_APP_OWNER_PASSWORD="$(first_non_empty_or_generate generate_hex_32 "$PRIMARY_DB_ENV:DB_APP_OWNER_PASSWORD" "$DB_ENV:DB_APP_OWNER_PASSWORD")"
-DB_APP_MIGRATOR_PASSWORD="$(first_non_empty_or_generate generate_hex_32 "$PRIMARY_DB_ENV:DB_APP_MIGRATOR_PASSWORD" "$DB_ENV:DB_APP_MIGRATOR_PASSWORD")"
-DB_APP_READ_WRITE_PASSWORD="$(first_non_empty_or_generate generate_hex_32 "$PRIMARY_DB_ENV:DB_APP_READ_WRITE_PASSWORD" "$DB_ENV:DB_APP_READ_WRITE_PASSWORD")"
-DB_APP_READ_PASSWORD="$(first_non_empty_or_generate generate_hex_32 "$PRIMARY_DB_ENV:DB_APP_READ_PASSWORD" "$DB_ENV:DB_APP_READ_PASSWORD")"
-DB_MANAGEMENT_OWNER_PASSWORD="$(first_non_empty_or_generate generate_hex_32 "$PRIMARY_DB_ENV:DB_MANAGEMENT_OWNER_PASSWORD" "$DB_ENV:DB_MANAGEMENT_OWNER_PASSWORD")"
-DB_MANAGEMENT_MIGRATOR_PASSWORD="$(first_non_empty_or_generate generate_hex_32 "$PRIMARY_DB_ENV:DB_MANAGEMENT_MIGRATOR_PASSWORD" "$DB_ENV:DB_MANAGEMENT_MIGRATOR_PASSWORD")"
-DB_MANAGEMENT_READ_WRITE_PASSWORD="$(first_non_empty_or_generate generate_hex_32 "$PRIMARY_DB_ENV:DB_MANAGEMENT_READ_WRITE_PASSWORD" "$DB_ENV:DB_MANAGEMENT_READ_WRITE_PASSWORD")"
-DB_MANAGEMENT_READ_PASSWORD="$(first_non_empty_or_generate generate_hex_32 "$PRIMARY_DB_ENV:DB_MANAGEMENT_READ_PASSWORD" "$DB_ENV:DB_MANAGEMENT_READ_PASSWORD")"
-KEYVALDB_PASSWORD="$(first_non_empty_or_generate generate_hex_32 "$PRIMARY_KEYVALDB_ENV:KEYVALDB_PASSWORD" "$KEYVALDB_ENV:KEYVALDB_PASSWORD")"
+DB_APP_OWNER_PASSWORD="$(resolve_shared_secret DB_APP_OWNER_PASSWORD "$PRIMARY_DB_ENV" "$DB_ENV")"
+DB_APP_MIGRATOR_PASSWORD="$(resolve_shared_secret DB_APP_MIGRATOR_PASSWORD "$PRIMARY_DB_ENV" "$DB_ENV")"
+DB_APP_READ_WRITE_PASSWORD="$(resolve_shared_secret DB_APP_READ_WRITE_PASSWORD "$PRIMARY_DB_ENV" "$DB_ENV")"
+DB_APP_READ_PASSWORD="$(resolve_shared_secret DB_APP_READ_PASSWORD "$PRIMARY_DB_ENV" "$DB_ENV")"
+DB_MANAGEMENT_OWNER_PASSWORD="$(resolve_shared_secret DB_MANAGEMENT_OWNER_PASSWORD "$PRIMARY_DB_ENV" "$DB_ENV")"
+DB_MANAGEMENT_MIGRATOR_PASSWORD="$(resolve_shared_secret DB_MANAGEMENT_MIGRATOR_PASSWORD "$PRIMARY_DB_ENV" "$DB_ENV")"
+DB_MANAGEMENT_READ_WRITE_PASSWORD="$(resolve_shared_secret DB_MANAGEMENT_READ_WRITE_PASSWORD "$PRIMARY_DB_ENV" "$DB_ENV")"
+DB_MANAGEMENT_READ_PASSWORD="$(resolve_shared_secret DB_MANAGEMENT_READ_PASSWORD "$PRIMARY_DB_ENV" "$DB_ENV")"
+KEYVALDB_PASSWORD="$(resolve_shared_secret KEYVALDB_PASSWORD "$PRIMARY_KEYVALDB_ENV" "$KEYVALDB_ENV")"
 API_AUTH_JWT_SECRET="$(first_non_empty_or_generate generate_hex_32 "$API_INFRA_ENV:AUTH_JWT_SECRET" "$API_APP_ENV:AUTH_JWT_SECRET")"
 MANAGEMENT_API_AUTH_JWT_SECRET="$(first_non_empty_or_generate generate_hex_32 "$MANAGEMENT_API_INFRA_ENV:AUTH_JWT_SECRET" "$MANAGEMENT_API_APP_ENV:AUTH_JWT_SECRET")"
 
@@ -441,6 +546,64 @@ if [ -n "$_wp_np_enabled" ]; then
   upsert_var "$WEB_SIDECAR_INFRA_ENV" "NEXT_PUBLIC_WEBPUSH_ENABLED" "$_wp_np_enabled"
   upsert_var "$WEB_SIDECAR_APP_ENV" "NEXT_PUBLIC_WEBPUSH_ENABLED" "$_wp_np_enabled"
 fi
+
+# Mirror required runtime-config keys from each sidecar env into the matching app env.
+# The browser/server normally read sidecar /runtime-config, but local Next.js SSR workers can
+# fall back to process.env before sidecar hydration; keeping app env aligned prevents a 500 on
+# required keys such as NEXT_PUBLIC_SESSION_REFRESH_INTERVAL_MS.
+sync_runtime_config_env() {
+  local source_file="$1"
+  local target_file="$2"
+  shift 2
+  local key value
+  [ -f "$source_file" ] || return 0
+  [ -f "$target_file" ] || return 0
+  for key in "$@"; do
+    if grep -q -E "^${key}=" "$source_file" 2>/dev/null; then
+      value="$(get_var "$source_file" "$key")"
+      upsert_var "$target_file" "$key" "$value"
+    fi
+  done
+}
+
+WEB_RUNTIME_CONFIG_SYNC_KEYS=(
+  NEXT_PUBLIC_WEB_BRAND_NAME
+  NEXT_PUBLIC_WEB_BRAND_DOMAIN
+  NEXT_PUBLIC_LEGAL_NAME
+  NEXT_PUBLIC_API_PUBLIC_BASE_URL
+  NEXT_PUBLIC_API_VERSION_PATH
+  NEXT_PUBLIC_ACCOUNT_SIGNUP_MODE
+  NEXT_PUBLIC_SESSION_REFRESH_INTERVAL_MS
+  NEXT_PUBLIC_WEB_BASE_URL
+  NEXT_PUBLIC_DEFAULT_LOCALE
+  NEXT_PUBLIC_SUPPORTED_LOCALES
+  NEXT_PUBLIC_WEB_PUSH_VAPID_PUBLIC_KEY
+  NEXT_PUBLIC_WEBPUSH_VAPID_PUBLIC_KEY
+  NEXT_PUBLIC_WEBPUSH_ENABLED
+  API_SERVER_BASE_URL
+)
+MANAGEMENT_WEB_RUNTIME_CONFIG_SYNC_KEYS=(
+  NEXT_PUBLIC_MANAGEMENT_API_PUBLIC_BASE_URL
+  NEXT_PUBLIC_MANAGEMENT_API_VERSION_PATH
+  NEXT_PUBLIC_MANAGEMENT_SESSION_REFRESH_INTERVAL_MS
+  NEXT_PUBLIC_MANAGEMENT_WEB_BRAND_DOMAIN
+  NEXT_PUBLIC_MANAGEMENT_WEB_BRAND_NAME
+  NEXT_PUBLIC_WEB_BASE_URL
+  NEXT_PUBLIC_DEFAULT_LOCALE
+  NEXT_PUBLIC_SUPPORTED_LOCALES
+  MANAGEMENT_API_SERVER_BASE_URL
+)
+
+sync_runtime_config_env "$WEB_SIDECAR_APP_ENV" "$WEB_APP_ENV" "${WEB_RUNTIME_CONFIG_SYNC_KEYS[@]}"
+sync_runtime_config_env "$WEB_SIDECAR_INFRA_ENV" "$WEB_INFRA_ENV" "${WEB_RUNTIME_CONFIG_SYNC_KEYS[@]}"
+sync_runtime_config_env \
+  "$MANAGEMENT_WEB_SIDECAR_APP_ENV" \
+  "$MANAGEMENT_WEB_APP_ENV" \
+  "${MANAGEMENT_WEB_RUNTIME_CONFIG_SYNC_KEYS[@]}"
+sync_runtime_config_env \
+  "$MANAGEMENT_WEB_SIDECAR_INFRA_ENV" \
+  "$MANAGEMENT_WEB_INFRA_ENV" \
+  "${MANAGEMENT_WEB_RUNTIME_CONFIG_SYNC_KEYS[@]}"
 
 echo "Applied local env values from generated defaults and overrides."
 

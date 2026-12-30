@@ -20,5 +20,6 @@ the operator can see the result without opening the tool log.
 - Use the finished state. Leave out blank loads, failed clicks, and intermediate shots.
 - Skip this when nothing on screen changed, or when you could not open the page.
 
-These chat screenshots are separate from the E2E screenshot report the operator runs
-(**end-with-targeted-make-report-verify**).
+These chat screenshots are separate from the targeted E2E screenshot report the agent runs inside
+`org-sandbox` when supported (or the operator runs on the host when a genuinely operator-only or
+unsupported capability is missing; see **end-with-targeted-make-report-verify**).

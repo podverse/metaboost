@@ -45,29 +45,11 @@ local_infra_up: local_network_create infra/config/local/db.env
 	@echo "  make local_db_init"
 	@echo "  make local_management_superuser_create"
 
-# Linear migrations + bootstrap 0001 sync + dev seed + management migrations.
-# Requires infra/config/local/db.env (run local_env_setup first). Safe to re-run after password changes.
+# Linear migrations + bootstrap 0001 sync + dev seed + management migrations for this slot.
+# Requires infra/config/local/db.env (run local_env_setup first). Works on host (docker exec)
+# and inside org-sandbox (psql over the shared backing network). Safe to re-run.
 local_db_init: infra/config/local/db.env
-	@echo "Waiting for Postgres..."
-	@$(MAKE) local_postgres_wait
-	@echo "Applying app linear migrations..."
-	@set -a; . infra/config/local/db.env; set +a; \
-	DB_HOST="localhost" DB_PORT="5532" DB_APP_MIGRATOR_USER="$$DB_APP_MIGRATOR_USER" DB_APP_MIGRATOR_PASSWORD="$$DB_APP_MIGRATOR_PASSWORD" DB_NAME="$$DB_APP_NAME" \
-	bash scripts/database/run-linear-migrations.sh --database app
-	@echo "Syncing app read roles and grants (bootstrap 0001)..."
-	@bash $(ROOT)scripts/database/run-postgres-bootstrap-in-container.sh $(LOCAL_PG_CONTAINER) infra/config/local/db.env 1
-	@echo "Seeding local dev account..."
-	@set -a; . infra/config/local/db.env; set +a; \
-	docker exec -i $(LOCAL_PG_CONTAINER) psql -U "$$DB_APP_OWNER_USER" -d "$$DB_APP_NAME" -f /opt/database/seed-scripts/local-dev-account.sql
-	@echo "Applying management linear migrations..."
-	@set -a; . infra/config/local/db.env; set +a; \
-	DB_HOST="localhost" DB_PORT="5532" DB_MANAGEMENT_MIGRATOR_USER="$$DB_MANAGEMENT_MIGRATOR_USER" DB_MANAGEMENT_MIGRATOR_PASSWORD="$$DB_MANAGEMENT_MIGRATOR_PASSWORD" DB_NAME="$$DB_MANAGEMENT_NAME" \
-	bash scripts/database/run-linear-migrations.sh --database management
-	@echo "Verifying DB bootstrap contract (extensions, baseline tables, grants)..."
-	@set -a; . infra/config/local/db.env; set +a; \
-	DB_HOST="localhost" DB_PORT="5532" \
-	bash scripts/database/verify-bootstrap-contract.sh
-	@echo "Local DB init complete. Next: make local_management_superuser_create"
+	@bash scripts/local-env/local-db-init.sh
 
 # Create management superuser using a containerized command on local Docker network.
 # Pass SUPERUSER_ARGS to choose mode, for example:

@@ -38,8 +38,7 @@ Stay in this checkout on the current branch. Do not create a git worktree. Do no
 
 Run tier 2 only. Build packages first, because the unit step may have changed them:
 npm run build:packages
-make test_deps
-npm run test:e2e:api
+make e2e_test_api
 ```
 
 ## Playwright

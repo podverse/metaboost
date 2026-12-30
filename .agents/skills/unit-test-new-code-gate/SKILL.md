@@ -38,5 +38,8 @@ If skipping tests for changed critical logic, document:
 ## Verification
 
 - Run workspace tests for changed areas first (`npm run test -w <workspace>` or root `npm run test:unit`).
-- Run `npm run test:e2e:api` when API integration behavior changed.
+- Run `make e2e_test_api` when API integration behavior changed.
 - Run targeted E2E make targets when web/management-web behavior changed (see **response-ending-make-verify**).
+- Run narrow API integration and web/management-web E2E yourself inside `org-sandbox` whenever the
+  container test stack supports it; do not defer to the operator by default. Report an exact
+  missing sandbox capability as a setup gap to fix/report.

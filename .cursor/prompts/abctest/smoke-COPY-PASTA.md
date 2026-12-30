@@ -32,8 +32,7 @@ You are step 02 of abctest smoke run {{SET}}. Follow .cursor/skills/abctestall/S
 
 Run tier 2 only. Build packages first, because the unit step may have changed them:
 npm run build:packages
-make test_deps
-npm run test:e2e:api
+make e2e_test_api
 ```
 
 ## Startup

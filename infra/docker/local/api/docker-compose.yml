@@ -1,3 +1,5 @@
+name: metaboost
+
 networks:
   metaboost_local_network:
     external: true

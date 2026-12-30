@@ -1,7 +1,17 @@
-# E2E Mailpit for signup-enabled web E2E (make e2e_test_web_signup_enabled).
-# From repo root: docker compose -f infra/docker/e2e/docker-compose.yml --project-directory . up -d
-# SMTP 1026 (MAILER_PORT), web UI 8026 (MAILPIT_HTTP_PORT) — separated from Podverse's 1025/8025.
+# E2E Mailpit for signup-enabled web E2E (make e2e_mailpit_up / e2e_test_web_signup_enabled).
+# Host `make e2e_mailpit_up` uses scripts/local-env/test-services.mjs to ensure the network and
+# reuse/attach/create the fixed-name container. This Compose file mirrors that definition for manual
+# use: docker compose -f infra/docker/e2e/docker-compose.yml --project-directory . up -d
+# Host SMTP 1026 (MAILER_PORT), web UI 8026 (MAILPIT_HTTP_PORT); in-container SMTP 1025, HTTP 8025.
 # Stopped by: make e2e_mailpit_down or make test_clean.
+
+# Keep the shared E2E Mailpit container under the same stable project name across worktrees.
+name: metaboost
+
+networks:
+  metaboost_local_network:
+    name: metaboost_local_network
+    external: true
 
 services:
   mailpit:
@@ -10,3 +20,5 @@ services:
     ports:
       - "127.0.0.1:${MAILER_PORT:-1026}:1025"
       - "127.0.0.1:${MAILPIT_HTTP_PORT:-8026}:8025"
+    networks:
+      - metaboost_local_network

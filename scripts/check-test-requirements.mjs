@@ -16,6 +16,13 @@ import pg from 'pg';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
+function firstNonEmpty(...values) {
+  for (const value of values) {
+    if (typeof value === 'string' && value.trim() !== '') return value;
+  }
+  return undefined;
+}
+
 function readLocalEnvFile(relPath) {
   const filePath = path.join(REPO_ROOT, relPath);
   if (!fs.existsSync(filePath)) return {};
@@ -37,22 +44,24 @@ function readLocalEnvFile(relPath) {
 
 const localDbEnv = readLocalEnvFile('infra/config/local/db.env');
 
-const DB_HOST = process.env.DB_HOST ?? 'localhost';
-const DB_PORT = Number(process.env.TEST_DB_PORT ?? process.env.DB_PORT ?? '5532', 10);
-const KEYVALDB_HOST = process.env.KEYVALDB_HOST ?? 'localhost';
+const DB_HOST = firstNonEmpty(process.env.TEST_DB_HOST, process.env.DB_HOST) ?? 'localhost';
+const DB_PORT = Number(firstNonEmpty(process.env.TEST_DB_PORT, process.env.DB_PORT) ?? '5532', 10);
+const KEYVALDB_HOST =
+  firstNonEmpty(process.env.TEST_KEYVALDB_HOST, process.env.KEYVALDB_HOST) ?? 'localhost';
 const KEYVALDB_PORT = Number(
-  process.env.TEST_KEYVALDB_PORT ?? process.env.KEYVALDB_PORT ?? '6479',
+  firstNonEmpty(process.env.TEST_KEYVALDB_PORT, process.env.KEYVALDB_PORT) ?? '6479',
   10
 );
 
 /** Defaults match apps/api/src/test/setup.ts and makefiles/local/Makefile.local.test.mk */
-const DB_APP_NAME = process.env.TEST_DB_NAME ?? process.env.DB_APP_NAME ?? 'metaboost_app_test';
+const DB_APP_NAME =
+  firstNonEmpty(process.env.TEST_DB_NAME, process.env.DB_APP_NAME) ?? 'metaboost_app_test';
 const DB_APP_READ_WRITE_USER =
-  process.env.DB_APP_READ_WRITE_USER ??
-  localDbEnv.DB_APP_READ_WRITE_USER ??
+  firstNonEmpty(process.env.DB_APP_READ_WRITE_USER, localDbEnv.DB_APP_READ_WRITE_USER) ??
   'metaboost_app_read_write';
 const DB_APP_READ_WRITE_PASSWORD =
-  process.env.DB_APP_READ_WRITE_PASSWORD ?? localDbEnv.DB_APP_READ_WRITE_PASSWORD ?? 'test';
+  firstNonEmpty(process.env.DB_APP_READ_WRITE_PASSWORD, localDbEnv.DB_APP_READ_WRITE_PASSWORD) ??
+  'test';
 
 function checkPort(host, port) {
   return new Promise((resolve) => {

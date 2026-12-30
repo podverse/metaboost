@@ -11,8 +11,9 @@ customizable values: app/legal display names (**`info.env`**: **`WEB_BRAND_NAME`
 (sensible defaults), mailer (no defaults — bring your own SMTP; tests use mailpit), and optional Web Push / VAPID (**`notifications.env`**: \*\*`WEBPUSH\*\*`** keys). The
 prepare/link/setup flow and home-directory layout are consistent across local workflows. **WEB_BASE_URL, WEB_URL**
 and CORS allowlists (**`API_CORS_ORIGINS`** on **`api.vars`**, **`MANAGEMENT_API_CORS_ORIGINS`** on **`management-api.vars`**, with local defaults aligned to **`http`** web URLs) stay in generated env (not in home overrides). Web and
-management-web app `.env.example`files contain only`RUNTIME_CONFIG_URL`; the full list is in the
-sidecar env templates (sidecar env templates under each app’s **`sidecar/`** directory when present). **Two outputs** — same workload groups, different merge profiles: **`infra/config/local/web-sidecar.env`** and **`infra/config/local/management-web-sidecar.env`** are **`merge-env --profile local_docker`** for Docker Compose only (internal **`API_SERVER_BASE_URL`** / **`MANAGEMENT_API_SERVER_BASE_URL`**). **`apps/web/sidecar/.env`** and **`apps/management-web/sidecar/.env`** are **`merge-env --profile dev`** (same host profile as **`apps/web/.env.local`** / **`apps/management-web/.env.local`**) for **`npm run dev:all`** and runtime-config sidecars; they are **not** copied from infra. Host processes load sidecar env via `DOTENV_CONFIG_PATH=sidecar/.env`(see`dev:sidecar`in each app’s`package.json`). `make
+management-web app `.env.example`files contain`RUNTIME_CONFIG_URL`plus the required sidecar
+runtime-config keys mirrored for Next.js SSR`process.env` fallback (`setup.sh` keeps them synced
+with the sidecar env). **Two outputs** — same workload groups, different merge profiles: **`infra/config/local/web-sidecar.env`** and **`infra/config/local/management-web-sidecar.env`** are **`merge-env --profile local_docker`** for Docker Compose only (internal **`API_SERVER_BASE_URL`** / **`MANAGEMENT_API_SERVER_BASE_URL`**). **`apps/web/sidecar/.env`** and **`apps/management-web/sidecar/.env`** are **`merge-env --profile dev`** (same host profile as **`apps/web/.env.local`** / **`apps/management-web/.env.local`**) for **`npm run dev:all`** and runtime-config sidecars; they are **not** copied from infra. Host processes load sidecar env via `DOTENV_CONFIG_PATH=sidecar/.env`(see`dev:sidecar`in each app’s`package.json`). `make
 local_env_clean`removes generated`sidecar/.env` files along with other generated app env files.
 
 Sidecars validate env at startup: missing
@@ -79,6 +80,53 @@ rg -n "legacy env source-of-truth|canonical variable names and defaults live in"
 ### Mailer: SMTP authentication (Brevo, SendGrid, Mailpit)
 
 For **`ACCOUNT_SIGNUP_MODE`** values that send email (**`admin_only_email`**, **`user_signup_email`**), the API uses Nodemailer SMTP. **`MAILER_USERNAME`** and **`MAILER_PASSWORD`** are optional **as a pair**: leave **both** empty for an open relay or Mailpit (no AUTH). For authenticated SMTP (e.g. Brevo), set **both** — Brevo uses host **`smtp-relay.brevo.com`**, port **`587`**, **`MAILER_USERNAME`** = your Brevo SMTP login, **`MAILER_PASSWORD`** = your Brevo SMTP key, and **`MAILER_FROM`** = a verified sender. Startup validation fails if only one of **`MAILER_USERNAME`** / **`MAILER_PASSWORD`** is set.
+
+## Containerized (`org-sandbox`) mode
+
+Inside an `org-sandbox` container (`ORG_SANDBOX_CONTAINER=1`, or `/.dockerenv` without a Docker
+socket):
+
+- `org-sandbox` materializes host overrides from `~/.config/metaboost/local-env-overrides/*.env`
+  into `dev/env-overrides/local/*.env` as real files. `make local_env_link` skips linking into
+  `~/.config` inside the container (host home is never mounted).
+- `make local_env_setup` / `scripts/env-setup-secrets.sh` write backing-service hosts and in-network
+  ports for container use (`DB_HOST=metaboost_local_postgres`, `DB_PORT=5432`,
+  `KEYVALDB_HOST=metaboost_local_valkey`, `KEYVALDB_PORT=6379`). Browser-facing URLs, CORS
+  allowlists, `RUNTIME_CONFIG_URL`, and cookie domains stay `http://localhost:<slot-port>`.
+- `make local_env_worktree_setup` and `make local_db_init` work in-container with `psql` over the
+  shared backing network instead of host `docker exec`; linked worktrees create/migrate their slot
+  DBs (`metaboost_app_s<N>`, `metaboost_management_s<N>`) and use slot Valkey DB indexes.
+  `make sandbox_env_setup` and `make sandbox_db_init` run them through `org-sandbox exec`;
+  `make sandbox_dev_up` chains both automatically.
+- Container slot resolution honors the launcher's `WORKTREE_SLOT` (or the slot entry in
+  `$WORKTREE_STATE_DIR/slots/metaboost.json`) instead of letting worktree-slot prune the
+  container's `/workspace` entry through the host `.git` pointer; all app ports, DB names, and
+  Valkey DB indexes follow the actual container slot.
+- Container mode never generates fresh random passwords for the shared Postgres roles or Valkey.
+  `org-sandbox` mounts only the worktree, not the host primary checkout, so setup reuses shared
+  credentials from (in order) a readable primary env via `METABOOST_PRIMARY_ROOT` if mounted, the
+  process environment, or an already-populated worktree `infra/config/local/db.env` /
+  `valkey.env`; otherwise it exits with a clear missing-keys error. Exact current launcher
+  mechanism: store the host primary `db.env` `DB_*_PASSWORD` keys and `valkey.env`
+  `KEYVALDB_PASSWORD` under the same environment names in OpenBao at
+  `secret/dev/sandbox/metaboost`, start the sandbox with `--with-dev-secrets`, then run
+  `make sandbox_env_setup` (`setup.sh` consumes those injected variables and writes the worktree
+  env files without generating new shared passwords).
+- `setup.sh` mirrors the required web and management-web runtime-config keys (including
+  `NEXT_PUBLIC_SESSION_REFRESH_INTERVAL_MS` / `NEXT_PUBLIC_MANAGEMENT_SESSION_REFRESH_INTERVAL_MS`)
+  from each sidecar env into the matching app env (`apps/web/.env.local`,
+  `apps/management-web/.env.local`) and infra web env for the Next.js SSR `process.env` fallback.
+  The sidecar remains the runtime source; the mirrored keys keep server workers consistent when
+  sidecar hydration is not available in that process.
+- `STORYBOOK_PORT` follows the slot profile (`6006` on slot 0, `14000 + N*100 + 80` on linked slot
+  `N`); `npm run storybook` reads it and binds `0.0.0.0` inside the container.
+- Dependencies live in container-owned Linux `node_modules` volumes (`make sandbox_deps`); there is
+  no host root `node_modules`.
+- Container-side test targets (`make test_deps`, `make e2e_test_api`, and the Playwright
+  `make e2e_test_*` targets) use the shared backing services and slot-isolated test DBs without
+  Docker or host Playwright. Playwright runs with the image Chromium at
+  `/opt/ms-playwright`; if a backing service is unreachable, start it on the host and report any
+  missing container capability as a setup gap.
 
 ## Default location (for future overrides)
 

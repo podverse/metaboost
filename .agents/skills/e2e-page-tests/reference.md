@@ -16,7 +16,7 @@ For test-title/step readability and report behavior, also apply **e2e-readabilit
 
 If the change is in **web**, add or update a spec in `apps/web/e2e/`. If it is in **management-web**, add or update a spec in `apps/management-web/e2e/`. When **adding** a new spec file, update the corresponding E2E spec order file so the full report stays in conceptual order (see **e2e-report-order** skill).
 
-When the change affects E2E, the operator block includes the exact `make` command. See **response-ending-make-verify**. An intermediate plan-set prompt omits that block.
+When the change affects E2E, run the exact `make` command yourself inside `org-sandbox` whenever the container test stack supports it. See **response-ending-make-verify**. An intermediate plan-set prompt omits the response block; include it only for genuinely operator-only or unsupported checks and report the exact missing capability.
 
 ## Deterministic outcome policy (required)
 

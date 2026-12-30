@@ -20,39 +20,10 @@ local_env_setup:
 	bash scripts/local-env/setup.sh
 	@echo "Local env setup complete."
 
-# Worktree-aware setup: link home overrides, run slot-aware local_env_setup, and ensure
-# this worktree's slot dev DBs exist in metaboost_local_postgres if it is running.
+# Worktree-aware setup: link home overrides (host), run slot-aware local_env_setup, and ensure
+# this worktree's slot dev DBs exist in local Postgres (host docker exec or org-sandbox psql).
 local_env_worktree_setup: local_env_link local_env_setup
-	@eval "$$(bash scripts/local-env/resolve-slot-env.sh)"; \
-	if docker ps -q -f name=^/$(LOCAL_PG_CONTAINER)$$ 2>/dev/null | grep -q .; then \
-		set -a; . infra/config/local/db.env; set +a; \
-		eval "$$(bash scripts/local-env/resolve-slot-env.sh)"; \
-		echo "Ensuring slot $$WORKTREE_SLOT dev databases ($$DB_APP_NAME, $$DB_MANAGEMENT_NAME) exist in $(LOCAL_PG_CONTAINER)..."; \
-		if ! docker exec $(LOCAL_PG_CONTAINER) psql -U "$$DB_APP_OWNER_USER" -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname = '$$DB_APP_NAME'" | grep -q 1; then \
-			docker exec $(LOCAL_PG_CONTAINER) psql -U "$$DB_APP_OWNER_USER" -d postgres -c "CREATE DATABASE \"$$DB_APP_NAME\" OWNER \"$$DB_APP_OWNER_USER\";"; \
-			docker exec $(LOCAL_PG_CONTAINER) psql -U "$$DB_APP_OWNER_USER" -d "$$DB_APP_NAME" -c "GRANT CONNECT ON DATABASE \"$$DB_APP_NAME\" TO \"$$DB_APP_MIGRATOR_USER\", \"$$DB_APP_READ_USER\", \"$$DB_APP_READ_WRITE_USER\"; GRANT USAGE, CREATE ON SCHEMA public TO \"$$DB_APP_MIGRATOR_USER\";"; \
-			METABOOST_LOCAL_PG_CONTAINER="$(LOCAL_PG_CONTAINER)" DB_HOST="127.0.0.1" DB_PORT="$$DB_PORT" DB_APP_NAME="$$DB_APP_NAME" DB_APP_MIGRATOR_USER="$$DB_APP_MIGRATOR_USER" DB_APP_MIGRATOR_PASSWORD="$$DB_APP_MIGRATOR_PASSWORD" \
-				bash scripts/database/run-linear-migrations.sh --database app; \
-			docker exec $(LOCAL_PG_CONTAINER) psql -U "$$DB_APP_OWNER_USER" -d "$$DB_APP_NAME" -c "GRANT USAGE ON SCHEMA public TO \"$$DB_APP_READ_USER\", \"$$DB_APP_READ_WRITE_USER\"; GRANT SELECT ON ALL TABLES IN SCHEMA public TO \"$$DB_APP_READ_USER\"; GRANT SELECT ON ALL SEQUENCES IN SCHEMA public TO \"$$DB_APP_READ_USER\"; GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE ON ALL TABLES IN SCHEMA public TO \"$$DB_APP_READ_WRITE_USER\"; GRANT SELECT, USAGE, UPDATE ON ALL SEQUENCES IN SCHEMA public TO \"$$DB_APP_READ_WRITE_USER\";"; \
-			docker exec -i $(LOCAL_PG_CONTAINER) psql -U "$$DB_APP_OWNER_USER" -d "$$DB_APP_NAME" -f /opt/database/seed-scripts/local-dev-account.sql; \
-			echo "Created and migrated slot $$WORKTREE_SLOT app DB: $$DB_APP_NAME"; \
-		else \
-			echo "Slot $$WORKTREE_SLOT app DB already exists: $$DB_APP_NAME"; \
-		fi; \
-		if ! docker exec $(LOCAL_PG_CONTAINER) psql -U "$$DB_APP_OWNER_USER" -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname = '$$DB_MANAGEMENT_NAME'" | grep -q 1; then \
-			docker exec $(LOCAL_PG_CONTAINER) psql -U "$$DB_APP_OWNER_USER" -d postgres -c "CREATE DATABASE \"$$DB_MANAGEMENT_NAME\";"; \
-			docker exec $(LOCAL_PG_CONTAINER) psql -U "$$DB_APP_OWNER_USER" -d "$$DB_MANAGEMENT_NAME" -c "ALTER DATABASE \"$$DB_MANAGEMENT_NAME\" OWNER TO \"$$DB_MANAGEMENT_MIGRATOR_USER\"; GRANT CONNECT ON DATABASE \"$$DB_MANAGEMENT_NAME\" TO \"$$DB_MANAGEMENT_MIGRATOR_USER\", \"$$DB_MANAGEMENT_READ_USER\", \"$$DB_MANAGEMENT_READ_WRITE_USER\"; GRANT USAGE, CREATE ON SCHEMA public TO \"$$DB_MANAGEMENT_MIGRATOR_USER\";"; \
-			METABOOST_LOCAL_PG_CONTAINER="$(LOCAL_PG_CONTAINER)" DB_HOST="127.0.0.1" DB_PORT="$$DB_PORT" DB_MANAGEMENT_NAME="$$DB_MANAGEMENT_NAME" DB_MANAGEMENT_MIGRATOR_USER="$$DB_MANAGEMENT_MIGRATOR_USER" DB_MANAGEMENT_MIGRATOR_PASSWORD="$$DB_MANAGEMENT_MIGRATOR_PASSWORD" \
-				bash scripts/database/run-linear-migrations.sh --database management; \
-			docker exec $(LOCAL_PG_CONTAINER) psql -U "$$DB_APP_OWNER_USER" -d "$$DB_MANAGEMENT_NAME" -c "GRANT USAGE ON SCHEMA public TO \"$$DB_MANAGEMENT_READ_USER\", \"$$DB_MANAGEMENT_READ_WRITE_USER\"; GRANT SELECT ON ALL TABLES IN SCHEMA public TO \"$$DB_MANAGEMENT_READ_USER\"; GRANT SELECT ON ALL SEQUENCES IN SCHEMA public TO \"$$DB_MANAGEMENT_READ_USER\"; GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE ON ALL TABLES IN SCHEMA public TO \"$$DB_MANAGEMENT_READ_WRITE_USER\"; GRANT SELECT, USAGE, UPDATE ON ALL SEQUENCES IN SCHEMA public TO \"$$DB_MANAGEMENT_READ_WRITE_USER\";"; \
-			echo "Created and migrated slot $$WORKTREE_SLOT management DB: $$DB_MANAGEMENT_NAME"; \
-		else \
-			echo "Slot $$WORKTREE_SLOT management DB already exists: $$DB_MANAGEMENT_NAME"; \
-		fi; \
-	else \
-		echo "Note: $(LOCAL_PG_CONTAINER) is not running; start shared infra with 'make local_infra_up' and re-run 'make local_env_worktree_setup' (or 'make local_db_init')."; \
-	fi
-	@echo "Worktree env setup complete."
+	@bash scripts/local-env/worktree-slot-db-setup.sh
 
 local_env_clean:
 	@running=$$(docker ps -q --filter "name=metaboost_local_" 2>/dev/null); \

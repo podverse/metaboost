@@ -57,37 +57,52 @@ e2e_deps: test_deps
 
 # Run deterministic seed for web only (main DB). Requires e2e_deps.
 e2e_seed_web: e2e_deps
-	@eval "$$(bash scripts/local-env/resolve-slot-env.sh)"; \
-	DB_PORT="$$TEST_DB_PORT" DB_APP_NAME="$$TEST_DB_NAME" node tools/web/seed-e2e.mjs
+	@eval "$$(bash scripts/local-env/runtime-env.sh)"; \
+	DB_HOST="$$DB_HOST" DB_PORT="$$TEST_DB_PORT" DB_APP_NAME="$$TEST_DB_NAME" node tools/web/seed-e2e.mjs
 
 # Run deterministic seed for management-web only. Requires e2e_deps.
 e2e_seed_management_web: e2e_deps
-	@eval "$$(bash scripts/local-env/resolve-slot-env.sh)"; \
-	DB_PORT="$$TEST_DB_PORT" DB_MANAGEMENT_NAME="$$TEST_MANAGEMENT_DB_NAME" node tools/management-web/seed-e2e.mjs
+	@eval "$$(bash scripts/local-env/runtime-env.sh)"; \
+	DB_HOST="$$DB_HOST" DB_PORT="$$TEST_DB_PORT" DB_MANAGEMENT_NAME="$$TEST_MANAGEMENT_DB_NAME" node tools/management-web/seed-e2e.mjs
 
 # Run deterministic seed for both web and management-web.
 e2e_seed: e2e_seed_web e2e_seed_management_web
 	@echo "E2E seed complete (web + management-web)."
 
-# Mailpit for signup-enabled E2E (SMTP 1026, web UI 8026 — separated from Podverse's 1025/8025). Defined in infra/docker/e2e/docker-compose.yml.
-# Idempotent: docker compose up -d is no-op when already running. Stopped by e2e_mailpit_down or make test_clean.
-E2E_COMPOSE_FILE := infra/docker/e2e/docker-compose.yml
+# Mailpit for signup-enabled E2E (host SMTP 127.0.0.1:1026, web UI 127.0.0.1:8026 — separated from Podverse's 1025/8025).
+# Host mode ensures metaboost_local_network, reuses, starts, or attaches an existing metaboost_e2e_mailpit container,
+# or creates it on that network, then waits for readiness. Inside org-sandbox, verifies the shared
+# metaboost_e2e_mailpit service over the backing network (SMTP 1025, HTTP 8025) instead of calling Docker.
 e2e_mailpit_up:
-	@eval "$$(bash scripts/local-env/resolve-slot-env.sh)"; \
-	docker compose -f $(E2E_COMPOSE_FILE) --project-directory . up -d; \
-	echo "E2E Mailpit ready (SMTP $$MAILER_PORT, web UI $$MAILPIT_HTTP_PORT)."
+	@eval "$$(bash scripts/local-env/runtime-env.sh)"; \
+	source scripts/local-env/runtime-mode.sh; \
+	if is_org_sandbox_container; then \
+		if ! node scripts/local-env/test-services.mjs mailpit-up --mode container; then \
+			echo "Shared E2E Mailpit is not reachable from org-sandbox (SMTP $$MAILER_HOST:$$MAILER_PORT, HTTP $$MAILPIT_HTTP_HOST:$$MAILPIT_HTTP_PORT)."; \
+			echo "On the host, start it with: make e2e_mailpit_up (or make test_deps)."; \
+			echo "If the host service is running, report the missing container network/service capability as a setup gap."; \
+			exit 1; \
+		fi; \
+	else \
+		node scripts/local-env/test-services.mjs mailpit-up --mode host; \
+	fi
 
 e2e_mailpit_down:
-	@docker compose -f $(E2E_COMPOSE_FILE) --project-directory . down
-	@echo "E2E Mailpit stopped."
+	@source scripts/local-env/runtime-mode.sh; \
+	if is_org_sandbox_container; then \
+		echo "Container mode: skipping host Docker Mailpit teardown; shared Mailpit is preserved."; \
+	else \
+		docker rm -f metaboost_e2e_mailpit >/dev/null 2>&1 || true; \
+		echo "E2E Mailpit stopped."; \
+	fi
 
 e2e_mailpit_clean: e2e_mailpit_down
 
 # Run API integration tests only (api + management-api). Fail fast; used as gate before Playwright.
 e2e_test_api: e2e_deps
-	@eval "$$(bash scripts/local-env/resolve-slot-env.sh)"; \
-	DB_PORT="$$TEST_DB_PORT" DB_APP_NAME="$$TEST_DB_NAME" DB_MANAGEMENT_NAME="$$TEST_MANAGEMENT_DB_NAME" \
-	KEYVALDB_PORT="$$TEST_KEYVALDB_PORT" KEYVALDB_DB="$$TEST_KEYVALDB_DB" \
+	@eval "$$(bash scripts/local-env/runtime-env.sh)"; \
+	DB_HOST="$$DB_HOST" DB_PORT="$$TEST_DB_PORT" DB_APP_NAME="$$TEST_DB_NAME" DB_MANAGEMENT_NAME="$$TEST_MANAGEMENT_DB_NAME" \
+	KEYVALDB_HOST="$$KEYVALDB_HOST" KEYVALDB_PORT="$$TEST_KEYVALDB_PORT" KEYVALDB_DB="$$TEST_KEYVALDB_DB" \
 	API_PORT="$$VITEST_API_PORT" MANAGEMENT_API_PORT="$$VITEST_MANAGEMENT_API_PORT" \
 	npm run test:e2e:api
 

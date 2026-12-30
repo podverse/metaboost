@@ -14,6 +14,7 @@ export interface E2eManagementPorts {
   sidecarPort: string;
   webPort: string;
   registryPort: string;
+  mainApiPort: string;
   mainWebPort: string;
   testDbPort: string;
   testDbName: string;
@@ -30,6 +31,7 @@ export function resolveE2eManagementPorts(
     sidecarPort: env.E2E_MANAGEMENT_SIDECAR_PORT ?? '4111',
     webPort: env.E2E_MANAGEMENT_WEB_PORT ?? '4112',
     registryPort: env.E2E_MANAGEMENT_REGISTRY_PORT ?? '4120',
+    mainApiPort: env.E2E_WEB_API_PORT ?? env.E2E_API_PORT ?? '4010',
     mainWebPort: env.E2E_WEB_PORT ?? '4012',
     testDbPort: env.TEST_DB_PORT ?? env.DB_PORT ?? '5532',
     testDbName: env.TEST_DB_NAME ?? env.DB_APP_NAME ?? 'metaboost_app_test',
@@ -122,6 +124,7 @@ export function buildE2eManagementWebSidecarEnvPrefix(
     'NEXT_PUBLIC_DEFAULT_LOCALE=en-US',
     'NEXT_PUBLIC_SUPPORTED_LOCALES=en-US,es',
     `MANAGEMENT_API_SERVER_BASE_URL=http://127.0.0.1:${ports.apiPort}`,
+    `API_SERVER_BASE_URL=http://127.0.0.1:${ports.mainApiPort}`,
   ].join(' ');
 }
 
@@ -137,7 +140,10 @@ export function buildE2eManagementWebAppEnvPrefix(
   return [
     `PORT=${ports.webPort}`,
     `RUNTIME_CONFIG_URL=http://localhost:${ports.sidecarPort}`,
-    `MANAGEMENT_API_SERVER_BASE_URL=http://localhost:${ports.apiPort}`,
+    // Next server-side code prefers these process.env values over runtime config.
+    // Override both so Next cannot load dev ports from apps/management-web/.env.local.
+    `MANAGEMENT_API_SERVER_BASE_URL=http://127.0.0.1:${ports.apiPort}`,
+    `API_SERVER_BASE_URL=http://127.0.0.1:${ports.mainApiPort}`,
     `NEXT_PUBLIC_MANAGEMENT_API_PUBLIC_BASE_URL=${apiPublicBaseUrl}`,
     `NEXT_PUBLIC_WEB_BASE_URL=${mainWebBaseUrl}`,
     'NEXT_PUBLIC_MANAGEMENT_SESSION_REFRESH_INTERVAL_MS=1800000',
