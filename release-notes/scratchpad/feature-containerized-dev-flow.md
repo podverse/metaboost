@@ -36,6 +36,14 @@
   `REASSIGN OWNED` (using `scripts/local-env/test-db-sequence-ownership-sql.sh`), so
   `TRUNCATE ... RESTART IDENTITY CASCADE` in test globalSetup works on fresh test databases
   even for SERIAL-owned sequences such as `billing_domain_event_id_seq`.
+- Test global setup DB resolution: API and management-api test globalSetup/setup files and
+  `scripts/check-test-requirements.mjs` now prefer non-empty test-specific values
+  (`TEST_DB_NAME`, `TEST_MANAGEMENT_DB_NAME`, `TEST_DB_HOST`, `TEST_DB_PORT`, `TEST_KEYVALDB_*`)
+  over ambient dev values (`DB_APP_NAME`, `DB_MANAGEMENT_NAME`, `DB_HOST`, `DB_PORT`,
+  `KEYVALDB_*`). A slot-3 container run with ambient dev `DB_APP_NAME=metaboost_app_s3` and
+  `TEST_DB_NAME=metaboost_app_test_s3` had globalSetup leave the ambient `DB_APP_NAME` in place
+  and truncate the dev DB; it now resolves and syncs the test DB values explicitly.
+  `scripts/local-env/test-db-env.test.mjs` covers API and management resolution precedence.
 - Web unit test slot isolation: `apps/web/src/test/playwright.e2e-server-env.test.ts` now passes
   `env: {}` to `buildE2eWebServers(...)` for default/skip-build assertions so expected port
   defaults (`RUNTIME_CONFIG_URL=http://localhost:4011`) do not pick up ambient org-sandbox slot
