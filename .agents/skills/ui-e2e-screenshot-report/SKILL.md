@@ -43,6 +43,12 @@ End the implementation response with:
 1. A fenced `bash` block with the exact command for the operator to run.
 2. The expected report path under `.artifacts/e2e-reports/latest/`.
 
+Before declaring completion or handing off, follow **completion-checks**: run the guidance
+inventory check after guidance edits, inspect PR checks after pushing or updating the PR, and
+verify a clean worktree, pushed commits, current handoff, and open operator steps. Fix
+agent-fixable failures while context is loaded; this is normal safe agent work, not automatic
+`@abcrunbyagent`. The operator E2E command does not replace these checks.
+
 ## When this skill does not apply
 
 - API-only, ORM, or config-only changes with no UI impact: follow **response-ending-make-verify**.
