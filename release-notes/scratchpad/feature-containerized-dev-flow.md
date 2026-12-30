@@ -31,6 +31,11 @@
   verifier inside `metaboost_local_postgres` via `docker exec` with container-local DB host/port,
   so host mode requires only Docker and bash (no host `psql`); org-sandbox container mode keeps
   in-container TCP `psql`, and K8s/canonical verifier behavior is unchanged.
+- Test DB sequence ownership: `make test_db_init` and `make test_db_init_management` now
+  explicitly transfer any remaining `public` sequences to the read_write role after
+  `REASSIGN OWNED` (using `scripts/local-env/test-db-sequence-ownership-sql.sh`), so
+  `TRUNCATE ... RESTART IDENTITY CASCADE` in test globalSetup works on fresh test databases
+  even for SERIAL-owned sequences such as `billing_domain_event_id_seq`.
 - Web unit test slot isolation: `apps/web/src/test/playwright.e2e-server-env.test.ts` now passes
   `env: {}` to `buildE2eWebServers(...)` for default/skip-build assertions so expected port
   defaults (`RUNTIME_CONFIG_URL=http://localhost:4011`) do not pick up ambient org-sandbox slot

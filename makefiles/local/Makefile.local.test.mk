@@ -263,6 +263,7 @@ test_db_init: test_postgres_up
 	METABOOST_LOCAL_PG_CONTAINER="$(TEST_PG_CONTAINER)" DB_HOST="$$MIGRATION_DB_HOST" DB_PORT="$$PG_PORT" DB_APP_NAME="$$SLOT_DB_NAME" DB_APP_MIGRATOR_USER="$$APP_MIGRATOR_USER" DB_APP_MIGRATOR_PASSWORD="$$APP_MIGRATOR_PASS" \
 		bash scripts/database/run-linear-migrations.sh --database app; \
 	run_psql -d "$$SLOT_DB_NAME" -c "REASSIGN OWNED BY \"$$APP_MIGRATOR_USER\" TO \"$$APP_RW_USER\";"; \
+	run_psql -d "$$SLOT_DB_NAME" -c "$$(bash scripts/local-env/test-db-sequence-ownership-sql.sh "$$APP_RW_USER")"; \
 	run_psql -d "$$SLOT_DB_NAME" -c " \
 		GRANT CONNECT ON DATABASE \"$$SLOT_DB_NAME\" TO \"$$APP_READ_USER\", \"$$APP_RW_USER\"; \
 		GRANT USAGE ON SCHEMA public TO \"$$APP_READ_USER\", \"$$APP_RW_USER\"; \
@@ -323,6 +324,8 @@ test_db_init_management: test_db_init
 	run_psql -d "$$SLOT_MGMT_DB_NAME" -c "GRANT USAGE, CREATE ON SCHEMA public TO \"$$MGMT_MIGRATOR_USER\";"; \
 	METABOOST_LOCAL_PG_CONTAINER="$(TEST_PG_CONTAINER)" DB_HOST="$$MIGRATION_DB_HOST" DB_PORT="$$PG_PORT" DB_MANAGEMENT_NAME="$$SLOT_MGMT_DB_NAME" DB_MANAGEMENT_MIGRATOR_USER="$$MGMT_MIGRATOR_USER" DB_MANAGEMENT_MIGRATOR_PASSWORD="$$MGMT_MIGRATOR_PASS" \
 		bash scripts/database/run-linear-migrations.sh --database management; \
+	run_psql -d "$$SLOT_MGMT_DB_NAME" -c "REASSIGN OWNED BY \"$$MGMT_MIGRATOR_USER\" TO \"$$MGMT_RW_USER\";"; \
+	run_psql -d "$$SLOT_MGMT_DB_NAME" -c "$$(bash scripts/local-env/test-db-sequence-ownership-sql.sh "$$MGMT_RW_USER")"; \
 	run_psql -d "$$SLOT_MGMT_DB_NAME" -c " \
 		GRANT CONNECT ON DATABASE \"$$SLOT_MGMT_DB_NAME\" TO \"$$MGMT_READ_USER\", \"$$MGMT_RW_USER\"; \
 		GRANT USAGE ON SCHEMA public TO \"$$MGMT_READ_USER\", \"$$MGMT_RW_USER\"; \
@@ -360,8 +363,8 @@ help_test:
 	@echo "This will:"
 	@echo "  1. Ensure shared Postgres ($(TEST_PG_CONTAINER)) is running on port $(TEST_DB_PORT)."
 	@echo "  2. Ensure shared Valkey ($(TEST_VALKEY_CONTAINER)) is running on port $(TEST_KEYVALDB_PORT) and FLUSHDB only this slot's test DB."
-	@echo "  3. Drop and recreate ONLY this slot's app test DB, run linear migrations (--database app), and apply role grants."
-	@echo "  4. Drop and recreate ONLY this slot's management test DB, run linear migrations (--database management), and apply role grants."
+	@echo "  3. Drop and recreate ONLY this slot's app test DB, run linear migrations (--database app), align object/sequence ownership to read_write, and apply role grants."
+	@echo "  4. Drop and recreate ONLY this slot's management test DB, run linear migrations (--database management), align object/sequence ownership to read_write, and apply role grants."
 	@echo "  5. Start Mailpit (SMTP 1026, web UI 8026) for E2E signup-enabled runs (idempotent)."
 	@echo ""
 	@echo "Inside org-sandbox, these targets use the shared backing services (metaboost_local_postgres:5432,"

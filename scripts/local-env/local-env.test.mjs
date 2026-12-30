@@ -892,6 +892,80 @@ for (const mode of ['container', 'host']) {
   });
 }
 
+test('test DB sequence ownership SQL transfers remaining public sequences to read_write', () => {
+  const result = spawnSync(
+    'bash',
+    ['scripts/local-env/test-db-sequence-ownership-sql.sh', 'metaboost_app_read_write'],
+    { cwd: repoRoot, encoding: 'utf8' }
+  );
+  assert.equal(result.status, 0, result.stderr);
+  const sql = result.stdout;
+  assert.match(sql, /DO \$do\$/);
+  assert.match(sql, /FROM pg_class c/);
+  assert.match(sql, /JOIN pg_namespace n ON n\.oid = c\.relnamespace/);
+  assert.match(sql, /JOIN pg_roles r ON r\.oid = c\.relowner/);
+  assert.match(sql, /WHERE n\.nspname = 'public'/);
+  assert.match(sql, /AND c\.relkind = 'S'/);
+  assert.match(sql, /AND r\.rolname <> 'metaboost_app_read_write'/);
+  assert.match(sql, /'ALTER SEQUENCE %I\.%I OWNER TO %I'/);
+  assert.match(sql, /seq\.nspname,\s*seq\.relname,\s*'metaboost_app_read_write'/);
+  assert.doesNotMatch(sql, /\b(DROP|GRANT|REVOKE)\b/i);
+
+  const quoted = spawnSync(
+    'bash',
+    ['scripts/local-env/test-db-sequence-ownership-sql.sh', "role'quoted"],
+    { cwd: repoRoot, encoding: 'utf8' }
+  );
+  assert.equal(quoted.status, 0, quoted.stderr);
+  assert.match(quoted.stdout, /AND r\.rolname <> 'role''quoted'/);
+  assert.match(quoted.stdout, /seq\.relname,\s*'role''quoted'/);
+});
+
+test('Makefile test DB init targets align ownership and sequences before grants', () => {
+  const makefile = fs.readFileSync(
+    path.join(repoRoot, 'makefiles/local/Makefile.local.test.mk'),
+    'utf8'
+  );
+
+  function targetBlock(target) {
+    const start = makefile.indexOf(`\n${target}:`);
+    assert.notEqual(start, -1, `missing make target ${target}`);
+    const end = makefile.indexOf('\n\n', start + 1);
+    return makefile.slice(start, end === -1 ? undefined : end);
+  }
+
+  for (const { target, database, migrator, rw } of [
+    {
+      target: 'test_db_init',
+      database: 'app',
+      migrator: 'APP_MIGRATOR_USER',
+      rw: 'APP_RW_USER',
+    },
+    {
+      target: 'test_db_init_management',
+      database: 'management',
+      migrator: 'MGMT_MIGRATOR_USER',
+      rw: 'MGMT_RW_USER',
+    },
+  ]) {
+    const block = targetBlock(target);
+    const migration = block.indexOf(`run-linear-migrations.sh --database ${database};`);
+    const reassign = block.indexOf(`REASSIGN OWNED BY \\"$$${migrator}\\" TO \\"$$${rw}\\";`);
+    const sequences = block.indexOf(
+      `$$(bash scripts/local-env/test-db-sequence-ownership-sql.sh "$$${rw}")`
+    );
+    const grants = block.indexOf('GRANT SELECT ON ALL TABLES IN SCHEMA public');
+
+    assert.ok(migration >= 0, `${target} must run ${database} migrations`);
+    assert.ok(reassign > migration, `${target} must REASSIGN OWNED after migrations`);
+    assert.ok(
+      sequences > reassign,
+      `${target} must transfer remaining sequence ownership after REASSIGN OWNED`
+    );
+    assert.ok(grants > sequences, `${target} must apply grants after ownership alignment`);
+  }
+});
+
 test('bootstrap sync in container mode uses per-role passwords over psql TCP', () => {
   const root = makeDbSetupRepo();
   try {
