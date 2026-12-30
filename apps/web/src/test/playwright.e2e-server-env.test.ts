@@ -94,7 +94,7 @@ describe('playwright.e2e-server-env', () => {
 
   it('keeps workspace build prefixes and start env by default', () => {
     const commands = getWebServerCommands(
-      buildE2eWebServers('admin_only_username', { skipBuild: false })
+      buildE2eWebServers('admin_only_username', { skipBuild: false, env: {} })
     );
 
     expect(commands[1]).toContain(
@@ -115,7 +115,7 @@ describe('playwright.e2e-server-env', () => {
     const repoRoot = createRepoRootWithWebBuildOutputs();
     try {
       const commands = getWebServerCommands(
-        buildE2eWebServers('user_signup_email', { skipBuild: true, repoRoot })
+        buildE2eWebServers('user_signup_email', { skipBuild: true, repoRoot, env: {} })
       );
 
       expect(commands.join('\n')).not.toContain('npm run build -w');
@@ -135,7 +135,7 @@ describe('playwright.e2e-server-env', () => {
     const repoRoot = createRepoRootWithWebBuildOutputs('apps/web/.next/BUILD_ID');
     try {
       expect(() =>
-        buildE2eWebServers('admin_only_username', { skipBuild: true, repoRoot })
+        buildE2eWebServers('admin_only_username', { skipBuild: true, repoRoot, env: {} })
       ).toThrow(
         /E2E_SKIP_BUILD=1 is set[\s\S]*apps\/web\/\.next\/BUILD_ID[\s\S]*@metaboost\/web[\s\S]*npm run build -w @metaboost\/web/
       );

@@ -31,6 +31,12 @@
   verifier inside `metaboost_local_postgres` via `docker exec` with container-local DB host/port,
   so host mode requires only Docker and bash (no host `psql`); org-sandbox container mode keeps
   in-container TCP `psql`, and K8s/canonical verifier behavior is unchanged.
+- Web unit test slot isolation: `apps/web/src/test/playwright.e2e-server-env.test.ts` now passes
+  `env: {}` to `buildE2eWebServers(...)` for default/skip-build assertions so expected port
+  defaults (`RUNTIME_CONFIG_URL=http://localhost:4011`) do not pick up ambient org-sandbox slot
+  env (`E2E_WEB_*`); explicit slot-override coverage and production `process.env` fallback are
+  unchanged. Found while running `npm run test:unit` in the slot-3 container; other `@metaboost/web`
+  unit tests do not read ambient env.
 - Operator steps: Requires an `org-shared` submodule with the `org-sandbox deps`/`dev` flow
   (`podverse/org-shared#315` or later) and live Docker verification; provide shared host DB/Valkey
   passwords to the container via `org-sandbox --with-dev-secrets` (`secret/dev/sandbox/metaboost`),
