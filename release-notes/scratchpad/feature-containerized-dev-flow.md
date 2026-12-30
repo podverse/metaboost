@@ -55,6 +55,7 @@
   env (`E2E_WEB_*`); explicit slot-override coverage and production `process.env` fallback are
   unchanged. Found while running `npm run test:unit` in the slot-3 container; other `@metaboost/web`
   unit tests do not read ambient env.
+- E2E Next server API base isolation: after `make e2e_test_playwright` in slot 3 failed broadly with `fetch failed` / `ECONNREFUSED 127.0.0.1:14300` once the dev stack was stopped, `buildE2eWebAppEnvPrefix` now explicitly sets `API_SERVER_BASE_URL=http://127.0.0.1:<E2E API port>` for Next build/start so `getServerApiBaseUrl()` cannot prefer the dev port from generated `apps/web/.env.local`. Management-web E2E app and sidecar prefixes likewise set `MANAGEMENT_API_SERVER_BASE_URL` (management API E2E port) and `API_SERVER_BASE_URL` (main API E2E port); both prefixes are covered by unit tests for default and slot-overridden ports.
 - Operator steps: Requires an `org-shared` submodule with the `org-sandbox deps`/`dev` flow
   (`podverse/org-shared#315` or later) and live Docker verification; provide shared host DB/Valkey
   passwords to the container via `org-sandbox --with-dev-secrets` (`secret/dev/sandbox/metaboost`),
