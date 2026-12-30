@@ -43,7 +43,12 @@ make sandbox_dev_down
   the host worktree root does not get a `node_modules` tree.
 - `make sandbox_env_setup` runs `make local_env_worktree_setup` inside the container (container
   backing-service DNS in app env, browser URLs still `http://localhost:<slot-port>`, linked
-  worktree slot DBs `metaboost_app_s<N>` / `metaboost_management_s<N>`).
+  worktree slot DBs `metaboost_app_s<N>` / `metaboost_management_s<N>`). Shared Postgres/Valkey
+  passwords must come from the host primary env (via `METABOOST_PRIMARY_ROOT` if mounted),
+  existing worktree env files, or injected environment variables; current `org-sandbox` has no
+  host primary mount, so store the host `DB_*_PASSWORD` / `KEYVALDB_PASSWORD` keys in OpenBao at
+  `secret/dev/sandbox/metaboost` and launch with `--with-dev-secrets`. Setup fails clearly rather
+  than generating mismatched passwords.
 - `make sandbox_db_init` runs `make local_db_init` inside the container for this slot.
 - `make sandbox_dev_up` runs the above and starts `npm run dev:all:watch` (API, management API,
   web, management web, both runtime-config sidecars, package/ORM watchers, Storybook). Use

@@ -98,7 +98,7 @@ sidecar at startup.
 
 - **API**: `API_PORT`, `BRAND_NAME`, `AUTH_JWT_SECRET`, and optionally `ACCOUNT_SIGNUP_MODE`, `MAILER_ENABLED`
   (env templates / generated `apps/api/.env`)
-- **Web**: `RUNTIME_CONFIG_URL` in app (see `apps/web/.env.example`); sidecar templates under each app’s `sidecar/` when present
+- **Web**: `RUNTIME_CONFIG_URL` plus mirrored runtime-config keys in app env (see `apps/web/.env.example`); sidecar templates under each app’s `sidecar/` remain runtime source
 - **Exhaustive variable names, merge defaults (`local_docker` vs `remote_k8s`), and Kubernetes placement:**
   [docs/development/env/ENV-VARS-REFERENCE.md](docs/development/env/ENV-VARS-REFERENCE.md) (regenerate after env template changes: `make env_catalog`)
 - **Groups, merge order, and semantics:**

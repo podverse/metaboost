@@ -18,6 +18,14 @@
 - Who notices: Developers running MetaBoost dev servers, Storybook, or narrow API/Playwright
   tests inside `org-sandbox` on slot-isolated ports; linked worktrees get slot-isolated
   web/API/Storybook ports, slot DBs, and isolated Valkey DB indexes.
+- Live container fixes: container-side slot resolution trusts the sandbox `WORKTREE_SLOT` /
+  mounted registry entry instead of worktree-slot pruning through the container `.git` pointer;
+  container env setup reuses shared Postgres/Valkey credentials or fails clearly instead of
+  generating mismatched passwords; web/management-web app env mirrors required sidecar
+  runtime-config keys (including session refresh intervals); and `dev:all`/`dev:all:watch` build
+  all shared packages before launching API/web/sidecar processes.
 - Operator steps: Requires an `org-shared` submodule with the `org-sandbox deps`/`dev` flow
-  (`podverse/org-shared#315` or later) and live Docker verification; Phase 2 host-npm cleanup
-  remains gated on the feature-parity matrix.
+  (`podverse/org-shared#315` or later) and live Docker verification; provide shared host DB/Valkey
+  passwords to the container via `org-sandbox --with-dev-secrets` (`secret/dev/sandbox/metaboost`),
+  an existing worktree env, or `METABOOST_PRIMARY_ROOT`; Phase 2 host-npm cleanup remains gated on
+  the feature-parity matrix.

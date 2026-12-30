@@ -161,6 +161,81 @@ test('runtime-env preserves slot-isolated names and app ports in container mode'
         CI: '',
         METABOOST_ENV_RUNTIME: 'container',
         ORG_SANDBOX_CONTAINER: '1',
+        WORKTREE_SLOT: '',
+        WORKTREE_STATE_DIR: path.join(root, 'missing-state'),
+        DB_HOST: 'metaboost_local_postgres',
+        KEYVALDB_HOST: 'metaboost_local_valkey',
+        MAILER_HOST: 'metaboost_e2e_mailpit',
+        MAILPIT_HTTP_HOST: 'metaboost_e2e_mailpit',
+      })
+    );
+    assert.equal(output.WORKTREE_SLOT, '3');
+    assert.equal(output.TEST_DB_NAME, 'metaboost_app_test_s3');
+    assert.equal(output.TEST_MANAGEMENT_DB_NAME, 'metaboost_management_test_s3');
+    assert.equal(output.TEST_DB_PORT, '5432');
+    assert.equal(output.TEST_KEYVALDB_PORT, '6379');
+    assert.equal(output.KEYVALDB_DB, '6');
+    assert.equal(output.TEST_KEYVALDB_DB, '7');
+    assert.equal(output.E2E_WEB_PORT, '14332');
+    assert.equal(output.API_PORT, '14300');
+    assert.equal(output.STORYBOOK_PORT, '14380');
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('runtime-env prefers container WORKTREE_SLOT over a stale slot-1 registry result', () => {
+  const root = makeRuntimeEnvRepo();
+  try {
+    const cli = path.join(root, 'org-shared/worktree-env/bin/worktree-slot.mjs');
+    fs.mkdirSync(path.dirname(cli), { recursive: true });
+    fs.writeFileSync(
+      cli,
+      [
+        'console.log("export WORKTREE_REPO=\'metaboost\'")',
+        'console.log("export WORKTREE_SLOT=\'1\'")',
+        'console.log("export DB_PORT=\'5532\'")',
+        'console.log("export DB_APP_NAME=\'metaboost_app_s1\'")',
+        'console.log("export DB_MANAGEMENT_NAME=\'metaboost_management_s1\'")',
+        'console.log("export TEST_DB_PORT=\'5532\'")',
+        'console.log("export TEST_DB_NAME=\'metaboost_app_test_s1\'")',
+        'console.log("export TEST_MANAGEMENT_DB_NAME=\'metaboost_management_test_s1\'")',
+        'console.log("export KEYVALDB_PORT=\'6479\'")',
+        'console.log("export KEYVALDB_DB=\'2\'")',
+        'console.log("export TEST_KEYVALDB_PORT=\'6479\'")',
+        'console.log("export TEST_KEYVALDB_DB=\'3\'")',
+        'console.log("export MAILER_PORT=\'1026\'")',
+        'console.log("export MAILPIT_HTTP_PORT=\'8026\'")',
+        'console.log("export E2E_WEB_PORT=\'14132\'")',
+        'console.log("export API_PORT=\'14100\'")',
+        'console.log("export STORYBOOK_PORT=\'14180\'")',
+        '',
+      ].join('\n')
+    );
+    fs.chmodSync(cli, 0o755);
+
+    const stateDir = path.join(root, 'state');
+    const registryPath = path.join(stateDir, 'slots/metaboost.json');
+    fs.mkdirSync(path.dirname(registryPath), { recursive: true });
+    fs.writeFileSync(
+      registryPath,
+      JSON.stringify({
+        version: 1,
+        slots: {
+          1: { worktreePath: root, branch: 'stale' },
+          3: { worktreePath: root, branch: 'feature/containerized-dev-flow' },
+        },
+      })
+    );
+
+    const output = parseOutput(
+      readRuntimeEnv(root, {
+        CI: '',
+        METABOOST_ENV_RUNTIME: 'container',
+        ORG_SANDBOX_CONTAINER: '1',
+        WORKTREE_SLOT: '3',
+        WORKTREE_DB_SUFFIX: '_s3',
+        WORKTREE_STATE_DIR: stateDir,
         DB_HOST: 'metaboost_local_postgres',
         KEYVALDB_HOST: 'metaboost_local_valkey',
         MAILER_HOST: 'metaboost_e2e_mailpit',

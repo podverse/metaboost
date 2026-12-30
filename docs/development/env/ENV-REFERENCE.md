@@ -77,7 +77,7 @@ Both Next.js apps use the same runtime-config flow:
 1. `instrumentation.ts` prewarms runtime config once per server process when `RUNTIME_CONFIG_URL` is set.
 2. Root layout fetches sidecar runtime config and calls `setRuntimeConfig(...)` before rendering.
 3. Root layout injects `RuntimeConfigScript` so the browser receives the same runtime snapshot.
-4. `getRuntimeConfig()` falls back to `process.env` when sidecar config is not available in the current process (common in local dev workers or explicit non-sidecar runs).
+4. `getRuntimeConfig()` falls back to `process.env` when sidecar config is not available in the current process (common in local dev workers or explicit non-sidecar runs). `scripts/local-env/setup.sh` mirrors the required sidecar runtime-config keys (including `NEXT_PUBLIC_SESSION_REFRESH_INTERVAL_MS` and the management-web equivalent) into the local app env files so that SSR fallback stays aligned with the sidecar.
 
 This keeps local CLI (`localhost` sidecar URLs) and local Docker/K8s (service-DNS sidecar URLs) behavior consistent while avoiding build-time coupling to `NEXT_PUBLIC_*` app-process env vars.
 

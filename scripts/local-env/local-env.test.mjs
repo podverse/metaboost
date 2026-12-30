@@ -76,6 +76,21 @@ function makeEnvSetupRepo() {
   return root;
 }
 
+function sharedCredentialEnv(overrides = {}) {
+  return {
+    DB_APP_OWNER_PASSWORD: 'ownerpass',
+    DB_APP_MIGRATOR_PASSWORD: 'migratorpass',
+    DB_APP_READ_WRITE_PASSWORD: 'rwpass',
+    DB_APP_READ_PASSWORD: 'ropass',
+    DB_MANAGEMENT_OWNER_PASSWORD: 'mgmtownerpass',
+    DB_MANAGEMENT_MIGRATOR_PASSWORD: 'mgmtmigratorpass',
+    DB_MANAGEMENT_READ_WRITE_PASSWORD: 'mgmtrwpass',
+    DB_MANAGEMENT_READ_PASSWORD: 'mgmtropass',
+    KEYVALDB_PASSWORD: 'valkeypass',
+    ...overrides,
+  };
+}
+
 function readDotEnv(file) {
   const out = {};
   for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
@@ -123,10 +138,19 @@ test('resolve-slot-env adds the Storybook slot fallback when the pinned worktree
     );
     fs.chmodSync(cli, 0o755);
 
+    const env = {
+      ...process.env,
+      CI: '',
+      METABOOST_ENV_RUNTIME: 'host',
+      ORG_SANDBOX_CONTAINER: '',
+      WORKTREE_SLOT: '',
+      WORKTREE_DB_SUFFIX: '',
+      WORKTREE_STATE_DIR: '',
+    };
     const shell = execFileSync('bash', ['scripts/local-env/resolve-slot-env.sh'], {
       cwd: root,
       encoding: 'utf8',
-      env: { ...process.env, CI: '' },
+      env,
     });
     assert.match(shell, /export STORYBOOK_PORT='14280'/);
 
@@ -136,10 +160,113 @@ test('resolve-slot-env adds the Storybook slot fallback when the pinned worktree
       {
         cwd: root,
         encoding: 'utf8',
-        env: { ...process.env, CI: '' },
+        env,
       }
     );
     assert.match(dotenv, /STORYBOOK_PORT="14280"/);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('resolve-slot-env uses container WORKTREE_SLOT over a stale registry and does not rewrite it', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'metaboost-container-slot-env-'));
+  try {
+    copyFile('scripts/local-env/resolve-slot-env.sh', root);
+    const cli = path.join(root, 'org-shared/worktree-env/bin/worktree-slot.mjs');
+    fs.mkdirSync(path.dirname(cli), { recursive: true });
+    fs.writeFileSync(cli, '#!/usr/bin/env node\nprocess.exit(99);\n');
+    fs.chmodSync(cli, 0o755);
+
+    const stateDir = path.join(root, 'state');
+    const registryPath = path.join(stateDir, 'slots/metaboost.json');
+    fs.mkdirSync(path.dirname(registryPath), { recursive: true });
+    const registry = {
+      version: 1,
+      slots: {
+        1: { worktreePath: root, branch: 'stale' },
+        3: { worktreePath: root, branch: 'feature/containerized-dev-flow' },
+      },
+    };
+    const registryText = `${JSON.stringify(registry, null, 2)}\n`;
+    fs.writeFileSync(registryPath, registryText);
+
+    const env = {
+      ...process.env,
+      CI: '',
+      METABOOST_ENV_RUNTIME: 'container',
+      ORG_SANDBOX_CONTAINER: '1',
+      WORKTREE_SLOT: '3',
+      WORKTREE_DB_SUFFIX: '_s3',
+      WORKTREE_STATE_DIR: stateDir,
+    };
+    const shell = execFileSync('bash', ['scripts/local-env/resolve-slot-env.sh'], {
+      cwd: root,
+      encoding: 'utf8',
+      env,
+    });
+    assert.match(shell, /export WORKTREE_SLOT='3'/);
+    assert.match(shell, /export DB_APP_NAME='metaboost_app_s3'/);
+    assert.match(shell, /export DB_MANAGEMENT_NAME='metaboost_management_s3'/);
+    assert.match(shell, /export KEYVALDB_DB='6'/);
+    assert.match(shell, /export TEST_KEYVALDB_DB='7'/);
+    assert.match(shell, /export API_PORT='14300'/);
+    assert.match(shell, /export WEB_PORT='14302'/);
+    assert.match(shell, /export MANAGEMENT_WEB_PORT='14312'/);
+    assert.match(shell, /export STORYBOOK_PORT='14380'/);
+    assert.equal(fs.readFileSync(registryPath, 'utf8'), registryText);
+
+    const dotenv = execFileSync(
+      'bash',
+      ['scripts/local-env/resolve-slot-env.sh', '--format', 'dotenv'],
+      {
+        cwd: root,
+        encoding: 'utf8',
+        env,
+      }
+    );
+    assert.match(dotenv, /WORKTREE_SLOT="3"/);
+    assert.match(dotenv, /DB_APP_NAME="metaboost_app_s3"/);
+    assert.match(dotenv, /STORYBOOK_PORT="14380"/);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('resolve-slot-env reads the active container slot from the worktree registry', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'metaboost-container-registry-'));
+  try {
+    copyFile('scripts/local-env/resolve-slot-env.sh', root);
+    const stateDir = path.join(root, 'state');
+    const registryPath = path.join(stateDir, 'slots/metaboost.json');
+    fs.mkdirSync(path.dirname(registryPath), { recursive: true });
+    fs.writeFileSync(
+      registryPath,
+      JSON.stringify({
+        version: 1,
+        slots: {
+          3: { worktreePath: root, branch: 'feature/containerized-dev-flow' },
+        },
+      })
+    );
+
+    const output = execFileSync('bash', ['scripts/local-env/resolve-slot-env.sh'], {
+      cwd: root,
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        CI: '',
+        METABOOST_ENV_RUNTIME: 'container',
+        ORG_SANDBOX_CONTAINER: '1',
+        WORKTREE_SLOT: '',
+        WORKTREE_STATE_DIR: stateDir,
+      },
+    });
+    assert.match(output, /export WORKTREE_SLOT='3'/);
+    assert.match(output, /export DB_APP_NAME='metaboost_app_s3'/);
+    assert.match(output, /export TEST_DB_NAME='metaboost_app_test_s3'/);
+    assert.match(output, /export KEYVALDB_DB='6'/);
+    assert.match(output, /export API_PORT='14300'/);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
@@ -149,6 +276,7 @@ test('setup.sh keeps browser URLs on localhost but writes backing-service DNS in
   const root = makeEnvSetupRepo();
   try {
     const result = runBash(root, ['scripts/local-env/setup.sh'], {
+      ...sharedCredentialEnv(),
       CI: 'true',
       METABOOST_ENV_RUNTIME: 'container',
       ORG_SANDBOX_CONTAINER: '1',
@@ -169,6 +297,15 @@ test('setup.sh keeps browser URLs on localhost but writes backing-service DNS in
     assert.equal(mgmt.DB_PORT, '5432');
     const web = readDotEnv(path.join(root, 'apps/web/.env.local'));
     assert.equal(web.RUNTIME_CONFIG_URL, 'http://localhost:4001');
+    assert.equal(web.NEXT_PUBLIC_SESSION_REFRESH_INTERVAL_MS, '600000');
+    assert.equal(web.NEXT_PUBLIC_API_PUBLIC_BASE_URL, 'http://localhost:4000');
+    assert.equal(web.NEXT_PUBLIC_ACCOUNT_SIGNUP_MODE, 'admin_only_username');
+    const mgmtWeb = readDotEnv(path.join(root, 'apps/management-web/.env.local'));
+    assert.equal(mgmtWeb.NEXT_PUBLIC_MANAGEMENT_SESSION_REFRESH_INTERVAL_MS, '1800000');
+    const db = readDotEnv(path.join(root, 'infra/config/local/db.env'));
+    assert.equal(db.DB_APP_OWNER_PASSWORD, 'ownerpass');
+    const valkey = readDotEnv(path.join(root, 'infra/config/local/valkey.env'));
+    assert.equal(valkey.KEYVALDB_PASSWORD, 'valkeypass');
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
@@ -178,6 +315,7 @@ test('setup.sh normalizes host-published backing ports in container mode', () =>
   const root = makeEnvSetupRepo();
   try {
     const result = runBash(root, ['scripts/local-env/setup.sh'], {
+      ...sharedCredentialEnv(),
       CI: 'true',
       METABOOST_ENV_RUNTIME: 'container',
       ORG_SANDBOX_CONTAINER: '1',
@@ -197,7 +335,98 @@ test('setup.sh normalizes host-published backing ports in container mode', () =>
   }
 });
 
-test('setup.sh keeps host connection defaults in host mode', () => {
+test('setup.sh fails clearly in container mode when shared Postgres/Valkey credentials are unavailable', () => {
+  const root = makeEnvSetupRepo();
+  try {
+    const result = runBash(root, ['scripts/local-env/setup.sh'], {
+      CI: 'true',
+      METABOOST_ENV_RUNTIME: 'container',
+      ORG_SANDBOX_CONTAINER: '1',
+      METABOOST_PRIMARY_ROOT: '',
+      DB_APP_OWNER_PASSWORD: '',
+      DB_APP_MIGRATOR_PASSWORD: '',
+      DB_APP_READ_WRITE_PASSWORD: '',
+      DB_APP_READ_PASSWORD: '',
+      DB_MANAGEMENT_OWNER_PASSWORD: '',
+      DB_MANAGEMENT_MIGRATOR_PASSWORD: '',
+      DB_MANAGEMENT_READ_WRITE_PASSWORD: '',
+      DB_MANAGEMENT_READ_PASSWORD: '',
+      KEYVALDB_PASSWORD: '',
+    });
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /cannot resolve the shared Postgres\/Valkey credentials/);
+    assert.match(result.stderr, /METABOOST_PRIMARY_ROOT/);
+    assert.match(result.stderr, /--with-dev-secrets/);
+    const db = readDotEnv(path.join(root, 'infra/config/local/db.env'));
+    assert.equal(db.DB_APP_OWNER_PASSWORD, '');
+    const valkey = readDotEnv(path.join(root, 'infra/config/local/valkey.env'));
+    assert.equal(valkey.KEYVALDB_PASSWORD, '');
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('setup.sh prefers injected container credentials over stale worktree env files', () => {
+  const root = makeEnvSetupRepo();
+  try {
+    writeDbEnv(root);
+    fs.mkdirSync(path.join(root, 'infra/config/local'), { recursive: true });
+    fs.writeFileSync(
+      path.join(root, 'infra/config/local/valkey.env'),
+      'KEYVALDB_HOST="valkey"\nKEYVALDB_PORT="6379"\nKEYVALDB_PASSWORD="stalevalkey"\n'
+    );
+    const result = runBash(root, ['scripts/local-env/setup.sh'], {
+      ...sharedCredentialEnv({
+        DB_APP_OWNER_PASSWORD: 'injectedowner',
+        KEYVALDB_PASSWORD: 'injectedvalkey',
+      }),
+      CI: 'true',
+      METABOOST_ENV_RUNTIME: 'container',
+      ORG_SANDBOX_CONTAINER: '1',
+    });
+    assert.equal(result.status, 0, result.stderr);
+    const db = readDotEnv(path.join(root, 'infra/config/local/db.env'));
+    assert.equal(db.DB_APP_OWNER_PASSWORD, 'injectedowner');
+    assert.equal(db.DB_APP_READ_PASSWORD, 'ropass');
+    const valkey = readDotEnv(path.join(root, 'infra/config/local/valkey.env'));
+    assert.equal(valkey.KEYVALDB_PASSWORD, 'injectedvalkey');
+    const api = readDotEnv(path.join(root, 'apps/api/.env'));
+    assert.equal(api.DB_APP_READ_PASSWORD, 'ropass');
+    assert.equal(api.KEYVALDB_PASSWORD, 'injectedvalkey');
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('setup.sh reuses shared credentials from METABOOST_PRIMARY_ROOT', () => {
+  const root = makeEnvSetupRepo();
+  const primary = makeEnvSetupRepo();
+  try {
+    writeDbEnv(primary);
+    fs.mkdirSync(path.join(primary, 'infra/config/local'), { recursive: true });
+    fs.writeFileSync(
+      path.join(primary, 'infra/config/local/valkey.env'),
+      'KEYVALDB_HOST="valkey"\nKEYVALDB_PORT="6379"\nKEYVALDB_PASSWORD="primaryvalkey"\n'
+    );
+    const result = runBash(root, ['scripts/local-env/setup.sh'], {
+      CI: 'true',
+      METABOOST_ENV_RUNTIME: 'container',
+      ORG_SANDBOX_CONTAINER: '1',
+      METABOOST_PRIMARY_ROOT: primary,
+    });
+    assert.equal(result.status, 0, result.stderr);
+    const db = readDotEnv(path.join(root, 'infra/config/local/db.env'));
+    assert.equal(db.DB_APP_OWNER_PASSWORD, 'ownerpass');
+    assert.equal(db.DB_MANAGEMENT_READ_WRITE_PASSWORD, 'mgmtrwpass');
+    const valkey = readDotEnv(path.join(root, 'infra/config/local/valkey.env'));
+    assert.equal(valkey.KEYVALDB_PASSWORD, 'primaryvalkey');
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+    fs.rmSync(primary, { recursive: true, force: true });
+  }
+});
+
+test('setup.sh keeps host connection defaults and generates missing secrets in host mode', () => {
   const root = makeEnvSetupRepo();
   try {
     const result = runBash(root, ['scripts/local-env/setup.sh'], {
@@ -210,6 +439,13 @@ test('setup.sh keeps host connection defaults in host mode', () => {
     assert.equal(api.DB_PORT, '5532');
     assert.equal(api.KEYVALDB_HOST, 'localhost');
     assert.equal(api.KEYVALDB_PORT, '6479');
+    const db = readDotEnv(path.join(root, 'infra/config/local/db.env'));
+    assert.match(db.DB_APP_OWNER_PASSWORD, /^[0-9a-f]{64}$/);
+    assert.match(db.DB_APP_READ_PASSWORD, /^[0-9a-f]{64}$/);
+    const valkey = readDotEnv(path.join(root, 'infra/config/local/valkey.env'));
+    assert.match(valkey.KEYVALDB_PASSWORD, /^[0-9a-f]{64}$/);
+    const web = readDotEnv(path.join(root, 'apps/web/.env.local'));
+    assert.equal(web.NEXT_PUBLIC_SESSION_REFRESH_INTERVAL_MS, '600000');
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
@@ -283,6 +519,8 @@ test('worktree slot DB setup creates linked-slot DBs over container psql', () =>
       CI: '',
       METABOOST_ENV_RUNTIME: 'container',
       ORG_SANDBOX_CONTAINER: '1',
+      WORKTREE_SLOT: '',
+      WORKTREE_STATE_DIR: path.join(root, 'missing-state'),
       DB_HOST: 'metaboost_local_postgres',
       DB_PORT: '5432',
     });
