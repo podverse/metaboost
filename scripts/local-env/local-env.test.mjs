@@ -481,8 +481,7 @@ function makeDbSetupRepo() {
   return root;
 }
 
-function writeFakePsql(root) {
-  const stub = path.join(root, 'stub');
+function writeFakePsql(root, stub = path.join(root, 'stub')) {
   fs.mkdirSync(stub, { recursive: true });
   const psql = path.join(stub, 'psql');
   fs.writeFileSync(
@@ -498,8 +497,8 @@ function writeFakePsql(root) {
   return stub;
 }
 
-function writeContractPsql(root) {
-  const stub = writeFakePsql(root);
+function writeContractPsql(root, stub = path.join(root, 'stub')) {
+  writeFakePsql(root, stub);
   const psql = path.join(stub, 'psql');
   fs.writeFileSync(
     psql,
@@ -539,8 +538,7 @@ function writeContractPsql(root) {
   return stub;
 }
 
-function writeFakeDocker(root) {
-  const stub = path.join(root, 'stub');
+function writeFakeDocker(root, stub = path.join(root, 'stub')) {
   fs.mkdirSync(stub, { recursive: true });
   const docker = path.join(stub, 'docker');
   fs.writeFileSync(
@@ -548,20 +546,37 @@ function writeFakeDocker(root) {
     [
       '#!/usr/bin/env bash',
       'printf "DOCKER %s\\n" "$*" >> "$DOCKER_LOG"',
-      'if [ "${1:-}" = "ps" ]; then echo "cid"; exit 0; fi',
+      'if [ "${1:-}" = "ps" ]; then',
+      '  case "$*" in',
+      '    *"{{.Names}}"*) echo "metaboost_local_postgres" ;;',
+      '    *) echo "cid" ;;',
+      '  esac',
+      '  exit 0',
+      'fi',
       'if [ "${1:-}" = "exec" ]; then',
       '  shift',
       '  while [ $# -gt 0 ]; do',
       '    case "$1" in',
       '      -i) shift ;;',
-      '      -e) shift 2 ;;',
+      '      -e)',
+      '        shift',
+      '        case "${1:-}" in',
+      '          *=*) export "$1" ;;',
+      '        esac',
+      '        shift',
+      '        ;;',
       '      --) shift; break ;;',
       '      -*) shift ;;',
       '      *) break ;;',
       '    esac',
       '  done',
       '  shift',
-      '  if [ "${1:-}" = "psql" ]; then exec "$@"; fi',
+      '  if [ -n "${DOCKER_CONTAINER_BIN:-}" ]; then',
+      '    export PATH="${DOCKER_CONTAINER_BIN}:$PATH"',
+      '  fi',
+      '  if [ "${1:-}" = "psql" ] || { [ "${1:-}" = "bash" ] && [ "${2:-}" = "-s" ]; }; then',
+      '    exec "$@"',
+      '  fi',
       '  exit 0',
       'fi',
       'exit 0',
@@ -570,6 +585,43 @@ function writeFakeDocker(root) {
   );
   fs.chmodSync(docker, 0o755);
   return stub;
+}
+
+function findExecutable(name) {
+  const pathDirs = (process.env.PATH || '').split(path.delimiter).filter(Boolean);
+  for (const dir of pathDirs) {
+    const candidate = path.join(dir, name);
+    try {
+      fs.accessSync(candidate, fs.constants.X_OK);
+      return candidate;
+    } catch {
+      // Try the next PATH entry.
+    }
+  }
+  return null;
+}
+
+function writeHostToolBin(root) {
+  const bin = path.join(root, 'host-bin');
+  fs.mkdirSync(bin, { recursive: true });
+  for (const name of [
+    'awk',
+    'bash',
+    'basename',
+    'cat',
+    'dirname',
+    'grep',
+    'head',
+    'node',
+    'sed',
+    'sha256sum',
+    'shasum',
+    'sort',
+  ]) {
+    const target = findExecutable(name);
+    if (target) fs.symlinkSync(target, path.join(bin, name));
+  }
+  return bin;
 }
 
 test('worktree slot DB setup creates linked-slot DBs over container psql', () => {
@@ -685,6 +737,155 @@ for (const mode of ['container', 'host']) {
       assert.equal(extensionLines.length, 2);
       const verifyIndex = sql.indexOf("pg_extension WHERE extname = 'uuid-ossp'");
       assert.ok(verifyIndex > extensionLines[1].index, 'extension setup must precede verification');
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+}
+
+function assertLogLineContains(sql, expectedParts) {
+  const found = sql.split('\n').some((line) => expectedParts.every((part) => line.includes(part)));
+  assert.ok(found, `expected log line containing: ${expectedParts.join(' | ')}\n${sql}`);
+}
+
+for (const mode of ['container', 'host']) {
+  test(`local DB init verifies slot 3 app/management owner, read_write, and read credentials in ${mode} mode`, () => {
+    const root = makeDbSetupRepo();
+    try {
+      const cli = path.join(root, 'org-shared/worktree-env/bin/worktree-slot.mjs');
+      fs.mkdirSync(path.dirname(cli), { recursive: true });
+      fs.writeFileSync(
+        cli,
+        [
+          'console.log("export WORKTREE_REPO=\'metaboost\'")',
+          'console.log("export WORKTREE_SLOT=\'3\'")',
+          'console.log("export DB_APP_NAME=\'metaboost_app_s3\'")',
+          'console.log("export DB_MANAGEMENT_NAME=\'metaboost_management_s3\'")',
+          '',
+        ].join('\n')
+      );
+      fs.chmodSync(cli, 0o755);
+
+      let pathEnv;
+      const extraEnv = {};
+      if (mode === 'host') {
+        const hostBin = writeHostToolBin(root);
+        writeFakeDocker(root, hostBin);
+        const containerBin = path.join(root, 'container-bin');
+        writeContractPsql(root, containerBin);
+        assert.equal(fs.existsSync(path.join(hostBin, 'psql')), false);
+        pathEnv = hostBin;
+        extraEnv.DOCKER_CONTAINER_BIN = containerBin;
+      } else {
+        const stub = writeContractPsql(root);
+        pathEnv = `${stub}:${process.env.PATH}`;
+      }
+
+      const log = path.join(root, 'psql.log');
+      const dockerLog = path.join(root, 'docker.log');
+      const result = runBash(root, ['scripts/local-env/local-db-init.sh'], {
+        ...extraEnv,
+        PATH: pathEnv,
+        PSQL_LOG: log,
+        DOCKER_LOG: dockerLog,
+        CI: '',
+        METABOOST_ENV_RUNTIME: mode,
+        ORG_SANDBOX_CONTAINER: mode === 'container' ? '1' : '',
+        WORKTREE_SLOT: mode === 'container' ? '3' : '',
+        WORKTREE_STATE_DIR: path.join(root, 'missing-state'),
+        DB_HOST: mode === 'container' ? 'metaboost_local_postgres' : '127.0.0.1',
+        DB_PORT: mode === 'container' ? '5432' : '5532',
+        PGHOST: '',
+        PGPORT: '',
+        PGPASSWORD: '',
+      });
+      assert.equal(result.status, 0, result.stderr);
+
+      const sql = fs.readFileSync(log, 'utf8');
+      const contractHost = mode === 'container' ? 'metaboost_local_postgres' : 'localhost';
+      const contractPort = '5432';
+      for (const expectedParts of [
+        [
+          'PGPASSWORD=ownerpass',
+          `-h ${contractHost}`,
+          `-p ${contractPort}`,
+          '-U metaboost_app_owner',
+          '-d metaboost_app_s3',
+          "pg_extension WHERE extname = 'uuid-ossp'",
+        ],
+        [
+          'PGPASSWORD=ownerpass',
+          '-U metaboost_app_owner',
+          '-d metaboost_app_s3',
+          "has_table_privilege('metaboost_app_read_write', 'public.linear_migration_history', 'SELECT')",
+        ],
+        [
+          'PGPASSWORD=rwpass',
+          '-U metaboost_app_read_write',
+          '-d metaboost_app_s3',
+          'SELECT count(*) FROM linear_migration_history;',
+        ],
+        [
+          'PGPASSWORD=ropass',
+          '-U metaboost_app_read',
+          '-d metaboost_app_s3',
+          'SELECT count(*) FROM linear_migration_history;',
+        ],
+        [
+          'PGPASSWORD=mgmtownerpass',
+          `-h ${contractHost}`,
+          `-p ${contractPort}`,
+          '-U metaboost_management_owner',
+          '-d metaboost_management_s3',
+          "pg_extension WHERE extname = 'uuid-ossp'",
+        ],
+        [
+          'PGPASSWORD=mgmtownerpass',
+          '-U metaboost_management_owner',
+          '-d metaboost_management_s3',
+          "has_table_privilege('metaboost_management_read_write', 'public.linear_migration_history', 'DELETE')",
+        ],
+        [
+          'PGPASSWORD=mgmtrwpass',
+          '-U metaboost_management_read_write',
+          '-d metaboost_management_s3',
+          'SELECT count(*) FROM management_user;',
+        ],
+        [
+          'PGPASSWORD=mgmtropass',
+          '-U metaboost_management_read',
+          '-d metaboost_management_s3',
+          'SELECT count(*) FROM linear_migration_history;',
+        ],
+      ]) {
+        assertLogLineContains(sql, expectedParts);
+      }
+
+      if (mode === 'host') {
+        const dockerLogText = fs.readFileSync(dockerLog, 'utf8');
+        assert.match(
+          dockerLogText,
+          /DOCKER exec -i .*-e DB_HOST .*-e DB_PORT .*metaboost_local_postgres bash -s/
+        );
+        for (const envName of [
+          'DB_APP_NAME',
+          'DB_MANAGEMENT_NAME',
+          'DB_APP_OWNER_USER',
+          'DB_APP_OWNER_PASSWORD',
+          'DB_APP_READ_WRITE_USER',
+          'DB_APP_READ_WRITE_PASSWORD',
+          'DB_APP_READ_USER',
+          'DB_APP_READ_PASSWORD',
+          'DB_MANAGEMENT_OWNER_USER',
+          'DB_MANAGEMENT_OWNER_PASSWORD',
+          'DB_MANAGEMENT_READ_WRITE_USER',
+          'DB_MANAGEMENT_READ_WRITE_PASSWORD',
+          'DB_MANAGEMENT_READ_USER',
+          'DB_MANAGEMENT_READ_PASSWORD',
+        ]) {
+          assert.ok(dockerLogText.includes(`-e ${envName}`), `expected docker -e ${envName}`);
+        }
+      }
     } finally {
       fs.rmSync(root, { recursive: true, force: true });
     }

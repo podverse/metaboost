@@ -153,6 +153,59 @@ local_pg_run_migrations() {
   fi
 }
 
+local_pg_verify_bootstrap_contract() {
+  local app_db="$1"
+  local management_db="$2"
+  local script="$LOCAL_REPO_ROOT/infra/k8s/base/ops/source/database/runner/verify-bootstrap-contract.sh"
+
+  if [ ! -f "$script" ]; then
+    echo "Missing bootstrap contract verifier: $script" >&2
+    return 1
+  fi
+
+  if is_org_sandbox_container; then
+    DB_APP_NAME="$app_db" \
+      DB_MANAGEMENT_NAME="$management_db" \
+      DB_HOST="$DB_HOST" \
+      DB_PORT="$DB_PORT" \
+      bash "$script"
+    return
+  fi
+
+  local required_vars=(
+    DB_APP_NAME
+    DB_MANAGEMENT_NAME
+    DB_APP_OWNER_USER
+    DB_APP_OWNER_PASSWORD
+    DB_APP_READ_WRITE_USER
+    DB_APP_READ_WRITE_PASSWORD
+    DB_APP_READ_USER
+    DB_APP_READ_PASSWORD
+    DB_MANAGEMENT_OWNER_USER
+    DB_MANAGEMENT_OWNER_PASSWORD
+    DB_MANAGEMENT_READ_WRITE_USER
+    DB_MANAGEMENT_READ_WRITE_PASSWORD
+    DB_MANAGEMENT_READ_USER
+    DB_MANAGEMENT_READ_PASSWORD
+  )
+  local exec_env_args=()
+  local var
+  for var in "${required_vars[@]}"; do
+    exec_env_args+=(-e "$var")
+  done
+
+  DB_HOST="localhost" \
+    DB_PORT="5432" \
+    DB_APP_NAME="$app_db" \
+    DB_MANAGEMENT_NAME="$management_db" \
+    docker exec -i \
+    -e DB_HOST \
+    -e DB_PORT \
+    "${exec_env_args[@]}" \
+    "$LOCAL_PG_CONTAINER" \
+    bash -s <"$script"
+}
+
 local_pg_seed_app_database() {
   local db="$1"
   local existing

@@ -27,6 +27,10 @@
 - Compose project name: local Compose files pin `name: metaboost` so linked worktrees share the
   fixed `metaboost_local_*` containers and named Postgres/Valkey volumes with the primary checkout
   instead of colliding under a worktree-derived project name.
+- Host-mode DB contract verification: `make local_db_init` runs the canonical bootstrap contract
+  verifier inside `metaboost_local_postgres` via `docker exec` with container-local DB host/port,
+  so host mode requires only Docker and bash (no host `psql`); org-sandbox container mode keeps
+  in-container TCP `psql`, and K8s/canonical verifier behavior is unchanged.
 - Operator steps: Requires an `org-shared` submodule with the `org-sandbox deps`/`dev` flow
   (`podverse/org-shared#315` or later) and live Docker verification; provide shared host DB/Valkey
   passwords to the container via `org-sandbox --with-dev-secrets` (`secret/dev/sandbox/metaboost`),

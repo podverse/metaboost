@@ -48,8 +48,6 @@ else
 fi
 
 echo "Verifying DB bootstrap contract (extensions, baseline tables, grants)..."
-DB_APP_NAME="$APP_DB" DB_MANAGEMENT_NAME="$MGMT_DB" \
-  DB_HOST="$DB_HOST" DB_PORT="$DB_PORT" \
-  bash "$REPO_ROOT/scripts/database/verify-bootstrap-contract.sh"
+local_pg_verify_bootstrap_contract "$APP_DB" "$MGMT_DB"
 
 echo "Local DB init complete. Next: make local_management_superuser_create"
