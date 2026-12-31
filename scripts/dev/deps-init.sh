@@ -1,16 +1,17 @@
 #!/usr/bin/env bash
 # Reinstall monorepo workspace deps, then build packages.
 #
-# `npm run deps:init` uses `npm install`, which can rewrite package-lock.json.
+# Run inside the Linux org-sandbox container. Installing on Linux keeps
+# package-lock.json Linux-canonical for CI; do not run host npm installs or
+# restore host node_modules.
+# `npm run deps:init` uses `npm install`, which can rewrite package-lock.json
+# (expected when changing dependencies in the Linux container).
 # `npm run deps:init:ci` passes `--ci` and uses `npm ci`, which does not.
-# After a dependency change on a Mac, refresh the lockfile with
-# ./scripts/development/update-lockfile-linux.sh before committing it.
 #
-# Usage (from monorepo root):
+# Usage (from monorepo root inside the Linux container):
 #   ./scripts/dev/deps-init.sh
 #   ./scripts/dev/deps-init.sh --ci
 #   ./scripts/dev/deps-init.sh --skip-clean
-#   ./scripts/nix/with-env ./scripts/dev/deps-init.sh
 #
 # Flags:
 #   --ci            Use npm ci (lockfile-strict) instead of npm install
@@ -50,9 +51,15 @@ done
 
 cd "$REPO_ROOT"
 
+if [[ "$(uname -s)" != "Linux" ]]; then
+  echo "Error: MetaBoost workspace dependency installs and builds run inside the Linux org-sandbox container, not on a macOS host." >&2
+  echo "Use the worktree's Linux org-sandbox flow: make sandbox_deps (or ../org-shared/sandbox/bin/org-sandbox deps --repo metaboost --worktree .)." >&2
+  exit 1
+fi
+
 if ! command -v npm &>/dev/null; then
   echo "Error: npm not found on PATH." >&2
-  echo "Enter the repo dev shell (direnv) or run via ./scripts/nix/with-env." >&2
+  echo "Run this inside the Linux org-sandbox container (make sandbox_dev_up / make sandbox_exec)." >&2
   exit 1
 fi
 

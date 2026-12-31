@@ -1,43 +1,36 @@
 # Quick Start
 
-Shortest path from a fresh clone to a running local instance. Two options: **API + web on host**
-(with Postgres and Valkey in Docker) or **everything in Docker**. Uses Make where possible.
+Shortest path from a fresh clone to a running local instance. Two options: **API + web dev
+servers** (with Postgres and Valkey in Docker) or **everything in Docker**. Uses Make where
+possible.
 
-## Prerequisites
-
-- **Docker** (required for both paths)
-- **Make**
-- **Node.js 26+** (only for “on host” path; e.g. `nvm use` or `direnv allow` if using the repo
-  flake)
-
-## LLM / editor guidance
-
-**`.cursor/`** and **`.cursorrules`** are the source of truth for AI assistants. Shared rules
-and skills come from the `org-shared` submodule. The clone steps below check it out. The
-symlinks under `.cursor/` are already committed. After that, `org-shared/llm/MARKER` should be
-readable. `npm install` installs git hooks and enables `submodule.recurse`, which keep
-`org-shared` updated on later pulls and new worktrees. See
-[docs/development/llm/DOCS-DEVELOPMENT-LLM.md](development/llm/DOCS-DEVELOPMENT-LLM.md).
+Normal human and agent development runs in the Linux `org-sandbox` container with
+container-owned Linux `node_modules` volumes. Do not install workspace dependencies on the macOS
+host or restore host `node_modules`. See the
+[org-shared sandbox](https://github.com/podverse/org-shared/tree/main/sandbox).
 
 ## Path C: Containerized dev flow (`org-sandbox`)
 
-Normal human dev runs inside the Linux `org-sandbox` container on this worktree's slot. The
-container owns Linux `node_modules` and publishes only loopback slot ports; host browser URLs stay
-`http://localhost:<slot-port>`. This path requires Docker plus an `org-shared` submodule with the
-`org-sandbox deps`/`dev` flow (`podverse/org-shared#315` or later).
+From a worktree root with the `org-shared` submodule initialized:
 
 ```bash
-git clone <repo-url> metaboost && cd metaboost
-git submodule update --init --recursive
-make local_env_setup         # seed host infra env/secrets (fresh clone or new worktree)
+make local_env_setup         # seed host infra env/secrets
 make local_infra_up          # shared Postgres/Valkey on metaboost_local_network
-
-make sandbox_dev_up          # container deps + env + slot DB + npm run dev:all:watch
-make sandbox_dev_ports       # print host-browser URLs for this slot
+make sandbox_deps            # container-owned Linux node_modules (lockfile-strict)
+make sandbox_dev_up          # deps + env + slot DB + npm run dev:all:watch
+make sandbox_dev_ports       # print host-browser http://localhost:<slot-port> URLs
 make sandbox_dev_logs
 make sandbox_dev_status
 make sandbox_dev_down
 ```
+
+`sandbox_dev_up` accepts `SANDBOX_PROFILE=all|main|web` (`all` = `npm run dev:all:watch`,
+`main` = `npm run dev:all`, `web` = `npm run dev:web`) and `SANDBOX_DEV_ARGS="--detach"` to run
+in the background. Use `make sandbox_storybook` for Storybook on its slot port (`6006` on slot 0,
+`14000 + N*100 + 80` on linked slot `N`). Host edits propagate through the `/workspace` bind
+mount; if your Docker host does not deliver file events, set `WATCHPACK_POLLING=true` and
+`CHOKIDAR_USEPOLLING=true` in the container environment. If the `org-shared` submodule predates
+the `org-sandbox deps`/`dev` flow, update it to include `podverse/org-shared#315` or newer.
 
 - `make sandbox_deps` provisions lockfile-strict Linux `node_modules` in container-owned volumes;
   the host worktree root does not get a `node_modules` tree.
@@ -64,29 +57,58 @@ make sandbox_dev_down
   not deliver file events, set `WATCHPACK_POLLING=true` (Next.js webpack watch) and
   `CHOKIDAR_USEPOLLING=true` (Storybook/Vite watch) in the container environment.
 
-Paths A and B below remain available during Phase 1 pending the feature-parity matrix and Phase 2
-host-npm cleanup.
+## Prerequisites
 
-## Path A: API and web on host (Postgres and Valkey in Docker)
+- **Docker** (required for both paths and for host-side local infrastructure)
+- **Make**
+- **Linux `org-sandbox` container** for workspace dependencies and npm dev commands (it includes
+  Node.js 26). Host Node.js is not used for workspace dependency installs.
+
+## LLM / editor guidance
+
+**`.cursor/`** and **`.cursorrules`** are the source of truth for AI assistants. Shared rules
+and skills come from the `org-shared` submodule. The clone steps below check it out. The
+symlinks under `.cursor/` are already committed. After that, `org-shared/llm/MARKER` should be
+readable. The first `npm install` inside the Linux `org-sandbox` container runs the repo `prepare`
+script, which installs git hooks and enables `submodule.recurse` so they keep `org-shared`
+updated on later pulls and new worktrees. See
+[docs/development/llm/DOCS-DEVELOPMENT-LLM.md](development/llm/DOCS-DEVELOPMENT-LLM.md).
+
+## Path A: API and web dev servers (Postgres and Valkey in Docker)
+
+Run the clone and host-side setup commands below on the host, then install dependencies and run
+the npm dev commands inside the worktree's Linux `org-sandbox` container.
 
 ```bash
 git clone <repo-url> metaboost && cd metaboost
 git submodule update --init --recursive
-npm install
 make local_env_setup
 ```
 
-If you add or change dependencies later, run `./scripts/development/update-lockfile-linux.sh` (requires Docker) and commit the updated `package-lock.json` so CI stays green. See [Lockfile (Linux)](development/LOCKFILE-LINUX.md).
+Provision container-owned Linux workspace dependencies for the worktree once:
+
+```bash
+make sandbox_deps
+```
+
+Do not run workspace `npm install` on the macOS host or restore host `node_modules`. If you add
+or change dependencies later, do it inside the Linux container (for example
+`make sandbox_exec CMD="npm install <pkg>"` or `npm install` inside the worktree container) so
+`package-lock.json` stays Linux-canonical, and commit the updated lockfile. See
+[Lockfile (Linux)](development/LOCKFILE-LINUX.md).
 
 Prepare and link are not required; secrets are auto-generated by `make local_env_setup`. See
 [docs/development/env/LOCAL-ENV-OVERRIDES.md](development/LOCAL-ENV-OVERRIDES.md).
 
-`apps/api/.env` is set for API-on-host: `DB_HOST=localhost`, `DB_PORT=5532`, `KEYVALDB_HOST=localhost`, `KEYVALDB_PORT=6479` (so the API on your machine talks to Postgres/Valkey in Docker).
+`apps/api/.env` is set for API-on-host: `DB_HOST=localhost`, `DB_PORT=5532`, `KEYVALDB_HOST=localhost`, `KEYVALDB_PORT=6479` (so the API on your machine talks to Postgres/Valkey in Docker). The `org-sandbox` launcher rewrites these backing-service hosts to the shared Docker service names inside the container.
+
+Run the infrastructure and database commands on the host, then start the containerized dev
+stack with `make sandbox_dev_up` (or run `npm run dev:all` inside the container):
 
 ```bash
 make local_infra_up
 make local_db_init
-npm run dev:all
+make sandbox_dev_up
 ```
 
 (`make local_setup` runs `local_env_setup`, `local_infra_up`, and `local_db_init` in one go—use it instead of the two Make lines above if you prefer.)
@@ -165,7 +187,7 @@ make local_nuke_rebuild_run
 
 (Use `SUPERUSER_ARGS` for non-interactive setup, for example `make local_management_superuser_create SUPERUSER_ARGS="-u superuser --random-password"`. In Metaboost this target runs in a temporary Docker container on `metaboost_local_network`, so DB hostnames like `postgres` resolve consistently.)
 
-This differs from **`make local_setup`**, which brings up **infra and DB** (`local_env_setup`, **`local_infra_up`**, **`local_db_init`**) but does **not** start app containers—use it for **host** dev (`npm run dev:all`) after a single Make chain. Use **`local_nuke_rebuild_run`** when you want every service, including API and web, running **in Docker**.
+This differs from **`make local_setup`**, which brings up **infra and DB** (`local_env_setup`, **`local_infra_up`**, **`local_db_init`**) but does **not** start app containers—use it for the containerized dev flow (`make sandbox_dev_up`) after a single Make chain. Use **`local_nuke_rebuild_run`** when you want every service, including API and web, running **in Docker** containers.
 
 ## Teardown
 
@@ -193,7 +215,7 @@ make local_clean
 
 To tear down and start again:
 
-- **Path A:** `make local_down` then `make local_infra_up`, `make local_db_init`, and `npm run dev:all`
+- **Path A:** `make local_down` then `make local_infra_up`, `make local_db_init`, and `make sandbox_dev_up`
 - **Path B:** `make local_down` then `make local_all_up` and `make local_db_init`
 - **Path B full nuke:** `make local_nuke_rebuild_run` (see Path B section above)
 

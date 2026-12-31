@@ -38,7 +38,7 @@ TEST_VALKEY_CONTAINER := metaboost_local_valkey
 
 # Local superset of the CI validate job. CI steps first (linear migration validation,
 # build:packages, lint, build:apps, i18n validate, type-check, security:check), then the
-# tests CI skips (test_deps and npm run test). Use after npm ci.
+# tests CI skips (test_deps and npm run test). Use after make sandbox_deps.
 validate_ci:
 	@echo "============================================"
 	@echo "  Local superset of CI validate"

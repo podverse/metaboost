@@ -14,7 +14,8 @@ Authoritative repo-only AI guidance for this repository lives only in:
 Cursor reads this repo's own `.cursor` files after `git pull`. Shared rules and skills follow
 the recorded `org-shared` commit, so a pull that changes that commit needs
 `git submodule update --init --recursive` before those files change; the git hooks installed
-by `npm install` do that automatically. There is no generated mirror tree in the repo.
+by the first container dependency install (`make sandbox_deps` inside the Linux `org-sandbox`
+container, which runs the repo `prepare` script) do that automatically. There is no generated mirror tree in the repo.
 
 **`.llm/` is not abcmemory.** It is a planning workspace (plans, optional history, templates, context). **abcremember** writes skills under `.agents/skills/` and rules under `.cursor/rules/`, not `.llm/`, unless you explicitly say otherwise. See [.llm/LLM.md](/.llm/LLM.md).
 
@@ -31,7 +32,8 @@ repo root:
 git submodule update --init --recursive
 ```
 
-`npm install` installs the git hooks and enables `submodule.recurse`. After that, a `git pull`,
+The first container dependency install (`make sandbox_deps` in the Linux `org-sandbox` container)
+installs the git hooks (`scripts/git-hooks/install-hooks.sh`) and enables `submodule.recurse`. After that, a `git pull`,
 a branch checkout, or a new worktree updates `org-shared` to the recorded commit automatically.
 The hook leaves a dirty, ahead, or diverged submodule checkout unchanged. The command checks
 out the commit this repo records. Leave `--remote` off. `--remote` checks out the tip of
@@ -97,13 +99,14 @@ This section is for this product repo. The org-shared repo lands changes through
 on or push `main`.
 
 A change starts in a sibling worktree from `origin/develop` on a new branch. The pull request
-merges into `develop`. `npm run start-feature` asks for the type and slug and creates that
-worktree. Do not switch the primary checkout's branch. Or, from the primary checkout:
+merges into `develop`. Do not switch the primary checkout's branch. From the primary checkout:
 
 ```bash
 git fetch origin develop
 git worktree add -b feature/your-description ../metaboost_feature_your_description origin/develop
 ```
+
+Follow the shared **git-worktree-sibling** skill for submodule and env setup.
 
 The local pre-push hook accepts these types. See
 [BRANCH-PROTECTION.md](/docs/repo-management/BRANCH-PROTECTION.md). Agents follow the shared

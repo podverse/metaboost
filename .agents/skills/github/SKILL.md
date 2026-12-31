@@ -83,11 +83,14 @@ grep -r "@types/node" --include="package.json"
 
 ## Workflow for dependency updates
 
+Normal dependency work happens inside the Linux `org-sandbox` container, so `package-lock.json`
+stays Linux-canonical without a macOS host install or restore step.
+
 1. Identify affected workspaces
-2. Update versions consistently
-3. On macOS, refresh the lockfile with `./scripts/development/update-lockfile-linux.sh`. That
-   script does not change host `node_modules`.
-4. Operator runs `npm run lint` and targeted tests
+2. Update versions consistently inside the Linux `org-sandbox` container and commit the updated
+   `package-lock.json` (use `make sandbox_deps` to re-provision container Linux deps)
+3. Do not run workspace `npm install` on the macOS host or restore host `node_modules`
+4. Operator runs `make sandbox_exec CMD="npm run lint"` and targeted tests in the container
 
 ## Git history for PRs
 
