@@ -18,7 +18,9 @@ Two workflows cover release artifacts:
 
 **GitHub Releases:** Staging prereleases and the main production release use the committed
 `release-notes/X.Y.Z.md` file (formal version from root `package.json`, suffix removed). The
-staging sync refuses while `release-notes/scratchpad.md` still has entries.
+staging sync refuses while unreleased scratchpad entries remain (including a legacy
+`release-notes/scratchpad.md`). Structured fragments are documented in
+[release-notes/scratchpad/README.md](/release-notes/scratchpad/README.md).
 
 **Promotion scripts** (under `scripts/publish/`): `sync-develop-to-staging.sh`, then (after a green staging build, when you want RTM) `sync-staging-to-main.sh`. Use **`staging`** for preprod builds and **`main`** to ship. Do **not** update **`main` directly from `develop`**; **`main`** only advances from **`staging`**.
 

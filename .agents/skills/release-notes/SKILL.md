@@ -11,9 +11,10 @@ committed with the change. The file name is the branch name with `/` replaced by
 not edit `release-notes/scratchpad/README.md` or `release-notes/scratchpad.md`.
 
 Write fragments in the structured format documented in
-`org-shared/docs/ALPHA-DEPLOY.md#release-notes-fragment-format` so the operator's
-deterministic stitcher can build `release-notes/X.Y.Z.md` during an alpha deploy. The
-stitcher fails on legacy free-form fragments; **abcreleasenotes** remains the manual fallback.
+`org-shared/docs/ALPHA-DEPLOY.md#release-notes-fragment-format` and
+[reference.md](reference.md) so the operator's deterministic stitcher can build
+`release-notes/X.Y.Z.md` during an alpha deploy. The stitcher fails on legacy free-form
+fragments; **abcreleasenotes** remains the manual fallback.
 
 ## What gets a fragment
 
@@ -30,11 +31,11 @@ branches are skipped. Run `scripts/publish/require-release-scratchpad-fragment.s
 
 ## Entry
 
-Use YAML frontmatter followed by one or more `##` entries. MetaBoost supports the `github`
-audience only. `order` defaults to `100` (lower sorts first), and `category` is `added`,
-`changed`, `fixed`, `security`, `operator`, or `removed` (default `changed`). Entry lines
-`Order:`, `Audiences:`, and `Category:` override the file defaults; `Audiences: none` is
-internal-only.
+Use YAML frontmatter followed by `##` entries. Frontmatter keys are optional: `order`
+(integer, default `100`; lower sorts first), `audiences` (`github` is the only MetaBoost
+audience; `none` is internal-only), and `category` (`added`, `changed`, `fixed`, `security`,
+`operator`, or `removed`; default `changed`). Entry metadata lines `Order:`, `Audiences:`,
+and `Category:` override the file defaults.
 
 ```markdown
 ---
@@ -46,8 +47,34 @@ category: changed
 ## Short title
 
 - What changed for users, in enough detail to write the release note later
-- Who notices and why it matters, plus any short operator steps
+
+## Follow-up fix
+
+Order: 90
+Audiences: github
+Category: fixed
+
+### GitHub
+- A GitHub-specific bullet overrides the default audience.
+
+## Internal-only cleanup
+
+Audiences: none
+- Refactor with no shipped behavior.
 ```
+
+- A file may hold multiple `##` entries; a file with no `##` heading is one implicit entry.
+- Plain `- ` bullets target the default `audiences`. `### GitHub` targets exactly `github`;
+  mixing sections with plain bullets still requires a non-`none` default audience.
+  `Audiences: none` with no sections is consumed with no note.
+- Existing bullets in `release-notes/X.Y.Z.md` are preserved first; new bullets are appended
+  in `(order, category, fragment path, document order)` order with exact duplicates skipped.
+  Limits are enforced: MetaBoost GitHub allows at most 6 bullets, and
+  `release-notes/X.Y.Z.md` must exist and be non-empty after stitching. Failure writes and
+  deletes nothing; success writes notes and deletes consumed fragments. Keep the README.
+- Legacy free-form fragments and a non-empty leftover `release-notes/scratchpad.md` fail
+  stitching. Convert them, or use the manual **abcreleasenotes** / operator `prepare-notes` +
+  `--notes-worktree` fallback.
 
 Leave out secrets, account ids, and anything **public-repo-no-secrets** forbids.
 
