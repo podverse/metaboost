@@ -1,5 +1,11 @@
 # Publish images (staging, main)
 
+**Alpha deploy/ship** is operator-only on the host through
+`org-shared/scripts/alpha-deploy/run-alpha-deploy.sh`; see
+[org-shared ALPHA-DEPLOY.md](/org-shared/docs/ALPHA-DEPLOY.md). Agents never run deploy,
+staging-sync, or publish steps; hand off to the operator. The manual steps below are the
+operator fallback.
+
 Two workflows cover release artifacts:
 
 1. [`.github/workflows/publish-staging.yml`](/.github/workflows/publish-staging.yml) (display name **“Publish (staging)”**) — runs on every push to **`staging`** (or `workflow_dispatch`).

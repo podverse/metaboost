@@ -1,5 +1,10 @@
 # Checklist: GitOps pins after Metaboost publish (staging branch)
 
+For alpha deploys, the operator-only host flow is
+`org-shared/scripts/alpha-deploy/run-alpha-deploy.sh`; see
+[ALPHA-DEPLOY.md](/org-shared/docs/ALPHA-DEPLOY.md). Agents never run it and hand off. Use
+this checklist as the manual operator fallback.
+
 Use this after **Publish (staging)** succeeds on the Metaboost repo. The app repository promotion train is
 **`develop` → `staging` → `main`** (use `sync-develop-to-staging.sh`, then after RTM `sync-staging-to-main.sh`;
 see [PUBLISH.md](/docs/PUBLISH.md), [STAGING-MAIN-PROMOTION.md](STAGING-MAIN-PROMOTION.md)). Full remote flow:

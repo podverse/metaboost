@@ -14,9 +14,11 @@ body. The production release uses the same file from the `staging` commit.
 
 There are no store notes. This repo has no mobile app.
 
-**abcpodversemetaboostalphadeploy** writes `release-notes/X.Y.Z.md` from the scratchpad,
-commits that on `develop`, fast-forward pushes `develop`, and runs this repo's staging sync
-and alpha pin. It does not promote `main` and does not publish `metaboost-signing` on its own.
+Structured scratchpad fragments are stitched by the operator-only host script
+`org-shared/scripts/alpha-deploy/run-alpha-deploy.sh` during an alpha deploy; see
+`org-shared/docs/ALPHA-DEPLOY.md#release-notes-fragment-format`. **abcreleasenotes** is the
+manual fallback for legacy/free-form fragments or drafting notes. Agents never run the alpha
+deploy or ship script, staging sync, or alpha pin; hand off to the operator.
 
 When the file exists, quote it. Otherwise run **abcreleasenotes**. With no entries it drafts
 from the commits since the last staging tag of this version, or since the last formal tag

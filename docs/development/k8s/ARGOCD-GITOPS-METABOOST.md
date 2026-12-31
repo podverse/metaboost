@@ -1,5 +1,9 @@
 # Argo CD and Metaboost (alpha app-of-apps + GitOps consumption)
 
+Alpha deploy/ship is operator-only on the host via
+`org-shared/scripts/alpha-deploy/run-alpha-deploy.sh`; see
+[ALPHA-DEPLOY.md](/org-shared/docs/ALPHA-DEPLOY.md). Agents never run it and hand off.
+
 This repository ships **Kustomize bases** under `infra/k8s/base/<component>/`, **in-repo alpha
 app-of-apps** manifests under `infra/k8s/alpha*`, and remote deployment guidance.
 

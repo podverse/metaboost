@@ -15,7 +15,10 @@ when safe. Ask only on ambiguity, blockers, or operator steps. Never override Gi
 
 Never merge/publish/push protected branches (`develop`, `staging`, `main`, `master`)
 unless told; tags from `staging`. Do not run Publish or publish `metaboost-signing` unless
-told. See **org-packages-release**, **standalone-package-release**.
+told. Alpha deploys/ships are operator-only on the host via
+`org-shared/scripts/alpha-deploy/run-alpha-deploy.sh`; agents never run them and hand off.
+See **org-packages-release**, **standalone-package-release**, and
+`org-shared/docs/ALPHA-DEPLOY.md`.
 
 ## Operator shorthand
 
@@ -40,22 +43,19 @@ pasted secret.
 
 Before work, run `./org-shared/llm/scripts/check-submodule.sh`; stop if it fails. Run
 lint, type-check, and the narrow unit test for touched code. Run narrow API integration and
-web/management-web E2E make targets yourself inside `org-sandbox` using the image-installed
-Playwright Chromium whenever the container stack supports it; do not defer to the operator
-by default. Hand off only genuinely operator-only steps (host hardware/devices or
-BrowserStack/cloud, secrets, or an environment gap outside the agent's control) and report
-the exact missing capability. A missing sandbox/test-stack capability is a setup gap to fix
-or report, not an automatic handoff. End with a fish-safe `bash` block only for genuinely
-operator-only or unsupported checks; see `response-ending-make-verify`.
+web/management-web E2E targets yourself inside `org-sandbox` with the image-installed
+Playwright Chromium when the container stack supports it; do not defer by default. Hand off
+only genuinely operator-only steps (host hardware/devices, BrowserStack/cloud, secrets, or an
+environment gap outside agent control) and report the missing capability. A missing
+sandbox/test-stack capability is a setup gap to fix or report, not an automatic handoff. End
+with a fish-safe `bash` block only for such checks; see `response-ending-make-verify`.
 
 ## Completion checks
 
-Follow **completion-checks** at completion points: after always-on guidance edits, PR
-push/open/update, and before marking ready. Run
-`node org-shared/agent-tools/guidance-inventory/check.mjs --name metaboost` after guidance
-edits (fix under 4096 bytes); inspect `gh pr checks` after pushes; fix agent-fixable failures
-or record blocked checks in PR Handoff/blocked line. Verify clean worktree, pushed commits,
-current handoff, and open questions/operator steps before reporting done.
+Follow **completion-checks** after always-on guidance edits, PR updates, and before ready:
+run `node org-shared/agent-tools/guidance-inventory/check.mjs --name metaboost`, inspect
+`gh pr checks`, fix agent-fixable failures or record blocked checks in PR Handoff, and verify
+clean pushed worktree, current handoff, and open questions/operator steps.
 
 Answer briefly; keep risks. After shell approval, offer safe allowlist entries
 (alpha/non-critical, never beta/prod), never unasked.

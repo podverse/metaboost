@@ -1,5 +1,10 @@
 # Staging and main: image tags and Git promotion (this repo)
 
+Alpha deploy/ship is operator-only on the host via
+`org-shared/scripts/alpha-deploy/run-alpha-deploy.sh`; see
+[ALPHA-DEPLOY.md](/org-shared/docs/ALPHA-DEPLOY.md). Agents never run it and hand off. The
+manual promotion details below are the operator reference.
+
 This document describes how **Publish (staging)** and **Publish (main)** work in this repository. Workflows: [`.github/workflows/publish-staging.yml`](/.github/workflows/publish-staging.yml), [`.github/workflows/publish-main.yml`](/.github/workflows/publish-main.yml). For GitOps pin bumps after staging, see [METABOOST-PUBLISH-GITOPS-BUMP-CHECKLIST.md](METABOOST-PUBLISH-GITOPS-BUMP-CHECKLIST.md) and [REMOTE-K8S-GITOPS.md](/docs/development/k8s/REMOTE-K8S-GITOPS.md).
 
 ## Git branch mirrors (develop → staging → main)

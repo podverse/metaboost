@@ -1,5 +1,9 @@
 # Remote Kubernetes (GitOps)
 
+Alpha deploy/ship is operator-only on the host via
+`org-shared/scripts/alpha-deploy/run-alpha-deploy.sh`; see
+[ALPHA-DEPLOY.md](/org-shared/docs/ALPHA-DEPLOY.md). Agents never run it and hand off.
+
 Use this guide to deploy Metaboost to a remote Kubernetes cluster with Argo CD and a **separate
 GitOps repository**.
 
