@@ -349,7 +349,8 @@ export async function hostMailpitUp({
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     throw new Error(
-      `E2E Mailpit did not become ready (run: docker logs ${containerName}): ${message}`
+      `E2E Mailpit did not become ready (run: docker logs ${containerName}): ${message}`,
+      { cause: error }
     );
   }
   log(`E2E Mailpit ready (SMTP ${smtpPort}, web UI ${httpPort}).`);
@@ -381,7 +382,8 @@ export async function containerMailpitUp({
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     throw new Error(
-      `Shared E2E Mailpit at ${httpHost}:${httpPort} did not answer /api/v1/info: ${message}`
+      `Shared E2E Mailpit at ${httpHost}:${httpPort} did not answer /api/v1/info: ${message}`,
+      { cause: error }
     );
   }
   log(
