@@ -12,9 +12,7 @@ import { TEST_JWT_SECRET_API } from '@metaboost/helpers';
  */
 
 export type WebE2EAccountSignupMode =
-  | 'admin_only_username'
-  | 'admin_only_email'
-  | 'user_signup_email';
+  'admin_only_username' | 'admin_only_email' | 'user_signup_email';
 export type WebServerEnv = Record<string, string>;
 
 export interface E2eWebPorts {
