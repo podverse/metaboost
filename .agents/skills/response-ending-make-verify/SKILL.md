@@ -1,6 +1,6 @@
 ---
 name: response-ending-make-verify
-description: Read when adding a page or flow and the response needs verification commands. Run supported API integration and web E2E yourself inside org-sandbox; the block lists only unrun genuinely operator-only or unsupported checks.
+description: Read when a page or flow response needs verification commands. Run supported checks inside org-sandbox; hand off only unsupported ones.
 version: 1.7.0
 ---
 

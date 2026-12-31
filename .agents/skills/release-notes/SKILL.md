@@ -1,6 +1,6 @@
 ---
 name: release-notes
-description: Read when giving a release or publish step. Append a scratchpad fragment and quote the release notes. This is release-notes-scratchpad and release-notes-suggest.
+description: Read when giving a release or publish step; append a scratchpad fragment and quote release notes.
 ---
 
 # Release notes
@@ -10,8 +10,10 @@ committed with the change. The file name is the branch name with `/` replaced by
 `.md`. Later commits on the same branch append. Do not edit another branch's file, and do
 not edit `release-notes/scratchpad/README.md` or `release-notes/scratchpad.md`.
 
-**abcreleasenotes** turns fragments into `release-notes/X.Y.Z.md` and deletes the fragment
-files. Write more detail here than a release note would. Do not pick the audience.
+Write fragments in the structured format documented in
+`org-shared/docs/ALPHA-DEPLOY.md#release-notes-fragment-format` so the operator's
+deterministic stitcher can build `release-notes/X.Y.Z.md` during an alpha deploy. The
+stitcher fails on legacy free-form fragments; **abcreleasenotes** remains the manual fallback.
 
 ## What gets a fragment
 
@@ -28,29 +30,38 @@ branches are skipped. Run `scripts/publish/require-release-scratchpad-fragment.s
 
 ## Entry
 
-Append one entry per change:
+Use YAML frontmatter followed by one or more `##` entries. MetaBoost supports the `github`
+audience only. `order` defaults to `100` (lower sorts first), and `category` is `added`,
+`changed`, `fixed`, `security`, `operator`, or `removed` (default `changed`). Entry lines
+`Order:`, `Audiences:`, and `Category:` override the file defaults; `Audiences: none` is
+internal-only.
 
 ```markdown
+---
+order: 100
+audiences: github
+category: changed
+---
+
 ## Short title
 
-- Surfaces: api, web
-- Change: what changed, in enough detail to write the note later
-- Who notices: who would see it after it ships
-- Operator steps: none, or the step someone running the software must take
+- What changed for users, in enough detail to write the release note later
+- Who notices and why it matters, plus any short operator steps
 ```
 
-Name the surfaces (api, web, management-api, management-web, metaboost-signing, k8s). Leave
-out secrets, account ids, and anything **public-repo-no-secrets** forbids.
+Leave out secrets, account ids, and anything **public-repo-no-secrets** forbids.
 
 A plan-set prompt that shares a phase with other prompts does not write the file. It puts
 the entry in its final message. The set's last prompt appends those entries.
 
 Do not delete another branch's fragment file. The staging sync refuses while any fragment
-file remains. **abcreleasenotes** clears them.
+file remains, and the stitcher clears consumed structured fragments.
 
 ## Ship steps
 
 When the reply gives a ship step, quote `release-notes/X.Y.Z.md`. Ship steps include a Git
-tag, a GitHub release, an npm publish of `metaboost-signing`, and the staging to main
-promotion. Agents do not run those steps. Tone and the tag draft are in
-[reference.md](reference.md).
+tag, a GitHub release, an npm publish of `metaboost-signing`, the staging to main
+promotion, and alpha deploy/ship. Alpha deploy/ship is operator-only on the host via
+`org-shared/scripts/alpha-deploy/run-alpha-deploy.sh`; see
+`org-shared/docs/ALPHA-DEPLOY.md`. Agents never run those steps. Tone and the tag draft are
+in [reference.md](reference.md).
