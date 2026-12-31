@@ -68,17 +68,11 @@ git submodule update --init --recursive
 make local_env_worktree_setup
 ```
 
-Provision the worktree's container-owned Linux `node_modules` with `make sandbox_deps` (or
+`make local_env_worktree_setup` runs `local_env_link`, slot-aware `local_env_setup`, and
+ensures this slot's dev databases exist in `metaboost_local_postgres`. Provision the worktree's
+container-owned Linux `node_modules` with `make sandbox_deps` (or
 `../org-shared/sandbox/bin/org-sandbox deps --repo metaboost --worktree .`). Do not run workspace
 `npm install` on the macOS host or restore host `node_modules`.
-
-Interactive alternative from the primary checkout: `make start_feature_worktree`
-(`scripts/start-feature-worktree.sh`). It asks for the type and slug, creates
-`metaboost_<branch_slug>`, runs `git submodule update --init --recursive`,
-`make local_env_worktree_setup` (which runs `local_env_link`, slot-aware `local_env_setup`,
-and ensures this slot's dev databases exist in `metaboost_local_postgres`), and
-`org-sandbox deps` to provision container-owned Linux dependencies. The two-block paste in
-§ Plan sets in a worktree is the non-interactive path.
 
 ## Plan sets in a worktree
 
@@ -221,6 +215,5 @@ Several worktrees are extra path arguments on that same command. Do not paste
 ## Related
 
 - **abcplan** and **abcresume** — plan sets and stopped runs, both from the worktree's window
-- `make start_feature_worktree` — interactive sibling worktree from the primary checkout
 - [DOCS-DEVELOPMENT-LLM.md](/docs/development/llm/DOCS-DEVELOPMENT-LLM.md)
 - **nix-terminal-wrapper** rule — `./scripts/nix/with-env` from worktree root
