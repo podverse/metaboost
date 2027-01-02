@@ -1,30 +1,31 @@
 # Nightly E2E (MetaBoost)
 
 How the Nightly E2E workflow runs unit tests, API integration tests, web Playwright E2E, and
-management-web Playwright E2E on a schedule, and how the normalized report is produced.
+management-web Playwright E2E from the external nightly scheduler, and how the normalized report
+is produced.
 
 ## Schedule and change gate
 
-`.github/workflows/nightly-e2e.yml` has two scheduled cron entries (`0 9 * * *` and
-`0 10 * * *` UTC) so one firing matches **04:00 America/Chicago** across daylight saving time.
-The `guard` job evaluates `scripts/ci/nightly-change-gate.mjs` before any suite starts.
+`.github/workflows/nightly-e2e.yml` is `workflow_dispatch`-only. The external Air host scheduler
+(`org-shared/scripts/testing/nightly-e2e-scheduler.mjs`) evaluates **04:00 America/Chicago**
+and dispatches `develop` with `source=scheduler` only when needed; see
+[NIGHTLY-E2E-SCHEDULER.md](/org-shared/docs/testing/NIGHTLY-E2E-SCHEDULER.md).
 
-- Outside 04:00 America/Chicago, the scheduled run skips with reason `outside-window`.
-- The gate looks up the newest completed `nightly-e2e.yml` run on the same branch whose suite
-  job (`unit-tests`, `api-integration`, `web-e2e`, `management-web-e2e`, or legacy `web-api`)
-  or `report` job actually ran. It ignores cancelled runs and skipped suite jobs (including
-  change-gate-skipped runs).
+- Outside 04:00 America/Chicago, the scheduler exits without calling GitHub (`outside-window`).
+- It looks up the newest completed `nightly-e2e.yml` run on the same branch whose suite job
+  (`unit-tests`, `api-integration`, `web-e2e`, `management-web-e2e`, or legacy `web-api`) or
+  `report` job actually ran. It ignores cancelled, guard-only, and change-gate-skipped runs.
 - If the current SHA matches the last tested SHA, it skips with `no-changes`.
 - If every changed path since the last tested commit is docs-only (`docs/**`, `**/*.md`,
   `.llm/**`, `.agents/**`, `.cursor/**`, `release-notes/**`, `LICENSE`), it skips with
   `docs-only`.
-- If there is no baseline or the baseline diff fails, the gate fails closed and runs the full
-  suite.
-- `guard` outputs `ref`, `sha`, `started_at`, `run_suite`, `skip_reason`, and
-  `last_tested_sha`, and appends a skipped or scheduled summary to the GitHub step summary.
+- If there is no baseline or the comparison fails, the scheduler fails closed and dispatches the
+  full suite.
+- Skipped evaluations create no Actions run and write no test-summary artifact.
 
 `workflow_dispatch` bypasses the change gate and accepts an optional `ref` input that defaults
-to `develop`. Dispatch the workflow from `develop`:
+to `develop` plus `source` (`manual` default or `scheduler`). Dispatch the workflow from
+`develop`:
 
 ```bash
 gh workflow run nightly-e2e.yml --ref develop
@@ -32,13 +33,14 @@ gh workflow run nightly-e2e.yml --ref develop
 
 ## Jobs
 
-All four suite jobs `needs: guard`, run only when `needs.guard.outputs.run_suite == 'true'`,
-run on GitHub-hosted `ubuntu-latest`, and declare `permissions: contents: read, actions: read`.
-Each checks out the guarded SHA with `persist-credentials: false`, pins npm, installs
+All four suite jobs `needs: prepare`, run on GitHub-hosted `ubuntu-latest`, and declare
+`permissions: contents: read, actions: read`.
+Each checks out the prepared SHA with `persist-credentials: false`, pins npm, installs
 dependencies with retry, builds packages, and compiles i18n catalogs. Both E2E jobs also cache
 and install Playwright Chromium.
 
-- **`guard`** — resolves the target ref/SHA and runs the schedule/change gate above.
+- **`prepare`** — resolves the target ref/SHA and exposes metadata for downstream jobs; the
+  external scheduler already applied the schedule/change gate.
 - **`unit-tests`** — runs `scripts/ci/run-nightly-web-api.sh` with `NIGHTLY_JOB=unit`. It runs
   `npm run test:unit` only, with no database, seed, or Playwright setup.
 - **`api-integration`** — runs the script with `NIGHTLY_JOB=api-integration`. The script runs
@@ -51,8 +53,8 @@ and install Playwright Chromium.
   `make test_deps`, seeds the main app and management test databases (`tools/web/seed-e2e.mjs`
   then `tools/management-web/seed-e2e.mjs`), then the management-web Playwright suite, and tears
   down afterward.
-- **`report`** — `needs` `guard` and all four suite jobs. It runs with `if: always()` whenever
-  `run_suite == 'true'` and normalizes the suite artifacts.
+- **`report`** — `needs` `prepare` and all four suite jobs. It runs with `if: always()` after a
+  successful `prepare` and normalizes the suite artifacts.
 
 Playwright sharding is not enabled in this workflow. Measure the split jobs' durations after a
 full nightly run and open a follow-up if sharding `web-e2e` is worthwhile.

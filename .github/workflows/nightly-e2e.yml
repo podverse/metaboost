@@ -1,10 +1,6 @@
 name: Nightly E2E
 
 on:
-  schedule:
-    # 09:00 and 10:00 UTC; the guard runs only at 04:00 America/Chicago (DST-safe).
-    - cron: "0 9 * * *"
-    - cron: "0 10 * * *"
   workflow_dispatch:
     inputs:
       ref:
@@ -12,6 +8,14 @@ on:
         required: false
         default: "develop"
         type: string
+      source:
+        description: "Dispatch source: manual (default, full override) or scheduler (external Air host scheduler)"
+        required: false
+        default: manual
+        type: choice
+        options:
+          - manual
+          - scheduler
 
 concurrency:
   group: nightly-e2e-${{ github.ref }}
@@ -22,32 +26,23 @@ permissions:
   actions: read
 
 jobs:
-  guard:
+  prepare:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      actions: read
     outputs:
       ref: ${{ steps.decide.outputs.ref }}
       sha: ${{ steps.decide.outputs.sha }}
       started_at: ${{ steps.decide.outputs.started_at }}
-      run_suite: ${{ steps.decide.outputs.run_suite }}
-      skip_reason: ${{ steps.decide.outputs.skip_reason }}
-      last_tested_sha: ${{ steps.decide.outputs.last_tested_sha }}
     steps:
       - name: Resolve target ref
         id: target
         env:
-          EVENT_NAME: ${{ github.event_name }}
           INPUT_REF: ${{ inputs.ref }}
           WORKFLOW_REF: ${{ github.ref }}
         run: |
           set -euo pipefail
-          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
-            target_ref="${INPUT_REF:-$WORKFLOW_REF}"
-          else
-            target_ref="$WORKFLOW_REF"
-          fi
+          target_ref="${INPUT_REF:-$WORKFLOW_REF}"
           echo "ref=$target_ref" >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -56,60 +51,29 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version: "26"
-
-      - name: Evaluate schedule and change gate
+      - name: Prepare nightly run metadata
         id: decide
         env:
-          GH_TOKEN: ${{ github.token }}
-          EVENT_NAME: ${{ github.event_name }}
+          INPUT_SOURCE: ${{ inputs.source }}
           TARGET_REF: ${{ steps.target.outputs.ref }}
         run: |
           set -euo pipefail
           started_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           sha="$(git rev-parse HEAD)"
-          branch="$(printf '%s' "$TARGET_REF" | sed 's#^refs/heads/##')"
-          gate_json="$(node scripts/ci/nightly-change-gate.mjs \
-            --event-name "$EVENT_NAME" \
-            --sha "$sha" \
-            --ref "$TARGET_REF" \
-            --branch "$branch" \
-            --repo "$GITHUB_REPOSITORY" \
-            --workflow nightly-e2e.yml \
-            --json)"
-          run_suite="$(printf '%s' "$gate_json" | jq -r '.runSuite')"
-          skip_reason="$(printf '%s' "$gate_json" | jq -r '.skipReason // ""')"
-          last_tested_sha="$(printf '%s' "$gate_json" | jq -r '.lastTestedSha // ""')"
           {
             echo "ref=$TARGET_REF"
             echo "sha=$sha"
             echo "started_at=$started_at"
-            echo "run_suite=$run_suite"
-            echo "skip_reason=$skip_reason"
-            echo "last_tested_sha=$last_tested_sha"
           } >> "$GITHUB_OUTPUT"
-          if [ "$run_suite" != "true" ]; then
-            {
-              echo "## Nightly E2E skipped"
-              echo ""
-              echo "- Reason: \`${skip_reason:-unknown}\`"
-              echo "- Current SHA: \`${sha}\`"
-              echo "- Last tested SHA: \`${last_tested_sha:-none}\`"
-            } >> "$GITHUB_STEP_SUMMARY"
-          else
-            {
-              echo "## Nightly E2E scheduled"
-              echo ""
-              echo "- Current SHA: \`${sha}\`"
-              echo "- Last tested SHA: \`${last_tested_sha:-none}\`"
-            } >> "$GITHUB_STEP_SUMMARY"
-          fi
+          {
+            echo "## Nightly E2E dispatched"
+            echo ""
+            echo "- Source: \`${INPUT_SOURCE:-manual}\`"
+            echo "- Current SHA: \`${sha}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
 
   unit-tests:
-    needs: guard
-    if: needs.guard.outputs.run_suite == 'true'
+    needs: prepare
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -117,7 +81,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: ${{ needs.guard.outputs.sha }}
+          ref: ${{ needs.prepare.outputs.sha }}
           submodules: recursive
           persist-credentials: false
 
@@ -166,8 +130,7 @@ jobs:
           if-no-files-found: warn
 
   api-integration:
-    needs: guard
-    if: needs.guard.outputs.run_suite == 'true'
+    needs: prepare
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -175,7 +138,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: ${{ needs.guard.outputs.sha }}
+          ref: ${{ needs.prepare.outputs.sha }}
           submodules: recursive
           persist-credentials: false
 
@@ -224,8 +187,7 @@ jobs:
           if-no-files-found: warn
 
   web-e2e:
-    needs: guard
-    if: needs.guard.outputs.run_suite == 'true'
+    needs: prepare
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -233,7 +195,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: ${{ needs.guard.outputs.sha }}
+          ref: ${{ needs.prepare.outputs.sha }}
           submodules: recursive
           persist-credentials: false
 
@@ -293,8 +255,7 @@ jobs:
           if-no-files-found: warn
 
   management-web-e2e:
-    needs: guard
-    if: needs.guard.outputs.run_suite == 'true'
+    needs: prepare
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -302,7 +263,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: ${{ needs.guard.outputs.sha }}
+          ref: ${{ needs.prepare.outputs.sha }}
           submodules: recursive
           persist-credentials: false
 
@@ -362,8 +323,8 @@ jobs:
           if-no-files-found: warn
 
   report:
-    needs: [guard, unit-tests, api-integration, web-e2e, management-web-e2e]
-    if: always() && needs.guard.outputs.run_suite == 'true'
+    needs: [prepare, unit-tests, api-integration, web-e2e, management-web-e2e]
+    if: always() && needs.prepare.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -371,7 +332,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: ${{ needs.guard.outputs.sha }}
+          ref: ${{ needs.prepare.outputs.sha }}
           submodules: recursive
           persist-credentials: false
 
@@ -393,9 +354,9 @@ jobs:
           API_INTEGRATION_RESULT: ${{ needs.api-integration.result }}
           WEB_E2E_RESULT: ${{ needs.web-e2e.result }}
           MANAGEMENT_WEB_E2E_RESULT: ${{ needs.management-web-e2e.result }}
-          NIGHTLY_REF: ${{ needs.guard.outputs.ref }}
-          NIGHTLY_SHA: ${{ needs.guard.outputs.sha }}
-          NIGHTLY_STARTED_AT: ${{ needs.guard.outputs.started_at }}
+          NIGHTLY_REF: ${{ needs.prepare.outputs.ref }}
+          NIGHTLY_SHA: ${{ needs.prepare.outputs.sha }}
+          NIGHTLY_STARTED_AT: ${{ needs.prepare.outputs.started_at }}
           NIGHTLY_DOWNLOAD_DIR: .artifacts/nightly-download
           NIGHTLY_REPORT_DIR: .artifacts/nightly-report
         run: |
