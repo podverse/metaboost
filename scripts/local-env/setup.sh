@@ -235,15 +235,15 @@ shared_secret_value() {
   local primary_file="$2"
   local target_file="$3"
   local current
-  if [ -n "$primary_file" ]; then
-    current="$(get_var "$primary_file" "$var")"
+  if is_org_sandbox_container; then
+    current="${!var:-}"
     if [ -n "$current" ]; then
       printf '%s' "$current"
       return 0
     fi
   fi
-  if is_org_sandbox_container; then
-    current="${!var:-}"
+  if [ -n "$primary_file" ]; then
+    current="$(get_var "$primary_file" "$var")"
     if [ -n "$current" ]; then
       printf '%s' "$current"
       return 0

@@ -110,10 +110,14 @@ function readDotEnv(file) {
 }
 
 function runBash(cwd, args, env = {}) {
+  const childEnv = { ...process.env, ...env };
+  for (const key of ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_COMMON_DIR']) {
+    delete childEnv[key];
+  }
   return spawnSync('bash', args, {
     cwd,
     encoding: 'utf8',
-    env: { ...process.env, ...env },
+    env: childEnv,
   });
 }
 
@@ -366,14 +370,21 @@ test('setup.sh fails clearly in container mode when shared Postgres/Valkey crede
   }
 });
 
-test('setup.sh prefers injected container credentials over stale worktree env files', () => {
+test('setup.sh prefers injected container credentials over primary and stale worktree env files', () => {
   const root = makeEnvSetupRepo();
+  const primary = makeEnvSetupRepo();
   try {
     writeDbEnv(root);
     fs.mkdirSync(path.join(root, 'infra/config/local'), { recursive: true });
     fs.writeFileSync(
       path.join(root, 'infra/config/local/valkey.env'),
       'KEYVALDB_HOST="valkey"\nKEYVALDB_PORT="6379"\nKEYVALDB_PASSWORD="stalevalkey"\n'
+    );
+    writeDbEnv(primary);
+    fs.mkdirSync(path.join(primary, 'infra/config/local'), { recursive: true });
+    fs.writeFileSync(
+      path.join(primary, 'infra/config/local/valkey.env'),
+      'KEYVALDB_HOST="valkey"\nKEYVALDB_PORT="6379"\nKEYVALDB_PASSWORD="primaryvalkey"\n'
     );
     const result = runBash(root, ['scripts/local-env/setup.sh'], {
       ...sharedCredentialEnv({
@@ -383,6 +394,7 @@ test('setup.sh prefers injected container credentials over stale worktree env fi
       CI: 'true',
       METABOOST_ENV_RUNTIME: 'container',
       ORG_SANDBOX_CONTAINER: '1',
+      METABOOST_PRIMARY_ROOT: primary,
     });
     assert.equal(result.status, 0, result.stderr);
     const db = readDotEnv(path.join(root, 'infra/config/local/db.env'));
@@ -395,6 +407,46 @@ test('setup.sh prefers injected container credentials over stale worktree env fi
     assert.equal(api.KEYVALDB_PASSWORD, 'injectedvalkey');
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
+    fs.rmSync(primary, { recursive: true, force: true });
+  }
+});
+
+test('setup.sh falls back to existing worktree credentials in container mode when none are injected or in primary', () => {
+  const root = makeEnvSetupRepo();
+  const primary = makeEnvSetupRepo();
+  try {
+    writeDbEnv(root);
+    fs.mkdirSync(path.join(root, 'infra/config/local'), { recursive: true });
+    fs.writeFileSync(
+      path.join(root, 'infra/config/local/valkey.env'),
+      'KEYVALDB_HOST="valkey"\nKEYVALDB_PORT="6379"\nKEYVALDB_PASSWORD="worktreevalkey"\n'
+    );
+    const result = runBash(root, ['scripts/local-env/setup.sh'], {
+      ...sharedCredentialEnv({
+        DB_APP_OWNER_PASSWORD: '',
+        DB_APP_MIGRATOR_PASSWORD: '',
+        DB_APP_READ_WRITE_PASSWORD: '',
+        DB_APP_READ_PASSWORD: '',
+        DB_MANAGEMENT_OWNER_PASSWORD: '',
+        DB_MANAGEMENT_MIGRATOR_PASSWORD: '',
+        DB_MANAGEMENT_READ_WRITE_PASSWORD: '',
+        DB_MANAGEMENT_READ_PASSWORD: '',
+        KEYVALDB_PASSWORD: '',
+      }),
+      CI: 'true',
+      METABOOST_ENV_RUNTIME: 'container',
+      ORG_SANDBOX_CONTAINER: '1',
+      METABOOST_PRIMARY_ROOT: primary,
+    });
+    assert.equal(result.status, 0, result.stderr);
+    const db = readDotEnv(path.join(root, 'infra/config/local/db.env'));
+    assert.equal(db.DB_APP_OWNER_PASSWORD, 'ownerpass');
+    assert.equal(db.DB_MANAGEMENT_READ_WRITE_PASSWORD, 'mgmtrwpass');
+    const valkey = readDotEnv(path.join(root, 'infra/config/local/valkey.env'));
+    assert.equal(valkey.KEYVALDB_PASSWORD, 'worktreevalkey');
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+    fs.rmSync(primary, { recursive: true, force: true });
   }
 });
 
